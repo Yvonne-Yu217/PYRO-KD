@@ -92,8 +92,10 @@ over-budget captions, `run_ad_vlm.py` also accepts, on development inputs only:
 | P1E | none | three | Do the examples alone change length or leak content? |
 | P1S | one-short-sentence instruction | three | Does a length target recover the loss? |
 
-P1E and P1S need `--exemplars`; P1G rejects it. Use one output file per prior, then
-compare moment by moment:
+P1E and P1S need `--exemplars`; P1G rejects it. The development pilot outputs came
+from the experiment pipeline; to match them, run the variants through
+`run_experiment.py` (commands and findings: [P1 development analysis](P1_DEV_ANALYSIS_2026_11_28.md)).
+Use one output file per prior, then compare moment by moment:
 
 ```bash
 python scripts/compare_prior_outputs.py --baseline <p0.jsonl> --variant <p1.jsonl>

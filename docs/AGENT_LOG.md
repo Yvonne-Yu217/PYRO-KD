@@ -1563,3 +1563,14 @@ that used it (docs/AUDIO_STACK.md, docs/REVISION15_DELIVERY.md), and changed the
 bridge to record the settings that ran instead of the native defaults. Cue values
 are unchanged. Existing bridge outputs were not rewritten; Kiran's development
 numbers are cited from the PR comment, not re-run. No HPC access.
+
+## 2026-11-28 — P1 vs P0 development length analysis
+
+Agent: Claude Code, at Prajanya's request; the output package was supplied to
+Prajanya (HPC export). Verified its 33 checksums, reproduced its five paired
+reports with the repository script, added scripts/summarize_prior_pairs.py and
+wrote docs/P1_DEV_ANALYSIS_2026_11_28.md. Corrections of earlier agent advice: the
+frozen examples are short (not the 6-25 word cause first suggested), and variants
+should run through run_experiment.py, not run_ad_vlm.py, to match these outputs.
+Agent qualitative reading only; no human ratings, model inference, HPC access or
+quality metrics. Package data not committed.

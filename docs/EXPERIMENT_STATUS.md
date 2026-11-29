@@ -1096,3 +1096,10 @@ commit. Existing formal runs and archived results retain their original code
 provenance; no inference or metric rerun was performed for this integration.
 Use a new experiment directory for new-code runs when identity guards reject
 older artifacts. See the integration entry in docs/AGENT_LOG.md for validation.
+
+## P1 variants on development (planned, 2026-11-28; no job submitted)
+
+Variants P1G/P1E/P1S are implemented on prajanya/p1-prior-variants. Dev P0/P1
+length analysis: docs/P1_DEV_ANALYSIS_2026_11_28.md, with the commands for
+experiment p1_variants_dev (own output root). Next: confirm moments match the
+pilot's, then register and submit one GPU generation job; owner Prajanya.
