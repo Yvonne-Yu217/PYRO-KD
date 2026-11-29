@@ -1506,6 +1506,64 @@ commits do not claim to be part of the archived snapshot. No remaining agent
 GPU jobs; user-owned40964 remains intact. APIspend$0; human/API/Cue2Narrate
 and disclosed design limitations remain requirements, not fabricated results.
 
+## 2026-11-24 — PR #24 integration with merged PR #22
+
+User requested synchronizing the results branch with main and resolving merge
+conflicts before review. Integrated main c2698a1 (including 2a00ae7 and b503964)
+into the 6f90fca results snapshot in a separate local worktree; no HPC jobs,
+paid APIs, raw predictions, frozen protocols or published result artifacts were
+changed.
+
+Resolved generation conflicts by preserving request/media fingerprints and
+missing-input rejection from main alongside the HPC branch's matched native
+window, subtitle exclusion, word-budget failure accounting and fixed coverage
+fields. Kept both the experiment-directory identity guard and main's locked,
+backed-up JSONL tail recovery. Kept both development histories and documented
+resume behavior in README.
+
+The initial integrated test pass exposed old synthetic fixtures without the
+new required media fingerprints (ablation context and budget coverage tests).
+Updated fixtures with actual temporary source/frame/audio files and request
+fingerprints rather than weakening runtime checks. Added a core-timeline
+assertion that supplied subtitles remain excluded. Targeted validation:
+33 passed, 16 subtests. Full integrated validation is recorded below.
+
+Legacy experiment artifacts must continue to be read/reproduced under their
+recorded immutable source versions. New fingerprint/identity guards deliberately
+reject unverified legacy outputs; this integration does not rewrite scientific
+results or certify a new real-GPU run.
+
+Final integrated suite: 880 passed, 1 skipped, 1 warning, 5,997 subtests passed
+in 17.55s. Command: `uv run --no-project --with numpy --with pillow --with
+soundfile --with librosa --with torch --with silero-vad --with pytest --with
+pytest-subtests --with scipy --with matplotlib --with pandas --with pyarrow
+python -m pytest -q`. The warning is Silero's deprecated importlib resource API.
+Validation was on macOS/CPU with synthetic or injected backends, not HPC GPU.
+`git diff --check --cached` passed; no unresolved merge paths remain.
+
+## 2026-11-27 — review fixes for PR #24
+
+Agent: Claude Code, at Prajanya's request. Fixes for review findings: temperature-0
+word-budget and invalid-answer failures are settled on resume (failed repairs stay
+retryable); the experiment guard hashes only output-determining code with
+repo-relative paths, and plan/validate-data/evaluate-selection/evaluate-generation/
+report require only the same configuration and inputs; core AD and QA timeline runs
+record unavailable_audio_timeline instead of running without audio context; V memory
+moments record missing_visual_embeddings per video instead of aborting mid-write;
+bridge_sources is validated; .meta.json keeps provenance; the offline OpenCLIP error
+names the prefetch command. Not changed: the run_ad_vlm provenance fingerprint (still
+covers all of src, scripts and configs) and the bridge semantic-shift documentation
+(Kiran's finding 3). Existing experiment directories refuse writing stages under the
+changed code, as before for any code change; published results were not rerun or
+re-evaluated. Verification: 891 passed, 4 skipped on macOS/CPU (uv environment);
+each fix was reverted in turn and its tests failed. No HPC or GPU run.
+
+Follow-up (same day): documented the bridged speech-cue method and the results
+that used it (docs/AUDIO_STACK.md, docs/REVISION15_DELIVERY.md), and changed the
+bridge to record the settings that ran instead of the native defaults. Cue values
+are unchanged. Existing bridge outputs were not rewritten; Kiran's development
+numbers are cited from the PR comment, not re-run. No HPC access.
+
 
 ## Human review tooling branch — 2026-11-23
 
