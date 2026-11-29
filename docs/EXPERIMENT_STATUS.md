@@ -1093,3 +1093,9 @@ and disclosed design limitations remain requirements, not fabricated results.
 ## Human review tooling branch — 2026-11-23
 
 Added `review/` on `feature/human-review-portal` for the user-requested five-person peer review. It prepares 60 movie-balanced X/Y items with two reviewers each (24 per teammate; eight per contrast), a separate coordinator key, portable browser-local forms, draft/export/restore validation, an HPC frozen-artifact exporter, and a CPU media mixer. No human ratings, real study media, new inference, or changes to frozen selectors/results were produced. Synthetic practice footage and speech are labeled and excluded by the summarizer. Checks: Python and Node review-tool tests, JS syntax, synthetic ffmpeg playback preparation, and local HTTP serving. Browser UI verification could not run because the browser access host was unavailable. Actual HPC artifact export and real-media playback preparation remain for the coordinator on the artifact-owning machine.
+
+
+### 2026-11-28 human-review preparation
+- Branch: feature/human-review-portal. Allocation/blinding repair passes local regression tests.
+- Temporary Burst command session: a8847e2a-6f5e-4e7f-be44-296d237bae0d, job 46226.
+- Real package export/render/verification pending; no formal human ratings collected.

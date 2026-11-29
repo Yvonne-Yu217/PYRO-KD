@@ -52,23 +52,33 @@ def plan(clips, seed):
     if len(movies) != 10 or any(len(v) != 3 for v in movies.values()):
         raise ValueError('The study requires exactly 10 movies with 3 clips each (30 total).')
     rows = []
-    choices = [('fusion', 'visual'), ('fusion', 'prompt'), ('visual', 'prompt')]
-    for movie in sorted(movies):
+    # In each contrast the template uses one pentagon edge and one diagonal.
+    # Five rotations visit every reviewer pair once; five reflected rotations
+    # visit each pair once more. Each clip's two pairs are disjoint.
+    template = [
+        [('fusion', (0, 1)), ('visual', (2, 3))],
+        [('fusion', (0, 2)), ('prompt', (1, 3))],
+        [('visual', (0, 2)), ('prompt', (3, 4))],
+    ]
+    team = list(TEAM)
+    rng.shuffle(team)
+    permutations = [(shift, direction) for direction in (1, -1) for shift in range(5)]
+    rng.shuffle(permutations)
+    for movie, (shift, direction) in zip(sorted(movies), permutations):
         group = sorted(movies[movie], key=lambda c: c['clip_id'])
         rng.shuffle(group)
-        for clip, contrasts in zip(group, choices):
-            for contrast in contrasts:
-                rows.append({'clip_id': clip['clip_id'], 'movie_id': movie, 'contrast': contrast})
+        for clip, comparisons in zip(group, template):
+            for contrast, positions in comparisons:
+                reviewers = sorted((team[(shift + direction * i) % 5] for i in positions), key=TEAM.index)
+                rows.append({'clip_id': clip['clip_id'], 'movie_id': movie,
+                             'contrast': contrast, 'reviewers': reviewers})
     for contrast in CONTRASTS:
         subset = [r for r in rows if r['contrast'] == contrast]
-        rng.shuffle(subset)
-        pairs = list(itertools.combinations(TEAM, 2)) * 2
-        rng.shuffle(pairs)
         flips = [False] * 10 + [True] * 10
         rng.shuffle(flips)
-        for row, pair, flip in zip(subset, pairs, flips):
+        for row, flip in zip(subset, flips):
             a, b = CONTRASTS[contrast]
-            row.update(reviewers=list(pair), X=b if flip else a, Y=a if flip else b)
+            row.update(X=b if flip else a, Y=a if flip else b)
     rng.shuffle(rows)
     for n, row in enumerate(rows, 1):
         row['id'] = f'PAIR-{n:03d}'
@@ -117,7 +127,9 @@ def prepare(input_path, output, study_id, seed, membership):
             media = {}
             for public_label, label in [('original', 'original'), ('X', row['X']), ('Y', row['Y'])]:
                 path, sha = assets[row['clip_id'], label]
-                filename = sha + path.suffix.lower()
+                # Names do not expose content hashes or cross-package matches.
+                identity = json.dumps([study_id, seed, reviewer, row['id'], public_label])
+                filename = hashlib.sha256(identity.encode()).hexdigest() + path.suffix.lower()
                 target = folder / 'media' / filename
                 if not target.exists():
                     shutil.copyfile(path, target)

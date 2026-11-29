@@ -45,6 +45,22 @@ class ReviewTests(unittest.TestCase):
         for contrast,(a,_) in tool.CONTRASTS.items():
             self.assertEqual(sum(r['contrast']==contrast and r['X']==a for r in rows),10)
 
+    def test_no_repeated_clips_and_exact_pair_quotas(self):
+        from collections import Counter
+        import itertools
+        for seed in [20261123, *range(20)]:
+            rows = tool.plan(clips(), seed)
+            for name in tool.TEAM:
+                selected = [r for r in rows if name in r['reviewers']]
+                self.assertEqual(len(selected), 24)
+                self.assertEqual(len({r['clip_id'] for r in selected}), 24)
+                self.assertEqual(Counter(r['contrast'] for r in selected),
+                                 {c: 8 for c in tool.CONTRASTS})
+            counts = Counter((r['contrast'], tuple(r['reviewers'])) for r in rows)
+            for c in tool.CONTRASTS:
+                for pair in itertools.combinations(tool.TEAM, 2):
+                    self.assertEqual(counts[c, pair], 2)
+
     def test_reject_duplicate_or_incomplete_membership(self):
         with self.assertRaises(ValueError): tool.plan(clips()[:-1],0)
         c=clips();c[1]['clip_id']=c[0]['clip_id']
@@ -71,6 +87,8 @@ class ReviewTests(unittest.TestCase):
                 text=json.dumps(p)
                 for label in ['AV_P0','A_cue_P0','movie_id','clip_id','contrast']:
                     self.assertNotIn(label,text)
+                self.assertEqual(len({v for item in p['items'] for v in item['media'].values()}), 72)
+                self.assertNotIn(tool.digest(media), text)
                 for item in p['items']:
                     for path in item['media'].values(): self.assertTrue((folder/path).is_file())
                 export={k:p[k] for k in ['schema_version','study_id','package_id','reviewer','demo']}

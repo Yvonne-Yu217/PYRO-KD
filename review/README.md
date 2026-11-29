@@ -28,7 +28,7 @@ There are **60 distinct comparisons and 120 independent ratings**:
 - Visual selection: V/P0 versus U/P0, 20 items.
 - Prompting: A_cue/P1 versus A_cue/P0, 20 items.
 
-Use the existing 30 REFRAMED test clips from ten movies. Each clip receives two different contrasts; each movie contributes two items per contrast. Every item receives two reviewers, and each reviewer pair receives two items per contrast. X/Y orientation is balanced within each contrast and fixed for both reviewers of the same item. Assignment and orientation are seeded and reproducible.
+Use the existing 30 REFRAMED test clips from ten movies. Each clip receives two different contrasts; each movie contributes two items per contrast. Every item receives two reviewers, and each reviewer pair receives two items per contrast. X/Y orientation is balanced within each contrast and fixed for both reviewers of the same item. Assignment and orientation are seeded and reproducible. Each reviewer sees 24 distinct clips: the two comparisons of any clip have disjoint reviewer pairs. A constructive rotation/reflection schedule preserves all pair and contrast quotas without a search timeout.
 
 These are **new exploratory human comparisons**, not a preregistered evaluation. Repeated ratings and clips from the same movie are dependent. The built-in summarizer reports descriptive preferences and raw reviewer agreement, not significance tests.
 
@@ -74,7 +74,7 @@ python3 review/review_tool.py prepare \
   --seed 20261123
 ```
 
-The builder validates frozen clip membership, copies required media into each reviewer folder under opaque hash filenames, and produces:
+The builder validates frozen clip membership, copies required media into each reviewer folder under reviewer/item/slot-specific opaque filenames (not content hashes), and produces:
 
 ```text
 study-v1/
@@ -89,7 +89,7 @@ study-v1/
     Prajanya/
 ```
 
-**Send each person only their own folder. Never serve or share the parent directory containing the coordinator key.** Real packages contain no method names, source clip IDs, or movie IDs in their manifests. Do not give reviewers the key before they submit. A coordinator who inspects the key should record that their own ratings were not fully blinded; preferably have a non-reviewing helper handle the key, or build and distribute without opening it.
+**Send each person only their own folder. Never serve or share the parent directory containing the coordinator key.** Identical source bytes receive different public names in different items and reviewer folders. Content checksums remain in the coordinator-only receipt; content familiarity cannot be hidden by renaming alone. Real packages contain no method names, source clip IDs, or movie IDs in their manifests. Do not give reviewers the key before they submit. A coordinator who inspects the key should record that their own ratings were not fully blinded; preferably have a non-reviewing helper handle the key, or build and distribute without opening it.
 
 All five people can review independently. Real packages deliberately omit the synthetic practice files; do calibration using the repository practice page or separate development examples first. Package generation does not submit or send anything to teammates.
 

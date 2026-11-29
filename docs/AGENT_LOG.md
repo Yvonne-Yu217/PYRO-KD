@@ -1510,3 +1510,12 @@ and disclosed design limitations remain requirements, not fabricated results.
 ## Human review tooling branch — 2026-11-23
 
 Added `review/` on `feature/human-review-portal` for the user-requested five-person peer review. It prepares 60 movie-balanced X/Y items with two reviewers each (24 per teammate; eight per contrast), a separate coordinator key, portable browser-local forms, draft/export/restore validation, an HPC frozen-artifact exporter, and a CPU media mixer. No human ratings, real study media, new inference, or changes to frozen selectors/results were produced. Synthetic practice footage and speech are labeled and excluded by the summarizer. Checks: Python and Node review-tool tests, JS syntax, synthetic ffmpeg playback preparation, and local HTTP serving. Browser UI verification could not run because the browser access host was unavailable. Actual HPC artifact export and real-media playback preparation remain for the coordinator on the artifact-owning machine.
+
+
+## 2026-11-28 — Human review distribution repair
+
+User requested repairing the review workflow and preparing real packages. Agent changed only the review branch. Replaced independent contrast allocation with a constructive five-reviewer rotation/reflection design: no reviewer sees the same clip twice, while retaining 60 items, two raters/item, 24 items/reviewer, eight/contrast/reviewer, two uses of each reviewer pair/contrast, and balanced X/Y orientation. Public media names are scoped to study, reviewer, item and slot rather than content hashes; source hashes stay private. This is an exploratory design and does not remove familiarity with other clips from the same movie.
+
+An initial bounded backtracking implementation exceeded its search limit in a multi-seed regression; it was replaced before publication. Six Python tests pass (including 21 assignment seeds and full synthetic package/export/summary round-trip), six JavaScript tests pass, and app.js syntax passes. No human ratings were generated. Existing frozen narration and model outputs remain unchanged.
+
+Burst login succeeded; previous session 46179 was completed. Created temporary CPU command session a8847e2a-6f5e-4e7f-be44-296d237bae0d / job 46226 under csci_ga_2271-2026fa for real-media preparation. No GPU or paid API requested.
