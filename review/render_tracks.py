@@ -49,7 +49,7 @@ def render(input_path, output):
         record = {'clip_id':clip['clip_id'],'movie_id':clip['movie_id'],'original':str(source),'variants':{}}
         for label, events in variants.items():
             target = output/f'{n:03d}-{label}.mp4'
-            cmd = ['ffmpeg','-nostdin','-v','error','-n','-i',str(source)]
+            cmd = ['ffmpeg','-nostdin','-v','error','-n','-filter_complex_threads','1','-i',str(source)]
             for _, wav, _ in events:
                 cmd += ['-i',str(wav)]
             filters = [('[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.5[base]' if has_audio else
@@ -59,7 +59,7 @@ def render(input_path, output):
             inputs='[base]'+''.join(f'[a{i}]' for i in range(1,len(events)+1))
             filters.append(f'{inputs}amix=inputs={len(events)+1}:duration=first:normalize=0,alimiter=limit=0.95:level=false:latency=true[out]')
             cmd += ['-filter_complex',';'.join(filters),'-map','0:v:0','-map','[out]',
-                    '-map_metadata','-1','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p',
+                    '-map_metadata','-1','-c:v','libx264','-threads','2','-preset','fast','-crf','20','-pix_fmt','yuv420p',
                     '-c:a','aac','-b:a','192k','-t',str(duration),'-movflags','+faststart',str(target)]
             subprocess.run(cmd,check=True)
             record['variants'][label]=str(target.resolve())

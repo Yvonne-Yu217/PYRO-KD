@@ -1099,3 +1099,5 @@ Added `review/` on `feature/human-review-portal` for the user-requested five-per
 - Branch: feature/human-review-portal. Allocation/blinding repair passes local regression tests.
 - Temporary Burst command session: a8847e2a-6f5e-4e7f-be44-296d237bae0d, job 46226.
 - Real package export/render/verification pending; no formal human ratings collected.
+
+- CPU real-review build: job 46237, tag burst-78b76f862e9e4860, root /scratch/yy5919/pyro-human-review-20261128-v2. Export verified 30 clips/1,612 narration WAVs. Check accounting/logs before any resubmission.

@@ -165,4 +165,15 @@ node --test review/tests/core.test.cjs
 node --check review/web/app.js
 ```
 
-Tests cover exact allocation balance, seeded orientation, frozen membership, opaque reviewer packages, export validation, duplicate rejection, partial completion, draft handling, and exclusion of practice data. A synthetic video/WAV smoke exercises the ffmpeg mixer. The local preview serves successfully; interactive browser QA was unavailable in the authoring environment and remains to be checked on a teammate's browser before study distribution.
+Tests cover exact allocation balance, seeded orientation, frozen membership, opaque reviewer packages, export validation, duplicate rejection, partial completion, draft handling, and exclusion of practice data. A synthetic video/WAV smoke exercises the ffmpeg mixer. Chrome browser QA verified practice video loading, saving, persistence after reload, and JSON export on 2026-11-28. Automated practice records are excluded from the study. Representative real mixes still need a human listening check before distribution.
+
+## Bounded CPU preparation with verification
+
+After exporting the frozen inputs, run on a CPU allocation with ffmpeg/ffprobe:
+
+```bash
+python3 review/build_real_packages.py --input review/private/narrations.json \
+  --work review/generated/verified-v2 --workers 6
+```
+
+The driver renders clips in separate directories, fully decodes every source and composite, records SHA-256 receipts, prepares the balanced anonymous assignments, and creates one CRC-checked ZIP per reviewer. It never creates ratings. Keep the entire work directory private; distribute only the individual ZIPs after the listening check. Existing verified clip renders may be reused only if their input and media hashes match. An incomplete render directory causes an explicit stop; preserve it and choose a new work directory rather than silently overwriting. A completed study output is immutable.
