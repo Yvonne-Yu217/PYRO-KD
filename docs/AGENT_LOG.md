@@ -1624,3 +1624,31 @@ instead of vague claims, every table and figure referenced, no em dashes). Added
 introduction with numbered contributions and a scope-table reference. No result
 changed: a script compared every number with the previous version and the
 differences are formatting and rounding of quoted values. Still not compiled.
+
+## 2026-11-30 — report references, PDF build and issue triage summary
+
+Agent: Claude Code, at Prajanya's request.
+
+References: added 22 citations to docs/report/main.tex for the datasets, models,
+metrics and statistics the report uses (REFRAMED, Cue2Narrate, MTG-AD, VideoA11y,
+Video-MME, EgoSchema, Qwen2.5-VL, Qwen2.5-Omni, Silero VAD, Whisper,
+faster-whisper, AST, AudioSet, CLAP, CLIP, OpenCLIP, BERTScore, Sentence-BERT,
+Piper, the bootstrap, Wilcoxon and Holm), each cited where first used. Details for
+REFRAMED, Cue2Narrate, MTG-AD and VideoA11y were read from their arXiv, GitHub and
+Hugging Face pages; the others are standard references written from memory and
+should be checked before submission. Mistake caught: arXiv:2609.01725, linked from
+the repository, is the Cue2Narrate paper, not the REFRAMED paper; REFRAMED is cited
+from its dataset card (COLM 2026, no arXiv ID). The two related-work papers
+(arXiv:2609.30121 and arXiv:2604.17422) were summarized from their abstracts and,
+for the second, the HTML results.
+
+PDF: installed Tectonic 0.17.0 with Homebrew at the user's request and built the
+report in a scratch copy; no errors or undefined references, only underfull-box
+warnings. Pages were not inspected visually here. The built PDF is untracked in
+the repository root and the committed docs/report/main.pdf remains stale.
+
+Issue triage, same day: closed #4 (user decided Muse is not needed), #5, #6 and #9;
+#7 closed through #27. #8 (rubric calibration), #10 (paid API run) and #11
+(human ratings) stay open for team decisions. Merges of #27 and #29 each dropped an
+agent-log entry during conflict resolution; both entries were restored. Keep both
+sides when resolving conflicts in this file.
