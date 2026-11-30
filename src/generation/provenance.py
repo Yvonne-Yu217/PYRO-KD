@@ -31,6 +31,13 @@ def capture_provenance(repo: Path,input_path: Path,rows,settings):
     return record
 
 
+def check_provenance(record):
+    """A saved sidecar must still hash to its own run fingerprint."""
+    body={k:v for k,v in record.items() if k not in ('source_commit','source_dirty','run_fingerprint')}
+    if digest(body)!=record.get('run_fingerprint'):
+        raise ValueError('provenance record does not match its run fingerprint')
+
+
 def check_resume_fingerprint(previous,fingerprint):
     if any(row.get('run_fingerprint')!=fingerprint for row in previous):
         raise ValueError('output input/source/frame/settings fingerprint differs or is missing; use a separate output file')

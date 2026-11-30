@@ -100,6 +100,9 @@ def score_qa(predictions, expected, num_options):
     if len(fingerprints)>1: raise ValueError('mixed generation runs')
     if len({row.get('selector') for row in predictions})>1:
         raise ValueError('mixed selectors require separate accuracy reports')
+    evidence={row.get('evidence','frames') for row in predictions}
+    if len(evidence)>1: raise ValueError('mixed QA evidence requires separate accuracy reports')
+    evidence=next(iter(evidence),'frames')
     final,superseded=split_rows(predictions)
     if len({row['id'] for row in final})!=len(final): raise ValueError('duplicate successful predictions')
     by_id={row['id']:row for row in final}
@@ -127,5 +130,7 @@ def score_qa(predictions, expected, num_options):
             'accuracy_among_valid':correct/counts['valid'] if counts['valid'] else None,
             'status_counts':{status:counts[status] for status in ('valid','invalid_answer','generation_error','missing')},
             'superseded_error_attempts':len(superseded),
+            # Frame reports keep their original fields.
+            **({'evidence':evidence} if evidence!='frames' else {}),
             'run_fingerprint':next(iter(fingerprints),None),'rows':rows,
             'denominator_policy':'all frozen expected questions; missing/invalid/errors count incorrect'}

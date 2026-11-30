@@ -1606,6 +1606,26 @@ detail stays low, and a relative ledger path still resolves against the working
 directory.
 Entry restored the same day: the conflict resolution when #29 merged had removed it.
 
+## 2026-11-30 — caption-based and question-only QA
+
+Agent: Claude Code, at Rishabh's request. Added text evidence to the frozen QA prompt
+and runner (frame prompts byte-identical), builders for caption moments and QA inputs,
+a coverage report, an EgoSchema plan and comparison family, and
+docs/CAPTION_QA_PROTOCOL.md. Settings are proposed defaults, not team-confirmed or
+frozen. Verification: 907 passed, 12 skipped, 3 failed on macOS/CPU; the same three
+fail without this change because transformers is not installed here, and pass with a
+stub module. Six deliberate breaks of the new guards each failed a test. Synthetic data
+and a fake model only: no captions, answers, GPU run, HPC access or label file. Zero-image
+input to the real Qwen processor is untested.
+
+Review fixes for the caption QA pull request (same day): caption completion is judged
+at the declared token cap with the runner's own settled rule; the caption run must have
+recorded the same frame hashes and frame size as the frame-QA run; summary and paired
+export require each text-evidence report to be bound to its exact QA inputs. 916 passed,
+12 skipped with a stub transformers module (3 fail without it, as before). Each new
+check was removed in turn and a test failed. No GPU or HPC run by this agent; a reviewer
+reported that the pinned Qwen processor encodes zero-image prompts on CPU.
+
 ## 2026-11-30 — report revision
 
 Agent: Claude Code, at Prajanya's request. Revised docs/report/main.tex: shorter

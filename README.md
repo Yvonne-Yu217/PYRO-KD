@@ -97,6 +97,8 @@ AD ablation 5 uses frames in all three conditions. It compares frames alone, fra
 
 QA: datasets with questions (EgoSchema, or a long-form set converted to the canonical JSONL) run `--stage qa`, which asks each model with the timeline off and on and reports accuracy, accuracy by video length, and paired McNemar tests.
 
+Caption-based QA (answer from the AD captions with no frames, plus a question-only baseline) is separate from that stage and extends the frozen QA scripts: see [docs/CAPTION_QA_PROTOCOL.md](docs/CAPTION_QA_PROTOCOL.md). It is tested on synthetic data only.
+
 ### HPC
 
 ```bash
