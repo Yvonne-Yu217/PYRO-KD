@@ -1593,6 +1593,19 @@ Proposal Revision 1.5 criteria in judge_rubric.py as the project's rubric, label
 rubric.py as a separate text-only variant, and states that no judge, calibration or
 ratings exist. Documentation only; no code change and no judge or API call.
 
+## 2026-11-30 — refused and empty API replies are failures
+
+Agent: Claude Code, at Prajanya's request, while triaging issue #10. A probe with
+fake transports showed content-filtered, refused and safety-blocked API replies
+saved as successful empty captions, never retried. They, and empty replies, are now
+errors and are requested again on a later run, within the spend cap. A Gemini
+prompt block no longer retries within the request. API AD and QA rows now keep the
+returned model version, input token count and finish reason. Added tests/test_api_replies.py
+with fake transports. No API call, no real key, no spend. Not changed: OpenAI image
+detail stays low, and a relative ledger path still resolves against the working
+directory.
+Entry restored the same day: the conflict resolution when #29 merged had removed it.
+
 ## 2026-11-30 — report revision
 
 Agent: Claude Code, at Prajanya's request. Revised docs/report/main.tex: shorter
