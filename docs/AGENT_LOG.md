@@ -1563,3 +1563,12 @@ that used it (docs/AUDIO_STACK.md, docs/REVISION15_DELIVERY.md), and changed the
 bridge to record the settings that ran instead of the native defaults. Cue values
 are unchanged. Existing bridge outputs were not rewritten; Kiran's development
 numbers are cited from the PR comment, not re-run. No HPC access.
+
+## 2026-11-30 — real-data smoke record brought up to date
+
+Agent: Claude Code, at Prajanya's request, while triaging issue #4.
+docs/REAL_DATA_SMOKE.md still said no GPU inference had run. Added a summary of the
+2026-11-23 MTG-AD and REFRAMED smoke runs and the items not covered (Muse on real
+data, MTG-AD test preprocessing, cluster download, live requeue), taken from the
+existing logs. Documentation only: no code change, no HPC access, cluster outputs
+not reopened.
