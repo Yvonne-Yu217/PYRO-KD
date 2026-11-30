@@ -58,6 +58,10 @@ class GenResult:
     cost_usd: float = 0.0
     latency_s: float = 0.0
     hit_token_limit: bool = False
+    # Reported by API providers; None (and omitted from rows) for local backends.
+    provider_model: str | None = None
+    input_tokens: int | None = None
+    finish_reason: str | None = None
 
     def to_dict(self) -> dict:
         d = {k: v for k, v in self.__dict__.items() if v is not None}
@@ -239,6 +243,24 @@ def _usage_count(usage: object, key: str) -> int | None:
     return value if type(value) is int and _is_finite_nonnegative(value) else None
 
 
+@dataclass
+class _Reply:
+    """One decoded provider response. blocked explains a reply that is not a normal completion."""
+
+    text: str
+    raw: str
+    input_tokens: int | None
+    output_tokens: int | None
+    hit_token_limit: bool = False
+    finish_reason: str | None = None
+    provider_model: str | None = None
+    blocked: str | None = None
+
+
+def _text_field(value: object) -> str | None:
+    return value if isinstance(value, str) and value else None
+
+
 class _APIBackend:
     supports_audio = False
     key_env = ""
@@ -280,14 +302,26 @@ class _APIBackend:
             attempt_cost, calibrated_estimate = reserved, None
             retry = False
             try:
-                text, raw, in_tok, out_tok, finished = self._call(request)
+                reply = self._call(request)
+                in_tok, out_tok = reply.input_tokens, reply.output_tokens
                 reported_cost = self.prices.actual(in_tok or 0, out_tok or 0)
                 full_usage = in_tok is not None and out_tok is not None
                 if math.isfinite(reported_cost) and (full_usage or reported_cost > reserved):
                     attempt_cost, calibrated_estimate = reported_cost, estimate
-                result = GenResult(request.id, text=text.strip(), raw=raw, new_tokens=out_tok,
-                                   hit_token_limit=not finished,
-                                   error=None if finished else f"hit_token_limit: max_new_tokens={request.max_new_tokens}")
+                text = reply.text.strip()
+                # A refusal, filter or empty reply is a failure: it is not a description or an answer.
+                if reply.hit_token_limit:
+                    error = f"hit_token_limit: max_new_tokens={request.max_new_tokens}"
+                elif reply.blocked:
+                    error = f"blocked: {reply.blocked}"
+                elif not text:
+                    error = "empty_reply: the provider returned no text"
+                else:
+                    error = None
+                result = GenResult(request.id, text=text, raw=reply.raw, new_tokens=out_tok,
+                                   hit_token_limit=reply.hit_token_limit, error=error,
+                                   provider_model=reply.provider_model, input_tokens=in_tok,
+                                   finish_reason=reply.finish_reason)
             except urllib.error.HTTPError as exc:  # before OSError: HTTPError is a subclass of it
                 if exc.code in (400, 401, 403, 404, 413, 422, 429):
                     attempt_cost = 0.0
@@ -316,7 +350,7 @@ class OpenAIBackend(_APIBackend):
     name = "openai"
     key_env = "OPENAI_API_KEY"
 
-    def _call(self, request: GenRequest):
+    def _call(self, request: GenRequest) -> _Reply:
         content: list[dict[str, Any]] = []
         for path in request.images:
             mime, data = _image_b64(path)
@@ -328,15 +362,24 @@ class OpenAIBackend(_APIBackend):
         reply = self.transport(url, payload, {"Authorization": f"Bearer {self.api_key}"}, self.timeout)
         choice = reply["choices"][0]
         usage = reply.get("usage", {})
-        return (choice["message"]["content"] or "", json.dumps(choice), _usage_count(usage, "prompt_tokens"),
-                _usage_count(usage, "completion_tokens"), choice.get("finish_reason") != "length")
+        message = choice["message"]
+        content = message["content"]
+        finish = _text_field(choice.get("finish_reason"))
+        blocked = None
+        if message.get("refusal"):
+            blocked = f"refusal: {message['refusal']}"
+        elif finish not in (None, "stop", "length"):
+            blocked = f"finish_reason={finish}"
+        return _Reply(content or "", json.dumps(choice), _usage_count(usage, "prompt_tokens"),
+                      _usage_count(usage, "completion_tokens"), finish == "length", finish,
+                      _text_field(reply.get("model")), blocked)
 
 
 class GeminiBackend(_APIBackend):
     name = "gemini"
     key_env = "GEMINI_API_KEY"
 
-    def _call(self, request: GenRequest):
+    def _call(self, request: GenRequest) -> _Reply:
         parts: list[dict[str, Any]] = []
         for path in request.images:
             mime, data = _image_b64(path)
@@ -347,11 +390,21 @@ class GeminiBackend(_APIBackend):
         base = self.config.get("base_url", "https://generativelanguage.googleapis.com/v1beta")
         reply = self.transport(f"{base}/models/{self.model_id}:generateContent", payload,
                                {"x-goog-api-key": self.api_key}, self.timeout)
+        usage = reply.get("usageMetadata", {})
+        in_tok = _usage_count(usage, "promptTokenCount")
+        out_tok = _usage_count(usage, "candidatesTokenCount")
+        model = _text_field(reply.get("modelVersion"))
+        feedback = reply.get("promptFeedback")
+        prompt_block = feedback.get("blockReason") if isinstance(feedback, dict) else None
+        if prompt_block and not reply.get("candidates"):
+            # The prompt itself was blocked: there is no candidate, and resending would not help.
+            return _Reply("", json.dumps(feedback), in_tok, out_tok, provider_model=model,
+                          blocked=f"promptFeedback.blockReason={prompt_block}")
         candidate = reply["candidates"][0]
         text = "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", []))
-        usage = reply.get("usageMetadata", {})
-        return (text, json.dumps(candidate), _usage_count(usage, "promptTokenCount"),
-                _usage_count(usage, "candidatesTokenCount"), candidate.get("finishReason") != "MAX_TOKENS")
+        finish = _text_field(candidate.get("finishReason"))
+        blocked = f"finishReason={finish}" if finish not in (None, "STOP", "MAX_TOKENS") else None
+        return _Reply(text, json.dumps(candidate), in_tok, out_tok, finish == "MAX_TOKENS", finish, model, blocked)
 
 
 class HFVLMBackend:

@@ -1,4 +1,7 @@
-"""Run frozen visual multiple-choice QA with label-free inputs and resume guards.
+"""Run frozen multiple-choice QA with label-free inputs and resume guards.
+
+Evidence is video frames, or text only (captions / question-only rows from
+scripts/build_caption_qa_inputs.py; no image is opened or sent).
 
 --dry-run validates every image/prompt without loading model weights or creating
 predictions. Real inference retains invalid answers and generation failures.
@@ -9,7 +12,7 @@ from pathlib import Path
 import sys
 import time
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from src.generation.qa import build_qa_prompt,parse_answer
+from src.generation.qa import build_qa_prompt,evidence_of,parse_answer
 from src.generation.hf_vlm import load_model,generate_batch,resolve_model
 from src.generation.jsonl_recovery import read_resume_rows,apply_tail_recovery
 from src.generation.provenance import capture_provenance,check_resume_fingerprint
@@ -44,6 +47,7 @@ def main():
     rows=[json.loads(line) for line in args.input.read_text().splitlines() if line.strip()]
     if not rows or len({r['id'] for r in rows})!=len(rows): raise ValueError('nonempty unique questions required')
     for row in rows: build_qa_prompt(row)
+    if len({evidence_of(row) for row in rows})!=1: raise ValueError('one evidence type per QA input file')
     model_id=resolve_model(args.model)
     settings={'task':'multiple_choice_qa','model_id':model_id,'quant':args.quant,
               'attn_impl':args.attn_impl,'max_side':args.max_side,'temperature':0.,'top_p':.9,
@@ -83,6 +87,8 @@ def main():
             base={k:row.get(k) for k in ('id','video_id','dataset','split','selector','audio_context',
                   'k_requested','k_realized','k_shortfall','selected_times','frame_times','protocol_status','source_sha256',
                   'selection_condition','visual_features_sha256')}
+            # Only text-evidence rows carry these, so frame-QA rows keep their original fields.
+            base.update({k:row[k] for k in ('evidence','num_captions','caption_words','caption_source') if k in row})
             base.update(model_id=model_id,temperature=0.,run_fingerprint=provenance['run_fingerprint'])
             try:
                 images,prompt=prepare(row,args.max_side)

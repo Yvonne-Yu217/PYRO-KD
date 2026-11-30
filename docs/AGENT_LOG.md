@@ -1606,3 +1606,82 @@ later `AV_v2` evaluation on the 30 frozen REFRAMED test clips is test-informed r
 than held-out. Verification: `.venv/bin/python -m unittest tests/test_selection_core.py`
 and `.venv/bin/python -m unittest tests/test_experiment_integration.py tests/test_pr24_review.py`
 passed locally (no HPC/GPU/API runs).
+## 2026-11-30 — refused and empty API replies are failures
+
+Agent: Claude Code, at Prajanya's request, while triaging issue #10. A probe with
+fake transports showed content-filtered, refused and safety-blocked API replies
+saved as successful empty captions, never retried. They, and empty replies, are now
+errors and are requested again on a later run, within the spend cap. A Gemini
+prompt block no longer retries within the request. API AD and QA rows now keep the
+returned model version, input token count and finish reason. Added tests/test_api_replies.py
+with fake transports. No API call, no real key, no spend. Not changed: OpenAI image
+detail stays low, and a relative ledger path still resolves against the working
+directory.
+Entry restored the same day: the conflict resolution when #29 merged had removed it.
+
+## 2026-11-30 — caption-based and question-only QA
+
+Agent: Claude Code, at Rishabh's request. Added text evidence to the frozen QA prompt
+and runner (frame prompts byte-identical), builders for caption moments and QA inputs,
+a coverage report, an EgoSchema plan and comparison family, and
+docs/CAPTION_QA_PROTOCOL.md. Settings are proposed defaults, not team-confirmed or
+frozen. Verification: 907 passed, 12 skipped, 3 failed on macOS/CPU; the same three
+fail without this change because transformers is not installed here, and pass with a
+stub module. Six deliberate breaks of the new guards each failed a test. Synthetic data
+and a fake model only: no captions, answers, GPU run, HPC access or label file. Zero-image
+input to the real Qwen processor is untested.
+
+Review fixes for the caption QA pull request (same day): caption completion is judged
+at the declared token cap with the runner's own settled rule; the caption run must have
+recorded the same frame hashes and frame size as the frame-QA run; summary and paired
+export require each text-evidence report to be bound to its exact QA inputs. 916 passed,
+12 skipped with a stub transformers module (3 fail without it, as before). Each new
+check was removed in turn and a test failed. No GPU or HPC run by this agent; a reviewer
+reported that the pinned Qwen processor encodes zero-image prompts on CPU.
+
+## 2026-11-30 — report revision
+
+Agent: Claude Code, at Prajanya's request. Revised docs/report/main.tex: shorter
+abstract, bridged speech-cue caveat, P1 length diagnostic from the 28 November
+development analysis, human and rubric evaluation status, a findings section and
+post-freeze review fixes in the appendix. Numbers were taken from checked-in result
+files; generated tables untouched. Not compiled (no TeX on this machine), so
+main.pdf and verification.json are stale. Author names and contributions remain
+unconfirmed. Added a related-work section on arXiv:2609.30121 and
+arXiv:2604.17422, from their abstracts and, for the second, the HTML results; the
+full first paper was not read.
+
+Follow-up (same day): rewrote docs/report/main.tex to the user's writing rules
+(active voice, defined terms, one term per concept, topic sentences, numbers
+instead of vague claims, every table and figure referenced, no em dashes). Added an
+introduction with numbered contributions and a scope-table reference. No result
+changed: a script compared every number with the previous version and the
+differences are formatting and rounding of quoted values. Still not compiled.
+
+## 2026-11-30 — report references, PDF build and issue triage summary
+
+Agent: Claude Code, at Prajanya's request.
+
+References: added 22 citations to docs/report/main.tex for the datasets, models,
+metrics and statistics the report uses (REFRAMED, Cue2Narrate, MTG-AD, VideoA11y,
+Video-MME, EgoSchema, Qwen2.5-VL, Qwen2.5-Omni, Silero VAD, Whisper,
+faster-whisper, AST, AudioSet, CLAP, CLIP, OpenCLIP, BERTScore, Sentence-BERT,
+Piper, the bootstrap, Wilcoxon and Holm), each cited where first used. Details for
+REFRAMED, Cue2Narrate, MTG-AD and VideoA11y were read from their arXiv, GitHub and
+Hugging Face pages; the others are standard references written from memory and
+should be checked before submission. Mistake caught: arXiv:2609.01725, linked from
+the repository, is the Cue2Narrate paper, not the REFRAMED paper; REFRAMED is cited
+from its dataset card (COLM 2026, no arXiv ID). The two related-work papers
+(arXiv:2609.30121 and arXiv:2604.17422) were summarized from their abstracts and,
+for the second, the HTML results.
+
+PDF: installed Tectonic 0.17.0 with Homebrew at the user's request and built the
+report in a scratch copy; no errors or undefined references, only underfull-box
+warnings. Pages were not inspected visually here. The built PDF is untracked in
+the repository root and the committed docs/report/main.pdf remains stale.
+
+Issue triage, same day: closed #4 (user decided Muse is not needed), #5, #6 and #9;
+#7 closed through #27. #8 (rubric calibration), #10 (paid API run) and #11
+(human ratings) stay open for team decisions. Merges of #27 and #29 each dropped an
+agent-log entry during conflict resolution; both entries were restored. Keep both
+sides when resolving conflicts in this file.

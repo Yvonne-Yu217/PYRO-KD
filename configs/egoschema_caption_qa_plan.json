@@ -1,0 +1,50 @@
+{
+  "status": "plan; not frozen. Team defaults pending confirmation; set frozen_utc and input hashes before held-out inference",
+  "scope": "added after the frame-QA scores were known; exploratory, silent EgoSchema only, no audio-aware claim",
+  "task": "answer each question from the AD captions written for one selector's frozen moments, with no frames",
+  "membership_config": "configs/egoschema_pilot.json",
+  "frame_qa_config": "configs/egoschema_qa_frozen.json",
+  "comparisons": "configs/egoschema_caption_qa_comparisons.json",
+  "conditions": {
+    "U-captions": {
+      "evidence": "captions",
+      "frame_condition": "U"
+    },
+    "V_local-captions": {
+      "evidence": "captions",
+      "frame_condition": "V_local"
+    },
+    "question-only": {
+      "evidence": "none",
+      "frame_condition": null
+    }
+  },
+  "captions": {
+    "source_times_and_frames": "copied from the frozen frame-QA inputs; nothing is reselected",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "prior": "P0",
+    "audio_context": "none",
+    "temperature": 0.0,
+    "max_side": 768,
+    "span_seconds": 2.0,
+    "frames_per_moment": 4,
+    "max_new_tokens": 128,
+    "word_budget": "no-audio",
+    "fallback_words": 15,
+    "word_budget_retries": 0,
+    "over_budget": "drop"
+  },
+  "qa": {
+    "answering_model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "max_new_tokens": 16,
+    "temperature": 0.0,
+    "answer_parser": "strict_standalone_letter_v1",
+    "answer_options": 5,
+    "max_captions": null,
+    "retrieval": "none; every caption of the video is shown in time order"
+  },
+  "denominator": "all 490 held-out questions; videos without captions, invalid and failed answers count incorrect",
+  "tuning": "prompt and settings may only be checked on the 10 pilot questions",
+  "inputs": {},
+  "frozen_utc": null
+}
