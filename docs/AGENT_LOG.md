@@ -1572,3 +1572,15 @@ docs/REAL_DATA_SMOKE.md still said no GPU inference had run. Added a summary of 
 data, MTG-AD test preprocessing, cluster download, live requeue), taken from the
 existing logs. Documentation only: no code change, no HPC access, cluster outputs
 not reopened.
+
+## 2026-11-30 — caption-based and question-only QA
+
+Agent: Claude Code, at Rishabh's request. Added text evidence to the frozen QA prompt
+and runner (frame prompts byte-identical), builders for caption moments and QA inputs,
+a coverage report, an EgoSchema plan and comparison family, and
+docs/CAPTION_QA_PROTOCOL.md. Settings are proposed defaults, not team-confirmed or
+frozen. Verification: 907 passed, 12 skipped, 3 failed on macOS/CPU; the same three
+fail without this change because transformers is not installed here, and pass with a
+stub module. Six deliberate breaks of the new guards each failed a test. Synthetic data
+and a fake model only: no captions, answers, GPU run, HPC access or label file. Zero-image
+input to the real Qwen processor is untested.

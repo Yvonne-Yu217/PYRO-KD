@@ -1,0 +1,37 @@
+{
+  "status": "planned family; confirm and freeze before scoring any held-out caption or question-only prediction",
+  "dataset": "egoschema",
+  "scope": "exploratory extension; frame-QA scores (condition U) were known when this was written",
+  "conditions": [
+    "U",
+    "U-captions",
+    "V_local-captions",
+    "question-only"
+  ],
+  "comparisons": [
+    {
+      "a": "U-captions",
+      "b": "U",
+      "metric": "accuracy"
+    },
+    {
+      "a": "U-captions",
+      "b": "question-only",
+      "metric": "accuracy"
+    },
+    {
+      "a": "V_local-captions",
+      "b": "U-captions",
+      "metric": "accuracy"
+    }
+  ],
+  "unit": "cluster",
+  "cluster": "video_id",
+  "clusters": 490,
+  "questions": 490,
+  "resamples": 10000,
+  "seed": 0,
+  "multiple_testing": "Holm over these 3 comparisons; separate from configs/egoschema_qa_comparisons.json",
+  "confidence_intervals": "pointwise 95% bootstrap intervals",
+  "failure_policy": "fixed denominator; skipped/missing/invalid/failed count incorrect"
+}
