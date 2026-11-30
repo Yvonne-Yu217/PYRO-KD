@@ -1572,3 +1572,15 @@ docs/REAL_DATA_SMOKE.md still said no GPU inference had run. Added a summary of 
 data, MTG-AD test preprocessing, cluster download, live requeue), taken from the
 existing logs. Documentation only: no code change, no HPC access, cluster outputs
 not reopened.
+
+## 2026-11-30 — refused and empty API replies are failures
+
+Agent: Claude Code, at Prajanya's request, while triaging issue #10. A probe with
+fake transports showed content-filtered, refused and safety-blocked API replies
+saved as successful empty captions, never retried. They, and empty replies, are now
+errors and are requested again on a later run, within the spend cap. A Gemini
+prompt block no longer retries within the request. API AD and QA rows now keep the
+returned model version, input token count and finish reason. Added tests/test_api_replies.py
+with fake transports. No API call, no real key, no spend. Not changed: OpenAI image
+detail stays low, and a relative ledger path still resolves against the working
+directory.
