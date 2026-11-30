@@ -39,3 +39,9 @@ global NSE/SC/GF grid. Superclass variants are fixed±0.5 ablations; learned
 superclass coefficients and VN/OP grid tuning were not completed. The frozen
 inference source passed817tests; the later integrated report branch passed847,
 with3skips and5974subtests. Tests do not replace scientific or human evidence.
+
+**30 November revision:** `main.tex` was revised (new abstract, bridged speech-cue
+note, P1 length diagnostic, human/rubric evaluation status, a "What we learned"
+section and review findings in the appendix). Table inputs are unchanged. It has
+not been recompiled: `main.pdf` and `verification.json` describe the 23 November
+version until someone rebuilds with the container command above.
