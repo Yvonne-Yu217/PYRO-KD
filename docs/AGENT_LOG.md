@@ -1593,17 +1593,18 @@ Proposal Revision 1.5 criteria in judge_rubric.py as the project's rubric, label
 rubric.py as a separate text-only variant, and states that no judge, calibration or
 ratings exist. Documentation only; no code change and no judge or API call.
 
-## 2026-11-30 — report revision
+## 2026-11-30 — refused and empty API replies are failures
 
-Agent: Claude Code, at Prajanya's request. Revised docs/report/main.tex: shorter
-abstract, bridged speech-cue caveat, P1 length diagnostic from the 28 November
-development analysis, human and rubric evaluation status, a findings section and
-post-freeze review fixes in the appendix. Numbers were taken from checked-in result
-files; generated tables untouched. Not compiled (no TeX on this machine), so
-main.pdf and verification.json are stale. Author names and contributions remain
-unconfirmed. Added a related-work section on arXiv:2609.30121 and
-arXiv:2604.17422, from their abstracts and, for the second, the HTML results; the
-full first paper was not read.
+Agent: Claude Code, at Prajanya's request, while triaging issue #10. A probe with
+fake transports showed content-filtered, refused and safety-blocked API replies
+saved as successful empty captions, never retried. They, and empty replies, are now
+errors and are requested again on a later run, within the spend cap. A Gemini
+prompt block no longer retries within the request. API AD and QA rows now keep the
+returned model version, input token count and finish reason. Added tests/test_api_replies.py
+with fake transports. No API call, no real key, no spend. Not changed: OpenAI image
+detail stays low, and a relative ledger path still resolves against the working
+directory.
+Entry restored the same day: the conflict resolution when #29 merged had removed it.
 
 ## 2026-11-30 — caption-based and question-only QA
 
@@ -1624,3 +1625,22 @@ export require each text-evidence report to be bound to its exact QA inputs. 916
 12 skipped with a stub transformers module (3 fail without it, as before). Each new
 check was removed in turn and a test failed. No GPU or HPC run by this agent; a reviewer
 reported that the pinned Qwen processor encodes zero-image prompts on CPU.
+
+## 2026-11-30 — report revision
+
+Agent: Claude Code, at Prajanya's request. Revised docs/report/main.tex: shorter
+abstract, bridged speech-cue caveat, P1 length diagnostic from the 28 November
+development analysis, human and rubric evaluation status, a findings section and
+post-freeze review fixes in the appendix. Numbers were taken from checked-in result
+files; generated tables untouched. Not compiled (no TeX on this machine), so
+main.pdf and verification.json are stale. Author names and contributions remain
+unconfirmed. Added a related-work section on arXiv:2609.30121 and
+arXiv:2604.17422, from their abstracts and, for the second, the HTML results; the
+full first paper was not read.
+
+Follow-up (same day): rewrote docs/report/main.tex to the user's writing rules
+(active voice, defined terms, one term per concept, topic sentences, numbers
+instead of vague claims, every table and figure referenced, no em dashes). Added an
+introduction with numbered contributions and a scope-table reference. No result
+changed: a script compared every number with the previous version and the
+differences are formatting and rounding of quoted values. Still not compiled.
