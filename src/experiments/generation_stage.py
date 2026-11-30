@@ -500,7 +500,9 @@ def run_qa(
             append_jsonl(out_path, [{**base, "status": "error", "prediction": None, "error": f"{type(exc).__name__}: {exc}"}])
             continue
         row = {**base, "duration": sel["duration"], "frame_times": [f.timestamp for f in frames],
-               "prompt": prompt, "reply": result.text, "error": result.error}
+               "prompt": prompt, "reply": result.text, "error": result.error,
+               **{key: value for key, value in result.to_dict().items()
+                  if key in ("provider_model", "input_tokens", "finish_reason")}}
         row["prediction"] = None if result.error else parse_choice(result.text, item.options)
         row["status"] = "error" if result.error else "answered"
         append_jsonl(out_path, [row])
