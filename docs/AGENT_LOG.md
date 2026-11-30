@@ -1593,6 +1593,18 @@ Proposal Revision 1.5 criteria in judge_rubric.py as the project's rubric, label
 rubric.py as a separate text-only variant, and states that no judge, calibration or
 ratings exist. Documentation only; no code change and no judge or API call.
 
+## 2026-11-30 — report revision
+
+Agent: Claude Code, at Prajanya's request. Revised docs/report/main.tex: shorter
+abstract, bridged speech-cue caveat, P1 length diagnostic from the 28 November
+development analysis, human and rubric evaluation status, a findings section and
+post-freeze review fixes in the appendix. Numbers were taken from checked-in result
+files; generated tables untouched. Not compiled (no TeX on this machine), so
+main.pdf and verification.json are stale. Author names and contributions remain
+unconfirmed. Added a related-work section on arXiv:2609.30121 and
+arXiv:2604.17422, from their abstracts and, for the second, the HTML results; the
+full first paper was not read.
+
 ## 2026-11-30 — caption-based and question-only QA
 
 Agent: Claude Code, at Rishabh's request. Added text evidence to the frozen QA prompt
