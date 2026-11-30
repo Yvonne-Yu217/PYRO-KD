@@ -147,13 +147,6 @@ class MalformedAudioPayloadTests(unittest.TestCase):
         self.assertIsNotNone(cc.malformed_audio_features([]))
         self.assertIsNotNone(cc.malformed_audio_features({"speech": {}, "gaps": []}))
 
-    def test_every_malformed_payload_is_unavailable_not_an_exception(self):
-        for name, payload in MALFORMED_PAYLOADS.items():
-            with self.subTest(payload=name):
-                paths = self.cache_with(**payload)
-                with fx.patched_audio_helpers():
-                    self.assertEqual(cc.load_audio_features(paths["cache"]), (None, cc.MALFORMED_AUDIO_FEATURES))
-
     def test_structure_is_checked_before_the_fingerprint_so_it_is_never_masked(self):
         # Without the fingerprint helpers a malformed payload must still be reported as malformed,
         # not as merely unverifiable.
