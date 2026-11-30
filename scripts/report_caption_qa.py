@@ -5,10 +5,11 @@ Selectors can end up with different numbers of captions, so accuracy is shown
 with caption counts and words, and by caption-count tercile. The terciles are
 descriptive: they are not a controlled comparison. Uses scored reports from
 evaluate_egoschema_qa.py / evaluate_video_mme_qa.py; opens no answer file.
-Each report must be bound to its QA inputs through the predictions' provenance.
+Each report must be bound to its QA inputs and to the current prediction file (its
+.provenance.json is read from beside it).
 
     python scripts/report_caption_qa.py --condition U-captions U-cap.evaluation.json U-caption-qa.jsonl.report.json \\
-        U-captions-answers.jsonl.provenance.json --output summary
+        U-captions-answers.jsonl --output summary
 """
 import argparse
 import json
@@ -17,7 +18,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.evaluation.qa_binding import check_binding  # noqa: E402
+from src.evaluation.qa_binding import check_binding, load_binding  # noqa: E402
 from src.evaluation.stats import bootstrap_mean_ci  # noqa: E402
 
 
@@ -26,8 +27,8 @@ def mean(values):
     return sum(values) / len(values) if values else None
 
 
-def summarize(name: str, evaluation: dict, inputs: dict, provenance: dict, resamples: int = 10000, seed: int = 0) -> dict:
-    check_binding(name, evaluation, inputs, provenance)
+def summarize(name: str, evaluation: dict, inputs: dict, provenance: dict, predictions_sha256: str, resamples: int = 10000, seed: int = 0) -> dict:
+    check_binding(name, evaluation, inputs, provenance, predictions_sha256)
     if len(evaluation["rows"]) != evaluation["expected"]:
         raise ValueError(f"{name}: incomplete evaluation rows")
     by_video: dict[str, list[float]] = {}
@@ -82,7 +83,7 @@ def markdown(rows: list[dict]) -> str:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--condition", nargs=4, action="append", required=True,
-                   metavar=("NAME", "EVALUATION", "INPUT_REPORT", "PREDICTION_PROVENANCE"))
+                   metavar=("NAME", "EVALUATION", "INPUT_REPORT", "PREDICTIONS"))
     p.add_argument("--output", type=Path, required=True, help="output stem: writes <stem>.json and <stem>.md")
     args = p.parse_args()
     names = [c[0] for c in args.condition]
@@ -92,8 +93,9 @@ def main() -> None:
     if any(t.exists() for t in targets):
         raise FileExistsError("preserve previous summary; use a new output path")
     rows = []
-    for name, *files in args.condition:
-        rows.append(summarize(name, *(json.loads(Path(f).read_text(encoding="utf-8")) for f in files)))
+    for name, evaluation, inputs, predictions in args.condition:
+        rows.append(summarize(name, json.loads(Path(evaluation).read_text(encoding="utf-8")),
+                              *load_binding(inputs, predictions)))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     targets[0].write_text(json.dumps(rows, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     targets[1].write_text(markdown(rows), encoding="utf-8")

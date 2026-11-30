@@ -12,14 +12,15 @@ so ids, options and their order are identical. No answer file is opened.
 Only finished captions are used. A moment that is missing, or whose last attempt
 would be retried at --expected-max-new-tokens (out of memory, or cut off under a
 smaller cap), stops the build: rerun the AD runner first. The caption run must
-have read the same frame pixels as the frame-QA run (--frame-provenance). Failed captions (word budget, token limit) are dropped, or with
+have read the same frame pixels as the frame-QA run (--frame-predictions, with
+its .provenance.json beside it). Failed captions (word budget, token limit) are dropped, or with
 --over-budget truncate cut to their word limit. A video left with no caption is
 recorded and its questions are not written; the evaluators keep every frozen
 question in the denominator, so those questions count as incorrect.
 
     python scripts/build_caption_qa_inputs.py --evidence captions \\
         --frame-inputs U-frames.jsonl --moments U-caption-moments.jsonl --captions U-captions.jsonl \\
-        --frame-provenance U-answers.jsonl.provenance.json --expected-model "$MODEL" \\
+        --frame-predictions U-answers.jsonl --expected-model "$MODEL" \\
         --expected-max-side 768 --expected-max-new-tokens 128 --output U-caption-qa.jsonl
 """
 import argparse
@@ -31,6 +32,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.build_caption_moments import read_frame_inputs, sha, videos_of  # noqa: E402
+from src.evaluation.qa_binding import provenance_path  # noqa: E402
 from src.generation.outputs import final_rows, is_success, settled_ids  # noqa: E402
 from src.generation.provenance import check_provenance  # noqa: E402
 from src.generation.qa import build_qa_prompt  # noqa: E402
@@ -71,7 +73,7 @@ def check_frames(moments: list[dict], caption_provenance: dict, frame_provenance
     """
     check_provenance(frame_provenance)
     if frame_provenance["input_sha256"] != frame_inputs_sha256:
-        raise ValueError("--frame-provenance is not from a run on these frame-QA inputs")
+        raise ValueError("--frame-predictions are not from a run on these frame-QA inputs")
     if frame_provenance["settings"].get("max_side") != max_side:
         raise ValueError("frame QA used a different frame size")
     for path in sorted({f for m in moments for f in m["frames"]}):
@@ -172,17 +174,17 @@ def main() -> None:
     p.add_argument("--expected-model", help="model_id the captions must come from")
     p.add_argument("--expected-max-side", type=int, help="frame size the captions must use (match frame QA)")
     p.add_argument("--expected-max-new-tokens", type=int, help="planned caption token cap")
-    p.add_argument("--frame-provenance", type=Path, help="<frame-QA predictions>.provenance.json of the frame baseline")
+    p.add_argument("--frame-predictions", type=Path, help="frame-QA predictions of the frame baseline")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     report_path = args.output.with_suffix(args.output.suffix + ".report.json")
     if args.output.exists() or report_path.exists():
         raise FileExistsError("preserve prior QA inputs; use a new output path")
     caption_args = (args.moments, args.captions, args.expected_model, args.expected_max_side, args.expected_max_new_tokens,
-                    args.frame_provenance)
+                    args.frame_predictions)
     if args.evidence == "captions" and any(a is None for a in caption_args):
         raise ValueError("captions need --moments, --captions, --expected-model, --expected-max-side, "
-                         "--expected-max-new-tokens and --frame-provenance")
+                         "--expected-max-new-tokens and --frame-predictions")
     if args.evidence == "none" and any(a is not None for a in caption_args):
         raise ValueError("question-only inputs take no caption arguments")
 
@@ -204,12 +206,13 @@ def main() -> None:
             raise ValueError("mixed frame windows")
         check_caption_run(sha(args.moments), caption_rows, provenance, args.expected_model, args.expected_max_side,
                           windows.pop())
-        frame_provenance = json.loads(args.frame_provenance.read_text(encoding="utf-8"))
+        frame_provenance = json.loads(provenance_path(args.frame_predictions).read_text(encoding="utf-8"))
         check_frames(moments, provenance, frame_provenance, frame_sha, args.expected_max_side)
         bundles, statuses = build_bundles(moments, caption_rows, args.expected_max_new_tokens, args.over_budget)
         frame_condition = frame_rows[0]["selection_condition"]
         report.update(condition=f"{frame_condition}-captions", frame_condition=frame_condition,
-                      frame_run_fingerprint=frame_provenance["run_fingerprint"])
+                      frame_run_fingerprint=frame_provenance["run_fingerprint"],
+                      frame_predictions_sha256=sha(args.frame_predictions))
         source = {"moments_sha256": sha(args.moments), "captions_sha256": sha(args.captions),
                   "run_fingerprint": provenance["run_fingerprint"], "model_id": args.expected_model,
                   "prior": provenance["settings"]["prior"], "max_side": args.expected_max_side,

@@ -28,6 +28,8 @@ frame-QA scores were known, so describe its results as exploratory.
 - **Bound reports.** The summary and the paired export accept a caption or question-only
   score only if its predictions came from that condition's exact QA input file. The
   frame baseline must be the run whose pixels were checked.
+  Scores must be of the current prediction file: after any retry, score again into a
+  new file. The frame baseline must score the predictions present when step 3 ran.
 - **No retrieval.** All captions are shown in time order. `check_qa_processor.py`
   reports token counts; add retrieval only if a video does not fit.
 - **Question-only baseline** (`--evidence none`): question and options, nothing else.
@@ -140,7 +142,7 @@ If a job stops early, submit the same command again.
 
 ```bash
 for C in U V_local; do
-  in_env ro "python scripts/build_caption_qa_inputs.py --evidence captions --frame-inputs $OUT/$C-frames.jsonl --moments $OUT/$C-moments.jsonl --captions $OUT/$C-captions.jsonl --expected-model $MODEL --expected-max-side 768 --expected-max-new-tokens 128 --frame-provenance $FRAME_PREDS/$C.jsonl.provenance.json --output $OUT/$C-captions-qa.jsonl"
+  in_env ro "python scripts/build_caption_qa_inputs.py --evidence captions --frame-inputs $OUT/$C-frames.jsonl --moments $OUT/$C-moments.jsonl --captions $OUT/$C-captions.jsonl --expected-model $MODEL --expected-max-side 768 --expected-max-new-tokens 128 --frame-predictions $FRAME_PREDS/$C.jsonl --output $OUT/$C-captions-qa.jsonl"
 done
 in_env ro "python scripts/build_caption_qa_inputs.py --evidence none --frame-inputs $OUT/U-frames.jsonl --output $OUT/question-only-qa.jsonl"
 ```
@@ -198,9 +200,9 @@ expected if a video has no captions; check the input report before continuing.
 ### 8. Compare (held-out only, CPU)
 
 ```bash
-in_env ro "python scripts/export_qa_paired_metrics.py --dataset egoschema --report U $PUBLISHED_U --report U-captions $OUT/U-captions.evaluation.json --report V_local-captions $OUT/V_local-captions.evaluation.json --report question-only $OUT/question-only.evaluation.json --bind U-captions $OUT/U-captions-qa.jsonl.report.json $OUT/U-captions-answers.jsonl.provenance.json --bind V_local-captions $OUT/V_local-captions-qa.jsonl.report.json $OUT/V_local-captions-answers.jsonl.provenance.json --bind question-only $OUT/question-only-qa.jsonl.report.json $OUT/question-only-answers.jsonl.provenance.json --output $OUT/paired.jsonl"
+in_env ro "python scripts/export_qa_paired_metrics.py --dataset egoschema --report U $PUBLISHED_U --report U-captions $OUT/U-captions.evaluation.json --report V_local-captions $OUT/V_local-captions.evaluation.json --report question-only $OUT/question-only.evaluation.json --bind U-captions $OUT/U-captions-qa.jsonl.report.json $OUT/U-captions-answers.jsonl --bind V_local-captions $OUT/V_local-captions-qa.jsonl.report.json $OUT/V_local-captions-answers.jsonl --bind question-only $OUT/question-only-qa.jsonl.report.json $OUT/question-only-answers.jsonl --output $OUT/paired.jsonl"
 in_env ro "python scripts/analyze_family.py --input $OUT/paired.jsonl --family configs/egoschema_caption_qa_comparisons.json --unit cluster --output $OUT/comparisons.json"
-in_env ro "python scripts/report_caption_qa.py --condition U-captions $OUT/U-captions.evaluation.json $OUT/U-captions-qa.jsonl.report.json $OUT/U-captions-answers.jsonl.provenance.json --condition V_local-captions $OUT/V_local-captions.evaluation.json $OUT/V_local-captions-qa.jsonl.report.json $OUT/V_local-captions-answers.jsonl.provenance.json --condition question-only $OUT/question-only.evaluation.json $OUT/question-only-qa.jsonl.report.json $OUT/question-only-answers.jsonl.provenance.json --output $OUT/summary"
+in_env ro "python scripts/report_caption_qa.py --condition U-captions $OUT/U-captions.evaluation.json $OUT/U-captions-qa.jsonl.report.json $OUT/U-captions-answers.jsonl --condition V_local-captions $OUT/V_local-captions.evaluation.json $OUT/V_local-captions-qa.jsonl.report.json $OUT/V_local-captions-answers.jsonl --condition question-only $OUT/question-only.evaluation.json $OUT/question-only-qa.jsonl.report.json $OUT/question-only-answers.jsonl --output $OUT/summary"
 ```
 
 Results: `comparisons.json` (differences, intervals, Holm p) and `summary.md`

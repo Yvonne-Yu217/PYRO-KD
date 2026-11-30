@@ -14,11 +14,13 @@ from PIL import Image
 
 from scripts import build_caption_moments as bm
 from scripts import build_caption_qa_inputs as bq
+from scripts import export_qa_paired_metrics
 from scripts import report_caption_qa as report
 from scripts import run_ad_vlm, run_qa_vlm
 from scripts.analyze_family import analyze_family
 from scripts.export_qa_paired_metrics import export_reports
 from src.evaluation.qa import score_qa
+from src.evaluation.qa_binding import load_binding, provenance_path
 from src.generation.provenance import digest
 from src.generation.qa import build_qa_prompt, evidence_of
 
@@ -271,7 +273,7 @@ class ChainTest(unittest.TestCase):
     def caption_args(self):
         if not (self.root / "pred-frames.jsonl").exists():
             self.answer("frames.jsonl")
-        return ("--frame-provenance", self.root / "pred-frames.jsonl.provenance.json", "--expected-max-new-tokens", "128",
+        return ("--frame-predictions", self.root / "pred-frames.jsonl", "--expected-max-new-tokens", "128",
                 "--moments", self.root / "m.jsonl", "--captions", self.root / "c.jsonl", "--expected-model", "org/vlm",
                 "--expected-max-side", "768")
 
@@ -282,11 +284,13 @@ class ChainTest(unittest.TestCase):
         return [json.loads(x) for x in out.read_text().splitlines()]
 
     def binding(self, source):
-        return tuple(json.loads((self.root / name).read_text())
-                     for name in (f"{source}.report.json", f"pred-{source}.provenance.json"))
+        return load_binding(self.root / f"{source}.report.json", self.root / f"pred-{source}")
 
-    def evaluate(self, preds):
-        return {**score_qa(preds, {"v1": 1, "v2": 1}, 5), "config_sha256": "c", "answers_sha256": "a", "split": "pilot"}
+    def evaluate(self, source):
+        """Like the evaluators: score the file's current rows and record its hash."""
+        raw = (self.root / f"pred-{source}").read_bytes()
+        return {**score_qa([json.loads(x) for x in raw.splitlines()], {"v1": 1, "v2": 1}, 5), "config_sha256": "c",
+                "answers_sha256": "a", "split": "pilot", "input_sha256": hashlib.sha256(raw).hexdigest()}
 
     def test_whole_chain_sends_no_images_and_scores_against_frame_qa(self):
         self.make_captions()
@@ -295,14 +299,12 @@ class ChainTest(unittest.TestCase):
         self.assertEqual([r["id"] for r in rows], ["v1", "v2"])
         self.assertEqual((rows[0]["num_captions"], rows[0]["caption_words"]), (3, 9))
         self.build("none", "none.jsonl")
+        self.assertEqual([len(call[0][0]) for call in self.seen[-2:]], [12, 12])  # frame QA, run by caption_args
         self.seen.clear()
         caption_preds = self.answer("qa.jsonl")
         none_preds = self.answer("none.jsonl", "A")
-        (self.root / "pred-frames.jsonl").unlink()
-        frame_preds = self.answer("frames.jsonl")
-        images = [call[0] for call in self.seen]
-        self.assertEqual(images[:4], [[[]]] * 4)
-        self.assertEqual([len(i[0]) for i in images[4:]], [12, 12])
+        self.assertEqual([call[0] for call in self.seen], [[[]]] * 4)
+        frame_preds = [json.loads(x) for x in (self.root / "pred-frames.jsonl").read_text().splitlines()]
         self.assertIn('[2.000] "A man walks."', caption_preds[0]["prompt"])
         self.assertEqual(caption_preds[0]["evidence"], "captions")
         self.assertEqual(caption_preds[0]["caption_source"]["captions_sha256"],
@@ -311,8 +313,8 @@ class ChainTest(unittest.TestCase):
         self.assertEqual(len({p[0]["run_fingerprint"] for p in (caption_preds, none_preds, frame_preds)}), 3)
 
         evaluations = []
-        for name, preds in (("U", frame_preds), ("U-captions", caption_preds), ("question-only", none_preds)):
-            evaluations.append((name, self.evaluate(preds)))
+        for name, source in (("U", "frames.jsonl"), ("U-captions", "qa.jsonl"), ("question-only", "none.jsonl")):
+            evaluations.append((name, self.evaluate(source)))
         self.assertNotIn("evidence", evaluations[0][1])
         bindings = {"U-captions": self.binding("qa.jsonl"), "question-only": self.binding("none.jsonl")}
         paired = export_reports(evaluations, "egoschema", bindings)
@@ -331,7 +333,8 @@ class ChainTest(unittest.TestCase):
                 r.update(output="cut", hit_token_limit=True, error="hit_token_limit", max_new_tokens=128)
         (self.root / "c.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         self.assertEqual([r["id"] for r in self.build("captions", "qa.jsonl", *self.caption_args())], ["v1"])
-        scored = score_qa(self.answer("qa.jsonl"), {"v1": 1, "v2": 1}, 5)
+        self.answer("qa.jsonl")
+        scored = self.evaluate("qa.jsonl")
         self.assertEqual((scored["correct"], scored["expected"], scored["complete"]), (1, 2, False))
         summary = report.summarize("U-captions", scored, *self.binding("qa.jsonl"), 50)
         self.assertEqual((summary["videos_without_captions"], summary["skipped_questions"]), (1, 1))
@@ -348,15 +351,16 @@ class ChainTest(unittest.TestCase):
     def test_frame_provenance_must_be_this_frame_run_at_this_size(self):
         self.make_captions()
         args = self.caption_args()
-        good = json.loads(args[1].read_text())
+        good = json.loads(provenance_path(args[1]).read_text())
         good.pop("run_fingerprint")
-        path = self.root / "other.json"
+        path = self.root / "other.jsonl"
+        path.write_text("{}\n")
         for change, message in (({"input_sha256": "x"}, "not from a run"),
                                 ({"settings": {**good["settings"], "max_side": 224}}, "frame size"),
                                 ({"frame_sha256": {}}, "same pixels"),
                                 ({"frame_sha256": {k: {"unreadable": "OSError"} for k in good["frame_sha256"]}},
                                  "same pixels")):
-            path.write_text(json.dumps(signed({**good, **change})))
+            provenance_path(path).write_text(json.dumps(signed({**good, **change})))
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
                 self.build("captions", "bad.jsonl", args[0], path, *args[2:])
 
@@ -364,18 +368,20 @@ class ChainTest(unittest.TestCase):
         self.make_captions()
         self.build("captions", "qa.jsonl", *self.caption_args())
         self.build("none", "none.jsonl")
-        captions, none = self.evaluate(self.answer("qa.jsonl")), self.evaluate(self.answer("none.jsonl", "A"))
+        self.answer("qa.jsonl")
+        self.answer("none.jsonl", "A")
+        captions, none = self.evaluate("qa.jsonl"), self.evaluate("none.jsonl")
         cap_bind, none_bind = self.binding("qa.jsonl"), self.binding("none.jsonl")
         report.summarize("U-captions", captions, *cap_bind, 50)
         # The reviewer's case: question-only scores (0/2) with the caption input report (2/2).
-        cases = [("U-captions", none, *cap_bind), ("U-captions", none, cap_bind[0], none_bind[1]),
+        cases = [("U-captions", none, *cap_bind), ("U-captions", none, cap_bind[0], *none_bind[1:]),
                  ("question-only", captions, *none_bind), ("V_local-captions", captions, *cap_bind),
-                 ("U-captions", captions, cap_bind[0], {**cap_bind[1], "input_sha256": "edited"}),
+                 ("U-captions", captions, cap_bind[0], {**cap_bind[1], "input_sha256": "edited"}, cap_bind[2]),
                  ("U-captions", {**captions, "evidence": "frames"}, *cap_bind)]
         for case in cases:
             with self.subTest(case=case[0]), self.assertRaises(ValueError):
                 report.summarize(*case, 50)
-        frames = self.evaluate(self.answer("frames.jsonl"))
+        frames = self.evaluate("frames.jsonl")
         pair = [("U", frames), ("U-captions", captions)]
         export_reports(pair, "egoschema", {"U-captions": cap_bind})
         for reports, bindings in ((pair, {}), (pair, {"U-captions": none_bind}),
@@ -390,14 +396,74 @@ class ChainTest(unittest.TestCase):
         # Same name, evidence and question count: only the hash chain can tell these apart.
         self.make_captions()
         self.build("captions", "qa.jsonl", *self.caption_args())
-        captions = self.evaluate(self.answer("qa.jsonl"))
-        inputs, provenance = self.binding("qa.jsonl")
+        self.answer("qa.jsonl")
+        captions = self.evaluate("qa.jsonl")
+        inputs, provenance, current = self.binding("qa.jsonl")
         body = {k: v for k, v in provenance.items() if k != "run_fingerprint"}
         other = signed({**body, "input_sha256": "rebuilt QA inputs"})
         with self.assertRaisesRegex(ValueError, "not made from these QA inputs"):
-            report.summarize("U-captions", {**captions, "run_fingerprint": other["run_fingerprint"]}, inputs, other, 50)
+            report.summarize("U-captions", {**captions, "run_fingerprint": other["run_fingerprint"]}, inputs, other,
+                             current, 50)
         with self.assertRaisesRegex(ValueError, "does not score these predictions"):
-            report.summarize("U-captions", {**captions, "run_fingerprint": "another answering run"}, inputs, provenance, 50)
+            report.summarize("U-captions", {**captions, "run_fingerprint": "another answering run"}, inputs, provenance,
+                             current, 50)
+
+    def test_score_from_before_a_retry_is_refused(self):
+        # The reviewer's case: one transient failure scored 1/2, then the same run resumed to 2/2.
+        self.make_captions()
+        self.build("captions", "qa.jsonl", *self.caption_args())
+        out = self.root / "pred-qa.jsonl"
+        calls = []
+
+        def flaky(*a, **kw):
+            calls.append(1)
+            if len(calls) == 2:
+                raise RuntimeError("transient")
+            return ["B"], ["B"], [2]
+        argv = ["x", "--model", "org/vlm", "--input", str(self.root / "qa.jsonl"), "--output", str(out)]
+        with mock.patch.multiple(run_qa_vlm, load_model=lambda *a: (None, None, "fake"), generate_batch=flaky), \
+                mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as first:
+                run_qa_vlm.main()
+            stale, stale_binding = self.evaluate("qa.jsonl"), self.binding("qa.jsonl")
+            with self.assertRaises(SystemExit) as second:
+                run_qa_vlm.main()
+        self.assertEqual((first.exception.code, second.exception.code), (1, 0))
+        fresh, binding = self.evaluate("qa.jsonl"), self.binding("qa.jsonl")
+        self.assertEqual((stale["correct"], fresh["correct"]), (1, 2))
+        self.assertEqual(stale["run_fingerprint"], fresh["run_fingerprint"])
+        self.assertEqual(stale_binding[1], binding[1])  # the provenance alone cannot tell them apart
+        frames = self.evaluate("frames.jsonl")
+        with self.assertRaisesRegex(ValueError, "predictions changed"):
+            report.summarize("U-captions", stale, *binding, 50)
+        with self.assertRaisesRegex(ValueError, "predictions changed"):
+            export_reports([("U", frames), ("U-captions", stale)], "egoschema", {"U-captions": binding})
+        self.assertEqual(report.summarize("U-captions", fresh, *binding, 50)["correct"], 2)
+        export_reports([("U", frames), ("U-captions", fresh)], "egoschema", {"U-captions": binding})
+        # The frame baseline is pinned to its recorded predictions in the same way.
+        with self.assertRaisesRegex(ValueError, "other frame predictions"):
+            export_reports([("U", {**frames, "input_sha256": "before a retry"}), ("U-captions", fresh)], "egoschema",
+                           {"U-captions": binding})
+
+    def test_export_and_summary_cli_bind_the_prediction_file(self):
+        self.make_captions()
+        self.build("captions", "qa.jsonl", *self.caption_args())
+        self.answer("qa.jsonl")
+        for name, source in (("U", "frames.jsonl"), ("U-captions", "qa.jsonl")):
+            (self.root / f"{name}.json").write_text(json.dumps(self.evaluate(source)))
+        inputs, preds = self.root / "qa.jsonl.report.json", self.root / "pred-qa.jsonl"
+        export = ("--dataset", "egoschema", "--report", "U", self.root / "U.json", "--report", "U-captions",
+                  self.root / "U-captions.json", "--bind", "U-captions", inputs, preds)
+        summary = ("--condition", "U-captions", self.root / "U-captions.json", inputs, preds)
+        self.cli(export_qa_paired_metrics.main, *export, "--output", self.root / "paired.jsonl")
+        self.cli(report.main, *summary, "--output", self.root / "summary")
+        sidecar = json.loads((self.root / "paired.jsonl.provenance.json").read_text())
+        self.assertEqual(sidecar["bindings"][0]["predictions_sha256"], hashlib.sha256(preds.read_bytes()).hexdigest())
+        with preds.open("a") as handle:
+            handle.write("\n")
+        for main, argv, name in ((export_qa_paired_metrics.main, export, "p2"), (report.main, summary, "s2")):
+            with self.assertRaisesRegex(ValueError, "predictions changed"):
+                self.cli(main, *argv, "--output", self.root / name)
 
     def test_mixed_evidence_is_not_scored(self):
         self.make_captions()

@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from src.evaluation.qa_binding import check_reports
+from src.evaluation.qa_binding import check_reports,load_binding,provenance_path
 
 
 def export_reports(reports, dataset, bindings=None):
@@ -66,7 +66,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset',choices=('egoschema','video-mme'),required=True)
     p.add_argument('--report',nargs=2,action='append',metavar=('CONDITION','PATH'),required=True)
-    p.add_argument('--bind',nargs=3,action='append',default=[],metavar=('CONDITION','INPUT_REPORT','PREDICTION_PROVENANCE'),
+    p.add_argument('--bind',nargs=3,action='append',default=[],metavar=('CONDITION','INPUT_REPORT','PREDICTIONS'),
                    help='required for every caption or question-only report')
     p.add_argument('--output',type=Path,required=True)
     args=p.parse_args()
@@ -79,12 +79,11 @@ def main():
         reports.append((name,json.loads(raw)))
         sources.append(dict(condition=name,path=str(path.resolve()),sha256=hashlib.sha256(raw).hexdigest()))
     bindings={};bound=[]
-    for name,*filenames in args.bind:
+    for name,input_report,predictions in args.bind:
         if name in bindings: raise ValueError('one binding per condition')
-        raws=[Path(f).read_bytes() for f in filenames]
-        bindings[name]=tuple(json.loads(raw) for raw in raws)
-        bound.append(dict(condition=name,files=[dict(path=str(Path(f).resolve()),sha256=hashlib.sha256(raw).hexdigest())
-                                                for f,raw in zip(filenames,raws)]))
+        bindings[name]=load_binding(input_report,predictions)
+        bound.append(dict(condition=name,predictions_sha256=bindings[name][2],
+                          files=[str(Path(f).resolve()) for f in (input_report,predictions,provenance_path(predictions))]))
     rows=export_reports(reports,args.dataset,bindings)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with args.output.open('x') as f:
