@@ -456,11 +456,6 @@ class FeatureHashAndLoaderTests(unittest.TestCase):
             with self.subTest(payload=payload):
                 self.assertIsNotNone(audio_features.malformed_features(payload))
 
-    def test_write_features_leaves_no_temporary_file(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            write_features(tmp, {"config_hash": "abc"})
-            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), [FEATURES_NAME])
-
 
 class BuildMomentsStalenessTests(unittest.TestCase):
     """Review items 2 and 7: build_moments itself refuses stale or broken features."""

@@ -1672,3 +1672,13 @@ Issue triage, same day: closed #4 (user decided Muse is not needed), #5, #6 and 
 (human ratings) stay open for team decisions. Merges of #27 and #29 each dropped an
 agent-log entry during conflict resolution; both entries were restored. Keep both
 sides when resolving conflicts in this file.
+
+## 2026-11-30 — two redundant tests removed
+
+Agent: Claude Code, at Prajanya's request. Removed
+test_write_features_leaves_no_temporary_file (the concurrent- and failed-writer
+tests also assert that only the published file remains) and
+test_every_malformed_payload_is_unavailable_not_an_exception (the real-helper test
+rejects the same payloads). Verification: 944 passed on macOS/CPU; with a leftover
+staging file and with the payload check removed, remaining tests failed. No source
+change.
