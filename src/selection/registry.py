@@ -33,9 +33,11 @@ KINDS = ("U", "O", "A", "V", "two_stage")
 
 # Presets of the two-stage selector. Weights are untuned placeholders.
 PRESETS: dict[str, dict[str, Any]] = {
-    # AV: the full fused score with running novelty memory, temporal spreading,
-    # and soft word-budget headroom to avoid tight-gap overruns.
-    "AV": {
+    # AV: the full fused score with running novelty memory (frozen Revision 1.5 preset).
+    "AV": {"novelty_mode": "memory"},
+    # AV_v2: test-informed revision addressing visual dominance, temporal clustering,
+    # fill inflation, and tight-gap word-budget overruns.
+    "AV_v2": {
         "weights": {"vn": 0.5, "nse": 0.5, "sc": 0.5, "av_disagreement": 0.0, "gf": 0.5, "op": 1.0},
         "novelty_mode": "memory",
         "memory_blend": 0.25,
@@ -66,6 +68,7 @@ DEFAULT_SPECS: dict[str, dict[str, Any]] = {
     "A": {"name": "A", "kind": "A"},
     "V": {"name": "V", "kind": "V"},
     "AV": {"name": "AV", "kind": "two_stage", "options": PRESETS["AV"]},
+    "AV_v2": {"name": "AV_v2", "kind": "two_stage", "options": PRESETS["AV_v2"]},
     "A_cue": {"name": "A_cue", "kind": "two_stage", "options": PRESETS["A_cue"]},
     "V_mem": {"name": "V_mem", "kind": "two_stage", "options": PRESETS["V_mem"]},
 }

@@ -1592,3 +1592,17 @@ README documented only the four-criterion MTG-AD rubric. It now records the five
 Proposal Revision 1.5 criteria in judge_rubric.py as the project's rubric, labels
 rubric.py as a separate text-only variant, and states that no judge, calibration or
 ratings exist. Documentation only; no code change and no judge or API call.
+
+## 2026-11-30 — AV_v2 selector fixes and PR review updates
+
+Agent: Antigravity, at Daksh's request. Diagnosed why `AV` underperformed `A_cue` in
+Revision 1.5 (`docs/results/reframed-formal-core/core-results.md` and
+`docs/results/reframed-formal-gap-utilization/measured-gap-utilization.md`) and
+implemented `AV_v2` in `src/selection/registry.py`, `src/selection/two_stage.py`,
+`src/experiments/tuning.py`, `configs/experiments/reframed_dev_av_v2.toml`, and
+`tests/test_selection_core.py`. Frozen `AV` preset and Revision 1.5 configs remain
+unchanged. Because the diagnosis was informed by Revision 1.5 test-set outputs, any
+later `AV_v2` evaluation on the 30 frozen REFRAMED test clips is test-informed rather
+than held-out. Verification: `.venv/bin/python -m unittest tests/test_selection_core.py`
+and `.venv/bin/python -m unittest tests/test_experiment_integration.py tests/test_pr24_review.py`
+passed locally (no HPC/GPU/API runs).

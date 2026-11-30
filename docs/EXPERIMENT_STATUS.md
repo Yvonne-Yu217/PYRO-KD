@@ -1096,3 +1096,9 @@ commit. Existing formal runs and archived results retain their original code
 provenance; no inference or metric rerun was performed for this integration.
 Use a new experiment directory for new-code runs when identity guards reject
 older artifacts. See the integration entry in docs/AGENT_LOG.md for validation.
+
+## 2026-11-30 — Pending AV_v2 dev tuning (test-informed)
+
+- Pending CPU-only dev tuning: `python scripts/tune_weights.py --config configs/experiments/reframed_dev_av_v2.toml --base AV_v2`
+- Status: registered, not yet executed on HPC/dev cache.
+- Note: `AV_v2` changes were informed by Revision 1.5 test-set diagnostics, so any subsequent evaluation on the frozen 30 REFRAMED test clips must be labeled test-informed (not held-out).

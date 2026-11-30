@@ -265,7 +265,7 @@ def generate_candidates(bundle: CueBundle, cfg: dict) -> tuple[list[Candidate], 
             c.gf = min(1.0, words / cfg["gf_target_words"])
             c.op = overlap_fraction(p, bundle.speech, render_seconds)
             min_headroom = int(cfg["headroom_min_words"])
-            if min_headroom > 0:
+            if min_headroom > 0 and cfg["placement"] == "snap":
                 shortfall_words = max(0, min_headroom - words)
         c.salience = (
             weights.get("vn", 0) * c.vn + weights.get("nse", 0) * c.nse
@@ -359,18 +359,22 @@ def greedy_select(
         if use_memory:
             if state.memory or chosen:
                 raw = {i: max(0.0, 1.0 - float(max_sim[i])) for i in eligible}
-                peak = max(raw.values()) or 1.0
-                memory_vn = {i: raw[i] / peak for i in eligible}
+                non_fill = [i for i in eligible if candidates[i].source != "fill"]
+                peak = max((raw[i] for i in non_fill), default=0.0) or max(raw.values(), default=1.0) or 1.0
+                memory_vn = {i: min(1.0, raw[i] / peak) for i in eligible}
             else:
                 memory_vn = {i: 1.0 for i in eligible}
 
         def key(i):
             c = candidates[i]
             score = c.score
-            if memory_vn is not None and c.source != "fill":
+            if memory_vn is not None:
                 vn = (1.0 - blend) * c.vn + blend * memory_vn[i]
                 avd = vn * (1.0 - c.audio_change)
-                score += a * (vn - c.vn) + e_w * (avd - c.avd)
+                delta = a * (vn - c.vn) + e_w * (avd - c.avd)
+                if c.source == "fill":
+                    delta = min(0.0, delta)
+                score += delta
             if use_mmr and any_taken:
                 similarity = float(max_sim[i]) if emb is not None and np.isfinite(max_sim[i]) else temporal_sim[i]
                 score -= cfg["mmr_lambda"] * similarity
