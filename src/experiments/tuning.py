@@ -18,7 +18,9 @@ from typing import Any
 from src.evaluation.metrics import temporal_precision_recall_f1
 from src.experiments.config import ConfigError, get
 from src.experiments.data import k_for, load_context
+from src.generation.prompts import word_limit_for_gap
 from src.selection.registry import resolve_spec, run_selector
+from src.utils.audio_features import available_gap
 
 
 def _set(options: dict, dotted: str, value: Any) -> None:
@@ -39,6 +41,8 @@ def tune(cfg: dict, records, base: str = "AV", grid: dict[str, list] | None = No
         raise ConfigError("tuning runs on the validation split (dev) only")
     grid = grid or get(cfg, "tuning.grid") or {"weights.nse": [-0.5, 0.0, 0.5], "weights.sc": [0.0, 0.5], "weights.gf": [0.0, 0.5]}
     tol = float(get(cfg, "selection.tolerance_seconds", 2.0))
+    headroom_min_words = int(get(cfg, "tuning.headroom_min_words", 0) or 0)
+    headroom_penalty = float(get(cfg, "tuning.headroom_penalty", 0.0) or 0.0)
     points = grid_points(grid)
     contexts = []
     for r in records:
@@ -55,8 +59,18 @@ def tune(cfg: dict, records, base: str = "AV", grid: dict[str, list] | None = No
         per_video = {}
         for vid, ctx, k in contexts:
             sel = run_selector(spec, ctx, k)
-            per_video[vid] = (temporal_precision_recall_f1(sel.times, ctx.ground_truth, tol)["f1"]
-                              if sel.status in ("ok", "ok_degraded") else None)
+            if sel.status in ("ok", "ok_degraded"):
+                f1 = temporal_precision_recall_f1(sel.times, ctx.ground_truth, tol)["f1"]
+                if headroom_min_words > 0 and headroom_penalty > 0 and sel.times and ctx.audio_features:
+                    speech = [tuple(s) for s in ctx.audio_features.get("speech", [])]
+                    low = sum(
+                        word_limit_for_gap(available_gap(t, speech, ctx.duration)) < headroom_min_words
+                        for t in sel.times
+                    )
+                    f1 -= headroom_penalty * (low / len(sel.times))
+                per_video[vid] = f1
+            else:
+                per_video[vid] = None
         scores[i] = per_video
 
     def mean_f1(i: int, ids) -> float | None:

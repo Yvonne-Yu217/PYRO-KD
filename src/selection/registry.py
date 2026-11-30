@@ -33,8 +33,16 @@ KINDS = ("U", "O", "A", "V", "two_stage")
 
 # Presets of the two-stage selector. Weights are untuned placeholders.
 PRESETS: dict[str, dict[str, Any]] = {
-    # AV: the full fused score with running novelty memory.
-    "AV": {"novelty_mode": "memory"},
+    # AV: the full fused score with running novelty memory, temporal spreading,
+    # and soft word-budget headroom to avoid tight-gap overruns.
+    "AV": {
+        "weights": {"vn": 0.5, "nse": 0.5, "sc": 0.5, "av_disagreement": 0.0, "gf": 0.5, "op": 1.0},
+        "novelty_mode": "memory",
+        "memory_blend": 0.25,
+        "mmr_temporal_lambda": 0.25,
+        "headroom_min_words": 6,
+        "headroom_penalty": 0.05,
+    },
     # A as the proposal defines it (speech cues + NSE, snapped to VAD gaps, no
     # visual input). Coexists with the team's A; see DEVELOPMENT_LOG.
     "A_cue": {

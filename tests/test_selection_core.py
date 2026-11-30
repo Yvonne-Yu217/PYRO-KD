@@ -105,7 +105,7 @@ class TwoStageTests(unittest.TestCase):
         self.assertGreater(result.details[0]["lag"], 0)
 
     def test_event_placement_keeps_time_and_penalizes_overlap(self):
-        spec = {"name": "AVe", "base": "AV", "options": {"fill": "none", "placement": "event"}}
+        spec = {"name": "AVe", "base": "AV", "options": {"fill": "none", "placement": "event", "candidate_streams": ["vn"]}}
         ctx = SelectionContext("v", self.duration, self.vad, cues(), visual(self.duration, peaks=(48.5,)), None)
         result = run_selector(spec, ctx, 1)
         self.assertAlmostEqual(result.times[0], 48.5, places=2)
@@ -193,6 +193,62 @@ class TwoStageTests(unittest.TestCase):
             ts.merge_config({"diversity": "bogus"})
         with self.assertRaises(KeyError):
             ts.merge_config({"not_an_option": 1})
+        with self.assertRaises(ValueError):
+            ts.merge_config({"mmr_temporal_lambda": -0.1})
+        with self.assertRaises(ValueError):
+            ts.merge_config({"headroom_penalty": -0.1})
+
+    def test_memory_novelty_does_not_boost_fill_over_real_cue(self):
+        duration = 60.0
+        # Real audio cue at 20s; visual features have no peaks, only flat low novelty,
+        # and an embedding shift at 40s so a fill candidate at 40s looks visually novel.
+        events = [{"time": 20.0, "label": "Music", "superclass": "music", "strength": 0.4, "source": "tagger"}]
+        vis = visual(duration, peaks=(10.0,))
+        n = len(vis["frame_times"])
+        emb = np.zeros((n, 2), dtype=np.float32)
+        for i, t in enumerate(vis["frame_times"]):
+            emb[i] = [1, 0] if t < 35 else [0, 1]
+        opts = {
+            "weights": {"vn": 1.0, "nse": 0.5, "sc": 0.0, "gf": 0.0, "op": 0.0},
+            "novelty_mode": "memory",
+            "memory_blend": 0.5,
+            "fill": "grid",
+        }
+        ctx = SelectionContext("v", duration, vad([], duration), cues(events), vis, emb)
+        result = run_selector({"name": "av_fill", "base": "AV", "options": opts}, ctx, 2)
+        # First pick is peak at 10s; second pick should be the real NSE cue at 20s, not a fill frame at >=35s.
+        self.assertTrue(any(abs(t - 20.0) <= 1.0 for t in result.times))
+
+    def test_headroom_penalty_prefers_wider_gap_over_tight_gap(self):
+        duration = 60.0
+        # Gap 1: [10.0, 11.2] -> 1.2s (3 words); Gap 2: [30.0, 35.0] -> 5.0s (15 words).
+        speech = [(0.0, 9.75), (11.45, 29.75), (35.25, 60.0)]
+        vis = visual(duration, peaks=(10.0, 31.0))
+        vis["novelty"][int(10.0 * 2)] = 0.65  # slightly stronger visual peak in tight gap
+        ctx = SelectionContext("v", duration, vad(speech, duration), cues(), vis, None)
+        result = run_selector({"name": "av_hr", "base": "AV", "options": {"fill": "none"}}, ctx, 1)
+        self.assertEqual(len(result.times), 1)
+        self.assertGreaterEqual(result.times[0], 30.0)
+
+    def test_temporal_mmr_spreads_picks_even_with_embeddings(self):
+        duration = 60.0
+        # Three visual peaks: 10s, 12.5s (clustered), and 45s (far).
+        vis = visual(duration, peaks=(10.0, 12.5, 45.0))
+        vis["novelty"][int(10.0 * 2)] = 0.8
+        vis["novelty"][int(12.5 * 2)] = 0.72
+        vis["novelty"][int(45.0 * 2)] = 0.70
+        n = len(vis["frame_times"])
+        emb = np.tile(np.array([1.0, 0.0], dtype=np.float32), (n, 1))
+        opts = {
+            "weights": {"vn": 1.0, "nse": 0.0, "sc": 0.0, "gf": 0.0, "op": 0.0},
+            "candidate_streams": ["vn"],
+            "fill": "none",
+            "novelty_mode": "local",
+            "mmr_temporal_lambda": 0.3,
+        }
+        ctx = SelectionContext("v", duration, vad([], duration), None, vis, emb)
+        result = run_selector({"name": "tmmr", "base": "AV", "options": opts}, ctx, 2)
+        self.assertTrue(any(abs(t - 45.0) <= 1.0 for t in result.times))
 
 
 class HierarchyTests(unittest.TestCase):
