@@ -1604,3 +1604,10 @@ main.pdf and verification.json are stale. Author names and contributions remain
 unconfirmed. Added a related-work section on arXiv:2609.30121 and
 arXiv:2604.17422, from their abstracts and, for the second, the HTML results; the
 full first paper was not read.
+
+Follow-up (same day): rewrote docs/report/main.tex to the user's writing rules
+(active voice, defined terms, one term per concept, topic sentences, numbers
+instead of vague claims, every table and figure referenced, no em dashes). Added an
+introduction with numbered contributions and a scope-table reference. No result
+changed: a script compared every number with the previous version and the
+differences are formatting and rounding of quoted values. Still not compiled.
