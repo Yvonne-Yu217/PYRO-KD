@@ -30,7 +30,7 @@ There are **60 distinct comparisons and 120 independent ratings**:
 
 Use the existing 30 REFRAMED test clips from ten movies. Each clip receives two different contrasts; each movie contributes two items per contrast. Every item receives two reviewers, and each reviewer pair receives two items per contrast. X/Y orientation is balanced within each contrast and fixed for both reviewers of the same item. Assignment and orientation are seeded and reproducible. Each reviewer sees 24 distinct clips: the two comparisons of any clip have disjoint reviewer pairs. A constructive rotation/reflection schedule preserves all pair and contrast quotas without a search timeout.
 
-These are **new exploratory human comparisons**, not a preregistered evaluation. Repeated ratings and clips from the same movie are dependent. The built-in summarizer reports descriptive preferences and raw reviewer agreement, not significance tests.
+These are **new exploratory human comparisons**, not a preregistered evaluation. Repeated ratings and clips from the same movie are dependent. See [Analysis of ratings](#analysis-of-ratings) for what the summarizer computes.
 
 ## Coordinator: build the real packages on HPC
 
@@ -130,7 +130,23 @@ python3 review/review_tool.py summarize \
   --output review/private/summary-v1.json
 ```
 
-The tool checks package identity, item assignments, duplicate reviews, required scores and overlap flags, and practice contamination. Drafts do not count as complete. It reports outstanding assignments, preferences by contrast, item-level disagreements, and agreement among paired assessable reviews. Partial collection is allowed and labeled through explicit counts. Original exports retain criterion scores, timestamps, and qualitative notes for further analysis.
+Run it from a full repository checkout; it imports the standard-library statistics helpers in `src/evaluation/`. The tool checks package identity, item assignments, duplicate reviews, required scores and overlap flags, and practice contamination. Drafts do not count as complete. It reports outstanding assignments, preferences by contrast, item-level disagreements, and agreement among paired assessable reviews. Partial collection is allowed and labeled through explicit counts. Original exports retain criterion scores, timestamps, and qualitative notes for further analysis.
+
+## Analysis of ratings
+
+Plan `ratings-analysis-v1`, written before any real rating was collected. **The team should agree to it, or change it, before anyone starts rating.** Changing it after seeing results must be reported.
+
+- **Contrasts and direction:** every difference is first method minus second: fusion AV/P0 − A_cue/P0, visual V/P0 − U/P0, prompting A_cue/P1 − A_cue/P0. X/Y orientation is mapped back to the method.
+- **Usable items:** both assigned reviews completed and neither marked Cannot assess. Excluded items are counted.
+- **Estimate:** for each criterion, average the two reviewers' score differences per item, then the items per movie, then the movies equally. The effect size is this mean difference on the 1–5 scale, with each method's mean beside it.
+- **Interval:** pointwise 95% percentile bootstrap over movies, 10,000 resamples, seed 0.
+- **Test:** exact two-sided Wilcoxon signed-rank on the movie means (zero differences dropped), Holm-adjusted over all 12 contrast × criterion tests. A test with no nonzero difference is unavailable but stays in the family.
+- **Preference:** net preference (+1 first, −1 second, 0 tie) aggregated the same way, with an interval and no test.
+- **Overlap flags:** Yes/No/Uncertain counts per method over the usable ratings; descriptive only.
+- **No overall score** combines the criteria, and ratings are not merged with the automated metrics.
+- **Timing:** score results are withheld until all 120 reviews are complete. If the team closes collection early, add `--final-incomplete`; the output records `closed_incomplete`. Preference counts and agreement are reported at any stage, so the coordinator should not share partial summaries with reviewers.
+
+Limits: ten movies give little power, intervals over so few clusters are approximate, reviewers are team members who built the systems, and reviewer effects are not modeled.
 
 ## Existing mixed videos or custom source layout
 

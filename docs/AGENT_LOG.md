@@ -1589,3 +1589,14 @@ Reconnected via renewed OOD login. Job 46237 completed successfully (COMPLETED, 
 
 ## 2026-11-30 — Private reviewer distribution preparation
 User requested final checks and a teammate message. Used existing Burst login and a temporary CPU session (48406); no GPU/model inference. Submitted final English-instruction ZIP assembly and integrity checks as CPU job 48414. Kept original completed study and v2 archives immutable, writing distribution-20261130 separately. Three small technical video extracts were downloaded through the existing size-limited CLI and played in isolated Chrome; no actual ratings were created. Audio amplitude checks are technical only, not a substitute for human listening. Private distribution is blocked on large-file transport/local storage; no coordinator key or cross-reviewer package was shared.
+
+## 2026-11-30 — analysis of human rating scores
+
+Agent: Claude Code, at Prajanya's request, while triaging issue #11. The review
+summarizer reported preferences and agreement but ignored the 1–5 criterion scores
+and overlap flags. Added movie-clustered paired differences, bootstrap intervals,
+exact signed-rank tests with Holm over 12 tests, net preference and overlap counts,
+withheld until collection completes unless --final-incomplete is given. The plan is
+in review/README.md and still needs team agreement before rating. Tested with
+synthetic ratings only; no real rating was read or created. Review packages, web
+app and package identifiers are unchanged. No HPC or GPU use.

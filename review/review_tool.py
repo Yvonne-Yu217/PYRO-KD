@@ -19,6 +19,12 @@ CONTRASTS = {
 CRITERIA = ['accuracy', 'usefulness', 'non_redundancy', 'clarity_timing']
 COLLISIONS = ['dialogue_overlap', 'narration_overlap']
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from src.evaluation.stats import bootstrap_mean_ci, holm_adjust  # noqa: E402  (standard library only)
+
+ANALYSIS_VERSION = 'ratings-analysis-v1'
+RESAMPLES = 10_000
+BOOTSTRAP_SEED = 0
 
 
 def digest(path):
@@ -169,7 +175,95 @@ def validate_rating(r):
                     raise ValueError(f'Missing/invalid overlap answer: {v} {c}.')
 
 
-def summarize(key_path, exports, output):
+def signed_rank_p(differences):
+    """Exact two-sided Wilcoxon signed-rank p by enumerating every sign assignment.
+
+    Zero differences are dropped and tied magnitudes share their average rank. With one value per
+    movie there are at most 2**10 assignments, so no normal approximation is needed. None when
+    every difference is zero.
+    """
+    nonzero = [d for d in differences if abs(d) > 1e-12]
+    if not nonzero:
+        return None
+    if len(nonzero) > 20:
+        raise ValueError('Exact signed-rank enumeration expects at most 20 clusters.')
+    sizes = [round(abs(d), 9) for d in nonzero]
+    ordered = sorted(sizes)
+    # Twice the average rank is an integer, so ties compare exactly.
+    ranks = [2 * ordered.index(v) + ordered.count(v) + 1 for v in sizes]
+    centre = sum(ranks) / 2
+    observed = abs(sum(r for r, d in zip(ranks, nonzero) if d > 0) - centre)
+    sums = [0]
+    for r in ranks:
+        sums = sums + [total + r for total in sums]
+    return sum(abs(total - centre) >= observed for total in sums) / len(sums)
+
+
+def movie_means(values):
+    """values: [(movie_id, number)] -> one mean per movie, in movie order."""
+    groups = defaultdict(list)
+    for movie, value in values:
+        groups[movie].append(value)
+    return [sum(groups[m]) / len(groups[m]) for m in sorted(groups)]
+
+
+def mean_interval(values):
+    stat = bootstrap_mean_ci(values, RESAMPLES, BOOTSTRAP_SEED)
+    return {'mean_difference': stat['mean'], 'ci_low': stat['ci_low'], 'ci_high': stat['ci_high']}
+
+
+def analyze_scores(items, votes):
+    """The ratings analysis described in review/README.md ("Analysis of ratings").
+
+    An item counts only when both assigned reviews are completed and neither is Cannot assess.
+    Every difference is first method minus second, averaged over the item's two reviewers, then
+    over the movie's items; movies are the unit for intervals and tests.
+    """
+    contrasts, family = {}, []
+    for contrast, (a, b) in CONTRASTS.items():
+        subset = sorted((r for r in items.values() if r['contrast'] == contrast), key=lambda r: r['id'])
+        usable = [(row, votes.get(row['id'], [])) for row in subset]
+        usable = [(row, rs) for row, rs in usable
+                  if len(rs) == len(row['reviewers']) and all(r['preference'] != 'Cannot assess' for r in rs)]
+        slots = [{row['X']: 'X', row['Y']: 'Y'} for row, _ in usable]
+        result = {'methods': [a, b], 'items_used': len(usable), 'items_excluded': len(subset) - len(usable),
+                  'movies_used': len({row['movie_id'] for row, _ in usable}), 'criteria': {}}
+        for criterion in CRITERIA:
+            means = {}
+            for method in (a, b):
+                per_movie = movie_means([
+                    (row['movie_id'], sum(r[slot[method]][criterion] for r in rs) / len(rs))
+                    for (row, rs), slot in zip(usable, slots)])
+                means[method] = sum(per_movie) / len(per_movie) if per_movie else None
+            differences = movie_means([
+                (row['movie_id'], sum(r[slot[a]][criterion] - r[slot[b]][criterion] for r in rs) / len(rs))
+                for (row, rs), slot in zip(usable, slots)])
+            entry = {'method_means': means, **mean_interval(differences),
+                     'movies_favoring_first': sum(d > 1e-12 for d in differences),
+                     'movies_favoring_second': sum(d < -1e-12 for d in differences),
+                     'p_value': signed_rank_p(differences) if differences else None}
+            result['criteria'][criterion] = entry
+            family.append(entry)
+        preference = movie_means([
+            (row['movie_id'], sum(0 if r['preference'] == 'Tie' else (1 if row[r['preference']] == a else -1)
+                                  for r in rs) / len(rs))
+            for row, rs in usable])
+        result['net_preference'] = mean_interval(preference)
+        result['overlap_flags'] = {
+            method: {flag: {answer: sum(r[slot[method]][flag] == answer
+                                        for (_, rs), slot in zip(usable, slots) for r in rs)
+                            for answer in ('Yes', 'No', 'Uncertain')} for flag in COLLISIONS}
+            for method in (a, b)}
+        contrasts[contrast] = result
+    # The family is every declared contrast x criterion; an unavailable test still counts toward it.
+    for entry, adjusted in zip(family, holm_adjust([e['p_value'] for e in family])):
+        entry['holm_p_value'] = adjusted
+    return {'contrasts': contrasts, 'family_size': len(family), 'unit': 'movie',
+            'bootstrap': {'resamples': RESAMPLES, 'seed': BOOTSTRAP_SEED, 'interval': 'pointwise 95% percentile'},
+            'test': 'exact two-sided Wilcoxon signed-rank on movie means, Holm-adjusted across the family'}
+
+
+def summarize(key_path, exports, output, final_incomplete=False):
     if output.exists():
         raise ValueError('Summary output exists; choose a new path.')
     key = load(key_path)
@@ -229,9 +323,15 @@ def summarize(key_path, exports, output):
                               'item_outcomes': dict(item_counts), 'agreement_numerator': agreement_n,
                               'agreement_denominator': agreement_d,
                               'raw_agreement': agreement_n/agreement_d if agreement_d else None}
+    complete = sum(completion.values()) == sum(len(row['reviewers']) for row in items.values())
     result = {'study_id': key['study_id'], 'completed_reviews': sum(completion.values()), 'expected_reviews': 120,
               'reviewers': {r: {'completed': completion[r], 'drafts_in_export': drafts[r], 'expected':24} for r in TEAM},
-              'contrasts': contrasts, 'interpretation': 'Descriptive only. Ratings repeat within items and movies. No independence-based p-values or confidence intervals are computed. Cannot assess is excluded from agreement.'}
+              'contrasts': contrasts, 'interpretation': 'Exploratory team ratings, not a user study. Preference counts are descriptive; ratings repeat within items and movies. Cannot assess is excluded from agreement. No overall score is computed.'}
+    # Score results wait for the end of collection, so nobody sees effects while still rating.
+    score_status = 'complete' if complete else ('closed_incomplete' if final_incomplete else 'withheld_until_collection_ends')
+    result['score_analysis'] = {'version': ANALYSIS_VERSION, 'status': score_status}
+    if score_status != 'withheld_until_collection_ends':
+        result['score_analysis'].update(analyze_scores(items, votes))
     # Explicit completed membership also includes exported drafts as outstanding.
     completed_pairs = set()
     for path in exports:
@@ -257,12 +357,14 @@ def main():
     s.add_argument('--key', type=Path, required=True)
     s.add_argument('--exports', type=Path, nargs='+', required=True)
     s.add_argument('--output', type=Path, required=True)
+    s.add_argument('--final-incomplete', action='store_true',
+                   help='collection has ended with reviews missing: analyze the scores of the items that have both')
     args = parser.parse_args()
     try:
         if args.command == 'prepare':
             result = prepare(args.input.resolve(), args.output, args.study_id, args.seed, args.membership)
         else:
-            result = summarize(args.key, args.exports, args.output)
+            result = summarize(args.key, args.exports, args.output, args.final_incomplete)
         print(json.dumps(result, indent=2))
     except (ValueError, KeyError, OSError, TypeError) as exc:
         parser.exit(1, f'Error: {exc}\n')

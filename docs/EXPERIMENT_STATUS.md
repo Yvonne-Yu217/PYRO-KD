@@ -1120,3 +1120,7 @@ Reconnected via renewed OOD login. Job 46237 completed successfully (COMPLETED, 
 - Final English instructions and per-reviewer ZIP CRC/SHA build: job 48414, tag burst-b4c6b1340e0c494e, account csci_ga_2271-2026fa, CPU partition n2c48m24. Output: /scratch/yy5919/pyro-human-review-20261128-v2/generated/distribution-20261130. Check final accounting/receipt before announcing distribution-ready.
 - Current node cannot resolve pg2963/rj3089/dks7965/kb4990 via id. Existing Globus collection is on Torch, not Burst. No teammate permissions or links claimed. Mac has only about 5 GB free; external Data_Drive is disconnected. Transfer remains pending.
 - Twelve-second real-media technical preflight around a narration onset: original/X/Y play in Chrome, readyState 4, no decode error; audio signals present with measured peaks below 0 dBFS. This is not human listening quality assessment. Reviewer preflight is included in English START_HERE instructions.
+
+### 2026-11-30 — Human rating analysis plan
+- review/README.md "Analysis of ratings" (ratings-analysis-v1) implemented in review_tool.py summarize.
+- Pending: team agreement on the plan before rating starts; package distribution, listening check and ratings remain pending. No job submitted.
