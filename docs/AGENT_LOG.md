@@ -1604,3 +1604,11 @@ fail without this change because transformers is not installed here, and pass wi
 stub module. Six deliberate breaks of the new guards each failed a test. Synthetic data
 and a fake model only: no captions, answers, GPU run, HPC access or label file. Zero-image
 input to the real Qwen processor is untested.
+
+Review fixes for the caption QA pull request (same day): caption completion is judged
+at the declared token cap with the runner's own settled rule; the caption run must have
+recorded the same frame hashes and frame size as the frame-QA run; summary and paired
+export require each text-evidence report to be bound to its exact QA inputs. 916 passed,
+12 skipped with a stub transformers module (3 fail without it, as before). Each new
+check was removed in turn and a test failed. No GPU or HPC run by this agent; a reviewer
+reported that the pinned Qwen processor encodes zero-image prompts on CPU.

@@ -19,10 +19,17 @@ from scripts import run_ad_vlm, run_qa_vlm
 from scripts.analyze_family import analyze_family
 from scripts.export_qa_paired_metrics import export_reports
 from src.evaluation.qa import score_qa
+from src.generation.provenance import digest
 from src.generation.qa import build_qa_prompt, evidence_of
 
 ROOT = Path(__file__).resolve().parents[1]
 OPTIONS = ["One", "Two", "Three", "Four", "Five"]
+
+
+def signed(record):
+    """A provenance sidecar whose fingerprint matches its content."""
+    return {**record, "run_fingerprint": digest({k: v for k, v in record.items()
+                                                  if k not in ("source_commit", "source_dirty")})}
 
 
 def frame_prompt_row():
@@ -139,17 +146,17 @@ class BundleTest(unittest.TestCase):
     def test_ordered_by_time_and_retries_superseded(self):
         rows = [caption_row(self.moments[0], "", error="generate: OOM")]
         rows += [caption_row(m, f"At {m['time']}") for m in reversed(self.moments)]
-        bundles, statuses = bq.build_bundles(list(reversed(self.moments)), rows)
+        bundles, statuses = bq.build_bundles(list(reversed(self.moments)), rows, 128)
         self.assertEqual([c["text"] for c in bundles["v1"]], ["At 2.0", "At 6.0", "At 10.0"])
         self.assertEqual(statuses["v1"], {"used": 3})
 
     def test_unfinished_captions_stop_the_build(self):
         rows = [caption_row(m) for m in self.moments]
         with self.assertRaisesRegex(ValueError, "missing or retryable"):
-            bq.build_bundles(self.moments, rows[:-1])
+            bq.build_bundles(self.moments, rows[:-1], 128)
         rows[-1] = caption_row(self.moments[-1], "", error="generate: OutOfMemoryError()")
         with self.assertRaisesRegex(ValueError, "missing or retryable"):
-            bq.build_bundles(self.moments, rows)
+            bq.build_bundles(self.moments, rows, 128)
 
     def test_failed_captions_are_dropped_or_truncated_but_never_shown_whole(self):
         long = " ".join(["word"] * 20)
@@ -157,19 +164,31 @@ class BundleTest(unittest.TestCase):
         rows[0] = caption_row(self.moments[0], long, word_limit_exceeded=True, error=" word_limit_exceeded: 20 > 15")
         rows[1] = caption_row(self.moments[1], "cut off", hit_token_limit=True, error="hit_token_limit")
         rows[2] = caption_row(self.moments[2], "  ")
-        bundles, statuses = bq.build_bundles(self.moments, rows)
+        bundles, statuses = bq.build_bundles(self.moments, rows, 128)
         self.assertEqual(bundles["v1"], [])
         self.assertEqual(statuses["v1"], {"word_limit_exceeded": 1, "hit_token_limit": 1, "empty_output": 1})
-        bundles, statuses = bq.build_bundles(self.moments, rows, "truncate")
+        bundles, statuses = bq.build_bundles(self.moments, rows, 128, "truncate")
         self.assertEqual([len(c["text"].split()) for c in bundles["v1"]], [15])
         self.assertEqual(statuses["v1"]["used_truncated"], 1)
+
+    def test_caption_cut_off_under_a_smaller_cap_is_unfinished(self):
+        rows = [caption_row(m) for m in self.moments]
+        cut = {"hit_token_limit": True, "error": "hit_token_limit"}
+        rows[0] = caption_row(self.moments[0], "A man", **cut)
+        rows[0]["max_new_tokens"] = 4
+        with self.assertRaisesRegex(ValueError, "--max-new-tokens 128"):
+            bq.build_bundles(self.moments, rows, 128)
+        retried = rows + [caption_row(self.moments[0], "A man walks.")]
+        self.assertEqual(len(bq.build_bundles(self.moments, retried, 128)[0]["v1"]), 3)
+        still_cut = rows + [caption_row(self.moments[0], "A man", **cut)]  # now at the planned cap: settled, dropped
+        self.assertEqual(bq.build_bundles(self.moments, still_cut, 128)[1]["v1"]["hit_token_limit"], 1)
 
     def test_unknown_duplicate_and_mismatched_captions_rejected(self):
         rows = [caption_row(m) for m in self.moments]
         for bad in (rows + [caption_row({**self.moments[0], "id": "other"})], rows + [rows[0]],
                     [{**rows[0], "time": 3.0}] + rows[1:]):
             with self.assertRaises(ValueError):
-                bq.build_bundles(self.moments, bad)
+                bq.build_bundles(self.moments, bad, 128)
 
     def test_video_without_captions_is_skipped_with_a_reason(self):
         rows, skipped = bq.question_rows(frame_rows(), "captions", {"v1": [{"time": 1.0, "text": "x"}], "v2": []}, {})
@@ -186,12 +205,18 @@ class BundleTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bq.check_moments(*args)
         settings = {**bq.REQUIRED_SETTINGS, "model_id": "m", "max_side": 768, "span": 2.0}
-        prov = {"input_sha256": "s", "run_fingerprint": "fp", "settings": settings}
-        rows = [{"run_fingerprint": "fp"}]
+        prov = signed({"input_sha256": "s", "settings": settings})
+        rows = [{"run_fingerprint": prov["run_fingerprint"]}]
         bq.check_caption_run("s", rows, prov, "m", 768, 2.0)
         for key, value in (("prior", "P1"), ("audio_context", "timeline"), ("max_side", 224), ("temperature", 0.7)):
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, "settings differ"):
-                bq.check_caption_run("s", rows, {**prov, "settings": {**settings, key: value}}, "m", 768, 2.0)
+                other = signed({"input_sha256": "s", "settings": {**settings, key: value}})
+                bq.check_caption_run("s", [{"run_fingerprint": other["run_fingerprint"]}], other, "m", 768, 2.0)
+        with self.assertRaisesRegex(ValueError, "run fingerprint"):  # edited sidecar
+            bq.check_caption_run("s", rows, {**prov, "input_sha256": "other"}, "m", 768, 2.0)
+        swapped = [{**moments[0], "frames": moments[1]["frames"]}, moments[1]]
+        with self.assertRaisesRegex(ValueError, "frame-QA frames"):
+            bq.check_moments(swapped, "m", sidecar, videos, "f")
         with self.assertRaisesRegex(ValueError, "not generated from these moments"):
             bq.check_caption_run("other", rows, prov, "m", 768, 2.0)
         with self.assertRaisesRegex(ValueError, "provenance"):
@@ -237,14 +262,17 @@ class ChainTest(unittest.TestCase):
         self.cli(bm.main, "--frame-inputs", self.frames, "--word-budget", "no-audio", "--output", self.root / "m.jsonl")
         with self.model(run_ad_vlm, "A man walks."):
             self.cli(run_ad_vlm.main, "--model", "org/vlm", "--input", self.root / "m.jsonl", "--output",
-                     self.root / "c.jsonl", "--audio-context", "none")
+                     self.root / "c.jsonl", "--audio-context", "none", "--max-new-tokens", "128")
 
     def build(self, evidence, name, *extra):
         self.cli(bq.main, "--evidence", evidence, "--frame-inputs", self.frames, "--output", self.root / name, *extra)
         return [json.loads(x) for x in (self.root / name).read_text().splitlines()]
 
     def caption_args(self):
-        return ("--moments", self.root / "m.jsonl", "--captions", self.root / "c.jsonl", "--expected-model", "org/vlm",
+        if not (self.root / "pred-frames.jsonl").exists():
+            self.answer("frames.jsonl")
+        return ("--frame-provenance", self.root / "pred-frames.jsonl.provenance.json", "--expected-max-new-tokens", "128",
+                "--moments", self.root / "m.jsonl", "--captions", self.root / "c.jsonl", "--expected-model", "org/vlm",
                 "--expected-max-side", "768")
 
     def answer(self, source, reply="B"):
@@ -252,6 +280,13 @@ class ChainTest(unittest.TestCase):
         with self.model(run_qa_vlm, reply):
             self.cli(run_qa_vlm.main, "--model", "org/vlm", "--input", self.root / source, "--output", out)
         return [json.loads(x) for x in out.read_text().splitlines()]
+
+    def binding(self, source):
+        return tuple(json.loads((self.root / name).read_text())
+                     for name in (f"{source}.report.json", f"pred-{source}.provenance.json"))
+
+    def evaluate(self, preds):
+        return {**score_qa(preds, {"v1": 1, "v2": 1}, 5), "config_sha256": "c", "answers_sha256": "a", "split": "pilot"}
 
     def test_whole_chain_sends_no_images_and_scores_against_frame_qa(self):
         self.make_captions()
@@ -263,6 +298,7 @@ class ChainTest(unittest.TestCase):
         self.seen.clear()
         caption_preds = self.answer("qa.jsonl")
         none_preds = self.answer("none.jsonl", "A")
+        (self.root / "pred-frames.jsonl").unlink()
         frame_preds = self.answer("frames.jsonl")
         images = [call[0] for call in self.seen]
         self.assertEqual(images[:4], [[[]]] * 4)
@@ -276,13 +312,13 @@ class ChainTest(unittest.TestCase):
 
         evaluations = []
         for name, preds in (("U", frame_preds), ("U-captions", caption_preds), ("question-only", none_preds)):
-            evaluations.append((name, {**score_qa(preds, {"v1": 1, "v2": 1}, 5), "config_sha256": "c",
-                                       "answers_sha256": "a", "split": "pilot"}))
-        paired = export_reports(evaluations, "egoschema")
+            evaluations.append((name, self.evaluate(preds)))
+        self.assertNotIn("evidence", evaluations[0][1])
+        bindings = {"U-captions": self.binding("qa.jsonl"), "question-only": self.binding("none.jsonl")}
+        paired = export_reports(evaluations, "egoschema", bindings)
         family = analyze_family(paired, [{"a": "U-captions", "b": "question-only", "metric": "accuracy"}], "cluster", 50)
         self.assertEqual(len(family["comparisons"][0]["units"]), 2)
-        summary = report.summarize("U-captions", evaluations[1][1],
-                                   json.loads((self.root / "qa.jsonl.report.json").read_text()), 50)
+        summary = report.summarize("U-captions", evaluations[1][1], *bindings["U-captions"], 50)
         self.assertEqual(summary["mean_captions_per_video"], 3)
         self.assertEqual(sum(t["videos"] for t in summary["by_caption_count"]), 2)
         self.assertIn("| U-captions | captions | 2/2 |", report.markdown([summary]))
@@ -292,19 +328,88 @@ class ChainTest(unittest.TestCase):
         rows = [json.loads(x) for x in (self.root / "c.jsonl").read_text().splitlines()]
         for r in rows:
             if r["video_id"] == "v2":
-                r.update(output="cut", hit_token_limit=True, error="hit_token_limit", max_new_tokens=64)
+                r.update(output="cut", hit_token_limit=True, error="hit_token_limit", max_new_tokens=128)
         (self.root / "c.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         self.assertEqual([r["id"] for r in self.build("captions", "qa.jsonl", *self.caption_args())], ["v1"])
         scored = score_qa(self.answer("qa.jsonl"), {"v1": 1, "v2": 1}, 5)
         self.assertEqual((scored["correct"], scored["expected"], scored["complete"]), (1, 2, False))
-        summary = report.summarize("c", scored, json.loads((self.root / "qa.jsonl.report.json").read_text()), 50)
+        summary = report.summarize("U-captions", scored, *self.binding("qa.jsonl"), 50)
         self.assertEqual((summary["videos_without_captions"], summary["skipped_questions"]), (1, 1))
         self.assertEqual(summary["accuracy"], 0.5)
+
+    def test_replaced_frame_pixels_are_refused(self):
+        self.answer("frames.jsonl")  # frame QA reads the original pixels
+        Image.new("RGB", (8, 8), "red").save(self.root / "f.jpg")  # same path, so the same frame-QA input file
+        self.make_captions()
+        with self.assertRaisesRegex(ValueError, "same pixels"):
+            self.build("captions", "qa.jsonl", *self.caption_args())
+        self.assertFalse((self.root / "qa.jsonl").exists())
+
+    def test_frame_provenance_must_be_this_frame_run_at_this_size(self):
+        self.make_captions()
+        args = self.caption_args()
+        good = json.loads(args[1].read_text())
+        good.pop("run_fingerprint")
+        path = self.root / "other.json"
+        for change, message in (({"input_sha256": "x"}, "not from a run"),
+                                ({"settings": {**good["settings"], "max_side": 224}}, "frame size"),
+                                ({"frame_sha256": {}}, "same pixels"),
+                                ({"frame_sha256": {k: {"unreadable": "OSError"} for k in good["frame_sha256"]}},
+                                 "same pixels")):
+            path.write_text(json.dumps(signed({**good, **change})))
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
+                self.build("captions", "bad.jsonl", args[0], path, *args[2:])
+
+    def test_reports_from_another_condition_are_refused(self):
+        self.make_captions()
+        self.build("captions", "qa.jsonl", *self.caption_args())
+        self.build("none", "none.jsonl")
+        captions, none = self.evaluate(self.answer("qa.jsonl")), self.evaluate(self.answer("none.jsonl", "A"))
+        cap_bind, none_bind = self.binding("qa.jsonl"), self.binding("none.jsonl")
+        report.summarize("U-captions", captions, *cap_bind, 50)
+        # The reviewer's case: question-only scores (0/2) with the caption input report (2/2).
+        cases = [("U-captions", none, *cap_bind), ("U-captions", none, cap_bind[0], none_bind[1]),
+                 ("question-only", captions, *none_bind), ("V_local-captions", captions, *cap_bind),
+                 ("U-captions", captions, cap_bind[0], {**cap_bind[1], "input_sha256": "edited"}),
+                 ("U-captions", {**captions, "evidence": "frames"}, *cap_bind)]
+        for case in cases:
+            with self.subTest(case=case[0]), self.assertRaises(ValueError):
+                report.summarize(*case, 50)
+        frames = self.evaluate(self.answer("frames.jsonl"))
+        pair = [("U", frames), ("U-captions", captions)]
+        export_reports(pair, "egoschema", {"U-captions": cap_bind})
+        for reports, bindings in ((pair, {}), (pair, {"U-captions": none_bind}),
+                                  ([("U", frames), ("U-captions", none)], {"U-captions": cap_bind}),
+                                  ([("U", {**frames, "run_fingerprint": "another run"}), ("U-captions", captions)],
+                                   {"U-captions": cap_bind}),
+                                  (pair, {"U-captions": cap_bind, "question-only": none_bind})):
+            with self.assertRaises(ValueError):
+                export_reports(reports, "egoschema", bindings)
+
+    def test_same_condition_from_another_run_is_refused(self):
+        # Same name, evidence and question count: only the hash chain can tell these apart.
+        self.make_captions()
+        self.build("captions", "qa.jsonl", *self.caption_args())
+        captions = self.evaluate(self.answer("qa.jsonl"))
+        inputs, provenance = self.binding("qa.jsonl")
+        body = {k: v for k, v in provenance.items() if k != "run_fingerprint"}
+        other = signed({**body, "input_sha256": "rebuilt QA inputs"})
+        with self.assertRaisesRegex(ValueError, "not made from these QA inputs"):
+            report.summarize("U-captions", {**captions, "run_fingerprint": other["run_fingerprint"]}, inputs, other, 50)
+        with self.assertRaisesRegex(ValueError, "does not score these predictions"):
+            report.summarize("U-captions", {**captions, "run_fingerprint": "another answering run"}, inputs, provenance, 50)
+
+    def test_mixed_evidence_is_not_scored(self):
+        self.make_captions()
+        self.build("captions", "qa.jsonl", *self.caption_args())
+        preds = self.answer("qa.jsonl")
+        with self.assertRaisesRegex(ValueError, "mixed QA evidence"):
+            score_qa([preds[0], {**preds[1], "evidence": "none"}], {"v1": 1, "v2": 1}, 5)
 
     def test_builders_refuse_wrong_sources_and_overwrites(self):
         self.make_captions()
         good = self.caption_args()
-        for argv in (good[:-1] + ("224",), good[:5] + ("org/other",) + good[6:], ()):
+        for argv in (good[:-1] + ("224",), good[:9] + ("org/other",) + good[10:], ()):
             with self.subTest(argv=argv), self.assertRaises(ValueError):
                 self.build("captions", "bad.jsonl", *argv)
             self.assertFalse((self.root / "bad.jsonl").exists())

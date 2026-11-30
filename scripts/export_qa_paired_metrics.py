@@ -4,13 +4,17 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from src.evaluation.qa_binding import check_reports
 
 
-def export_reports(reports, dataset):
+def export_reports(reports, dataset, bindings=None):
     if dataset not in ('egoschema', 'video-mme') or len(reports) < 2:
         raise ValueError('supported dataset and at least two conditions required')
     if len({name for name, _ in reports}) != len(reports):
         raise ValueError('unique condition names required')
+    check_reports(reports, bindings or {})
     keys = (('membership_sha256','subset_sha256','annotations_sha256') if dataset == 'video-mme'
             else ('config_sha256','answers_sha256','split'))
     reference_source = reference_membership = None
@@ -62,6 +66,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset',choices=('egoschema','video-mme'),required=True)
     p.add_argument('--report',nargs=2,action='append',metavar=('CONDITION','PATH'),required=True)
+    p.add_argument('--bind',nargs=3,action='append',default=[],metavar=('CONDITION','INPUT_REPORT','PREDICTION_PROVENANCE'),
+                   help='required for every caption or question-only report')
     p.add_argument('--output',type=Path,required=True)
     args=p.parse_args()
     sidecar=args.output.with_suffix(args.output.suffix+'.provenance.json')
@@ -72,12 +78,19 @@ def main():
         path=Path(filename);raw=path.read_bytes()
         reports.append((name,json.loads(raw)))
         sources.append(dict(condition=name,path=str(path.resolve()),sha256=hashlib.sha256(raw).hexdigest()))
-    rows=export_reports(reports,args.dataset)
+    bindings={};bound=[]
+    for name,*filenames in args.bind:
+        if name in bindings: raise ValueError('one binding per condition')
+        raws=[Path(f).read_bytes() for f in filenames]
+        bindings[name]=tuple(json.loads(raw) for raw in raws)
+        bound.append(dict(condition=name,files=[dict(path=str(Path(f).resolve()),sha256=hashlib.sha256(raw).hexdigest())
+                                                for f,raw in zip(filenames,raws)]))
+    rows=export_reports(reports,args.dataset,bindings)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with args.output.open('x') as f:
         for row in rows:f.write(json.dumps(row,allow_nan=False)+'\n')
     with sidecar.open('x') as f:
-        json.dump(dict(dataset=args.dataset,sources=sources,rows=len(rows),
+        json.dump(dict(dataset=args.dataset,sources=sources,**({'bindings':bound} if bound else {}),rows=len(rows),
                        output_sha256=hashlib.sha256(args.output.read_bytes()).hexdigest(),
                        analysis_unit='cluster',cluster='video_id',metric='accuracy',
                        denominator='all frozen questions, including missing/invalid/failed predictions',

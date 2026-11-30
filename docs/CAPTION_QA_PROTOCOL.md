@@ -21,7 +21,13 @@ frame-QA scores were known, so describe its results as exploratory.
 - **Failed captions** (over budget or cut off) are dropped and counted.
   `--over-budget truncate` cuts over-budget captions to their limit instead. Choose
   one before held-out inference. Cut-off captions are always dropped.
-- **Unfinished captions** (missing, or a retryable error) stop the build.
+- **Unfinished captions** (missing, a retryable error, or cut off under a smaller token
+  cap than planned) stop the build.
+- **Same pixels.** The caption run and the frame-QA run must have recorded the same
+  SHA-256 for every caption frame, at the same frame size.
+- **Bound reports.** The summary and the paired export accept a caption or question-only
+  score only if its predictions came from that condition's exact QA input file. The
+  frame baseline must be the run whose pixels were checked.
 - **No retrieval.** All captions are shown in time order. `check_qa_processor.py`
   reports token counts; add retrieval only if a video does not fit.
 - **Question-only baseline** (`--evidence none`): question and options, nothing else.
@@ -64,7 +70,7 @@ All are proposals. "Change with" is the flag or file to edit if the team decides
 | Over-limit captions | dropped and counted | `--over-budget truncate` |
 | Cut-off captions | dropped and counted | fixed |
 | Word-budget repair retries | 0 | fixed (`REQUIRED_SETTINGS`) |
-| Caption tokens / answer tokens | 128 / 16 | `--max-new-tokens` |
+| Caption tokens / answer tokens | 128 / 16 | `--max-new-tokens`, `--expected-max-new-tokens` |
 | Caption retrieval | off; every caption shown in time order | not implemented |
 | Answer parsing | one standalone letter; anything else is incorrect | not configurable |
 | Denominator | every frozen question; skipped, invalid and failed count incorrect | not configurable |
@@ -82,6 +88,7 @@ source hpc/config.sh
 export QA=<directory holding the frozen frame-QA inputs>
 export ANSWERS=<EgoSchema label file>           # used only in step 7
 export MODEL=<path of the pinned Qwen2.5-VL-7B snapshot>
+export FRAME_PREDS=<directory holding the frame-QA predictions and their .provenance.json files>
 export PUBLISHED_U=<published U evaluation JSON>   # used only in step 8
 export SPLIT=pilot                              # later: heldout
 export OUT=<a new output directory>/$SPLIT
@@ -133,16 +140,21 @@ If a job stops early, submit the same command again.
 
 ```bash
 for C in U V_local; do
-  in_env ro "python scripts/build_caption_qa_inputs.py --evidence captions --frame-inputs $OUT/$C-frames.jsonl --moments $OUT/$C-moments.jsonl --captions $OUT/$C-captions.jsonl --expected-model $MODEL --expected-max-side 768 --output $OUT/$C-captions-qa.jsonl"
+  in_env ro "python scripts/build_caption_qa_inputs.py --evidence captions --frame-inputs $OUT/$C-frames.jsonl --moments $OUT/$C-moments.jsonl --captions $OUT/$C-captions.jsonl --expected-model $MODEL --expected-max-side 768 --expected-max-new-tokens 128 --frame-provenance $FRAME_PREDS/$C.jsonl.provenance.json --output $OUT/$C-captions-qa.jsonl"
 done
 in_env ro "python scripts/build_caption_qa_inputs.py --evidence none --frame-inputs $OUT/U-frames.jsonl --output $OUT/question-only-qa.jsonl"
 ```
 
-"captions are missing or retryable" means step 2 has not finished: resubmit it.
+`FRAME_PREDS` must match `SPLIT`. The held-out predictions are listed in
+`configs/egoschema_qa_frozen.json`; adjust the file name if the pilot ones differ.
+
+"captions are missing or retryable" means step 2 has not finished at 128 tokens:
+resubmit it. "did not read the same pixels" means a frame changed after frame QA ran.
 
 ### 4. Text-only check (CPU, no weights) — do this before any answers
 
-The Qwen processor has never been run on this code with zero images.
+In review, the pinned Qwen processor encoded both text-only modes with zero images on
+CPU. The model itself has not been run on them.
 
 ```bash
 for N in U-captions question-only; do
@@ -186,9 +198,9 @@ expected if a video has no captions; check the input report before continuing.
 ### 8. Compare (held-out only, CPU)
 
 ```bash
-in_env ro "python scripts/export_qa_paired_metrics.py --dataset egoschema --report U $PUBLISHED_U --report U-captions $OUT/U-captions.evaluation.json --report V_local-captions $OUT/V_local-captions.evaluation.json --report question-only $OUT/question-only.evaluation.json --output $OUT/paired.jsonl"
+in_env ro "python scripts/export_qa_paired_metrics.py --dataset egoschema --report U $PUBLISHED_U --report U-captions $OUT/U-captions.evaluation.json --report V_local-captions $OUT/V_local-captions.evaluation.json --report question-only $OUT/question-only.evaluation.json --bind U-captions $OUT/U-captions-qa.jsonl.report.json $OUT/U-captions-answers.jsonl.provenance.json --bind V_local-captions $OUT/V_local-captions-qa.jsonl.report.json $OUT/V_local-captions-answers.jsonl.provenance.json --bind question-only $OUT/question-only-qa.jsonl.report.json $OUT/question-only-answers.jsonl.provenance.json --output $OUT/paired.jsonl"
 in_env ro "python scripts/analyze_family.py --input $OUT/paired.jsonl --family configs/egoschema_caption_qa_comparisons.json --unit cluster --output $OUT/comparisons.json"
-in_env ro "python scripts/report_caption_qa.py --condition U-captions $OUT/U-captions.evaluation.json $OUT/U-captions-qa.jsonl.report.json --condition V_local-captions $OUT/V_local-captions.evaluation.json $OUT/V_local-captions-qa.jsonl.report.json --condition question-only $OUT/question-only.evaluation.json $OUT/question-only-qa.jsonl.report.json --output $OUT/summary"
+in_env ro "python scripts/report_caption_qa.py --condition U-captions $OUT/U-captions.evaluation.json $OUT/U-captions-qa.jsonl.report.json $OUT/U-captions-answers.jsonl.provenance.json --condition V_local-captions $OUT/V_local-captions.evaluation.json $OUT/V_local-captions-qa.jsonl.report.json $OUT/V_local-captions-answers.jsonl.provenance.json --condition question-only $OUT/question-only.evaluation.json $OUT/question-only-qa.jsonl.report.json $OUT/question-only-answers.jsonl.provenance.json --output $OUT/summary"
 ```
 
 Results: `comparisons.json` (differences, intervals, Holm p) and `summary.md`
