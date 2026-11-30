@@ -4,6 +4,8 @@ import json
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import pytest
+
 from src.experiments.generation_stage import (
     budget_compliance, evaluate_generation, generations_path, moments_path, _ad_inputs,
 )
@@ -75,6 +77,9 @@ def test_flagged_failure_counts_but_f1_and_text_remain_valid_only(tmp_path):
     assert first['budget_compliance']['n_unknown_generated']==3
     assert first['missing_ids']==['m5']
     assert missing['over_budget_rate'] is None
+    # No valid description: the overlap estimate is unavailable and stays out of the mean.
+    assert first['overlap_seconds']==0. and missing['overlap_seconds'] is None
+    assert report['overlap_seconds']['n']==1
     assert missing['budget_compliance']['n_missing']==1
     assert report['over_budget_rate']['mean']==.5
     assert report['budget_compliance']['n_known']==2
@@ -89,3 +94,27 @@ def test_flagged_failure_counts_but_f1_and_text_remain_valid_only(tmp_path):
     generation_table([historical],tmp_path/'old')
     row=next(csv.DictReader((tmp_path/'old/generation_matrix.csv').open()))
     assert row['budget_known']==''
+
+
+@pytest.mark.parametrize('rows', [
+    [],
+    [{'output':'', 'error':'generate: failed'}],
+    [{'output':'Too many words here.', 'over_budget':True, 'error':'word_budget: over the limit'}],
+], ids=['never_generated', 'backend_failure', 'over_budget'])
+def test_overlap_is_unavailable_without_any_valid_description(tmp_path, rows):
+    cfg={'matrix':{'selectors':['U'],'priors':['P0'],'models':['m']},
+         'models':{'m':{'backend':'echo'}},'evaluation':{'resamples':10,'text_metrics':[]}}
+    run=core_generation_runs(cfg)[0]
+    moment={'id':'m0','video_id':'v','time':1.,'word_limit':3}
+    rows=[{**moment,**row} for row in rows]
+    context=SimpleNamespace(duration=10.,audio_features={'speech':[[0.,10.]]})
+    with patch('src.experiments.generation_stage._ad_inputs',return_value={'m0':(moment,None,None)}), \
+         patch('src.experiments.generation_stage._current_generation_rows',return_value=rows), \
+         patch('src.experiments.generation_stage.load_context',return_value=(context,{})), \
+         patch('src.experiments.generation_stage.ground_truth',return_value=([],[])):
+        report=evaluate_generation(cfg,run,[SimpleNamespace(video_id='v',ad=[])],tmp_path,scorers={})
+    assert report['videos'][0]['overlap_seconds'] is None
+    assert report['overlap_seconds']=={'n':0,'mean':None,'ci_low':None,'ci_high':None}
+    generation_table([report],tmp_path/'table')
+    row=next(csv.DictReader((tmp_path/'table/generation_matrix.csv').open()))
+    assert row['overlap_s']=='n/a'

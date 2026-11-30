@@ -210,7 +210,14 @@ This evaluates only the supplied successful rendered predictions. Generation
 failures, selector shortfalls and missing videos need separate coverage reporting.
 It is not a selector OP score: candidate narration is not yet available during
 selection. GF/OP selection mechanics and their development calibration remain
-outstanding. No actual project TTS/overlap results have been produced yet.
+outstanding. Measured results for the rendered core runs are the `tts_*` fields in
+`docs/results/reframed-formal-core/` and the tables in
+`docs/results/reframed-formal-gap-utilization/`.
+
+The experiment runner's generation report also carries an `overlap_seconds`
+estimate from word counts and VAD speech, not from rendered audio. It is `null`
+for a video without speech intervals or without any valid description, and such
+videos are left out of its mean.
 
 ## EgoSchema QA accuracy
 

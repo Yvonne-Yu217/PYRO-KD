@@ -23,6 +23,15 @@ def test_touching_endpoints_are_not_overlap_and_overrun_is_not_silence():
     assert [r['speech_free_in_video_seconds'] for r in result['rows']] == [2,1,0]
 
 
+def test_description_entirely_inside_speech_is_full_overlap():
+    result = evaluate_intervals([{'id':'a','start':3.,'duration':2.}], [(2.,6.)], [(3.,5.)], 10.)
+    row = result['rows'][0]
+    assert row['speech_overlap_seconds'] == {'vad':2.,'whisper':2.,'union':2.}
+    assert row['speech_free_in_video_seconds'] == 0
+    assert not row['fits_speech_free_video']
+    assert result['fraction_descriptions_fitting'] == 0
+
+
 def test_empty_evaluation_is_undefined_not_perfect():
     assert evaluate_intervals([], [], [], 10)['fraction_descriptions_fitting'] is None
 

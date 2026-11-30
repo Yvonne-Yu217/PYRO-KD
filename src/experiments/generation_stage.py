@@ -368,8 +368,10 @@ def evaluate_generation(cfg: dict, run: GenerationRun, records, exp_dir: Path, s
                  "precision": primary["precision"], "recall": primary["recall"], "f1": primary["f1"],
                  "mean_words": (sum(n for _, n in placements) / len(placements)) if placements else None,
                  "over_budget_rate": budget["rate"], "budget_compliance": budget,
+                 # Estimated from word counts. Unavailable, not zero, without speech intervals
+                 # or without a valid description to estimate.
                  "overlap_seconds": (placement.speech_overlap(placements, speech, wps, speed)["overlap_seconds"]
-                                     if speech is not None else None)}
+                                     if speech is not None and placements else None)}
         entry.update(n_expected=len(expected_ids), missing_ids=sorted(expected_ids - actual_ids),
                      unexpected_ids=sorted(actual_ids - expected_ids),
                      no_generation_rows=not bool(vrows))
