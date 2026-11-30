@@ -1573,6 +1573,18 @@ data, MTG-AD test preprocessing, cluster download, live requeue), taken from the
 existing logs. Documentation only: no code change, no HPC access, cluster outputs
 not reopened.
 
+## 2026-11-30 — overlap estimate unavailable without a valid description
+
+Agent: Claude Code, at Prajanya's request, while triaging issue #7. A probe showed
+evaluate_generation reporting overlap_seconds 0 for a video whose captions all
+failed or were never generated, and averaging that zero into the run summary. It is
+now null and excluded from the mean. Added tests for that and for a description
+entirely inside speech, and removed a stale README statement that no TTS/overlap
+results existed. Affects the word-count estimate only; measured Piper results are
+unchanged. Existing generation reports were not re-evaluated, so their overlap_s
+values predate this change. The selector-only estimate was not changed. No HPC run.
+Entry restored the same day: the conflict resolution in dc90c54 had removed it.
+
 ## 2026-11-30 — rubric documentation
 
 Agent: Claude Code, at Prajanya's request, while triaging issue #8. The evaluation
