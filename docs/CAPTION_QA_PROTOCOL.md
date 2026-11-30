@@ -43,53 +43,173 @@ context, but that set is too small for more than a descriptive result, and selec
 differ in how many moments they have. Caption counts are reported next to accuracy;
 they are not controlled.
 
+## Defaults
+
+All are proposals. "Change with" is the flag or file to edit if the team decides otherwise.
+
+| Setting | Default | Change with |
+|---|---|---|
+| Purpose | exploratory extension; appendix | plan config `status`, `scope` |
+| Dataset | EgoSchema: 10 pilot questions, then 490 held-out | `--frame-inputs`, `--split` |
+| Caption sources | U and V_local | `--frame-inputs` |
+| Baseline | question-only | `--evidence none` |
+| Moments and frames | copied from frozen frame QA: 4 frames over 2 s, 5 per minute | not configurable |
+| Caption model | Qwen2.5-VL-7B-Instruct, revision `cc594898137f460bfe9f0759e9844b3ce807cfb5` | `--model`, `--expected-model` |
+| Answering model | the same snapshot | `run_qa_vlm.py --model` |
+| Prompt prior | P0 | fixed (`REQUIRED_SETTINGS` in `build_caption_qa_inputs.py`) |
+| Audio context in captions and QA | none | fixed (same place) |
+| Temperature | 0 | fixed |
+| Frame size | 768 px on EgoSchema, 224 px on Video-MME | `--max-side`, `--expected-max-side` |
+| Caption length | 15 words on EgoSchema; `floor(gap x 3)` from VAD elsewhere | `--fallback-words`; `--word-budget` |
+| Over-limit captions | dropped and counted | `--over-budget truncate` |
+| Cut-off captions | dropped and counted | fixed |
+| Word-budget repair retries | 0 | fixed (`REQUIRED_SETTINGS`) |
+| Caption tokens / answer tokens | 128 / 16 | `--max-new-tokens` |
+| Caption retrieval | off; every caption shown in time order | not implemented |
+| Answer parsing | one standalone letter; anything else is incorrect | not configurable |
+| Denominator | every frozen question; skipped, invalid and failed count incorrect | not configurable |
+| Comparisons | the three listed above, Holm, by video, 10,000 resamples, seed 0 | comparisons config |
+
 ## Running it
 
-Run from the repository root on the cluster. Set `QA` (frozen frame-QA inputs), `OUT`
-(a new output directory), `MODEL` (the pinned Qwen2.5-VL-7B snapshot) and `ANSWERS`
-(the EgoSchema label file) first. Start with the **pilot** inputs and `--split pilot`.
-Writing into a new directory avoids touching the published outputs.
+Work from the repository root on the cluster, after the setup in `hpc/README.md`.
+GPU steps are submitted as jobs; CPU steps run in a CPU session.
+
+### 0. Set paths
 
 ```bash
-# 1. Moments (CPU), for U and V_local
-python scripts/build_caption_moments.py --frame-inputs "$QA/U.jsonl" --word-budget no-audio --output "$OUT/U-moments.jsonl"
-
-# 2. Captions (GPU; resumable)
-python scripts/run_ad_vlm.py --model "$MODEL" --input "$OUT/U-moments.jsonl" --output "$OUT/U-captions.jsonl" \
-  --prior P0 --audio-context none --max-side 768 --max-new-tokens 128 --batch-size 1 --attn-impl sdpa
-
-# 3. QA inputs (CPU)
-python scripts/build_caption_qa_inputs.py --evidence captions --frame-inputs "$QA/U.jsonl" --moments "$OUT/U-moments.jsonl" \
-  --captions "$OUT/U-captions.jsonl" --expected-model "$MODEL" --expected-max-side 768 --output "$OUT/U-caption-qa.jsonl"
-python scripts/build_caption_qa_inputs.py --evidence none --frame-inputs "$QA/U.jsonl" --output "$OUT/question-only-qa.jsonl"
-
-# 4. Text-only smoke check (CPU processor, no weights). Never run yet with zero images: do this first.
-python scripts/check_qa_processor.py --input "$OUT/U-caption-qa.jsonl" --model-path "$MODEL" --report "$OUT/U-processor.json"
-
-# 5. Answers (GPU; resumable). Try --limit 1 first.
-python scripts/run_qa_vlm.py --model "$MODEL" --input "$OUT/U-caption-qa.jsonl" --output "$OUT/U-caption-answers.jsonl"
-
-# 6. Score, after the family is frozen (the only step that reads answers)
-python scripts/evaluate_egoschema_qa.py --input "$OUT/U-caption-answers.jsonl" --answers "$ANSWERS" --split heldout \
-  --output "$OUT/U-captions.evaluation.json"
-
-# 7. Compare (add --report U <published U evaluation> and the other conditions)
-python scripts/export_qa_paired_metrics.py --dataset egoschema --report U-captions "$OUT/U-captions.evaluation.json" \
-  --report question-only "$OUT/question-only.evaluation.json" --output "$OUT/paired.jsonl"
-python scripts/analyze_family.py --input "$OUT/paired.jsonl" --family configs/egoschema_caption_qa_comparisons.json \
-  --unit cluster --output "$OUT/comparisons.json"
-python scripts/report_caption_qa.py --condition U-captions "$OUT/U-captions.evaluation.json" \
-  "$OUT/U-caption-qa.jsonl.report.json" --output "$OUT/summary"
+source hpc/config.sh
+export QA=<directory holding the frozen frame-QA inputs>
+export ANSWERS=<EgoSchema label file>           # used only in step 7
+export MODEL=<path of the pinned Qwen2.5-VL-7B snapshot>
+export PUBLISHED_U=<published U evaluation JSON>   # used only in step 8
+export SPLIT=pilot                              # later: heldout
+export OUT=<a new output directory>/$SPLIT
+mkdir -p "$OUT" logs
+GPU="--account=$ACCOUNT --partition=c12m85-a100-1 --gres=gpu:1"
 ```
 
-`run_ad_vlm.py` and `run_qa_vlm.py` fingerprint every file in `src/`, `scripts/` and
-`configs/`. Finish one condition from one checkout: changing code in between makes
-resume refuse. Record frozen hashes in a separate file or after all runs finish,
-because editing a JSON config also changes the fingerprint.
+Link or copy the two frame-QA inputs to fixed names (`docs/RESULTS_REPRODUCTION.md`
+says where they are published):
 
-## Before held-out inference
+```bash
+for C in U V_local; do ln -s "$QA/egoschema-$SPLIT-$C-v1.jsonl" "$OUT/$C-frames.jsonl"; done
+sha256sum "$OUT"/*-frames.jsonl
+```
 
-Confirm with the team: scope, caption length, drop or truncate, comparisons. Check the
-prompt on the 10 pilot questions only. Then freeze the plan and the comparison family.
-EgoSchema captions cost roughly 3.2 GPU-hours per selector (490 x 15 moments at the
-recorded 1.56 s per caption, an estimate from REFRAMED).
+The held-out hashes must be (from `docs/verification/revision15-completion.json`):
+
+- U `8842c13b83452df42cd868f6dc6e332d20384a67c0e3c0235ef607548ecb1b18`
+- V_local `9b63ff995472e41a9315d89139158c4618a238f172042d24f2ddcfee9f81de6e`
+
+The pilot file names may differ; adjust the link. If pilot inputs no longer exist,
+rebuild them with `scripts/build_egoschema_qa_inputs.py --split pilot`.
+You need read access to the frame files named inside these inputs.
+
+### 1. Moments (CPU)
+
+```bash
+for C in U V_local; do
+  in_env ro "python scripts/build_caption_moments.py --frame-inputs $OUT/$C-frames.jsonl --word-budget no-audio --output $OUT/$C-moments.jsonl"
+done
+```
+
+### 2. Captions (GPU, resumable)
+
+Smoke-test first by adding `--limit 4`; the full run then continues from it.
+Request about 5 hours for a held-out selector.
+
+```bash
+for C in U V_local; do
+  sbatch $GPU --time=05:00:00 hpc/slurm/stage.sbatch python scripts/run_ad_vlm.py --model "$MODEL" \
+    --input "$OUT/$C-moments.jsonl" --output "$OUT/$C-captions.jsonl" --prior P0 --audio-context none \
+    --max-side 768 --max-new-tokens 128 --batch-size 1 --attn-impl sdpa
+done
+```
+
+If a job stops early, submit the same command again.
+
+### 3. QA inputs (CPU)
+
+```bash
+for C in U V_local; do
+  in_env ro "python scripts/build_caption_qa_inputs.py --evidence captions --frame-inputs $OUT/$C-frames.jsonl --moments $OUT/$C-moments.jsonl --captions $OUT/$C-captions.jsonl --expected-model $MODEL --expected-max-side 768 --output $OUT/$C-captions-qa.jsonl"
+done
+in_env ro "python scripts/build_caption_qa_inputs.py --evidence none --frame-inputs $OUT/U-frames.jsonl --output $OUT/question-only-qa.jsonl"
+```
+
+"captions are missing or retryable" means step 2 has not finished: resubmit it.
+
+### 4. Text-only check (CPU, no weights) — do this before any answers
+
+The Qwen processor has never been run on this code with zero images.
+
+```bash
+for N in U-captions question-only; do
+  in_env ro "python scripts/check_qa_processor.py --input $OUT/$N-qa.jsonl --model-path $MODEL --report $OUT/$N-processor.json --limit 10"
+done
+```
+
+Stop if this fails, or if `within_configured_context` is false for any question.
+
+### 5. Answers (GPU, resumable)
+
+Try `--limit 1` first.
+
+```bash
+for N in U-captions V_local-captions question-only; do
+  sbatch $GPU --time=02:00:00 hpc/slurm/stage.sbatch python scripts/run_qa_vlm.py --model "$MODEL" \
+    --input "$OUT/$N-qa.jsonl" --output "$OUT/$N-answers.jsonl" --max-new-tokens 16
+done
+```
+
+### 6. Stop point
+
+On the pilot, run step 7 with `--split pilot` and check that answers parse and captions
+look sensible. Ten questions say nothing about which method is better.
+
+Before held-out inference, confirm the defaults with the team, set the two configs'
+status to frozen and commit. Then set `SPLIT=heldout`, use a new `OUT`, and repeat
+steps 0-5 from that commit.
+
+### 7. Score (CPU; the only step that reads answers)
+
+```bash
+for N in U-captions V_local-captions question-only; do
+  in_env ro "python scripts/evaluate_egoschema_qa.py --input $OUT/$N-answers.jsonl --answers $ANSWERS --split $SPLIT --output $OUT/$N.evaluation.json"
+done
+```
+
+Exit status 1 with `complete: false` means some questions have no valid answer. That is
+expected if a video has no captions; check the input report before continuing.
+
+### 8. Compare (held-out only, CPU)
+
+```bash
+in_env ro "python scripts/export_qa_paired_metrics.py --dataset egoschema --report U $PUBLISHED_U --report U-captions $OUT/U-captions.evaluation.json --report V_local-captions $OUT/V_local-captions.evaluation.json --report question-only $OUT/question-only.evaluation.json --output $OUT/paired.jsonl"
+in_env ro "python scripts/analyze_family.py --input $OUT/paired.jsonl --family configs/egoschema_caption_qa_comparisons.json --unit cluster --output $OUT/comparisons.json"
+in_env ro "python scripts/report_caption_qa.py --condition U-captions $OUT/U-captions.evaluation.json $OUT/U-captions-qa.jsonl.report.json --condition V_local-captions $OUT/V_local-captions.evaluation.json $OUT/V_local-captions-qa.jsonl.report.json --condition question-only $OUT/question-only.evaluation.json $OUT/question-only-qa.jsonl.report.json --output $OUT/summary"
+```
+
+Results: `comparisons.json` (differences, intervals, Holm p) and `summary.md`
+(accuracy with caption counts).
+
+### Things that trip people up
+
+- Every script refuses to overwrite its output. Use a new `OUT` after changing anything.
+- `run_ad_vlm.py` and `run_qa_vlm.py` fingerprint every `.py` and `.json` file in `src/`,
+  `scripts/` and `configs/`. Do not edit code or configs, or switch commits, until all
+  jobs of a split finish; resume will refuse otherwise. Record run hashes after that.
+- `hpc/submit.sh qwen` uses Qwen3-VL-8B, not the pinned model. Use the commands above.
+
+### Cost
+
+Captions: roughly 3.2 GPU-hours per selector on the held-out set (490 x 15 moments at
+the recorded 1.56 s per REFRAMED caption), so about 6.5 for U and V_local. This is an
+estimate, not a measurement. Answers add a little more.
+
+### Video-MME (optional, descriptive)
+
+Use the `-none` frame inputs only, `--word-budget vad --cache-dir <media cache>` in step
+1, 224 px in steps 2 and 3, `--max-side 224` in step 4, and
+`scripts/evaluate_video_mme_qa.py` in step 7. There is no comparison family for it yet.
