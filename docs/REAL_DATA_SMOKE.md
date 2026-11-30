@@ -1,7 +1,43 @@
-# Real-data GPU smoke preparation
+# Real-data GPU smoke record
 
-GPU submission is on hold until the current data transfer finishes and the user
-obtains their GPU session. No GPU inference has run during this CPU preparation.
+The GPU smoke ran on 2026-11-23. This summary was added on 2026-11-30 from
+`docs/AGENT_LOG.md`, `docs/EXPERIMENT_STATUS.md` and
+`docs/RESUME_2026_11_23.md`; the cluster outputs were not reopened and nothing
+was rerun. The CPU preparation notes further down are kept as written before
+that GPU session.
+
+## GPU results
+
+Cloud Bursting, user allocation 40880, node b-19-15, one A100 40 GB. Pinned
+Qwen2.5-VL-7B-Instruct revision `cc594898137f460bfe9f0759e9844b3ce807cfb5`.
+The MTG-AD runs used four U/P0 development moments from one video, without audio
+context. The numbers in the first column are process-session numbers from the
+logs, not Slurm job IDs.
+
+| Run (session) | Source | Valid / expected | Notes |
+|---|---|---:|---|
+| MTG-AD first (51403) | `3811351` | 2 / 4 | Two word-budget violations, no token-limit failures. Load 191.8 s, generation 8.0 s, peak 16.99 GB. |
+| MTG-AD stricter word-limit prompt (47071) | `8b54a64` | 3 / 4 | One word-budget failure. Load 14.0 s, generation 6.0 s, peak 17.0 GB. |
+| MTG-AD one budget repair (71886) | not stated in the log (repair added in `9a5c834`) | 3 / 4 | Five model calls; the two-word case stayed over budget. |
+| REFRAMED ten clips, U/P0 | `9a5c834` | 9 / 10 | One word-budget failure ([resumption audit](RESUME_2026_11_23.md)). |
+
+Outputs are under `/home/yy5919/PYRO-KD/outputs/real-data-smoke`. The frame
+checks on these outputs were agent reviews, not human quality validation.
+
+## Not covered by this record
+
+- **Muse Glimmer on real data: not run.** Its only recorded smoke is the
+  synthetic four-moment clip in [the HPC notes](../hpc/README.md). Proposal
+  Revision 1.5 specifies a Qwen2.5-VL-class open model and an API model, and the
+  [proposal audit](PROPOSAL_1_5_AUDIT.md) says not to substitute Muse for the API
+  condition. At preparation time the default scratch cache did not hold Muse
+  weights either.
+- **MTG-AD test videos:** the transfer was checksum-verified, but no test-split
+  preprocessing is recorded.
+- **Video download on the cluster:** the media was copied from Torch. The
+  [HPC notes](../hpc/README.md) record YouTube returning 403 to the cluster.
+- **Live Slurm requeue:** none is recorded for this smoke. Resume behavior is
+  covered by the test suite.
 
 ## Verified CPU prerequisites
 
@@ -24,10 +60,11 @@ padding. Report: `outputs/verification/mtg-real-processor.json`; reproducer:
 `outputs/verification/check_real_mtg_processor.py`. This checks image encoding,
 chat formatting and padded tensors, but does not exercise model generation.
 
-## Prepared command for the later GPU session
+## Command prepared before the GPU session
 
-Run from the repository root on an allocated GPU compute node after the hold
-is lifted. This command has not been executed with GPU inference:
+Written to be run from the repository root on an allocated GPU compute node.
+The runs above used separate output files and batch size 1; see the agent log
+for their settings:
 
 ```bash
 source hpc/config.sh
