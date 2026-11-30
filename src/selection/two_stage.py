@@ -66,8 +66,12 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "tts_speed": 1.2,
     "novelty_mode": "local",      # local | memory
     "memory_blend": 0.5,          # memory mode: VN = (1 - b) * local + b * memory novelty; b = 1 is pure memory
+    "memory_ignore_fill_boost": False,  # exclude fill from memory peak and cap fill memory delta at 0
     "diversity": "tmin",          # tmin | mmr
     "mmr_lambda": 0.3,
+    "mmr_temporal_lambda": 0.0,   # optional temporal diversity penalty even when visual embeddings exist
+    "headroom_min_words": 0,      # soft penalty below this word budget (0 disables)
+    "headroom_penalty": 0.0,      # score penalty per word below headroom_min_words
     "min_separation": MIN_SEPARATION_SECONDS,
     "salience_window_seconds": 0.5,
     "require_vad": True,
@@ -92,6 +96,10 @@ def merge_config(overrides: dict | None) -> dict:
         raise ValueError("diversity must be 'tmin' or 'mmr'")
     if cfg["fill"] not in ("grid", "none"):
         raise ValueError("fill must be 'grid' or 'none'")
+    if float(cfg["mmr_temporal_lambda"]) < 0:
+        raise ValueError("mmr_temporal_lambda must be nonnegative")
+    if int(cfg["headroom_min_words"]) < 0 or float(cfg["headroom_penalty"]) < 0:
+        raise ValueError("headroom_min_words and headroom_penalty must be nonnegative")
     return cfg
 
 
@@ -251,15 +259,23 @@ def generate_candidates(bundle: CueBundle, cfg: dict) -> tuple[list[Candidate], 
             c.components["sc"] = parts
         c.audio_change = audio_change[best_i]
         c.avd = c.vn * (1.0 - c.audio_change)
+        shortfall_words = 0
         if have_vad:
             gap = available_gap(p, bundle.speech or [], bundle.duration)
-            c.gf = min(1.0, word_limit_for_gap(gap) / cfg["gf_target_words"])
+            words = word_limit_for_gap(gap)
+            c.gf = min(1.0, words / cfg["gf_target_words"])
             c.op = overlap_fraction(p, bundle.speech, render_seconds)
+            min_headroom = int(cfg["headroom_min_words"])
+            if min_headroom > 0 and cfg["placement"] == "snap":
+                shortfall_words = max(0, min_headroom - words)
         c.salience = (
             weights.get("vn", 0) * c.vn + weights.get("nse", 0) * c.nse
             + weights.get("sc", 0) * c.sc + weights.get("av_disagreement", 0) * c.avd
         )
-        c.score = c.salience + weights.get("gf", 0) * c.gf - weights.get("op", 0) * c.op
+        c.score = (
+            c.salience + weights.get("gf", 0) * c.gf - weights.get("op", 0) * c.op
+            - float(cfg["headroom_penalty"]) * shortfall_words
+        )
         previous = candidates.get(p)
         if previous is None or c.score > previous.score:
             candidates[p] = c
@@ -326,8 +342,10 @@ def greedy_select(
 
     for t in state.times:
         take(t)
+    temp_lam = float(cfg["mmr_temporal_lambda"])
+    use_temporal_mmr = temp_lam > 0 or (use_mmr and emb is None)
     temporal_sim = [0.0] * len(candidates)
-    if use_mmr and emb is None:
+    if use_temporal_mmr:
         for t in state.times:
             for j, x in enumerate(times):
                 temporal_sim[j] = max(temporal_sim[j], math.exp(-abs(x - t) / tau))
@@ -339,11 +357,17 @@ def greedy_select(
             break
         any_taken = bool(state.times or chosen)
         memory_vn = None
+        ignore_fill_boost = bool(cfg["memory_ignore_fill_boost"])
         if use_memory:
             if state.memory or chosen:
                 raw = {i: max(0.0, 1.0 - float(max_sim[i])) for i in eligible}
-                peak = max(raw.values()) or 1.0
-                memory_vn = {i: raw[i] / peak for i in eligible}
+                if ignore_fill_boost:
+                    non_fill = [i for i in eligible if candidates[i].source != "fill"]
+                    peak = max((raw[i] for i in non_fill), default=0.0) or max(raw.values(), default=1.0) or 1.0
+                    memory_vn = {i: min(1.0, raw[i] / peak) for i in eligible}
+                else:
+                    peak = max(raw.values()) or 1.0
+                    memory_vn = {i: raw[i] / peak for i in eligible}
             else:
                 memory_vn = {i: 1.0 for i in eligible}
 
@@ -353,10 +377,15 @@ def greedy_select(
             if memory_vn is not None:
                 vn = (1.0 - blend) * c.vn + blend * memory_vn[i]
                 avd = vn * (1.0 - c.audio_change)
-                score += a * (vn - c.vn) + e_w * (avd - c.avd)
+                delta = a * (vn - c.vn) + e_w * (avd - c.avd)
+                if ignore_fill_boost and c.source == "fill":
+                    delta = min(0.0, delta)
+                score += delta
             if use_mmr and any_taken:
                 similarity = float(max_sim[i]) if emb is not None and np.isfinite(max_sim[i]) else temporal_sim[i]
                 score -= cfg["mmr_lambda"] * similarity
+            if temp_lam > 0 and any_taken:
+                score -= temp_lam * temporal_sim[i]
             spread = min(nearest[i], c.time - lo, hi - c.time)
             return (round(score, 9), round(spread, 6), -c.time)
 
@@ -366,7 +395,7 @@ def greedy_select(
         take(pick.time)
         if emb is not None:
             max_sim = np.maximum(max_sim, emb @ emb[best])
-        elif use_mmr:
+        if use_temporal_mmr:
             for j, x in enumerate(times):
                 temporal_sim[j] = max(temporal_sim[j], math.exp(-abs(x - pick.time) / tau))
     return sorted(chosen, key=lambda c: c.time)

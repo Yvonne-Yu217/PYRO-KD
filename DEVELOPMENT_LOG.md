@@ -185,3 +185,39 @@ uses CPU only. Resume from verified artifacts, never duplicate these runs.
   soundfile --with librosa --with torch --with silero-vad python -m unittest
   discover -s tests` ran 535 tests in 29.795s: OK, one skipped. No paid API or HPC
   inference was launched for this review fix.
+
+## 2026-11-30 — AV_v2 selector analysis and test-informed fixes
+
+### Findings (test-informed; why `AV` underperformed `A_cue`)
+
+Inspection of the two-stage selector (`src/selection/two_stage.py`), preset/tuning configs, and Revision 1.5 REFRAMED test results (`docs/results/reframed-formal-core/core-results.md`, `docs/results/reframed-formal-gap-utilization/measured-gap-utilization.md`) identified four causes for `AV` (`f1=0.441`, `28` P0 / `43` P1 budget overruns, `37` / `43` failures) trailing `A_cue` (`f1=0.521` P0 / `0.516` P1, `6` / `12` budget overruns, `12` / `12` failures). Because this diagnosis uses Revision 1.5 test-set outputs, `AV_v2` is explicitly **test-informed**: any later `AV_v2` evaluation on the 30 frozen REFRAMED test clips is not held-out and must be reported as test-informed rather than held-out.
+
+1. **Memory novelty inflated `"fill"` / low-salience frames**: `memory_vn` in `greedy_select` was peak-normalized to `[0, 1]` over all remaining eligible candidates (and `1.0` on the first pick), allowing visually distinct `"fill"` grid points or static frames to receive `+0.5 * weights["vn"]` without a real cue peak.
+2. **Visual novelty (`vn`) dominated audio cues and gap fit**: `DEFAULT_CONFIG["weights"]["vn"]` was `1.0` (vs `0.5` for `nse`, `sc`, `gf`), and F1-only dev tuning (`docs/verification/development-cv-evidence.json`) set `gf=0.0` for `AV` in `configs/experiments/reframed_test_local.toml`, steering `AV` into minor visual fluctuations in tight gaps.
+3. **No temporal diversity penalty in `AV`**: `A_cue` used `diversity="mmr"` (falling back to temporal similarity `exp(-|x - t| / tau)` without embeddings), whereas `AV` used `diversity="tmin"` and `greedy_select` skipped `temporal_sim` whenever visual `embeddings` were present, causing temporal clustering (`0.4721` vs `0.5456` unique gap use; `843.7s` vs `730.0s` excess in-gap overlap in P0).
+4. **Tight-gap snapping caused word-budget overruns**: `feasible_intervals` permits snapping down to `min_words=3` (1.0s), and neither `two_stage.py` nor `tuning.py` penalized low word-budget headroom (`< 6` words), producing 3.6×–4.7× more budget overruns than `A_cue`.
+
+### Changes and rationale
+
+- `src/selection/two_stage.py`:
+  - Excluded `"fill"` candidates from setting the `memory_vn` normalization peak and capped `"fill"` memory adjustments at `0.0` (`min(0.0, delta)`) in `greedy_select`, so redundant fills still receive negative memory penalties while fills can never get a positive boost over real cue-driven candidates.
+  - Added `mmr_temporal_lambda` (default `0.0`, validated non-negative) to apply temporal MMR spreading independently of visual embeddings.
+  - Added `headroom_min_words` (default `0`) and `headroom_penalty` (default `0.0`, validated non-negative) applied only when `placement == "snap"`, so event-time ablation 4 (`placement == "event"`) remains isolated.
+- `src/selection/registry.py`:
+  - Kept `PRESETS["AV"]` unchanged (`{"novelty_mode": "memory"}`) so all frozen Revision 1.5 configs and ablations reproduce identically.
+  - Added `PRESETS["AV_v2"]` and `DEFAULT_SPECS["AV_v2"]` with `weights={"vn": 0.5, "nse": 0.5, "sc": 0.5, "av_disagreement": 0.0, "gf": 0.5, "op": 1.0}`, `memory_blend=0.25`, `mmr_temporal_lambda=0.25`, `headroom_min_words=6`, and `headroom_penalty=0.05`.
+- `src/experiments/tuning.py`:
+  - Kept `best_f1`, `cv_held_out_mean_f1`, `train_f1`, `held_out_f1`, and `all_points[]["f1"]` as true temporal F1, while ranking on a separate `objective` field (`f1 - headroom_penalty * frac(words < headroom_min_words)`) and recording `headroom_min_words` and `headroom_penalty` in the output JSON.
+- `configs/experiments/reframed_dev_av_v2.toml`:
+  - Pointed `[selectors.AV]` to `base = "AV_v2"` and dropped `0.0` from `"weights.vn"` (`[0.25, 0.5]`) so tuned `AV_v2` always uses visual input.
+- `tests/test_selection_core.py`:
+  - Added unit tests for `memory_vn` fill exclusion, `headroom_min_words`/`headroom_penalty` (snap vs event), `mmr_temporal_lambda` with embeddings, and config validation; kept `test_event_placement_keeps_time_and_penalizes_overlap` unchanged.
+
+### Tests and outcomes
+
+- `.venv/bin/python -m unittest tests/test_selection_core.py`: 33 tests, OK.
+- `.venv/bin/python -m unittest tests/test_experiment_integration.py tests/test_pr24_review.py`: 29 tests, OK.
+
+### Next
+
+- Run dev-only weight tuning with `configs/experiments/reframed_dev_av_v2.toml` (`scripts/tune_weights.py --base AV_v2`) before any dev/test evaluation (noting any 30-clip test evaluation as test-informed).

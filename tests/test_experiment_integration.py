@@ -281,6 +281,28 @@ audio_native_model = "m2"
         with self.assertRaises(ConfigError):
             tune(test_cfg, [], "AV")
 
+        # Mixed-modality grid: nonempty shared cohort excludes missing-visual clips from all points;
+        # empty shared cohort raises ConfigError rather than picking an audio-only point.
+        from src.experiments.data import clear_context_cache
+
+        records = load_records(cfg)
+        mixed_grid = {"weights.vn": [0.0, 0.5], "weights.av_disagreement": [0.0]}
+        # Remove visual cache for one VAD-bearing video ("silent") so only "talky" has both audio and visual.
+        silent_vis = self.cache_root / "silent" / "visual_features.json"
+        silent_vis_bak = silent_vis.read_text()
+        silent_vis.unlink()
+        clear_context_cache()
+        try:
+            mixed_res = tune(cfg, records, "AV_v2", mixed_grid, folds=2)
+            self.assertEqual(mixed_res["n_videos_scored"], 1)
+            # Only "silent" (VAD, no visual) -> empty shared cohort across [0.0, 0.5] must fail.
+            silent_only = [r for r in records if r.video_id == "silent"]
+            with self.assertRaises(ConfigError):
+                tune(cfg, silent_only, "AV_v2", mixed_grid, folds=2)
+        finally:
+            silent_vis.write_text(silent_vis_bak)
+            clear_context_cache()
+
     def test_07_cpu_cue_caching_script_resumes(self):
         import cache_audio_cues
 
