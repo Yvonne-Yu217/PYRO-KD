@@ -7,11 +7,13 @@ Report the components separately; there is no combined project-wide score.
 | Temporal Precision/Recall/F1 | Did we choose the right moment? One-to-one matching of professional AD start times, primarily at +/-2 seconds. | `metrics.py` |
 | BERTScore | Token-level semantic correspondence between temporally matched generated and professional AD. | `bertscore.py` |
 | Sentence cosine | Sentence-level semantic correspondence for the same matched pairs. | `cosine_similarity.py` |
-| Rubric | Qualitative AD quality on four MTG-AD / VideoA11y dimensions, each rated 1-5. | `rubric.py` |
+| Proposal rubric | LLM-judge ratings on the five Proposal Revision 1.5 criteria, each 1-5. Not yet calibrated or run. | `judge_rubric.py` |
+| MTG-AD rubric variant | Text-only ratings on four MTG-AD / VideoA11y dimensions, each 1-5. | `rubric.py` |
 
 Dialogue redundancy (MTG-style **does-not-restate**) and **TTS overlap / gap fit**
-must be reported as separate metrics. They are not implemented by this rubric
-and must not be folded into its four ratings.
+must be reported as separate metrics. The four-criterion rubric does not cover
+them. The five-criterion rubric asks a judge about concision/gap fit and
+non-redundancy, but those text-only ratings do not replace measured values.
 
 ## Evaluate a generation run
 
@@ -73,9 +75,35 @@ are excluded by design, so these temporal counts describe successfully generated
 AD; isolated selector evaluation still needs the complete selector output.
 There is no mAP, combined project score, or rubric networking in this script.
 
-## Rubric definitions
+## Proposal rubric (five criteria)
 
-These definitions preserve the terminology and intent of Google's
+Proposal Revision 1.5 (section 7C) specifies this rubric, so report it as the
+project's rubric. The definitions are stored in
+`judge_rubric.PROPOSAL_CRITERIA`, version `proposal-5criteria-v1`:
+
+- **objectivity:** Describes what is visible without opinion, interpretation, or guesses about intent or emotion.
+- **concision_gap_fit:** Says the important thing in few words and fits the given word budget for this silence.
+- **non_redundancy:** Does not repeat what the dialogue or the audio (music, sounds) already conveys to a listener.
+- **specificity:** Names concrete people, objects, actions, and settings instead of vague terms.
+- **grounding:** Consistent with the reference description and context; invents no entities or events.
+
+Call `judge_rubric.judge_description(description, judge, word_limit=...,
+reference=..., transcript=..., audio_timeline=...)`, where the caller supplies
+`judge(prompt: str) -> str`. The reply must hold one JSON object with every
+criterion in [1, 5] and a nonempty rationale; other replies and judge errors
+raise `JudgeError`. The judge sees text only, and results carry
+`visual_accuracy_verified: false`.
+
+Status: no judge model or settings have been chosen, no calibration sample has
+been rated, and no script in `scripts/` runs this rubric. There are no project
+ratings. A paid judge needs an approved spending cap.
+
+## MTG-AD four-criterion variant
+
+This is a separate text-only adaptation. Do not pool or compare its ratings with
+the five-criterion rubric. This section, "Calling the four-criterion rubric" and
+"Modes and evidence limits" describe `rubric.py` only. These definitions preserve
+the terminology and intent of Google's
 [MTG-AD VideoA11y-Ref evaluator](https://github.com/google/mtg-ad/blob/98854450bee6241f3e1c17eb819a9d5f6ad4ff12/evaluation/metrics.py#L378)
 and [Quality-RF evaluator](https://github.com/google/mtg-ad/blob/98854450bee6241f3e1c17eb819a9d5f6ad4ff12/evaluation/reference_free.py).
 The definitions are also stored in `rubric.RUBRIC_DEFINITIONS`:
@@ -85,7 +113,7 @@ The definitions are also stored in `rubric.RUBRIC_DEFINITIONS`:
 - **Accurate:** Whether described entities, actions, properties, spatial relations, and other visual facts are correct and grounded.
 - **Clear:** Whether the AD is understandable, coherent, uses unambiguous references, and is easy for a blind or low-vision listener to follow.
 
-## Calling the rubric
+## Calling the four-criterion rubric
 
 ```python
 from src.evaluation.rubric import evaluate_rubric

@@ -1563,3 +1563,11 @@ that used it (docs/AUDIO_STACK.md, docs/REVISION15_DELIVERY.md), and changed the
 bridge to record the settings that ran instead of the native defaults. Cue values
 are unchanged. Existing bridge outputs were not rewritten; Kiran's development
 numbers are cited from the PR comment, not re-run. No HPC access.
+
+## 2026-11-30 — rubric documentation
+
+Agent: Claude Code, at Prajanya's request, while triaging issue #8. The evaluation
+README documented only the four-criterion MTG-AD rubric. It now records the five
+Proposal Revision 1.5 criteria in judge_rubric.py as the project's rubric, labels
+rubric.py as a separate text-only variant, and states that no judge, calibration or
+ratings exist. Documentation only; no code change and no judge or API call.
