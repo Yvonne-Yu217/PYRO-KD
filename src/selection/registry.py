@@ -41,6 +41,7 @@ PRESETS: dict[str, dict[str, Any]] = {
         "weights": {"vn": 0.5, "nse": 0.5, "sc": 0.5, "av_disagreement": 0.0, "gf": 0.5, "op": 1.0},
         "novelty_mode": "memory",
         "memory_blend": 0.25,
+        "memory_ignore_fill_boost": True,
         "mmr_temporal_lambda": 0.25,
         "headroom_min_words": 6,
         "headroom_penalty": 0.05,

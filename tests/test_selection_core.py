@@ -201,23 +201,30 @@ class TwoStageTests(unittest.TestCase):
     def test_memory_novelty_does_not_boost_fill_over_real_cue(self):
         duration = 60.0
         # Real audio cue at 20s; visual features have no peaks, only flat low novelty,
-        # and an embedding shift at 40s so a fill candidate at 40s looks visually novel.
+        # and an embedding shift at 35s so a fill candidate looks visually novel.
         events = [{"time": 20.0, "label": "Music", "superclass": "music", "strength": 0.4, "source": "tagger"}]
         vis = visual(duration, peaks=(10.0,))
         n = len(vis["frame_times"])
         emb = np.zeros((n, 2), dtype=np.float32)
         for i, t in enumerate(vis["frame_times"]):
             emb[i] = [1, 0] if t < 35 else [0, 1]
-        opts = {
+        # Legacy AV preserves both its resolved spec hash and its [10.0, 36.0] selection.
+        from src.experiments.config import stable_hash
+        self.assertEqual(stable_hash(resolve_spec("AV"), 8), "841e6f92")
+        legacy_opts = {
             "weights": {"vn": 1.0, "nse": 0.5, "sc": 0.0, "gf": 0.0, "op": 0.0},
             "novelty_mode": "memory",
             "memory_blend": 0.5,
             "fill": "grid",
         }
-        ctx = SelectionContext("v", duration, vad([], duration), cues(events), vis, emb)
-        result = run_selector({"name": "av_fill", "base": "AV_v2", "options": opts}, ctx, 2)
+        legacy_ctx = SelectionContext("v", duration, vad([], duration), cues(events), vis, emb)
+        legacy = run_selector({"name": "av_legacy", "base": "AV", "options": legacy_opts}, legacy_ctx, 2)
+        self.assertEqual(legacy.times, [10.0, 36.0])
+
+        v2_ctx = SelectionContext("v", duration, vad([], duration), cues(events), vis, emb)
+        v2 = run_selector({"name": "av_fill", "base": "AV_v2", "options": legacy_opts}, v2_ctx, 2)
         # First pick is peak at 10s; second pick should be the real NSE cue at 20s, not a fill frame at >=35s.
-        self.assertTrue(any(abs(t - 20.0) <= 1.0 for t in result.times))
+        self.assertTrue(any(abs(t - 20.0) <= 1.0 for t in v2.times))
 
     def test_headroom_penalty_prefers_wider_gap_over_tight_gap(self):
         duration = 60.0
@@ -225,10 +232,23 @@ class TwoStageTests(unittest.TestCase):
         speech = [(0.0, 9.75), (11.45, 29.75), (35.25, 60.0)]
         vis = visual(duration, peaks=(10.0, 31.0))
         vis["novelty"][int(10.0 * 2)] = 0.65  # slightly stronger visual peak in tight gap
-        ctx = SelectionContext("v", duration, vad(speech, duration), cues(), vis, None)
-        result = run_selector({"name": "av_hr", "base": "AV_v2", "options": {"fill": "none"}}, ctx, 1)
-        self.assertEqual(len(result.times), 1)
-        self.assertGreaterEqual(result.times[0], 30.0)
+        base_opts = {
+            "weights": {"vn": 1.0, "nse": 0.0, "sc": 0.0, "gf": 0.0, "op": 0.0},
+            "candidate_streams": ["vn"],
+            "fill": "none",
+            "novelty_mode": "local",
+            "headroom_min_words": 6,
+        }
+        no_pen = run_selector(
+            {"name": "av_no_pen", "base": "AV_v2", "options": {**base_opts, "headroom_penalty": 0.0}},
+            SelectionContext("v", duration, vad(speech, duration), cues(), vis, None), 1,
+        )
+        with_pen = run_selector(
+            {"name": "av_pen", "base": "AV_v2", "options": {**base_opts, "headroom_penalty": 0.05}},
+            SelectionContext("v", duration, vad(speech, duration), cues(), vis, None), 1,
+        )
+        self.assertLess(no_pen.times[0], 12.0)
+        self.assertGreaterEqual(with_pen.times[0], 30.0)
 
     def test_headroom_penalty_ignored_in_event_placement(self):
         duration = 60.0

@@ -66,6 +66,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "tts_speed": 1.2,
     "novelty_mode": "local",      # local | memory
     "memory_blend": 0.5,          # memory mode: VN = (1 - b) * local + b * memory novelty; b = 1 is pure memory
+    "memory_ignore_fill_boost": False,  # exclude fill from memory peak and cap fill memory delta at 0
     "diversity": "tmin",          # tmin | mmr
     "mmr_lambda": 0.3,
     "mmr_temporal_lambda": 0.0,   # optional temporal diversity penalty even when visual embeddings exist
@@ -356,12 +357,17 @@ def greedy_select(
             break
         any_taken = bool(state.times or chosen)
         memory_vn = None
+        ignore_fill_boost = bool(cfg["memory_ignore_fill_boost"])
         if use_memory:
             if state.memory or chosen:
                 raw = {i: max(0.0, 1.0 - float(max_sim[i])) for i in eligible}
-                non_fill = [i for i in eligible if candidates[i].source != "fill"]
-                peak = max((raw[i] for i in non_fill), default=0.0) or max(raw.values(), default=1.0) or 1.0
-                memory_vn = {i: min(1.0, raw[i] / peak) for i in eligible}
+                if ignore_fill_boost:
+                    non_fill = [i for i in eligible if candidates[i].source != "fill"]
+                    peak = max((raw[i] for i in non_fill), default=0.0) or max(raw.values(), default=1.0) or 1.0
+                    memory_vn = {i: min(1.0, raw[i] / peak) for i in eligible}
+                else:
+                    peak = max(raw.values()) or 1.0
+                    memory_vn = {i: raw[i] / peak for i in eligible}
             else:
                 memory_vn = {i: 1.0 for i in eligible}
 
@@ -372,7 +378,7 @@ def greedy_select(
                 vn = (1.0 - blend) * c.vn + blend * memory_vn[i]
                 avd = vn * (1.0 - c.audio_change)
                 delta = a * (vn - c.vn) + e_w * (avd - c.avd)
-                if c.source == "fill":
+                if ignore_fill_boost and c.source == "fill":
                     delta = min(0.0, delta)
                 score += delta
             if use_mmr and any_taken:

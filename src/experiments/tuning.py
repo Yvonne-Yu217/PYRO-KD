@@ -88,6 +88,11 @@ def tune(cfg: dict, records, base: str = "AV", grid: dict[str, list] | None = No
         return (-math.inf if value is None else value, -i)
 
     ids = sorted(v for v, _, _ in contexts)
+    # Fix the eligible cohort across all grid points so mixed-modality grids or
+    # partial caches never compare means over different video subsets.
+    cohort = [v for v in ids if all(f1_scores[i].get(v) is not None for i in range(len(points)))]
+    if cohort:
+        ids = cohort
     rng = random.Random(int(get(cfg, "experiment.seed", 0)))
     shuffled = ids[:]
     rng.shuffle(shuffled)
@@ -108,8 +113,8 @@ def tune(cfg: dict, records, base: str = "AV", grid: dict[str, list] | None = No
     if headroom_min_words > 0 and headroom_penalty > 0:
         objective_desc += f" - {headroom_penalty} * frac(words < {headroom_min_words})"
     return {
-        "base": base, "grid": grid, "n_videos": len(ids),
-        "n_videos_scored": sum(f1_scores[best_all].get(v) is not None for v in ids),
+        "base": base, "grid": grid, "n_videos": len(contexts),
+        "n_videos_scored": len(cohort),
         "objective": objective_desc,
         "headroom_min_words": headroom_min_words,
         "headroom_penalty": headroom_penalty,
