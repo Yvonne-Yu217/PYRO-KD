@@ -1113,3 +1113,10 @@ Added `review/` on `feature/human-review-portal` for the user-requested five-per
 
 ### 2026-11-30 — Real human review packages mechanically complete
 Reconnected via renewed OOD login. Job 46237 completed successfully (COMPLETED, exit 0:0, elapsed 00:44:28). All 30 clips verified; five ZIPs passed build-time CRC checks with SHA-256 receipts. Each real package contains 24 comparisons (demo=false), with English UI. Artifacts: /scratch/yy5919/pyro-human-review-20261128-v2/generated/reviewer-zips; receipt: generated/package-receipt.json. ZIP sizes range from 3.37 to 4.05 GB. No human ratings were generated or collected. Representative real-mix listening and private distribution remain pending. PR #25 was closed at the user's request; maintain this work only on feature/human-review-portal. Temporary inspection session 48403 is being released after verification.
+
+
+### 2026-11-30 — Distribution preparation
+- Temporary CPU command session 985d1260-1c81-4244-a66d-cec7928a92e8 / job 48406.
+- Final English instructions and per-reviewer ZIP CRC/SHA build: job 48414, tag burst-b4c6b1340e0c494e, account csci_ga_2271-2026fa, CPU partition n2c48m24. Output: /scratch/yy5919/pyro-human-review-20261128-v2/generated/distribution-20261130. Check final accounting/receipt before announcing distribution-ready.
+- Current node cannot resolve pg2963/rj3089/dks7965/kb4990 via id. Existing Globus collection is on Torch, not Burst. No teammate permissions or links claimed. Mac has only about 5 GB free; external Data_Drive is disconnected. Transfer remains pending.
+- Twelve-second real-media technical preflight around a narration onset: original/X/Y play in Chrome, readyState 4, no decode error; audio signals present with measured peaks below 0 dBFS. This is not human listening quality assessment. Reviewer preflight is included in English START_HERE instructions.
