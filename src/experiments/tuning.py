@@ -91,8 +91,11 @@ def tune(cfg: dict, records, base: str = "AV", grid: dict[str, list] | None = No
     # Fix the eligible cohort across all grid points so mixed-modality grids or
     # partial caches never compare means over different video subsets.
     cohort = [v for v in ids if all(f1_scores[i].get(v) is not None for i in range(len(points)))]
-    if cohort:
-        ids = cohort
+    if not cohort:
+        raise ConfigError(
+            f"no dev videos have valid scores across all {len(points)} tuning grid points (common cohort is empty)"
+        )
+    ids = cohort
     rng = random.Random(int(get(cfg, "experiment.seed", 0)))
     shuffled = ids[:]
     rng.shuffle(shuffled)
