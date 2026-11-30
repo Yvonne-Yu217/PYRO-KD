@@ -1109,3 +1109,7 @@ Added `review/` on `feature/human-review-portal` for the user-requested five-per
 - Real package export/render/verification pending; no formal human ratings collected.
 
 - CPU real-review build: job 46237, tag burst-78b76f862e9e4860, root /scratch/yy5919/pyro-human-review-20261128-v2. Export verified 30 clips/1,612 narration WAVs. Check accounting/logs before any resubmission.
+
+
+### 2026-11-30 — Real human review packages mechanically complete
+Reconnected via renewed OOD login. Job 46237 completed successfully (COMPLETED, exit 0:0, elapsed 00:44:28). All 30 clips verified; five ZIPs passed build-time CRC checks with SHA-256 receipts. Each real package contains 24 comparisons (demo=false), with English UI. Artifacts: /scratch/yy5919/pyro-human-review-20261128-v2/generated/reviewer-zips; receipt: generated/package-receipt.json. ZIP sizes range from 3.37 to 4.05 GB. No human ratings were generated or collected. Representative real-mix listening and private distribution remain pending. PR #25 was closed at the user's request; maintain this work only on feature/human-review-portal. Temporary inspection session 48403 is being released after verification.
