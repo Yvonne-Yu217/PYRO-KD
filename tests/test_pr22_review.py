@@ -353,6 +353,24 @@ class QaFailureIsolationTests(unittest.TestCase):
         generation_stage.run_qa(self.cfg, self.run, self.records[1:], self.exp, lambda spec: backend)
         self.assertEqual(backend.calls, 3)
 
+    def test_qa_rows_keep_api_metadata_and_blocked_replies_are_errors(self):
+        class Api:
+            name, model_id, supports_audio = "openai", "alias", False
+
+            def generate(self, requests):
+                blocked = requests[0].id == "talky_q1"
+                return [backends.GenResult(r.id, "" if blocked else "B", provider_model="gpt-test-1", input_tokens=9,
+                                           finish_reason="content_filter" if blocked else "stop",
+                                           error="blocked: finish_reason=content_filter" if blocked else None)
+                        for r in requests]
+
+        generation_stage.run_qa(self.cfg, self.run, self.records[1:], self.exp, lambda spec: Api())
+        rows = self.rows()
+        self.assertEqual(rows["talky_q1"]["status"], "error")
+        self.assertIsNone(rows["talky_q1"]["prediction"])
+        self.assertEqual((rows["talky_q2"]["provider_model"], rows["talky_q2"]["input_tokens"],
+                          rows["talky_q2"]["finish_reason"]), ("gpt-test-1", 9, "stop"))
+
     def test_dry_run_qa_uses_its_own_file(self):
         factory = lambda spec: backends.EchoBackend("echo", {"reply": "B"})
         generation_stage.run_qa(self.cfg, self.run, self.records, self.exp, factory, dry_run=True)
