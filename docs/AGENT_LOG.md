@@ -1695,3 +1695,17 @@ test_every_malformed_payload_is_unavailable_not_an_exception (the real-helper te
 rejects the same payloads). Verification: 944 passed on macOS/CPU; with a leftover
 staging file and with the payload check removed, remaining tests failed. No source
 change.
+
+## 2026-12-01 — architecture figure for the report
+
+Agent: Claude Code, at Prajanya's request. Added docs/report/architecture.tex (TikZ)
+and Figure 1 with an opening paragraph in Section 3 of docs/report/main.tex. The
+diagram was checked against the code: cue extractors feed the two-stage selector
+(candidates, gap snapping, top K with 2 s separation) for A_cue and AV; U, V and O
+choose moments without gap snapping; moments with a zero word budget are never sent
+to the model; the gap length sets the word budget; the audio timeline comes from
+the cues. Also added the shot-boundary bonus of selector V to the text, from
+src/utils/visual_features.py, and a PySceneDetect reference (written from memory,
+check before submission). Iterations fixed overlapping labels, a black background in
+the PNG preview and hyphenated words; the final page was rendered and read. Not
+changed: the committed main.pdf and verification.json remain from 23 November.

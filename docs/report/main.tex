@@ -3,6 +3,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,booktabs,graphicx,amsmath,xcolor,url}
 \usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
 \setlength{\columnsep}{0.24in}
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{0pt}
@@ -40,12 +42,20 @@ Two recent papers address parts of our problem: one schedules AD jointly, and on
 \textbf{Keyframe selection for long-video QA.} Wang et al.~\cite{wang2026qgate} propose Q-Gate, a training-free method that selects keyframes for answering questions about long videos. Q-Gate scores each frame with three signals, namely object detection, image-text similarity and similarity between the question and the subtitles, and a language model weights the three signals according to the question. They report gains over earlier keyframe selectors on the long split of Video-MME~\cite{videomme}. Their selection depends on the question and uses subtitles but not audio. Our selection is the same for every question and uses speech and non-speech sounds. On our 12-video Video-MME subset, no selector or audio-context comparison was significant after correction (Section~\ref{sec:longqa}). Their results also use different videos, models and frame counts, so the two studies are not directly comparable.
 
 \section{Method}
+PYRO-KD turns a video into chosen moments, descriptions and scores in four stages, and it keeps the question of what is worth describing separate from the question of where narration fits (Figure~\ref{fig:arch}). The cue extractors (blue) supply the importance signals, and the speech-free gaps (orange) supply the timing constraint. The selectors turn these signals into a fixed number of moments per video, a frozen vision-language model describes each moment, and the evaluation scores timing, text, spoken fit and question answering separately. Separating the two questions lets us test each selector's importance signal and its use of gaps on its own.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.97\textwidth}{!}{\input{architecture.tex}}
+\caption{System overview. Blue boxes are cue extractors that estimate what is worth describing; the orange box finds where narration can be spoken without covering dialogue. The two-stage selectors (\Acue{} and AV) combine both, while U, V and O ignore gaps when they choose moments. The chosen moments feed placement scoring, the description model and question answering. The dashed line shows that the length of the gap at a moment sets its word budget. $K$ is the number of moments requested for a video and $\Delta t$ is the length in seconds of the gap at a moment.}\label{fig:arch}
+\end{figure*}
+
 \subsection{Audio and visual cues}\label{sec:audio}
 We describe each video with three audio signals and one visual signal, which together indicate where something worth describing happens. Voice activity detection (VAD) marks where people speak; we used Silero VAD~\cite{silero}, and the gaps between its speech intervals are the only places where a description may start. Automatic speech recognition with Whisper~\cite{whisper}, through the faster-whisper implementation~\cite{fasterwhisper} and run only inside VAD speech intervals, gives the words that are spoken. From those words we computed two speech cues: a semantic shift, where the topic of speech changes, and a deictic phrase, such as ``look at this'', that points at something visible.
 
 Non-speech sounds give the third signal. We used the Audio Spectrogram Transformer (AST)~\cite{ast}, which assigns probabilities to the sound classes of the AudioSet ontology~\cite{audioset}, and we ignored its speech and silence classes. We also used changes in CLAP embeddings~\cite{clap}, which represent audio and text in a shared space, and changes in loudness and onset strength. We did not use speaker diarization, so speaker changes are not a cue.
 
-Visual novelty is the fourth signal. We embedded frames with OpenCLIP~\cite{openclip}, an open implementation of CLIP~\cite{clip}, and scored each frame by how much it differs from the frames just before it (local novelty) or from the moments already chosen (memory novelty).
+Visual novelty is the fourth signal. We embedded frames with OpenCLIP~\cite{openclip}, an open implementation of CLIP~\cite{clip}, and scored each frame by how much it differs from the frames just before it (local novelty) or from the moments already chosen (memory novelty). We also located shot boundaries, the points where the camera cuts to a new scene, with PySceneDetect~\cite{scenedetect}.
 
 The audio-only selector, \Acue{}, uses the speech cues and non-speech sounds but no visual input. The repository also contains an older selector named A, which ranks speech-free gaps by their length and quality. Selector A is a different method, and no result in this report uses it in place of \Acue{}.
 
@@ -55,7 +65,7 @@ The speech cues behind every \Acue{} and AV result came from a cache bridge, whi
 Every selector chooses the same number of moments for a video, so selectors differ only in which moments they choose. A video of $T$ seconds receives $K=\max(1,\operatorname{round}(5T/60))$ moments, about five per minute. We compared five selectors:
 \begin{itemize}
 \item U places moments evenly through the video.
-\item V chooses the frames with the highest local visual novelty.
+\item V chooses the frames with the highest local visual novelty, with a bonus for frames at shot boundaries.
 \item \Acue{} chooses moments from speech cues and non-speech sounds.
 \item AV combines visual novelty with the \Acue{} signals.
 \item O, the oracle, uses the start times of the professional AD. O measures how much room for improvement remains and cannot be deployed.
@@ -263,6 +273,7 @@ On this fixed test set, selectors that use audio cues placed descriptions closer
 \bibitem{openclip} M.~Cherti et al. Reproducible Scaling Laws for Contrastive Language-Image Learning. In \emph{CVPR}, 2023.
 \bibitem{bertscore} T.~Zhang, V.~Kishore, F.~Wu, K.~Q.~Weinberger, and Y.~Artzi. BERTScore: Evaluating Text Generation with BERT. In \emph{ICLR}, 2020.
 \bibitem{sbert} N.~Reimers and I.~Gurevych. Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. In \emph{EMNLP-IJCNLP}, 2019.
+\bibitem{scenedetect} B.~Castellano. PySceneDetect: video scene cut detection and analysis tool. \url{https://github.com/Breakthrough/PySceneDetect}.
 \bibitem{piper} Open Home Foundation. Piper text-to-speech. \url{https://github.com/OHF-Voice/piper1-gpl}.
 \bibitem{efron} B.~Efron. Bootstrap Methods: Another Look at the Jackknife. \emph{The Annals of Statistics}, 7(1):1--26, 1979.
 \bibitem{wilcoxon} F.~Wilcoxon. Individual Comparisons by Ranking Methods. \emph{Biometrics Bulletin}, 1(6):80--83, 1945.

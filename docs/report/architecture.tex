@@ -1,0 +1,83 @@
+% PYRO-KD architecture diagram, included by main.tex. Needs the tikz package with
+% the positioning, arrows.meta, fit and backgrounds libraries, and \Acue.
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, text width=26mm, minimum height=10mm, inner sep=2.5pt},
+  cue/.style={box, fill=blue!8, draw=blue!55!black},
+  gap/.style={box, fill=orange!18, draw=orange!75!black},
+  stage/.style={box, fill=white, text width=30mm},
+  model/.style={box, fill=black!8, text width=29mm},
+  metric/.style={box, fill=green!9, draw=green!40!black, text width=27mm},
+  head/.style={font=\scriptsize\bfseries},
+  flow/.style={-{Stealth[length=1.8mm]}, semithick},
+  importance/.style={flow, draw=blue!55!black},
+  timing/.style={flow, draw=orange!75!black},
+  side/.style={flow, dashed},
+]
+\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Column 1: cues from the video
+\node[cue]                      (visual) {\textbf{Visual novelty}\\ OpenCLIP frames, shot boundaries};
+\node[cue, below=3mm of visual] (speech) {\textbf{Speech cues}\\ Whisper transcript: topic shift, deictic phrases};
+\node[cue, below=3mm of speech] (sound)  {\textbf{Non-speech sounds}\\ AST, CLAP, loudness, onsets};
+\node[gap, below=9mm of sound]  (vad)    {\textbf{Speech-free gaps}\\ Silero VAD};
+\node[box, left=5mm of speech, text width=12mm, yshift=-7mm, minimum height=22mm] (video) {\textbf{Video}\\[2pt] frames and audio};
+
+% Column 2: two-stage selector and the other selectors
+\node[stage, right=11mm of speech] (find) {\textbf{1. Candidates}\\ events from the cues};
+\node[stage, below=4mm of find]    (snap) {\textbf{2. Gap snapping}\\ move each candidate into a long enough gap};
+\node[stage, below=4mm of snap]    (top)  {\textbf{3. Top $K$}\\ at least 2\,s apart};
+\node[stage, above=12mm of find]   (other) {\textbf{U}: evenly spaced\\ \textbf{V}: visual novelty\\ \textbf{O}: professional AD start times};
+\node[head, above=1.5mm of find]  (twohead) {Two-stage: \Acue{}, AV};
+\begin{scope}[on background layer]
+  \node[draw=black!55, dashed, rounded corners=3pt, inner sep=3.5pt, fit=(twohead)(find)(snap)(top)] (twostage) {};
+\end{scope}
+
+% Column 3: generation
+\node[model, right=11mm of find] (input) {\textbf{Per moment}\\ 4 frames over 2\,s, audio timeline from the cues, prompt P0 or P1, word budget $\lfloor 3\Delta t\rfloor$};
+\node[model, below=5mm of input] (vlm)   {\textbf{Frozen Qwen2.5-VL-7B}};
+\node[model, below=5mm of vlm]   (desc)  {\textbf{Description}\\ valid only if complete and within budget};
+\node[head, above=1.5mm of input] (genhead) {Generation};
+
+% Column 4: evaluation
+\node[metric, right=7mm of input, yshift=30mm] (place) {\textbf{Placement F1}\\ chosen moments vs.\ professional AD, $\pm 2$\,s};
+\node[metric, below=4mm of place]  (qa)    {\textbf{Question answering}\\ chosen frames, same model; \mbox{Video-MME}, EgoSchema};
+\node[metric, below=9mm of qa]     (text)  {\textbf{Text similarity}\\ BERTScore, sentence cosine, OpenCLIP};
+\node[metric, below=4mm of text]   (tts)   {\textbf{Spoken fit}\\ Piper at $1.2\times$: overlap with dialogue and with other descriptions};
+\node[head, above=1.5mm of place]  (evalhead) {Evaluation};
+
+\node[head, above=1.5mm of visual] {Cues};
+
+% Inputs
+\draw[flow] (video.east) -- ++(2mm,0) |- (visual.west);
+\draw[flow] (video.east) -- ++(2mm,0) |- (speech.west);
+\draw[flow] (video.east) -- ++(2mm,0) |- (sound.west);
+\draw[flow] (video.east) -- ++(2mm,0) |- (vad.west);
+
+% Importance: cues to candidates; timing: gaps to snapping
+\draw[importance] (visual.east) -- ++(4mm,0) |- (find.west);
+\draw[importance] (speech.east) -- ++(4mm,0) |- (find.west);
+\draw[importance] (sound.east)  -- ++(4mm,0) |- (find.west);
+\draw[importance] (visual.east) -- ++(4mm,0) |- (other.west);
+\draw[timing] (vad.east) -- ++(8mm,0) |- (snap.west);
+
+\draw[flow] (find) -- (snap);
+\draw[flow] (snap) -- (top);
+
+% Chosen moments leave both selector groups on one bus
+\coordinate (busx) at ([xshift=5mm]twostage.east);
+\draw[semithick] (other.east) -- (other.east -| busx);
+\draw[semithick] (top.east) -- (top.east -| busx);
+\draw[semithick] (other.east -| busx) -- (top.east -| busx);
+\draw[flow] (input.west -| busx) -- node[above, font=\tiny] {$K$} (input.west);
+\draw[flow] (place.west -| busx) -- node[above, pos=0.5, font=\tiny] {moments} (place.west);
+\draw[semithick] (other.east -| busx) -- (place.west -| busx);
+\draw[flow] (qa.west -| busx) -- (qa.west);
+
+\draw[flow] (input) -- (vlm);
+\draw[flow] (vlm) -- (desc);
+\draw[flow] (desc.east) -- ++(2mm,0) |- (text.west);
+\draw[flow] (desc.east) -- ++(2mm,0) |- (tts.west);
+
+% Gaps also set the word budget
+\draw[timing, dashed] (vad.south) -- ++(0,-5mm) -| node[pos=0.25, above, font=\tiny] {gap length sets the word budget} (desc.south);
+\end{tikzpicture}
