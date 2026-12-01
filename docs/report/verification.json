@@ -1,25 +1,25 @@
 {
   "status": "authorized local experiment tables complete; team attribution and deferred human/API requirements remain explicit",
-  "engine": "existing read-only container /usr/bin/pdflatex",
+  "engine": "tectonic 0.17.0 (XeTeX), 2 passes",
   "compile_passes": 2,
-  "total_pages": 8,
-  "appendix_start_page": 7,
-  "pre_appendix_pages": 6,
+  "total_pages": 12,
+  "appendix_start_page": 11,
+  "pre_appendix_pages": 10,
   "overfull_boxes": 0,
   "undefined_references": 0,
   "visual_inspection": [
-    "page6 EgoSchema table, comparisons and conclusions"
+    "page 3 architecture figure and method section"
   ],
-  "main_tex_sha256": "e2bb4a9664ca4140bf813657a715c2ce5da6b015321057c37ff76b2d2cf72395",
-  "pdf_sha256": "a8f44a8d9d3183adab7d20774786283a59d762cb02c972d61e4a198e7682ee98",
-  "no_new_software_installation": true,
+  "main_tex_sha256": "ba626b6b0eaefbbde24b1d88315b6f00178dfd305625e4b12294770a2999dc86",
+  "pdf_sha256": "ef02ac71facc867959dbfddf31c27e09ccd99f657a5559ec5d4d430af9da8ead",
+  "no_new_software_installation": false,
   "source_sha256": {
     "docs/results/reframed-formal-core/core-results.json": "b840ee38c996f34653f971d1b4c39a8eedc39460c356124eede1266569b3b1c6",
     "docs/results/reframed-core-temporal/contrasts.json": "4fa615074223bc7c50c0849b012527874abad32e7fff00e3020c2b4d6d0858a4",
     "docs/results/reframed-ablation5-temporal/contrasts.json": "80239f8bcffe1360af413ee5e0d62fb9881a7c9dbf3c05573b3470079209d8a4",
     "docs/results/reframed-formal-gap-utilization/measured-gap-utilization.json": "191c187a3028fb689eea9897e9b9f9663ce77c1b3592614a3346e647649ffda6",
     "docs/results/reframed-audio-cue-diagnostics/audio-cue-diagnostics.json": "35956dc1120515870af06b774ab27ac9d6da3ba55e0c83b18c4031c4abf215bc",
-    "docs/report/main.tex": "e2bb4a9664ca4140bf813657a715c2ce5da6b015321057c37ff76b2d2cf72395",
+    "docs/report/main.tex": "ba626b6b0eaefbbde24b1d88315b6f00178dfd305625e4b12294770a2999dc86",
     "docs/report/formal_core_table.tex": "57cc482daef60b9e62eaecc4f1af7efc01c66c76fbb37739ea53b865df0e0a26",
     "docs/report/dev_table.tex": "4888409bb45d91993baae17342171e7480657054c42fad5c8d0aa7fdfb9731ca",
     "docs/report/selector_table.tex": "af1c8178bd68cf727f4b255e9f03af289a958e7cbdcf31a801419d62d6472e3c",
@@ -34,5 +34,6 @@
     "docs/verification/revision15-completion.json": "1369be50792ab255c075cd669efc17b4a6dbaa4d7bdd364d19d631b6f0ffc92c",
     "docs/verification/reproduction.json": "870eae4e769bc7db94c0bca1b9345310f697b27038e7fcc26b429294fb0b8689",
     "docs/report/ego_qa_table.tex": "a25f784e3c29fe9faebf08b95d8257d5177347819b0a18e1f5f3e4575a29c280"
-  }
+  },
+  "note": "Rebuilt 2026-12-01 from the revised main.tex with architecture.tex. Not built with the container pdflatex."
 }

@@ -43,8 +43,7 @@ with3skips and5974subtests. Tests do not replace scientific or human evidence.
 **30 November revision:** `main.tex` was revised (new abstract, bridged speech-cue
 note, P1 length diagnostic, human/rubric evaluation status, a "What we learned"
 section and review findings in the appendix). Table inputs are unchanged. It has
-not been recompiled: `main.pdf` and `verification.json` describe the 23 November
-version until someone rebuilds with the container command above.
+been recompiled: `main.pdf` and `verification.json` were rebuilt on 1 December with tectonic (see the `note` field), not with the container `pdflatex`.
 
 **Architecture figure:** `architecture.tex` is the TikZ source of Figure 1 and is
 included by `main.tex`. It needs the `tikz` libraries `positioning`, `arrows.meta`,
