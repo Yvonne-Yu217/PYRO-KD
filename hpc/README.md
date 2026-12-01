@@ -10,8 +10,6 @@ Per the course rules, coursework runs on **HPC Cloud Bursting**, not Torch. The 
 | `hpc/setup_env.sh` | One-time setup: Singularity overlay, Miniforge, PyTorch/transformers, and the project's own dependencies |
 | `hpc/download_models.sh` | Pre-downloads Qwen3-VL-8B and Muse Glimmer 30B to `$HF_HOME` |
 | `hpc/prepare_data.sh` | Downloads annotations and videos, builds the frame/audio cache and Silero VAD gap features, and writes the U and A selector moments |
-| `hpc/submit.sh` | Submits a generation run on the right GPU for each model |
-| `hpc/run_ad.sbatch` | The SLURM job (called by `submit.sh`) |
 | `scripts/run_ad_vlm.py` | Model-agnostic AD generation; resumes after requeue |
 
 ## Models and GPUs
@@ -51,10 +49,8 @@ changed sources or missing frame/audio artifacts are rebuilt.
 ## Running
 
 ```bash
-bash hpc/submit.sh qwen --limit 4        # smoke test: 4 moments
-bash hpc/submit.sh muse --limit 4
-
-bash hpc/submit.sh qwen-a100             # all U moments on the dev videos (~190)
+bash hpc/submit_stage.sh tests           # CPU unit tests on a compute node
+# Generation commands are in docs/CAPTION_QA_PROTOCOL.md (sbatch hpc/slurm/stage.sbatch ...)
 
 squeue --me
 tail -f logs/pyro-qwen-<jobid>.out

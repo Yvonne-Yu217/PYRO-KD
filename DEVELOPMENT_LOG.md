@@ -2,7 +2,7 @@
 
 Append-only, chronological. Each entry: what was worked on, findings, files,
 tests and outcomes, decisions with rationale, blockers and deviations. The
-current snapshot lives in `PROJECT_STATUS.md`.
+current snapshot lives in `docs/EXPERIMENT_STATUS.md` (`PROJECT_STATUS.md` was removed on 1 Dec 2026; see git history).
 
 ---
 

@@ -1709,3 +1709,19 @@ src/utils/visual_features.py, and a PySceneDetect reference (written from memory
 check before submission). Iterations fixed overlapping labels, a black background in
 the PNG preview and hyphenated words; the final page was rendered and read. Not
 changed: the committed main.pdf and verification.json remain from 23 November.
+
+## 2026-12-01 — repository cleanup, first pass
+
+Agent: Claude Code, at Prajanya's request, who chose the "safe group only" option
+after reviewing the candidate list. Removed PROJECT_STATUS.md (stale 23 Nov snapshot,
+replaced by docs/EXPERIMENT_STATUS.md), docs/readiness_report.md, docs/week1_spec.md,
+docs/verification/final-tests.txt (unlinked raw output), scripts/debug_processor.py,
+scripts/check_native_ad_processor.py, scripts/summarize_hpc_dev_pilot.py (no callers or
+tests) and the legacy launcher hpc/submit.sh with hpc/run_ad.sbatch (Qwen3-VL and Muse,
+not the pinned model). Fixed the links and examples in README.md, hpc/README.md,
+hpc/config.sh, hpc/prepare_data.sh, scripts/make_smoke_moments.py, src/datasets/adapters.py,
+docs/CAPTION_QA_PROTOCOL.md and DEVELOPMENT_LOG.md. Kept on purpose: DEVELOPMENT_LOG.md,
+docs/slides, docs/FROZEN_PREPARATION_COMMANDS.md, the freeze and derive scripts that may
+have produced frozen inputs, and historical mentions in this log and EXPERIMENT_STATUS.md.
+Verification: 948 passed, 6,018 subtests; a repository-wide search finds no remaining live
+reference to a removed file. Everything removed stays in git history.

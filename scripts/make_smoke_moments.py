@@ -5,7 +5,7 @@ dataset or YouTube access. The clip is a test pattern, so the descriptions are
 meaningless: this validates the pipeline, not description quality.
 
     python scripts/make_smoke_moments.py
-    bash hpc/submit.sh qwen --limit 4 --input data/moments/smoke_U.jsonl
+    python scripts/run_ad_vlm.py --help   # then pass --input data/moments/smoke_U.jsonl
 """
 
 import json

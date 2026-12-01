@@ -2,11 +2,9 @@
 
 This project compares uniform (U), video-only (V), audio-only (A), fused audio+video (AV) and oracle (O) selection of the moments where a frozen MLLM writes inline audio descriptions, at a fixed budget K. Salience (what is worth describing: audio events, speech cues, visual novelty) is kept separate from feasibility (where a description can go: Silero VAD gaps and the word cap floor(Δt × 3)). The spec is the revised proposal; the repo's `CV Project Proposal.md` is the earlier version. Revision 1.5 uses REFRAMED as the primary evaluation, EgoSchema as a visual-only diagnostic, and a frozen audio-bearing Video-MME long subset. MTG-AD remains available through the original adapters.
 
-- Current status, blockers and next steps: [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- Current status and next steps: [docs/EXPERIMENT_STATUS.md](docs/EXPERIMENT_STATUS.md)
 - What was done and why (append-only): [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)
-- Readiness report and deviations from the proposal: [docs/readiness_report.md](docs/readiness_report.md)
 - File formats (caches, hand labels, canonical datasets, outputs): [docs/data_formats.md](docs/data_formats.md)
-- Week 1 dataset decisions: [docs/week1_spec.md](docs/week1_spec.md)
 
 ## Revision 1.5 experiment records
 
