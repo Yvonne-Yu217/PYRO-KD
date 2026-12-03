@@ -1152,3 +1152,9 @@ existing P0 visual description followed by separate strict scalar judgments.
 17targeted local tests pass. Corrected smoke has not yet been submitted.
 Course-aligned Agent Log index now separates tooling/roles, concrete failures,
 diagnosis/corrections, verification evidence and explicitly pending human work.
+
+Corrected source6387fb1 is isolated atcode-v3;17tests pass onBurst, anddev-v3
+preparation completed10videos/336candidates. Corrected smoke55323 submitted
+(tagburst-9ddcbf74bc5f4cab), afterok55320. No new-method full run submitted.
+The Google Docs plan tab now records the grounded smoke failure and P0/scalar
+revision. Latest source is not changed underneath55320or55323.

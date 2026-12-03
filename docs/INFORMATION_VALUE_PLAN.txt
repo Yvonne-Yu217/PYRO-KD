@@ -1,6 +1,6 @@
 Audio Description Selection: Information Value and Budget Allocation
 Track: Agent Track | Format: Research project | Added experiment, December 3, 2026
-Status: plan before new inference. Baseline source: main 3840197. Historical test results and the teammate AV_v2 design have already been inspected; repeated evaluation on those test sets is exploratory.
+Status: development experiments in progress. Baseline source: main 3840197. Historical test results and the teammate AV_v2 design have already been inspected; repeated evaluation on those test sets is exploratory.
 
 1. Question and rationale
 Can explicit selection of important visual facts that are not already conveyed by audio improve AD over change-driven selectors? Does hierarchical allocation improve coverage compared with flat allocation?
@@ -43,7 +43,7 @@ Checkpoint A: verified current baseline and development failure inventory.
 Checkpoint B: tested selector/scheduler implementation, real GPU smoke, and development pilot.
 Checkpoint C: frozen exploratory evaluation, paired tables, traceable examples and compute accounting.
 Deliver a 4–9 page LaTeX research report excluding references, reproducible code with incremental commits, and an Agent Log appendix recording tool contributions, failures, corrections and verification. Human contribution statements and the team code walkthrough remain team responsibilities.
-Known access blocker at plan creation: Burst sessions/queue reports expired OOD login. No new allocation or inference has been submitted.
+Execution update: OOD access was restored by the user. Latest-main baseline selection completed on all 10 development clips and four baseline captions passed real A100 inference plus measured Piper timing. Full baseline inference is in progress. The first new-method smoke failed structured-output validation and produced an unrelated visual statement; raw evidence and corrections are recorded in docs/AGENT_LOG.md. The revised extractor reuses the established P0 visual-description prompt (15-word limit), then separately estimates local visual usefulness and audio coverage with strict scalar outputs. Revised GPU smoke remains a prerequisite for scaling. Initial narration reservation is three seconds with a nine-word generation budget and one shortening retry. V-flat and AV-no-coverage are the same condition by construction; their outputs are reused. Repetition uses a lexical proxy, and shared-scheduler controls disclose projection to the common candidate grid.
 
 8. Sources
 Netflix Audio Description Style Guide v2.5: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215510667-Audio-Description-Style-Guide-v2-5
