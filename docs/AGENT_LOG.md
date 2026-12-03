@@ -1723,3 +1723,17 @@ Burst login expired, user performed secure local import, sessions/queue then
 succeeded. No existing active jobs; created CPU submission session 55290
 (ef52460e-49b9-47c0-9c63-5abe956b8836), course account csci_ga_2271-2026fa.
 Paid API budget remains zero. Human ratings are pending, not agent-generated.
+
+### Development implementation and baseline selection
+
+Implemented facts/coverage request caching, common scheduling, flat/hierarchical
+allocation and separate QA mode. Ten invariant tests pass locally and on Burst.
+CPU baseline selection on all 10 REFRAMED dev clips completed: temporal macro F1
+U .340, V .330, A_cue .514, AV_v2 .500, oracle .932. This is not semantic quality.
+Prepared 336 label-free candidate windows. GPU baseline smoke submitted job55300,
+tag burst-d6663bf4a9ad4dd6, course account csci_ga_2271-2026fa, A100partition.
+Initial missing-log diagnosis was wrong: inspection of burst_cli.py showed
+the CLI already forces batch-JOB.out. Slurm reported a cloud node in startup
+with elapsed zero; the batch step had not begun. Corrected the user update
+and retained job55300 without resubmitting.
+No duplicate inference submission.

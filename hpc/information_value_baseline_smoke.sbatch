@@ -1,6 +1,8 @@
 #!/bin/bash
 #SBATCH --job-name=pyro-iv-baseline-smoke
 #SBATCH --gres=gpu:a100:1
+#SBATCH --output=batch-%j.out
+#SBATCH --error=batch-%j.err
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=48G
 #SBATCH --time=00:20:00

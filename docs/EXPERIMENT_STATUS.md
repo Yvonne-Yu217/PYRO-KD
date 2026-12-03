@@ -1112,3 +1112,12 @@ ef52460e-49b9-47c0-9c63-5abe956b8836. No GPU submitted yet.
 Use isolated /scratch/yy5919/pyro-information-value-20261203 paths;
 preserve historical formal checkouts and results. Baseline first, then real
 GPU smoke and development review before scaling.
+
+### Baseline and new selector smoke
+
+Latest main3840197 is isolated at scratch/pyro-information-value-20261203/baseline.
+All five selector-only dev runs and generation inputs completed; output root
+/scratch/yy5919/pyro-information-value-20261203/baseline-results/experiments/reframed_dev_av_v2.
+A100 smoke job55300, tagburst-d6663bf4a9ad4dd6, nodeb-19-75; final status pending.
+New code-v1 pinnedddc45dd; 10tests pass and dev-v1/prepared.json has10videos/336candidates.
+No new-method GPU job submitted yet; inspect baseline smoke before continuing.

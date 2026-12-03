@@ -184,11 +184,14 @@ def do_select(root, args):
             projected = {}
             for rank,t in enumerate(control['times']):
                 c = min(cs,key=lambda c:abs(c['event_time']-t))
+                details = control.get('details') or []
+                detail = min(details,key=lambda d:abs(d.get('time',t)-t)) if details else {}
+                score = float(detail.get('score',1.0))
                 if c['id'] not in projected:
                     # Scoring does not inspect facts; visual caption inference failure
                     # does not remove an audio-only candidate.
                     projected[c['id']] = {**{key:value for key,value in c.items() if key!='error'},
-                        'base_score':1.0/(rank+1),'original_time':t}
+                        'base_score':score,'original_time':t}
             chosen = select(list(projected.values()),k=v['k'],duration=v['duration'],gaps=v['gaps'],
                             base_scores=True,qa=data['qa'])
             all_rows.append({'video_id':v['video_id'],'condition':name+'-shared','partial':args.allow_partial,
