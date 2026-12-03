@@ -15,6 +15,17 @@ from src.utils.media import load_manifest,frame_window,cache_is_complete,cache_i
 from src.utils.selection import uniform_timestamps
 
 
+def reference_geometry(question):
+    """Match the frozen input, not another QA interface's defaults."""
+    count=question['frames_per_moment']
+    span=question['window_seconds']
+    if count!=4 or span!=2.:
+        raise ValueError('this experiment requires the frozen four-frame/two-second QA protocol')
+    if len(question['frames'])!=count*question['k_realized']:
+        raise ValueError('frozen reference frame count does not match its recorded budget')
+    return count,span
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,required=True)
@@ -35,6 +46,7 @@ def main():
     outputs={name:[] for name in ['U-matched']+args.conditions}
     for q in questions:
         video=q['video_id']
+        frame_count,window=reference_geometry(q)
         chosen={name:by[name,video]['selected'] for name in args.conditions}
         k=min(len(cs) for cs in chosen.values())
         if not k: raise ValueError('zero evidence video retained as explicit export failure: '+video)
@@ -43,11 +55,13 @@ def main():
         for name in outputs:
             times=uniform_timestamps(manifest['media_info']['duration'],k) if name=='U-matched' else sorted(
                 c['event_time'] for c in sorted(chosen[name],key=lambda c:(-c['marginal_utility'],c['id']))[:k])
-            frames=[f for t in times for f in frame_window(manifest,t,4,2.)]
+            frames=[f for t in times for f in frame_window(manifest,t,frame_count,window)]
             row={key:q[key] for key in ('id','video_id','question','options','dataset','split') if key in q}
             row.update(frames=[f.path for f in frames],frame_times=[f.timestamp for f in frames],
                        selected_times=times,k_requested=q['k_requested'],k_realized=k,
                        k_shortfall=q['k_requested']-k,selection_condition=name,selector=name,
+                       frames_per_moment=frame_count,window_seconds=window,
+                       reference_frames=len(q['frames']),duration=manifest['media_info']['duration'],
                        evidence='frames',audio_context='none',
                        protocol_status='exploratory; matched realized budget; no AD gap restriction',
                        source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest()

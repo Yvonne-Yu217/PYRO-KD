@@ -1866,3 +1866,19 @@ Whisper tracks and reports VAD, Whisper and union collision, matching baseline
 evaluation. A synthetic regression demonstrates that speech missed by VAD is
 still counted by Whisper, and changed evaluation sources are rejected.
 20 focused tests pass. No active inference source or previous result was edited.
+
+### IV-06: wrong inference from an unused QA path
+
+The agent inspected the generic experiments/generation_stage.py QA helper,
+which uses one image per timestamp, and prematurely told the user the new
+four-image exporter was unfair. The actual frozen EgoSchema builder uses four
+frames across two seconds, confirmed in build_egoschema_qa_inputs.py and the
+original execution records. The statement was immediately corrected before any
+QA mutation or inference. The exporter now requires frozen-input window and
+frame-count metadata instead of assuming either interface's defaults. Twenty-one
+focused tests pass. Lesson: identify the executed input builder and immutable
+input file before declaring a protocol mismatch.
+
+One read-only scratch search returned a terminal transport error. OOD sessions
+and queue confirmed CPU55354 and GPU55320 still running; the subsequent bounded
+progress query succeeded. No allocation or job was duplicated.
