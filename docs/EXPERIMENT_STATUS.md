@@ -1184,3 +1184,10 @@ and unchanged baseline3840197; outputs baseline-dev-tts,baseline-dev-overlap,
 baseline-actual-tts-summary.json. No GPU is requested for synthesis/evaluation.
 Validated all10dev Whisper sources against prepared cache hashes. Original
 EgoSchema pilot input is10questions,15moments,4frames/2s,60frames per question.
+
+At23:16UTC,full baseline55320 verified COMPLETED0:0,elapsed21m50s,
+nodeb-19-105. Ten generation files contain804 rows and85explicit errors;
+719valid descriptions, pending fixed-input coverage audit and actual TTS.
+Corrected smoke55323 is CONFIGURING onb-19-9;CPU55393 is starting onb-10-148.
+Test input preparation completed30videos/1180candidates without new test
+inference or scoring. Source remains6387fb1 and test-v3 is isolated.
