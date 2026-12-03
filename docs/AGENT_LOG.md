@@ -1709,3 +1709,17 @@ src/utils/visual_features.py, and a PySceneDetect reference (written from memory
 check before submission). Iterations fixed overlapping labels, a black background in
 the PNG preview and hyphenated words; the final page was rendered and read. Not
 changed: the committed main.pdf and verification.json remain from 23 November.
+
+## 2026-12-03 — Information-value experiment plan
+
+User requested literature-grounded AD selectors, flat/hierarchical comparison,
+new Google Docs tab and separate code branch, followed by real Burst A100 runs.
+Agent reviewed the Netflix AD guide, AutoAD-Zero, CoherentAD, REFRAMED,
+What/When/How and MTG-AD; sources and exact protocol are in
+INFORMATION_VALUE_PLAN.txt. No claim of novel scheduling or guaranteed gains.
+Created Google Docs tab t.l7f33gm17cqj, preserving Revision 1.5 dataset membership.
+Baseline is latest main 3840197. Historical test access is disclosed.
+Burst login expired, user performed secure local import, sessions/queue then
+succeeded. No existing active jobs; created CPU submission session 55290
+(ef52460e-49b9-47c0-9c63-5abe956b8836), course account csci_ga_2271-2026fa.
+Paid API budget remains zero. Human ratings are pending, not agent-generated.

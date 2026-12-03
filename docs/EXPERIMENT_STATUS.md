@@ -1102,3 +1102,13 @@ older artifacts. See the integration entry in docs/AGENT_LOG.md for validation.
 - Pending CPU-only dev tuning: `python scripts/tune_weights.py --config configs/experiments/reframed_dev_av_v2.toml --base AV_v2`
 - Status: registered, not yet executed on HPC/dev cache.
 - Note: `AV_v2` changes were informed by Revision 1.5 test-set diagnostics, so any subsequent evaluation on the frozen 30 REFRAMED test clips must be labeled test-informed (not held-out).
+
+## 2026-12-03 — New information-value branch
+
+Branch research/ad-information-value-20261203 from latest main 3840197.
+Plan: docs/INFORMATION_VALUE_PLAN.txt and proposal tab t.l7f33gm17cqj.
+CPU submission session 55290 created after verified empty queue; UUID
+ef52460e-49b9-47c0-9c63-5abe956b8836. No GPU submitted yet.
+Use isolated /scratch/yy5919/pyro-information-value-20261203 paths;
+preserve historical formal checkouts and results. Baseline first, then real
+GPU smoke and development review before scaling.
