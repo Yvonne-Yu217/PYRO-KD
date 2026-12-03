@@ -1882,3 +1882,20 @@ input file before declaring a protocol mismatch.
 One read-only scratch search returned a terminal transport error. OOD sessions
 and queue confirmed CPU55354 and GPU55320 still running; the subsequent bounded
 progress query succeeded. No allocation or job was duplicated.
+
+### Corrected real-data smoke and control interpretation
+
+Job55323 completed0:0 on one A100 in3m00s. All four candidates have valid
+15-word-or-shorter visual descriptions, scalar usefulness scores2/3/3/3 and
+coverage label none. The agent inspected all four frames of the first window
+and the first/last frames of each remaining window. The descriptions refer to
+visible cars, planes and dust; the previous unrelated dog statement did not
+recur. This is a narrow agent grounding check, not human quality annotation.
+The descriptions remain generic and omit richer relationships in the action;
+local usefulness does not establish narrative importance. Full10-clip
+experiments can now characterize this limitation rather than assuming it away.
+
+The plan now states that projected shared-scheduler baseline controls retain
+shortlisted event pools, so their comparison does not isolate scoring from
+candidate-pool differences. AV-versus-V and flat-versus-hierarchical do share
+identical pools. This clarification precedes new-method development scores.

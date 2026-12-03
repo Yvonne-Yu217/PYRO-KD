@@ -1198,3 +1198,19 @@ reported completed by OOD; final exit and four outputs require inspection on
 a replacement command channel. CPU evaluation55393 continues independently.
 The read-only progress query and frame-archive preparation lost transport;
 check artifacts before repeating preparation. No new GPU submission.
+
+Replacement CPU55400(UUID4a47aba0-f302-42e3-9a0d-b89f6e079ffb)attached and
+verified onb-9-5. Corrected GPU smoke55323 verified COMPLETED0:0,3m00s,
+4valid candidates and inspected images. Full development55418 submitted
+(tagburst-15b2e5ee708f4bca),oneA1006CPU48G2h,code6387fb1,dev-v3 outputs.
+Baseline CPU55393 verified COMPLETED0:0; all10TTS/overlap cells to collect.
+
+CPU closeout55419 submitted(tagburst-1c3c651e018d4e2d),afterok55418,
+4CPU16G1h,n2c48m24,analysis-v1 at0f74a2e. It will synthesize both priors,
+reschedule actual measured speech and evaluate all planned development clips.
+Baseline55393 completed all10cells. All804 prepared IDs were evaluated with
+zero missing predictions. V and O each have one clip with no prepared moments;
+these remain in the10-clip denominator. Actual AV/P0 TTS totals644.751seconds,
+including193.878seconds excess narration-layer duration; AV/P1 totals876.480
+with340.041excess seconds. Detected speech collision is0.243/0.049seconds,
+showing that dialogue avoidance alone does not prevent narration self-overlap.
