@@ -1177,3 +1177,10 @@ confirmed.55323remains pending on its completion. Ego pilot preparation is
 verified complete10videos/450candidates despite the earlier transport error.
 Immutable baseline-smoke-input.jsonlSHA256aa8c45ae287bc2050d72a179991be2aa6490273b2ed43961c94309c09d22fc7d
 was preserved before the full run appends further AV/P0 predictions.
+
+At23:11UTC,CPU closeout55393 submitted(tagburst-ad6b32d29e694c4f),
+partitionn2c48m24,afterok55320,4CPU16G1h. It uses analysis-v1 at0f74a2e
+and unchanged baseline3840197; outputs baseline-dev-tts,baseline-dev-overlap,
+baseline-actual-tts-summary.json. No GPU is requested for synthesis/evaluation.
+Validated all10dev Whisper sources against prepared cache hashes. Original
+EgoSchema pilot input is10questions,15moments,4frames/2s,60frames per question.
