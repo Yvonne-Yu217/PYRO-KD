@@ -14,6 +14,34 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.evaluation.speech_overlap import accelerate_rendered_audio,evaluate_intervals
 from src.experiments.io import write_json
 from src.selection.information_value import available_slot
+from src.utils.audio_features import load_current_features, resolve_audio_path
+from src.utils.media import load_manifest, cache_is_current
+
+
+def speech_sources(prepared):
+    """Use the same validated VAD and Whisper tracks as baseline evaluation."""
+    cache_root=Path(prepared['config']['paths']['cache_root'])
+    sources={}
+    for video in prepared['videos']:
+        cache=cache_root/video['video_id']
+        hashes={name:hashlib.sha256((cache/name).read_bytes()).hexdigest()
+                for name in ('manifest.json','audio_features.json','speech_features.json')}
+        if any(video['cache_hashes'].get(name)!=value for name,value in hashes.items()):
+            raise ValueError('speech evaluation source changed since preparation')
+        manifest=load_manifest(cache)
+        if not cache_is_current(manifest): raise ValueError('stale media cache')
+        vad,reason=load_current_features(cache,manifest)
+        if vad is None: raise ValueError(reason)
+        speech=json.loads((cache/'speech_features.json').read_text())
+        provenance=speech['provenance']
+        if (not speech['complete'] or
+            provenance['audio_sha256']!=hashlib.sha256(resolve_audio_path(manifest,cache).read_bytes()).hexdigest() or
+            provenance['vad_config_hash']!=vad['config_hash'] or provenance['speech']!=vad['speech'] or
+            vad['speech']!=video['speech']):
+            raise ValueError('stale Whisper speech gates or waveform')
+        sources[video['video_id']]={'words':[(w['start'],w['end']) for w in speech['words']],
+                                    'sha256':hashes}
+    return sources
 
 
 def main():
@@ -25,6 +53,7 @@ def main():
     args=p.parse_args()
     prepared=json.loads((args.root/'prepared.json').read_text())
     if prepared['qa']: raise ValueError('QA has no AD speech scheduling')
+    sources=speech_sources(prepared)
     videos={v['video_id']:v for v in prepared['videos']}
     intended=[json.loads(l) for l in (args.root/f'generations-{args.prior}.jsonl').read_text().splitlines()]
     rendered=[json.loads(l) for l in args.rendered.read_text().splitlines()]
@@ -64,13 +93,14 @@ def main():
             final.append({**row,'planned_time':row['time'],'time':start,'tts_audio':str(target),
                           'tts_playback_speed':1.2,'tts_duration_seconds':seconds,
                           'tts_audio_sha256':hashlib.sha256(target.read_bytes()).hexdigest()})
-        metrics=evaluate_intervals(emitted,v['speech'],[],v['duration'])
+        metrics=evaluate_intervals(emitted,v['speech'],sources[key[1]]['words'],v['duration'])
         report.append({'condition':key[0],'video_id':key[1], 'requested_k':selected['requested_k'],
                        'planned_k':selected['realized_k'],'realized_k':len(emitted),
-                       'rejected':rejected,'word_alignment':'not_evaluated',**metrics})
+                       'rejected':rejected,'word_alignment':'whisper',
+                       'source_sha256':sources[key[1]]['sha256'],**metrics})
     (args.output/'final.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in final))
     write_json(args.output/'report.json',{'input_sha256':hashlib.sha256(args.rendered.read_bytes()).hexdigest(),
-               'scope':'Measured VAD collision and self-overlap; all planned clips retained', 'videos':report})
+               'scope':'Measured VAD/Whisper collision and self-overlap; all planned clips retained', 'videos':report})
     print(json.dumps({'planned':len(intended),'rendered':len(rendered),'scheduled':len(final)}))
 
 

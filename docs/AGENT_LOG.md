@@ -1855,3 +1855,14 @@ Expanded visual review of the failed structured-extraction example to allfour
 sourceframes: plane, moving car and dust, no dog. This is agent inspection,
 not independent human annotation. Preserved a four-row immutable baseline
 smoke input whose SHA256matches the original TTS report.
+
+### Evaluation parity, December 3, 23:14 UTC
+
+Baseline job55320 has produced both priors for U,V,A_cue and is generating AV.
+Failures remain explicit, including word-budget and token-limit errors. Added
+CPU closeout orchestration for unchanged-baseline placement and actual Piper
+speech timing. New-method finalization now validates the original cached
+Whisper tracks and reports VAD, Whisper and union collision, matching baseline
+evaluation. A synthetic regression demonstrates that speech missed by VAD is
+still counted by Whisper, and changed evaluation sources are rejected.
+20 focused tests pass. No active inference source or previous result was edited.
