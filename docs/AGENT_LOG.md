@@ -1811,3 +1811,14 @@ was incorrect. The job was subsequently cancelled and replaced by55320 after
 cancellation was verified. The four baseline captions also passed actual Piper1.2x checks:
 20.895spoken seconds, zero VAD/Whisper collision and zero self-overlap.
 Added one-model dev-stage orchestration and prepared-config guard before rerun.
+
+### Pre-scoring contrast correction and infrastructure state
+
+Before any successful new-method inference, recognized that V-flat and
+AV-no-coverage are identical by construction. Replaced the redundant third
+hypothesis test with AV-flat versus AV_v2-shared; retained the alias for traceable
+ablation output. Updated the proposal tab and reporting code before scoring.
+Slurm automatically requeued baseline55320 once during cloud startup; the
+batch step never started and no new predictions existed at inspection.
+Reason for the infrastructure restart was not established. No duplicate job
+was submitted; dependent smoke55323 remains queued.

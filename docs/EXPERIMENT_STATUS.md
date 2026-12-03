@@ -1158,3 +1158,8 @@ preparation completed10videos/336candidates. Corrected smoke55323 submitted
 (tagburst-9ddcbf74bc5f4cab), afterok55320. No new-method full run submitted.
 The Google Docs plan tab now records the grounded smoke failure and P0/scalar
 revision. Latest source is not changed underneath55320or55323.
+
+At22:30UTC,55320was automatically requeued (Restarts=1,BeginTime22:32:06);
+no batch logs or new predictions. Monitor existingjob, do not duplicate it.
+Before successful new-method inference, third contrast corrected from the
+redundant AV-no-coverage alias to AV_v2-shared. Proposal and report script match.

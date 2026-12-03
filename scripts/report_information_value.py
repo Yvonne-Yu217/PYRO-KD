@@ -37,7 +37,7 @@ def main():
                         'macro_precision':sum(r['precision'] for r in rows)/len(rows),
                         'macro_recall':sum(r['recall'] for r in rows)/len(rows),
                         'mean_absolute_delay':sum(abs(c['delay_seconds']) for r in srows for c in r['selected'])/max(1,sum(r['realized_k'] for r in srows))})
-    pairs=[('AV-flat','V-flat'),('AV-hierarchical','AV-flat'),('AV-flat','AV-no-coverage')]
+    pairs=[('AV-flat','V-flat'),('AV-hierarchical','AV-flat'),('AV-flat','AV_v2-shared')]
     by={(r['condition'],r['video_id']):r for r in placement}
     contrasts=[]
     for a,b in pairs:
@@ -59,7 +59,7 @@ def main():
             'coverage':{'expected_candidates':sum(len(v['candidates']) for v in prepared['videos']),
                         'processed_candidates':len(facts),'candidate_errors':dict(Counter(r['error'] for r in facts if r.get('error')))},
             'summary':summary,'contrasts':contrasts,
-            'duplicate_contrast':'V-flat equals AV-no-coverage by construction; these are not independent evidence'}
+            'ablation_alias':'V-flat equals AV-no-coverage by construction; no duplicate hypothesis test is performed'}
     args.output.mkdir(parents=True,exist_ok=True)
     write_json(args.output/'report.json',report)
     with (args.output/'summary.csv').open('w') as f:
