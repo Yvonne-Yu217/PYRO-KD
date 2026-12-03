@@ -1121,3 +1121,9 @@ All five selector-only dev runs and generation inputs completed; output root
 A100 smoke job55300, tagburst-d6663bf4a9ad4dd6, nodeb-19-75; final status pending.
 New code-v1 pinnedddc45dd; 10tests pass and dev-v1/prepared.json has10videos/336candidates.
 No new-method GPU job submitted yet; inspect baseline smoke before continuing.
+
+New-method four-window smoke submitted as job55303 (tagburst-1b0feaaae1cc485b),
+dependency afterok:55300. It will not allocate another GPU until baseline exits.
+code-v2 pinned9a29ab9 and dev-v2/prepared.json supersede unused dev-v1 inputs;
+control ranks now retain baseline scores rather than chronological rank.
+Actual nvidia-smi in job55300 confirmed NVIDIA A100-SXM4-40GB,40960MiB.
