@@ -1,0 +1,82 @@
+# Information-value AD experiment
+
+The research plan is in `INFORMATION_VALUE_PLAN.txt`. `AGENT_LOG.md` records
+failures and verification; `EXPERIMENT_STATUS.md` records live job identities.
+The unchanged latest-main baseline is `3840197`. The revised development model
+code is pinned at `6387fb1`; later reporting-only commits are recorded separately.
+
+## Reproduction sequence
+
+Use the authorized Burst account `csci_ga_2271-2026fa` and partition
+`c12m85-a100-1`, with one A100 per bounded job. The Burst skill first checks for
+an existing command session and queue; its CPU Jupyter allocation submits GPU
+jobs through Slurm. All new artifacts are below
+`/scratch/yy5919/pyro-information-value-20261203`.
+
+1. Fetch the requested source into a fresh checkout. Do not modify historical
+   checkouts or code used by an active job. Record the full Git SHA.
+2. In the unchanged baseline checkout, use
+   `configs/experiments/reframed_dev_av_v2.toml` with `PYRO_OUTPUTS` set to the
+   isolated `baseline-results` directory. Run `scripts/run_experiment.py` stages
+   `selector-only` and `moments` on CPU. Inspect all 10 videos' availability.
+3. Submit `hpc/information_value_baseline_smoke.sbatch`; inspect four real
+   outputs, GPU identity, word limits and final Slurm state before the full
+   baseline `generate` stage. The full matrix has five selectors and P0/P1.
+4. In the revised immutable checkout, run the following CPU preparation, then
+   submit a four-candidate `facts --limit 4` GPU smoke. Inspect actual frames,
+   descriptions and scalar judgments, not only process exit status.
+
+```bash
+python scripts/run_information_value.py \
+  --config configs/experiments/reframed_dev_av_v2.toml \
+  --output /scratch/yy5919/pyro-information-value-20261203/dev-v3 \
+  --stage prepare
+```
+
+5. After a successful smoke, `--stage dev` completes the cached candidate
+   descriptions and judgments, selects every condition, generates P0 and P1,
+   and evaluates pre-generation placement. It reuses one loaded model across
+   stages. Request failures remain explicit and are not silently regenerated.
+6. For each prior, run `scripts/render_ad_piper.py` on `generations-P0.jsonl` or
+   `generations-P1.jsonl`, using the pinned voice and a fresh output directory.
+   Then run `scripts/finalize_information_value_tts.py --root DEV_ROOT
+   --rendered TTS_ROOT/rendered.jsonl --prior P0 --output FINAL_ROOT`.
+   This measures actual 1.2x WAVs and reschedules or rejects infeasible speech.
+   It never changes event frames or claims semantic improvement from scheduling.
+7. Run `scripts/report_information_value.py --root DEV_ROOT --output REPORT_ROOT`.
+   Run `scripts/evaluate_information_captions.py --config CONFIG --root DEV_ROOT
+   --input FINAL_ROOT/final.jsonl --output REPORT_ROOT/captions-P0.json` for
+   fixed-denominator valid-caption placement. Optional `--bertscore` uses
+   temporally matched references only and must be reported as conditional.
+
+Changed code, configuration or inputs require a new output identity. Preserve
+failed `dev-v2` artifacts. Never remove failed examples to improve a result.
+The unchanged baseline's actual TTS is evaluated with
+`scripts/evaluate_rendered_overlap.py`, without the new scheduler.
+
+## QA and remaining gates
+
+`information_value_egoschema_pilot.toml` contains the original 10 pilot IDs.
+Prepare with `--qa`; then run `facts` and `select`. Export through
+`export_information_value_qa.py`, supplying the frozen label-free QA input file.
+The exporter matches realized K across methods and recomputes uniform times
+for the U control. It uses event frames without AD speech-gap constraints.
+Answer with the existing `run_qa_vlm.py` and evaluate only afterward with the
+original fixed-membership evaluator.
+
+The 30-clip REFRAMED exploratory evaluation, 490 EgoSchema questions and 36
+Video-MME questions remain gated by development inspection and a recorded
+freeze. They are not completed merely because their configs or data exist.
+MTG retains its Revision 1.5 development/pipeline role. Human quality ratings
+and member-specific manual contributions remain pending until actually supplied.
+
+## Verification commands
+
+```bash
+python -m unittest discover -s tests -p 'test_information*.py' -v
+```
+
+Seventeen targeted tests currently pass locally and in the Burst environment.
+Read the Agent Log for the real-model failure these tests initially missed.
+Automatic request/importance/coverage scores are proxies; independent human
+review and downstream QA are separate evidence.
