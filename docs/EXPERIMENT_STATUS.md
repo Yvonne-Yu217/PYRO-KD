@@ -1163,3 +1163,10 @@ At22:30UTC,55320was automatically requeued (Restarts=1,BeginTime22:32:06);
 no batch logs or new predictions. Monitor existingjob, do not duplicate it.
 Before successful new-method inference, third contrast corrected from the
 redundant AV-no-coverage alias to AV_v2-shared. Proposal and report script match.
+
+At22:44UTC,OODconfirmedCPUcommandallocation55290completedafter2094s despite
+25requestedminutesremaining. Login still works; GPUjobs55320and55323remain
+queued/starting.55320isnowonb-19-131afteranothercloud-startupattempt.
+EgoSchema pilot preparation returned a terminal transport error; completion
+is unknown until artifact verification on the replacement command channel.
+No duplicate GPU job or repeated credential request.

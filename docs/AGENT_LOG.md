@@ -1832,3 +1832,12 @@ pass locally. Synthetic outputs are test fixtures, not experimental evidence.
 The first baseline55320 cloud restart is now explained by Slurm nodeb-19-9's
 reason: ResumeTimeout reached. Replacementb-19-34 was still POWERING_UP and
 NOT_RESPONDING at inspection; no batch execution or new predictions yet.
+
+### Command-channel lifetime
+
+CPU command allocation55290 ended after2094s, before its requested one-hour
+lifetime. OODsessions/queue still worked with existing authentication.
+The in-flight EgoSchema pilot preparation command lost transport, so its
+completion is unknown; inspect artifacts before retrying. GPUbatchjobs
+remain independent of this Jupyter lifecycle. Replacing only the expired
+command allocation is authorized by the ongoing experiment request.
