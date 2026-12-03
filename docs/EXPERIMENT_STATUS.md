@@ -1191,3 +1191,10 @@ nodeb-19-105. Ten generation files contain804 rows and85explicit errors;
 Corrected smoke55323 is CONFIGURING onb-19-9;CPU55393 is starting onb-10-148.
 Test input preparation completed30videos/1180candidates without new test
 inference or scoring. Source remains6387fb1 and test-v3 is isolated.
+
+At23:22UTC,CPU submission55354 ended after2094seconds while the dashboard
+still showed25minutes remaining. OOD login is valid. Corrected smoke55323 is
+reported completed by OOD; final exit and four outputs require inspection on
+a replacement command channel. CPU evaluation55393 continues independently.
+The read-only progress query and frame-archive preparation lost transport;
+check artifacts before repeating preparation. No new GPU submission.
