@@ -76,7 +76,7 @@ and member-specific manual contributions remain pending until actually supplied.
 python -m unittest discover -s tests -p 'test_information*.py' -v
 ```
 
-Seventeen targeted tests currently pass locally and in the Burst environment.
+Nineteen targeted tests currently pass locally; the earlier seventeen also pass in the Burst environment.
 Read the Agent Log for the real-model failure these tests initially missed.
 Automatic request/importance/coverage scores are proxies; independent human
 review and downstream QA are separate evidence.

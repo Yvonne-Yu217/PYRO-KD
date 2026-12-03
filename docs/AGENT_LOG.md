@@ -42,7 +42,7 @@ are still pending. Agent visual inspection must not be reported as a human study
 | Latest baseline was reproduced on development inputs | All five selector runs on 10 REFRAMED development clips; output root `/scratch/yy5919/pyro-information-value-20261203/baseline-results` | Selection-only timing metrics; no claim of semantic quality. |
 | GPU allocation is an A100 | Job 55300 `nvidia-smi`: A100-SXM4-40GB, 40960 MiB; Slurm exit `0:0`, elapsed 4m08s | Actual GPU execution and four valid baseline captions. |
 | Four baseline captions fit when spoken | Pinned Piper rendering and measured 1.2x WAV evaluation: 20.895 seconds, zero VAD/Whisper collision and zero narration self-overlap | Measured timing for these four captions only. |
-| New scheduling/cache invariants hold in tests | 17 targeted local tests, including non-overlap, quota redistribution, missing-audio handling, changed-image/model/prompt rejection and corrupt-cache refusal | Software behavior on test inputs; new-model quality remains unverified. |
+| New scheduling/cache invariants hold in tests | 19 targeted local tests, including non-overlap, quota redistribution, missing-audio handling, changed-image/model/prompt rejection and corrupt-cache refusal | Software behavior on test inputs; new-model quality remains unverified. |
 | Final new-method result is ready | Pending complete real-data smoke, development review, freeze, evaluation and artifact checks | Do not declare improvement or completion before these gates pass. |
 
 Incremental implementation commits include `c54e20b`, `ddc45dd`, `9a29ab9`,
@@ -1822,3 +1822,13 @@ Slurm automatically requeued baseline55320 once during cloud startup; the
 batch step never started and no new predictions existed at inspection.
 Reason for the infrastructure restart was not established. No duplicate job
 was submitted; dependent smoke55323 remains queued.
+
+### Synthetic integration and cloud-startup diagnosis
+
+Added two synthetic end-to-end checks: fact outputs feed flat/hierarchical
+selection and both P0/P1 generation, with shared candidate requests reused;
+missing fact files prevent a falsely complete selection. All19 targeted tests
+pass locally. Synthetic outputs are test fixtures, not experimental evidence.
+The first baseline55320 cloud restart is now explained by Slurm nodeb-19-9's
+reason: ResumeTimeout reached. Replacementb-19-34 was still POWERING_UP and
+NOT_RESPONDING at inspection; no batch execution or new predictions yet.

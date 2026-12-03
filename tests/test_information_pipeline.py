@@ -1,0 +1,65 @@
+"""Synthetic integration checks. These are not model-quality measurements."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from scripts.run_information_value import facts,do_select,generate,digest
+
+
+class ScriptedBackend:
+    model_id='synthetic-test-only'
+    max_side=768
+    def __init__(self): self.calls=[]
+    def generate(self,requests):
+        from src.generation.backends import GenResult
+        results=[]
+        for request in requests:
+            self.calls.append(request.id)
+            text='3' if request.id.endswith(':importance') else 'none' if request.id.endswith(':coverage') else 'A plane flies over a car.'
+            results.append(GenResult(request.id,text=text,new_tokens=8))
+        return results
+
+
+class PipelineTests(unittest.TestCase):
+    def test_facts_selection_and_both_priors_share_grounded_input(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            root=Path(tmp); image=root/'image.jpg';image.write_bytes(b'synthetic-test-image')
+            candidate={'id':'video:00000','video_id':'video','event_time':2.,'frames':[str(image)]*4,
+                       'frame_times':[1.,1.5,2.5,3.],'estimated_seconds':3.,
+                       'audio_evidence':{'streams':{'asr':'ok'},'speech':[],'events':[]}}
+            prepared={'qa':False,'videos':[{'video_id':'video','duration':30.,'k':2,'gaps':[[0.,30.]],
+                                           'candidates':[candidate],'controls':{}}]}
+            (root/'prepared.json').write_text(json.dumps(prepared))
+            backend=ScriptedBackend()
+            args=SimpleNamespace(limit=None,allow_partial=False,prior='P0')
+            facts({},root,args,backend)
+            saved=json.loads((root/'facts'/(digest(candidate['id'])+'.json')).read_text())
+            self.assertEqual(saved['facts'],[{'text':'A plane flies over a car.','importance':3,'coverage':'none'}])
+            do_select(root,args)
+            selections=json.loads((root/'selection.json').read_text())
+            self.assertEqual(len(selections),5)
+            self.assertTrue(all(s['realized_k']==1 for s in selections))
+            generate({},root,args,backend)
+            rows=[json.loads(l) for l in (root/'generations-P0.jsonl').read_text().splitlines()]
+            self.assertEqual(len(rows),5)
+            self.assertEqual(len({r['id'] for r in rows}),5)
+            self.assertTrue(all(r['frames']==candidate['frames'] and r['event_time']==2. for r in rows))
+            self.assertEqual(backend.calls.count('video:00000:P0'),1)
+            exemplars=root/'exemplars.json'
+            exemplars.write_text(json.dumps({'exemplars':[{'text':x} for x in ['A person waits.','The door closes.','Rain falls.']]}))
+            args.prior='P1'
+            generate({'generation':{'exemplars_path':str(exemplars)}},root,args,backend)
+            self.assertEqual(backend.calls.count('video:00000:P1'),1)
+
+    def test_missing_candidate_output_cannot_silently_complete_selection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/'prepared.json').write_text(json.dumps({'qa':False,'videos':[{'candidates':[{'id':'missing'}]}]}))
+            with self.assertRaisesRegex(ValueError,'facts incomplete'):
+                do_select(root,SimpleNamespace(allow_partial=False))
+
+
+if __name__=='__main__': unittest.main()
