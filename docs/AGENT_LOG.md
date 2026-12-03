@@ -31,7 +31,7 @@ are still pending. Agent visual inspection must not be reported as a human study
 |---|---|---|---|
 | IV-01 | Incorrectly attributed absent job logs to a filename mismatch. | `burst_cli.py` already forces `batch-%j.out`; Slurm showed a cloud node still starting, with no batch step yet. | Corrected the user-facing claim. Job 55300 later produced the expected logs and completed with exit `0:0`. |
 | IV-02 | Assumed structured model output was a JSON object. | Job 55303 failed with `AttributeError` at `validate_facts`; the model emitted a bare array. | Validate supported root types and reject malformed roots explicitly. Regression tests pass. A new GPU validation is still required. |
-| IV-03 | A syntactically plausible model result was visually wrong. | The first window shows a plane and car; the model emitted “the dog is running” and omitted importance. Agent inspected a downloaded source frame. Raw request/result is retained in `dev-v2/requests`. | Do not assign a fabricated score. Replace the failed structured-extraction prompt with the established P0 visual description prompt and separate scalar judgments. Revised real-data smoke is pending. |
+| IV-03 | A syntactically plausible model result was visually wrong. | The first window shows a plane and car; the model emitted “the dog is running” and omitted importance. Agent subsequently inspected all four source frames (000003, 000004, 000006, 000007); none shows a dog. Raw request/result is retained in `dev-v2/requests`. | Do not assign a fabricated score. Replace the failed structured-extraction prompt with the established P0 visual description prompt and separate scalar judgments. Revised real-data smoke is pending. |
 | IV-04 | Claimed a dependency change had succeeded before reading its command result. | `scontrol update` returned “Unspecified error”; job 55307 remained `DependencyNeverSatisfied`. | Corrected the claim, cancelled only the unstarted agent-owned job, verified cancellation and no assigned node, then submitted replacement 55320. |
 | IV-05 | Initial shared-scheduler controls used timestamp order as priority. | Code inspection showed chronological rank would preferentially retain early events. | Preserve the original selector scores; uniform candidates retain equal priority. Fixed before new-method inference. |
 
@@ -1841,3 +1841,17 @@ The in-flight EgoSchema pilot preparation command lost transport, so its
 completion is unknown; inspect artifacts before retrying. GPUbatchjobs
 remain independent of this Jupyter lifecycle. Replacing only the expired
 command allocation is authorized by the ongoing experiment request.
+
+### Reconnection and completed preparation
+
+Reused valid OODlogin to createCPU55354(session364432db-3b1c-4938-80d9-5ff1a4440f3b).
+First attach failed with an HTTPS transport error; sessions/queue remained
+accessible, and one bounded reattach succeeded onb-9-19. Doctor verified the
+course account and Slurm tools. Baseline55320eventually began real inference on
+b-19-105; GPUidentity again confirmed A100-SXM4-40GB.
+The interrupted EgoSchema preparation had completed:10pilotvideos/450candidate
+windows were verified inego-pilot-v3/prepared.json; no duplicate preparation.
+Expanded visual review of the failed structured-extraction example to allfour
+sourceframes: plane, moving car and dust, no dog. This is agent inspection,
+not independent human annotation. Preserved a four-row immutable baseline
+smoke input whose SHA256matches the original TTS report.

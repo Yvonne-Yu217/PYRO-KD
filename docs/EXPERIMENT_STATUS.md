@@ -1170,3 +1170,10 @@ queued/starting.55320isnowonb-19-131afteranothercloud-startupattempt.
 EgoSchema pilot preparation returned a terminal transport error; completion
 is unknown until artifact verification on the replacement command channel.
 No duplicate GPU job or repeated credential request.
+
+At22:57UTC,newCPU55354attached successfully onb-9-19 and doctor verified
+accountcsci_ga_2271-2026fa.55320is actually generating onb-19-105,withA100
+confirmed.55323remains pending on its completion. Ego pilot preparation is
+verified complete10videos/450candidates despite the earlier transport error.
+Immutable baseline-smoke-input.jsonlSHA256aa8c45ae287bc2050d72a179991be2aa6490273b2ed43961c94309c09d22fc7d
+was preserved before the full run appends further AV/P0 predictions.
