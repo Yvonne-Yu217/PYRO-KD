@@ -4,7 +4,6 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=48G
 #SBATCH --time=02:00:00
-#SBATCH --dependency=afterok:55303
 #SBATCH --output=batch-%j.out
 #SBATCH --error=batch-%j.err
 set -euo pipefail

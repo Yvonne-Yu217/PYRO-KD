@@ -1,5 +1,55 @@
 # Agent Log
 
+## Course submission structure and current experiment
+
+Course source: https://www.sainingxie.com/cv-fall2026/project/
+The Agent Track requires an Agent Log appendix, excluded from the page limit.
+It must describe tooling and division of work, agent failures, and diagnosis and
+verification. The course gives the greatest weight to failures and verification.
+This file is the chronological evidence record. The final appendix should use
+the three sections below, selecting concrete cases with artifact and commit links.
+The December 3 experiment is ongoing; its final appendix is not yet assembled.
+
+### 1. Tooling and division of work
+
+| Contributor or tool | Observed contribution to the December 3 experiment |
+|---|---|
+| Yvonne / requesting team member | Questioned whether visual/audio change captures AD information value; proposed flat versus hierarchical allocation; specified dataset continuity, A100 and scratch execution; completed the OOD authentication import. |
+| Existing team repository | Supplied the baseline implementation, frozen data memberships, caches, prompts and historical results. Latest-main baseline is commit `3840197`; this agent does not claim authorship of that work. |
+| Codex coding agent | Read papers and guidelines, wrote the new proposal tab, implemented experimental code and tests, submitted and inspected jobs, and diagnosed the failures below. |
+| Terminal, Git, Google Docs connector, web tools | Code inspection and edits, incremental commits, document updates and primary-source research. |
+| `nyu-burst-ood` skill and local Burst CLI | Authorized HTTPS/Jupyter command channel, Slurm submissions, logs and artifact transfers. |
+| Frozen Qwen2.5-VL-7B and Piper | Models under evaluation and speech rendering, respectively. Their outputs are experimental data, not independent human verification. |
+
+Human code review, manual debugging, individual report authorship and a team code
+walkthrough must be attributed only when performed. Independent human AD ratings
+are still pending. Agent visual inspection must not be reported as a human study.
+
+### 2. Failures, diagnosis and verification
+
+| Case | Agent error or failed approach | Evidence and diagnosis | Correction and verification status |
+|---|---|---|---|
+| IV-01 | Incorrectly attributed absent job logs to a filename mismatch. | `burst_cli.py` already forces `batch-%j.out`; Slurm showed a cloud node still starting, with no batch step yet. | Corrected the user-facing claim. Job 55300 later produced the expected logs and completed with exit `0:0`. |
+| IV-02 | Assumed structured model output was a JSON object. | Job 55303 failed with `AttributeError` at `validate_facts`; the model emitted a bare array. | Validate supported root types and reject malformed roots explicitly. Regression tests pass. A new GPU validation is still required. |
+| IV-03 | A syntactically plausible model result was visually wrong. | The first window shows a plane and car; the model emitted “the dog is running” and omitted importance. Agent inspected a downloaded source frame. Raw request/result is retained in `dev-v2/requests`. | Do not assign a fabricated score. Replace the failed structured-extraction prompt with the established P0 visual description prompt and separate scalar judgments. Revised real-data smoke is pending. |
+| IV-04 | Claimed a dependency change had succeeded before reading its command result. | `scontrol update` returned “Unspecified error”; job 55307 remained `DependencyNeverSatisfied`. | Corrected the claim, cancelled only the unstarted agent-owned job, verified cancellation and no assigned node, then submitted replacement 55320. |
+| IV-05 | Initial shared-scheduler controls used timestamp order as priority. | Code inspection showed chronological rank would preferentially retain early events. | Preserve the original selector scores; uniform candidates retain equal priority. Fixed before new-method inference. |
+
+### 3. Evidence and completion gates
+
+| Claim | Evidence | What it establishes |
+|---|---|---|
+| Latest baseline was reproduced on development inputs | All five selector runs on 10 REFRAMED development clips; output root `/scratch/yy5919/pyro-information-value-20261203/baseline-results` | Selection-only timing metrics; no claim of semantic quality. |
+| GPU allocation is an A100 | Job 55300 `nvidia-smi`: A100-SXM4-40GB, 40960 MiB; Slurm exit `0:0`, elapsed 4m08s | Actual GPU execution and four valid baseline captions. |
+| Four baseline captions fit when spoken | Pinned Piper rendering and measured 1.2x WAV evaluation: 20.895 seconds, zero VAD/Whisper collision and zero narration self-overlap | Measured timing for these four captions only. |
+| New scheduling/cache invariants hold in tests | 17 targeted local tests, including non-overlap, quota redistribution, missing-audio handling, changed-image/model/prompt rejection and corrupt-cache refusal | Software behavior on test inputs; new-model quality remains unverified. |
+| Final new-method result is ready | Pending complete real-data smoke, development review, freeze, evaluation and artifact checks | Do not declare improvement or completion before these gates pass. |
+
+Incremental implementation commits include `c54e20b`, `ddc45dd`, `9a29ab9`,
+`d6ddd3b`, `ddfcb5c` and `a2d676d`. Exact jobs, commands and artifact locations
+continue in [EXPERIMENT_STATUS.md](EXPERIMENT_STATUS.md). Preserve the historical
+entries below; they describe earlier work and other agents' contributions.
+
 ## 2026-11-22 — initial audit
 Human supplied the experiment scope, proposal, repository and Torch data paths; authorized ordinary Slurm GPU jobs, but no paid API budget.
 Agent read the attachment, repository README, week1 specification and HPC documentation; fetched origin/main; inspected Slurm, GPU and filesystem; read the linked proposal tab through Google Drive and course page through curl after web retrieval failed.
@@ -1756,7 +1806,8 @@ No facts artifact was completed. Preserve the raw model request/result. Accept
 strictly validated bare arrays as equivalent to the requested wrapper, and
 reject malformed roots with ValueError; no semantic content is manufactured.
 Added regression coverage (16new tests pass). Baseline55307 was pending on the
-failed job; reset its dependency to the successful baseline55300, without a
-new submission. The four baseline captions also passed actual Piper1.2x checks:
+failed job. An attempted dependency reset failed; the initial claim of success
+was incorrect. The job was subsequently cancelled and replaced by55320 after
+cancellation was verified. The four baseline captions also passed actual Piper1.2x checks:
 20.895spoken seconds, zero VAD/Whisper collision and zero self-overlap.
 Added one-model dev-stage orchestration and prepared-config guard before rerun.

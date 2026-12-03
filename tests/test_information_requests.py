@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.run_information_value import request,json_reply
+from scripts.run_information_value import request,json_reply,scalar_reply
 
 
 class FakeBackend:
@@ -50,6 +50,12 @@ class RequestTests(unittest.TestCase):
     def test_json_fences_only_no_favorable_substring_parsing(self):
         self.assertEqual(json_reply('```json\n{"coverage":["unknown"]}\n```'),{'coverage':['unknown']})
         with self.assertRaises(ValueError): json_reply('explanation {"coverage":["none"]}')
+
+    def test_scalar_judgments_are_strict(self):
+        self.assertEqual(scalar_reply('3.',{'1','2','3'}),'3')
+        self.assertEqual(scalar_reply('Unknown',{'unknown'}),'unknown')
+        for value in ('probably 3','3 or 2','none but partial'):
+            with self.assertRaises(ValueError): scalar_reply(value,{'1','2','3','none','partial'})
 
 
 if __name__=='__main__': unittest.main()

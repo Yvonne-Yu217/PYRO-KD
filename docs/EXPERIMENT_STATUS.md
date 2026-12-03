@@ -1137,7 +1137,18 @@ and corrupt-JSON refusal. Exact 10-question EgoSchema pilot config and matched
 visual-budget QA exporter added; no EgoSchema inference submitted.
 
 Smoke55303 FAILED1:0, bare-array JSON schema handling bug, zero completed facts.
-Fixed locally with16passing tests. Baseline55307 dependency changed to55300,
-which passed; preserve the same queued job. New corrected smoke still pending
+Fixed root validation locally with16passing tests. The attempted dependency
+change for55307 was rejected; the job remained DependencyNeverSatisfied. New corrected smoke still pending
 preparation/submission; use fresh code/output directories and retain failed ones.
 Baseline four-caption actual TTS:20.895s, all4fit, zero measured speech/self overlap.
+
+### Corrected execution state and grounded smoke review
+
+55307 was verified CANCELLED with no node assigned, then replaced by55320
+(tagburst-25a49050d8be4158), independent baseline matrix, bounded2h/oneA100.
+The first new-method raw reply also omitted importance and hallucinated a dog
+where the inspected source frame shows a plane and car. New prompt design uses
+existing P0 visual description followed by separate strict scalar judgments.
+17targeted local tests pass. Corrected smoke has not yet been submitted.
+Course-aligned Agent Log index now separates tooling/roles, concrete failures,
+diagnosis/corrections, verification evidence and explicitly pending human work.
