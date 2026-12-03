@@ -1135,3 +1135,9 @@ New-method smoke55303 is running. Full baseline dev matrix submitted55307
 Fifteen local tests pass, including changed-image/model/prompt resume rejection
 and corrupt-JSON refusal. Exact 10-question EgoSchema pilot config and matched
 visual-budget QA exporter added; no EgoSchema inference submitted.
+
+Smoke55303 FAILED1:0, bare-array JSON schema handling bug, zero completed facts.
+Fixed locally with16passing tests. Baseline55307 dependency changed to55300,
+which passed; preserve the same queued job. New corrected smoke still pending
+preparation/submission; use fresh code/output directories and retain failed ones.
+Baseline four-caption actual TTS:20.895s, all4fit, zero measured speech/self overlap.

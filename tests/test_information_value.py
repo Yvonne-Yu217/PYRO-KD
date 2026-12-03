@@ -1,5 +1,5 @@
 import unittest
-from src.selection.information_value import select, available_slot, utility, validate_coverage
+from src.selection.information_value import select, available_slot, utility, validate_coverage, validate_facts
 
 
 def candidate(i,t,text='A woman opens the door',importance=3,coverage='none',seconds=3):
@@ -60,6 +60,13 @@ class InformationValueTests(unittest.TestCase):
     def test_invalid_coverage_rejected(self):
         with self.assertRaises(ValueError): validate_coverage({'coverage':['maybe']},1)
         with self.assertRaises(ValueError): validate_coverage({'coverage':[]},1)
+
+    def test_schema_equivalent_bare_arrays(self):
+        facts=[{'text':'A car turns','importance':3}]
+        self.assertEqual(validate_facts(facts),validate_facts({'facts':facts}))
+        self.assertEqual(validate_coverage(['none'],1),['none'])
+        for value in (None,42,'unexpected text',{'facts':['invalid']}):
+            with self.assertRaises(ValueError): validate_facts(value)
 
     def test_measured_duration_changes_feasibility(self):
         c=candidate(0,2)

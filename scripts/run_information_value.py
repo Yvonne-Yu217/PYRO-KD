@@ -122,9 +122,9 @@ def get_backend(cfg):
     return HFVLMBackend(spec['model'], {**spec, 'batch_size':1})
 
 
-def facts(cfg, root, args):
+def facts(cfg, root, args, backend=None):
     data = read(root/'prepared.json')
-    backend = get_backend(cfg)
+    backend = backend or get_backend(cfg)
     count = 0
     for v in data['videos']:
         for c in v['candidates']:
@@ -200,9 +200,9 @@ def do_select(root, args):
     print(json.dumps([{k:r[k] for k in ('video_id','condition','realized_k','requested_k')} for r in all_rows]),flush=True)
 
 
-def generate(cfg,root,args):
+def generate(cfg,root,args,backend=None):
     from src.generation.prompts import build_prompt
-    backend = get_backend(cfg)
+    backend = backend or get_backend(cfg)
     rows = []
     exemplars = read(Path(get(cfg,'generation.exemplars_path'))) if args.prior=='P1' else ()
     for selected in read(root/'selection.json'):
@@ -253,7 +253,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config',required=True)
     p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--stage',required=True,choices=['prepare','facts','select','generate','evaluate'])
+    p.add_argument('--stage',required=True,choices=['prepare','facts','select','generate','evaluate','dev'])
     p.add_argument('--set',action='append',default=[])
     p.add_argument('--limit',type=int)
     p.add_argument('--allow-partial',action='store_true')
@@ -272,11 +272,23 @@ def main():
     if guard.exists() and read(guard) != implementation:
         raise ValueError('implementation changed; use a new output directory')
     write_json(guard, implementation)
+    if args.stage != 'prepare' and read(args.output/'prepared.json')['config'] != cfg:
+        raise ValueError('configuration differs from prepared inputs; use a new output directory')
     if args.stage=='prepare': prepare(cfg,args.output,args)
     elif args.stage=='facts': facts(cfg,args.output,args)
     elif args.stage=='select': do_select(args.output,args)
     elif args.stage=='generate': generate(cfg,args.output,args)
     elif args.stage=='evaluate': evaluate(cfg,args.output,args)
+    elif args.stage=='dev':
+        if args.limit or args.allow_partial or read(args.output/'prepared.json')['qa']:
+            raise ValueError('dev requires complete AD inputs; QA uses facts/select/export separately')
+        backend = get_backend(cfg)
+        facts(cfg,args.output,args,backend)
+        do_select(args.output,args)
+        for prior in ('P0','P1'):
+            args.prior = prior
+            generate(cfg,args.output,args,backend)
+        evaluate(cfg,args.output,args)
 
 
 if __name__=='__main__':

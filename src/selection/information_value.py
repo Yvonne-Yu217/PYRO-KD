@@ -22,7 +22,9 @@ def similarity(a, b):
 
 
 def validate_facts(value):
-    facts = value.get("facts")
+    # Qwen can emit the requested array without the outer object. This is a
+    # schema-equivalent serialization, not a semantic repair or text extraction.
+    facts = value if isinstance(value, list) else value.get("facts") if isinstance(value, dict) else None
     if not isinstance(facts, list) or not 1 <= len(facts) <= 3:
         raise ValueError("expected one to three facts")
     for f in facts:
@@ -34,7 +36,7 @@ def validate_facts(value):
 
 
 def validate_coverage(value, n):
-    labels = value.get("coverage")
+    labels = value if isinstance(value, list) else value.get("coverage") if isinstance(value, dict) else None
     if not isinstance(labels, list) or len(labels) != n or any(x not in COVERAGE for x in labels):
         raise ValueError("one coverage label required per fact")
     return labels

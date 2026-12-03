@@ -1,0 +1,70 @@
+# Exploratory fixed-membership evaluation; historical outcomes have already been inspected.
+# Preserves all frozen Revision 1.5 configs and outputs in a separate experiment directory.
+
+[experiment]
+name = "information_value_reframed_test"
+seed = 0
+task = "ad"
+allow_test = true
+
+[dataset]
+name = "reframed"
+root = "${REFRAMED_ROOT:-/scratch/yy5919/pyro-kd-derived/datasets/reframed}"
+split = "test"
+subset = "test_sample"
+splits_config = "configs/reframed_splits.json"
+
+[paths]
+cache_root = "${PYRO_CACHE:-/scratch/yy5919/pyro-kd-derived/cache/reframed-test-whisper-gated-v1}"
+output_root = "${PYRO_OUTPUTS:-/scratch/yy5919/pyro-resume-results}/experiments"
+
+[k_rule]
+
+[selection]
+tolerance_seconds = 2.0
+duration_slack_seconds = 1.0
+num_frames = 4
+span_seconds = 2.0
+
+[matrix]
+selectors = ["U", "V", "A", "AV", "O"]
+a_selector = "A_cue"
+priors = ["P0", "P1"]
+models = ["qwen"]
+
+[models.qwen]
+backend = "hf_vlm"
+model = "/home/yy5919/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[generation]
+max_new_tokens = 192
+temperature = 0.0
+word_limit_policy = "flag"
+timeline = true
+timeline_window_seconds = 30.0
+exemplars_path = "${PYRO_P1:-/scratch/yy5919/pyro-kd-derived/prompts/reframed-train-p1.json}"
+
+[evaluation]
+baseline = "U"
+resamples = 10000
+tts_words_per_second = 2.5
+tts_speed = 1.2
+text_metrics = ["bertscore", "sentence_cosine", "clip_text"]
+
+[ablations]
+enabled = []
+
+[selectors.A_cue]
+base = "A_cue"
+[selectors.A_cue.options.weights]
+gf = 0.5
+nse = 0.5
+sc = 0.5
+
+[selectors.AV]
+base = "AV_v2"
+

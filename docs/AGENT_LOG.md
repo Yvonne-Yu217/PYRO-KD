@@ -1747,3 +1747,16 @@ to fill them. New smoke55303 follows serially; full baseline55307 follows it.
 Added QA export that uses event frames with matched realized K and uniform
 resampling for its U control; the frozen QA question input never supplies labels.
 Five request-cache regression tests added; all15 new tests pass locally.
+
+### Smoke failure and correction
+
+Job55303 failed1:0 after2m45s at validate_facts: the real model returned a bare
+JSON array; the validator assumed an enclosing object and raised AttributeError.
+No facts artifact was completed. Preserve the raw model request/result. Accept
+strictly validated bare arrays as equivalent to the requested wrapper, and
+reject malformed roots with ValueError; no semantic content is manufactured.
+Added regression coverage (16new tests pass). Baseline55307 was pending on the
+failed job; reset its dependency to the successful baseline55300, without a
+new submission. The four baseline captions also passed actual Piper1.2x checks:
+20.895spoken seconds, zero VAD/Whisper collision and zero self-overlap.
+Added one-model dev-stage orchestration and prepared-config guard before rerun.
