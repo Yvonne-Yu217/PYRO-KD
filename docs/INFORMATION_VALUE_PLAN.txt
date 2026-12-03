@@ -28,7 +28,7 @@ Hierarchical is a hypothesis, not a presumed winner. A globally optimal solution
 5. Comparisons and execution order
 First reproduce the latest teammate strategy (AV_v2) and its U/V/A_cue/AV controls on development caches, preserving exact source/config/input hashes. Run a bounded real GPU smoke before scaling.
 Core new matrix: V-flat, V-hierarchical, AV-flat, AV-hierarchical. Add AV without the audio-coverage penalty to isolate that mechanism. Keep P0 and one frozen local Qwen model fixed initially; run P1 for the frozen comparison after the pilot, retaining existing exemplar separation. Historical API/Omni experiments remain separate; paid API budget is zero.
-For an end-to-end baseline, run the teammate implementation unchanged. Also report a shared-scheduler control so gains from scheduling are not attributed to content scoring.
+For an end-to-end baseline, run the teammate implementation unchanged. Shared-scheduler controls align narration constraints and generation, but retain the original selector's shortlisted events projected to the common grid. They do not isolate content scoring from candidate-pool differences. The AV-versus-V and hierarchical-versus-flat contrasts reuse the exact same candidate pool and isolate those mechanisms more directly.
 After development review and a recorded freeze, run REFRAMED test once per frozen revision, then visual-only EgoSchema and the long Video-MME diagnostic. Match realized visual budgets for controlled QA; report unmatched conditions separately. CPU preprocessing precedes A100 work. Use isolated immutable source checkouts and bounded resumable Slurm jobs under scratch.
 
 6. Evaluation and decision rules
