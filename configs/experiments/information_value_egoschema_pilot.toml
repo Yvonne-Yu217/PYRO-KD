@@ -1,0 +1,20 @@
+[experiment]
+name = "information_value_egoschema_pilot"
+seed = 0
+task = "qa"
+allow_test = true
+[dataset]
+name = "egoschema"
+root = "/scratch/yy5919/pyro-kd-derived/datasets/egoschema"
+split = "test"
+subset = ["07a9d3ee-6d81-4bb4-ba24-f8555f8b1929", "425f2fb4-a2a7-4925-94b5-25f6b0b85f78", "643d9ff3-8780-4c7f-84e2-290c16b8c3c1", "6d2092d3-8e9c-4097-841c-beec3c816410", "811deb7d-78a8-4aed-8a7e-cb340ce8670d", "86cb525a-d61c-46f1-9c5f-cc7284184900", "c4bdfb22-e10a-49a0-a8fe-60ec2b966b56", "df060e0b-bd32-4e38-939f-f15919b836ae", "e8b15979-31a5-4647-a61c-b1f5f079c74e", "fdfe8e9a-b21b-4156-9f56-52d223e4e3dd"]
+[paths]
+cache_root = "/scratch/yy5919/pyro-kd-derived/cache/egoschema"
+output_root = "/scratch/yy5919/pyro-information-value-20261203/qa"
+[k_rule]
+rate_per_minute = 5.0
+[models.qwen]
+model = "/home/yy5919/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5"
+batch_size = 1
+max_side = 768
+attn_impl = "sdpa"

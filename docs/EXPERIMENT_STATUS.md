@@ -1127,3 +1127,11 @@ dependency afterok:55300. It will not allocate another GPU until baseline exits.
 code-v2 pinned9a29ab9 and dev-v2/prepared.json supersede unused dev-v1 inputs;
 control ranks now retain baseline scores rather than chronological rank.
 Actual nvidia-smi in job55300 confirmed NVIDIA A100-SXM4-40GB,40960MiB.
+
+Baseline smoke55300 COMPLETED0:0 in4m08s; four AV/P0 captions, four valid, no
+word-budget or model failures. GPU physically confirmed A100-SXM4-40GB.
+New-method smoke55303 is running. Full baseline dev matrix submitted55307
+(tagburst-2af2b4c05ab845a8), afterok55303, bounded2h/oneA100.
+Fifteen local tests pass, including changed-image/model/prompt resume rejection
+and corrupt-JSON refusal. Exact 10-question EgoSchema pilot config and matched
+visual-budget QA exporter added; no EgoSchema inference submitted.

@@ -1737,3 +1737,13 @@ the CLI already forces batch-JOB.out. Slurm reported a cloud node in startup
 with elapsed zero; the batch step had not begun. Corrected the user update
 and retained job55300 without resubmitting.
 No duplicate inference submission.
+
+### Real GPU verification
+
+Job55300 completed0:0 (4m08s), A100-SXM4-40GB verified by nvidia-smi.
+Four teammate AV/P0 outputs passed generation and word limits. A197-word
+available-gap budget was observed; long allowable gaps are not a requirement
+to fill them. New smoke55303 follows serially; full baseline55307 follows it.
+Added QA export that uses event frames with matched realized K and uniform
+resampling for its U control; the frozen QA question input never supplies labels.
+Five request-cache regression tests added; all15 new tests pass locally.
