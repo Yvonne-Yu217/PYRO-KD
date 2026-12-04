@@ -1973,3 +1973,9 @@ hashes, all ten conditions, 804 observed predictions, 85 explicit failures and
 719 rendered descriptions were checked. This supports a reproducible classroom
 failure analysis while new-selector final TTS and test comparisons remain
 unfinished. No new test inference or human judgments were claimed.
+
+A reporting-only revision audit now checks candidate completeness, unchanged
+noncoverage facts and unchanged V/shared-control selection and generation.
+Regression checks accept a coverage-label change but reject importance or
+playback drift. All 26 focused tests pass locally. This audit does not alter
+the pinned v5 model code and has not yet been executed on the remote revision.

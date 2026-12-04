@@ -56,6 +56,33 @@ failed `dev-v2` artifacts. Never remove failed examples to improve a result.
 The unchanged baseline's actual TTS is evaluated with
 `scripts/evaluate_rendered_overlap.py`, without the new scheduler.
 
+## Coverage-only development revision
+
+Inspect the final state of P1 recovery job 55546 and CPU evaluation job 55547
+before copying their files. Deploy model code `5c4654247af6d9bea5064867a1bb0f0ac4420ec6`
+into `code-v5`. Run `hpc/import_information_visual_cache.py --source DEV_V4
+--target DEV_V5`; its audited import excludes old coverage requests and requires
+both parent generation files to be complete. Submit
+`hpc/information_value_coverage_refine.sbatch` to the A100 partition and add
+an `afterok` dependency with its actual receipt ID to the CPU evaluation script.
+Record both receipts before doing anything else.
+
+After the jobs finish, use the reporting-only audit from the latest research
+branch, without modifying the immutable model checkout:
+
+```bash
+python scripts/compare_information_revisions.py \
+  --before /scratch/yy5919/pyro-information-value-20261203/dev-v4 \
+  --after /scratch/yy5919/pyro-information-value-20261203/dev-v5 \
+  --output /scratch/yy5919/pyro-information-value-20261203/dev-v5-analysis/revision-audit.json
+```
+
+The audit verifies unchanged inputs, visual descriptions, importance and
+failure status, and unchanged selection/generation for V and shared controls.
+Coverage-label changes are allowed; other differences fail the audit and need
+diagnosis before interpreting the intervention. A new coverage-inference error
+can change candidate eligibility and will therefore be detected, not hidden.
+
 ## QA and remaining gates
 
 `information_value_egoschema_pilot.toml` contains the original 10 pilot IDs.
@@ -78,7 +105,7 @@ and member-specific manual contributions remain pending until actually supplied.
 python -m unittest discover -s tests -p 'test_information*.py' -v
 ```
 
-Twenty-four targeted tests pass locally; the earlier seventeen also passed in the Burst environment.
+Twenty-six targeted tests pass locally; the earlier seventeen also passed in the Burst environment.
 Read the Agent Log for the real-model failure these tests initially missed.
 Automatic request/importance/coverage scores are proxies; independent human
 review and downstream QA are separate evidence.
