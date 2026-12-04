@@ -2225,3 +2225,28 @@ processed videos all had valid evidence; nine token-limit failures and three
 visual-output failures were retained. A temporary command allocation56333 was
 used for this progress and feasibility audit, then released. The frozen GPU
 chain remains unchanged.
+
+### IV-20: verify the full silent-video candidate stage
+
+The user deferred authorship metadata and requested the results report. A
+seven-page checkpoint PDF with completed REFRAMED results and explicit pending
+QA entries was rendered and visually checked on every page, then pushed.
+
+Ego56122 completed all22,050 candidate records at approximately09:23UTC.
+The reporting-only audit at6df98f7 verifies22,034 valid candidates and16 retained
+failures (11 token-limit,5 visual-output). Importance counts are15,065 at3,
+6,916 at2 and53 at1. Hierarchical/flat sets match on126/490 videos; mean Jaccard
+is.79969. Both choose15 moments on476 videos and6-14 on the other14; flat's
+mean occupied minute-bin count is already2.9816 out of3. This limits what a
+coarse coverage improvement can explain. These are mechanism diagnostics,
+not answer-accuracy or human importance judgments.
+
+The full diagnostic archive is1,729,869bytes with SHA256
+f2aa076c3d19dc61aef8deccf2d668a16b5c80ef0ccabc09886ea203ff4a3ad7.
+It was downloaded as three parts, with every part hash, the assembled hash,
+ZIP CRC and exact member name checked. The committed compact summary binds
+the full audit hash and retains per-video failures and score distributions.
+Temporary command56441 was created only after the inventory showed no active
+command allocation; it is attached onb-9-2 under the course account. The GPU
+job remains unchanged. At09:31UTC all three490-question exports passed their
+frozen-input bindings, and the job proceeded to QA model loading.
