@@ -1,6 +1,6 @@
 # Experiment status
 
-## Current information-value checkpoint — 2026-12-04 21:26 UTC
+## Current information-value checkpoint — 2026-12-04 21:38 UTC
 
 Branch: `research/ad-information-value-20261203`. REFRAMED and EgoSchema
 results are verified and included in the seven-page checkpoint PDF.
@@ -12,13 +12,18 @@ results are verified and included in the seven-page checkpoint PDF.
 | Video-MME original run | 56138 | System-cancelled by0 after1h39m13; all6951 facts saved, no selection or QA outputs. |
 | Audio synthetic controls | 56185 | Cancelled by0 before allocation; no output. |
 | Audio-control continuation | 57154 | Completed0:0 in3m19s on A100b-19-64; 6/6 synthetic model controls and the music gate match expected behavior. |
-| Long-video A100 continuation | 57157 | Running on b-19-31 after one configuration-stage requeue; A100-SXM4-40GB and seven frozen exports verified; loading model. |
+| Long-video A100 continuation | 57157 | Running on b-19-31 after one configuration-stage requeue; A100-SXM4-40GB verified; first 77/252 answers persisted with zero errors. |
 | Long-video collection | 57207 | CPU audit and packaging after successful A10057157; no model inference. |
 | Long-video CPU continuation | 57151 | Completed0:0 in52m29s; all seven36-question exports verified. |
 
 OOD authentication works after the user's import. Owned command57134 was released and verified completed after1,278seconds.
-New command57205 (80e9d76a-04ab-4c43-a0c6-822052fab828) is attached onb-9-3
-for runtime inspection and collection automation. The cancellation reason beyond signal Terminated is unknown.
+Command57205 was released after its endpoint stopped responding; sacct confirms
+CANCELLED by the owner, 0:0, after33m38s. Replacement command57295
+(2ce906b7-fd10-4f4a-923b-c341da501beb) passed doctor but also lost its endpoint
+during the optional large export audit. It was released and OOD confirms completion.
+Read-only OOD Files requests now monitor small outputs through the existing
+CLI Client, without a command allocation. The full audit remains with16GB CPU57207.
+The original56138 cancellation reason beyond signal Terminated is unknown.
 All original receipts and failed outputs are preserved. New orchestration scripts
 are `hpc/information_value_long_select_resume.sbatch` and
 `hpc/information_value_long_answer_resume.sbatch`; both use frozen source worktrees.

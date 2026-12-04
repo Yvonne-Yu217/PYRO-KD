@@ -2379,3 +2379,25 @@ before model inference began, and assigned a replacement node. The original
 selection and exports remain intact; no duplicate job or changed method was
 submitted. The report generator now retains actual QA counts in its final
 abstract after all results arrive. The current draft compiles to seven pages.
+
+At approximately 21:28 UTC, command allocation 57205's Jupyter endpoint stopped
+responding during an optional pre-score export audit. OOD sessions and queue
+reads still authenticated successfully, and A100 57157 remained running.
+One reattach attempt failed at the HTTPS endpoint. The owned command session
+was released and OOD marked it completed; replacement command 57295
+(2ce906b7-fd10-4f4a-923b-c341da501beb) was created for continued monitoring.
+The optional audit outcome must be checked before rerunning it. Automatic
+post-QA audit/collection job 57207 remains independent of command access.
+
+Replacement57295 passed doctor and lightweight reads: 45/252 answers had no
+errors, and the first optional audit had produced no file. Repeating that
+audit caused the same terminal/HTTPS loss. The audit was stopped on interactive
+commands and left to the already scheduled16GB collection job. OOD's normal
+authenticated Files endpoint, discovered from its session output link and
+client JavaScript, supports read-only directory JSON and file downloads using
+the existing CLI Client. It confirms prepared.json is157,839,019bytes and
+selection.json330,172,151bytes. No OOM message was found in the session log;
+resource pressure remains a hypothesis, not an established diagnosis. Reading
+the small prediction files through this endpoint verifies two complete
+conditions,72answers and zero errors. No browser credentials or secrets were
+printed, and no model source or output was changed.
