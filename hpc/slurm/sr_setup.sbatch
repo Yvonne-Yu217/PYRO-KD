@@ -5,7 +5,7 @@
 #   sbatch --account=csci_ga_2271-2026fa --partition=n2c48m24 hpc/slurm/sr_setup.sbatch
 #SBATCH --job-name=sr-setup
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=32G
+#SBATCH --mem=20G   # n2c48m24 nodes have ~24 GB
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/sr-setup-%j.out
 set -euo pipefail
