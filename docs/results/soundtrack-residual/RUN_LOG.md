@@ -38,7 +38,33 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56380 | interactive | d81892d | command channel (4 h), launched with the existing portal session (no new login) | running |
 | 2026-12-04 | 56396 | n2c48m24 | daaadd0 | speech cues + bridges only (`SR_ONLY_CUES=1`), after downloading the pinned sentence encoder | COMPLETED (3 min). Speech-cue reports complete (all-mpnet-base-v2 @e8c3b32); bridges `reframed-dev-bridge` (10 clips) and `reframed-test-bridge` (30), each clip with `audio_cues.json`. |
 | 2026-12-04 | 56398 | c12m85-a100-1 | 33cfbdc | 15-min GPU check of the env | COMPLETED: A100-SXM4-40GB, driver 610.43.02, torch 2.15.0+cu132 sees CUDA 13.2, 4096^2 matmul ok |
-| 2026-12-04 | 56401 | n2c48m24 | 33cfbdc | `reframed_dev_av_v2_repro_p0`: selector-only + moments | submitted |
-| 2026-12-04 | 56402 | n2c48m24 | 33cfbdc | `reframed_dev_soundtrack_residual_v1`: selector-only + moments | submitted |
+| 2026-12-04 | 56401 | n2c48m24 | 33cfbdc | `reframed_dev_av_v2_repro_p0`: selector-only + moments | COMPLETED (34 s) |
+| 2026-12-04 | 56402 | n2c48m24 | 33cfbdc | `reframed_dev_soundtrack_residual_v1`: selector-only + moments | COMPLETED (54 s) |
 | 2026-12-04 | 56403 | c12m85-a100-1 | 33cfbdc | repro P0: generate + evaluate-generation + report, `afterok:56401` | pending (dependency) |
 | 2026-12-04 | 56404 | c12m85-a100-1 | 33cfbdc | soundtrack-residual: generate + evaluate-generation + report, `afterok:56402`. Its U/V/A_cue/AV_v2/O runs have the same specs as 56403's, so they double as a determinism check. | pending (dependency) |
+
+## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
+
+Same code, configs and run IDs as the team; only the input caches are rebuilt (team caches are mode 700).
+References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-results/experiments`
+(`reframed_dev_bridged_v1` for U/V/AV rev 1.5/O, `reframed_dev_ablation3_gated_v1` for A_cue).
+
+| selector | run id | team macro F1 | mine | picks identical (videos) |
+|---|---|---|---|---|
+| U | U-6907e39b | 0.340 | 0.340 | 10/10 |
+| V | V-1cd0fb55 | 0.330 | 0.323 | 2/10 |
+| A_cue | A_cue-b8ed44b2 | 0.514 | 0.488 | 0/10 |
+| AV_v2 | AV-6d80f7f0 | not readable | 0.483 | - |
+| O | O-3152817a | 0.932 | 0.932 | 10/10 |
+
+- U and O depend only on duration and ground truth, so they match exactly. Every V and A_cue input
+  fingerprint differs from the team's.
+- Example: on `q78W0DyIxH79` A_cue finds 4 feasible candidates (131 dropped as infeasible) where the team
+  found 11 (120 dropped), so it picks 2 times instead of 5. My caches therefore have fewer or shorter
+  usable speech gaps; small time shifts (0.55 vs 0.65 s) point to VAD differences as well.
+- Recorded team versions: torch 2.14.1+cu126, transformers 5.22.2. Mine: torch 2.15.0+cu132,
+  transformers 5.26.0. Silero VAD, faster-whisper and ctranslate2 versions are not recorded in readable
+  team files, and the source audio was re-encoded by a fresh ffmpeg download. The responsible component is
+  not identified.
+- Consequence: comparisons inside my experiments use identical inputs and are fair. Absolute numbers are not
+  directly comparable with the team's; A_cue is 0.026 F1 lower on my caches.
