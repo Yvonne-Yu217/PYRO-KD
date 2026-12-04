@@ -145,7 +145,10 @@ def prepare(root, output):
                str(repo/'configs/reframed_splits.json'): sha(repo/'configs/reframed_splits.json')}
     manifests = {}
     cases = []
-    for c in choose_cases(data['videos']):
+    selected = choose_cases(data['videos'])
+    if sum('systematic' in c['cohorts'] for c in selected) != 20:
+        raise ValueError('twenty distinct systematic development cases required')
+    for c in selected:
         vid = c['video_id']
         if vid not in manifests:
             p = Path(data['config']['paths']['cache_root'])/vid/'manifest.json'
@@ -157,7 +160,8 @@ def prepare(root, output):
         spec = cached['request']
         if (cached['fingerprint'] != digest(spec) or spec['prompt'] != original_prompt
                 or spec['images'] != c['frames'] or spec['max_side'] != 768
-                or spec['max_tokens'] != 128 or spec['model'] != model['model']
+                or spec['max_tokens'] != 128 or spec['temperature'] != 0
+                or spec['model'] != model['model']
                 or spec['image_sha256'] != [sha(p) for p in c['frames']]):
             raise ValueError('baseline request binding changed: '+c['id'])
         sources[str(raw_path)] = sha(raw_path)
