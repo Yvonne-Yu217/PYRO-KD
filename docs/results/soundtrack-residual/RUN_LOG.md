@@ -34,5 +34,6 @@ Cluster: NYU HPC Cloud Bursting via the `nyu-burst-ood` agent skill (developing)
 team's November environment. Selection is deterministic code and should match; Qwen generation may not. Any
 AV_v2 reproduction gap in description quality must be read with this in mind. The earlier dev pilot also used
 `max_new_tokens` 128, while `reframed_dev_av_v2.toml` uses 192.
-| 2026-12-04 | 56306 | n2c48m24 | c9b8c46 | REFRAMED rebuild rerun (preprocessed clips are skipped) | submitted |
+| 2026-12-04 | 56306 | n2c48m24 | c9b8c46 | REFRAMED rebuild rerun (preprocessed clips are skipped) | COMPLETED 0:0 (1 h 35 min), but partial: AST/CLAP/Whisper checks passed; VAD, speech, event, onset and visual caches computed for 40/40 clips, 0 failed. Speech cues and bridges failed for dev and test: no local snapshot of `sentence-transformers/all-mpnet-base-v2` @e8c3b32 (the script loads it with `local_files_only`). The job exits 0 because each step is guarded with `|| echo`. |
 | 2026-12-04 | 56380 | interactive | d81892d | command channel (4 h), launched with the existing portal session (no new login) | running |
+| 2026-12-04 | 56396 | n2c48m24 | daaadd0 | speech cues + bridges only (`SR_ONLY_CUES=1`), after downloading the pinned sentence encoder | submitted |
