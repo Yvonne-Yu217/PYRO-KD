@@ -179,5 +179,6 @@ Reading (exploratory; 10 clips; the metric shares AV_sr's tagger and pairs):
   intervals reach zero, so on dev this is a direction, not an effect.
 - It costs placement: AV_sr_flat is 0.05 generated F1 below V_sr_flat and 0.11 below AV_v2.
 - Hierarchical vs flat: no difference here.
-- The oracle O (human AD times) is also low (0.089), so human describers at those times often do not name
-  sounds the tagger hears; this supports the premise, within the metric's limits.
+- At the oracle times (where human describers placed AD), Qwen's descriptions are also low (0.089): the times
+  humans chose tend to be ones where naming an audible sound is less likely. This is about the times, not
+  the human text; scoring the human AD itself would test the premise directly (not done).
