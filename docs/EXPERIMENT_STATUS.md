@@ -1291,3 +1291,20 @@ afterok:56027 in jobs/caption-plan-probe-v1. It will read dev-v5 and write
 caption-plan-probe-v1, without changing its selection or prior generations.
 Test inference remains gated by development and probe review; prepared
 test-v5 contains inputs only and no freeze file has been written.
+
+Source a5df588 is deployed into code-label-free. It prepares EgoSchema records
+directly from frozen video IDs without opening the answer-bearing adapter.
+All 28 tests passed on HPC, and regenerated pilot inputs in
+ego-pilot-input-audit-v6 are equivalent to ego-pilot-v5 except source SHA.
+The downloaded input-equivalence proof is in docs/information-value-results.
+
+CPU preparation job56063 (tag burst-bc1f420242ab4920) submitted in
+jobs/ego-heldout-prepare-v6, 4 CPU/16G/1h. It prepares the exact 490 held-out
+IDs using code-label-free and configs/egoschema-heldout-v6.toml, and performs
+no model inference or scoring. At04:21UTC it was running on b-10-56.
+
+At04:21UTC the command endpoint returned503. OOD login remained valid and
+confirmed command56016 completed after1851seconds, despite showing29minutes
+remaining. Batch jobs were retained; GPU56019 was queued again after its
+third assigned node, and downstream jobs were pending. Replace only the
+ended command channel. Do not resubmit the workload chain.

@@ -2036,3 +2036,17 @@ explicit membership and duplicate rejection are tested. All 28 focused tests
 pass locally. Before interpreting the queued pilot, regenerate its candidate
 inputs through this path and compare them with the original inputs, allowing
 only source-commit metadata to differ. Preserve both preparation histories.
+
+Remote regeneration through source a5df588 passed all 28 focused tests and
+produced exactly equivalent prepared inputs for all 10 videos/450 candidates,
+apart from source Git SHA. Recursive label rejection passed on both artifacts.
+`ego-pilot-input-equivalence.json` preserves both input hashes. The queued
+pilot can therefore retain its original immutable inputs without a duplicate
+run; future full preparation uses the corrected code-label-free checkout.
+
+Before any new QA scores were inspected, the proposal fixed a separate
+three-contrast EgoSchema family with matched budgets, fixed denominators,
+paired bootstrap intervals, exact McNemar tests and Holm adjustment. The
+reporter binds evaluation to prediction hashes and verifies condition labels
+and per-question frame budgets. Two tests cover retained missing predictions
+and rejected unmatched questions; 30 focused tests pass locally.

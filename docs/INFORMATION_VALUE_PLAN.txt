@@ -66,6 +66,8 @@ Secondary metrics: reference temporal P/R/F1 at ±2 seconds, conditional text si
 
 Predeclared new contrasts: AV-flat minus V-flat; AV-hierarchical minus AV-flat; AV-flat minus AV_v2 under the shared scheduler. For temporal inference, use final playable-caption F1 under P0; pre-generation placement and P1 are descriptive checks. This reporting detail is fixed during development, before any new-method test scoring. The no-coverage-penalty ablation is identical to V-flat and is not a separate hypothesis test. This correction was made before any successful new-method development inference. Use movie-clustered paired bootstrap intervals on REFRAMED, video clusters on Video-MME, and Holm correction across the three primary contrasts. Other contrasts are descriptive.
 
+EgoSchema has a separate diagnostic family: V-flat minus U-matched, V-hierarchical minus U-matched, and V-hierarchical minus V-flat. Match realized K within each question, retain all frozen questions including missing/invalid answers, and report paired accuracy differences with 10,000 video-resampled bootstrap intervals (seed 0), exact two-sided McNemar tests and Holm correction across these three contrasts. Pilot results remain developmental. This family is fixed before any new-method QA scores are inspected.
+
 Inspect development failures, correct verified bugs or revise hypotheses, record changes, then refreeze. A weak or negative effect is reportable. Do not tune held-out correctness, redefine exclusions after seeing outcomes, or claim superiority without supporting evidence. Success means a reproducible, explainable result with verified artifacts, not a desired ranking.
 
 7. Deliverables and checkpoints
