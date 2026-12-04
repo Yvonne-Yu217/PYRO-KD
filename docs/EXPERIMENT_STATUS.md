@@ -1,28 +1,24 @@
 # Experiment status
 
-## Current information-value checkpoint — 2026-12-04 06:02 UTC
+## Current information-value checkpoint — 2026-12-04 20:15 UTC
 
-The added experiment uses branch `research/ad-information-value-20261203`.
-The latest-main development baseline and revised development evaluation are
-complete. Canonical results are in `docs/information-value-results`; the
-English report draft is in `docs/information-value-report`.
+Branch: `research/ad-information-value-20261203`. REFRAMED and EgoSchema
+results are verified and included in the seven-page checkpoint PDF.
 
 | Work | Job | Current status |
 | --- | --- | --- |
-| REFRAMED, 30 test clips | 56120 | Completed 0:0 in 35m40s on A100 b-19-53; 2,179 outputs per prior, zero P0 and six P1 generation failures. |
-| Measured test TTS and evaluation | 56121 | Completed 0:0 in 14m; both priors verified and downloaded. |
-| Conditional test text metrics | 56166 | Completed 0:0 in 1m46s; both reports verified and downloaded. |
-| EgoSchema, 490 questions | 56122 | Running on A100 b-19-83; candidate extraction active. |
-| Video-MME, 12 videos / 36 questions | 56138 | Queued after successful 56122. |
-| Audio-judge synthetic controls | 56185 | Queued after successful 56138; post-freeze diagnostic only. |
+| REFRAMED test, TTS, text metrics | 56120 / 56121 / 56166 | Completed 0:0; verified and downloaded. |
+| EgoSchema, 490 questions | 56122 | Completed 0:0; U319, V-flat317, V-hierarchical314 correct; all1470 predictions valid. |
+| Video-MME original run | 56138 | System-cancelled by0 after1h39m13; all6951 facts saved, no selection or QA outputs. |
+| Audio synthetic controls | 56185 | Cancelled by0 before allocation; no output. |
+| Long-video continuation | Not yet submitted | Audit cached facts, run unchanged selection/export on CPU, then answer on A100. |
 
-CPU command allocation 56160 ended after 2,210 seconds. Replacement 56254
-(305b70f6-45f5-45c1-af16-e83eaa9f4941) was stopped after result collection;
-OOD confirms it ended after1,142seconds. No command allocation is needed
-while the long GPU stages run; queue monitoring remains available. The saved
-OOD login works. All GPU jobs use `c12m85-a100-1` and the authorized course
-account, with immutable code and scratch outputs. Do not duplicate these jobs.
-The older checkpoints below are historical, not the current execution state.
+OOD authentication works after the user's import. Owned command57134 is attached
+onb-9-6 for recovery. The cancellation reason beyond signal Terminated is unknown.
+All original receipts and failed outputs are preserved. New orchestration scripts
+are `hpc/information_value_long_select_resume.sbatch` and
+`hpc/information_value_long_answer_resume.sbatch`; both use frozen source worktrees.
+The older checkpoints below are historical.
 
 ## Historical checkpoint — 2026-11-23 13:46 UTC
 

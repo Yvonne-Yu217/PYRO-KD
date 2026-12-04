@@ -2292,3 +2292,21 @@ The agent opened the skill's local user-performed import flow and requested
 renewal without exposing credentials. Existing bounded batch jobs were left
 untouched. The latest seven-page checkpoint already includes completed and
 locally verified REFRAMED and EgoSchema results; long-video results remain pending.
+
+### IV-23: recover system-cancelled long-video execution
+
+After user-performed authentication import, OOD access succeeded at20:06UTC.
+Command allocation57134 was created and verified under the course account.
+Slurm records show56138 CANCELLED by0 after1h39m13s, ending12:51:01UTC;
+the batch step exited0:15 and stderr says signal Terminated. No more specific
+cause was recorded. This does not establish a link to OOD authentication expiry.
+Dependent controls56185 was also cancelled before allocation. No batch remained
+active. All6,951 fact files exist, while selection and QA outputs do not.
+
+An orchestration-only continuation now separates frozen CPU selection/export
+from A100 answering. Before selection, a new audit checks exact candidate
+membership, frozen source/input hashes, every fact's candidate binding and a
+digest of all fact file hashes. Failed candidate outputs remain in the cache.
+The original selector, export, answering model/prompt and evaluation code are
+unchanged; no candidate inference is repeated and no held-out tuning occurs.
+Original cancelled-job receipts remain in compute accounting.
