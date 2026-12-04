@@ -40,8 +40,13 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56398 | c12m85-a100-1 | 33cfbdc | 15-min GPU check of the env | COMPLETED: A100-SXM4-40GB, driver 610.43.02, torch 2.15.0+cu132 sees CUDA 13.2, 4096^2 matmul ok |
 | 2026-12-04 | 56401 | n2c48m24 | 33cfbdc | `reframed_dev_av_v2_repro_p0`: selector-only + moments | COMPLETED (34 s) |
 | 2026-12-04 | 56402 | n2c48m24 | 33cfbdc | `reframed_dev_soundtrack_residual_v1`: selector-only + moments | COMPLETED (54 s) |
-| 2026-12-04 | 56403 | c12m85-a100-1 | 33cfbdc | repro P0: generate + evaluate-generation + report, `afterok:56401` | pending (dependency) |
-| 2026-12-04 | 56404 | c12m85-a100-1 | 33cfbdc | soundtrack-residual: generate + evaluate-generation + report, `afterok:56402`. Its U/V/A_cue/AV_v2/O runs have the same specs as 56403's, so they double as a determinism check. | pending (dependency) |
+| 2026-12-04 | 56403 | c12m85-a100-1 | 33cfbdc | repro P0: generate + evaluate-generation + report, `afterok:56401` | never ran: Slurm "user env retrieval failed, requeued held"; cancelled (it would have hit the same load error) |
+| 2026-12-04 | 56404 | c12m85-a100-1 | 33cfbdc | soundtrack-residual: generate + evaluate-generation + report, `afterok:56402`. Its U/V/A_cue/AV_v2/O runs have the same specs as 56403's, so they double as a determinism check. | FAILED 1:0 after 3 min: transformers 5.26 tried to fetch `kernels-community/liger-kernels` from the Hub while loading Qwen, with HF_HUB_OFFLINE=1. Fixed in 4a141a4 (`USE_HUB_KERNELS=NO`, plain SDPA as configured). |
+
+| 2026-12-04 | 56380 | interactive | - | command channel (4 h) | ended early (~1 h), HTTP 500 again |
+| 2026-12-04 | 56433 | interactive | - | command channel (4 h), existing portal session | running |
+| 2026-12-04 | 56434 | c12m85-a100-1 | 4a141a4 | repro P0: generate + evaluate-generation + report (resubmit of 56403) | submitted |
+| 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | submitted |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
