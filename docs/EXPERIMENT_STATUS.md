@@ -1280,3 +1280,14 @@ roberta-large and records its metric signature; no paid API or new model
 download. These conditional scores are secondary and retain temporal match
 counts. At 03:58 UTC, GPU56019 remained CONFIGURING on b-19-12; no output
 log existed yet. Its dependent jobs were pending, not running.
+
+GPU56019 was automatically requeued twice after unsuccessful cloud-node
+startup on b-19-12 and b-19-70. No model log or candidate progress existed
+at the second requeue. The same job and dependencies are retained.
+
+Generation-retention probe source 5c7856c was deployed into analysis-v4.
+Job56052 (tag burst-9a8d6602e4904e3e), one A100/6 CPU/48G/30m, is queued
+afterok:56027 in jobs/caption-plan-probe-v1. It will read dev-v5 and write
+caption-plan-probe-v1, without changing its selection or prior generations.
+Test inference remains gated by development and probe review; prepared
+test-v5 contains inputs only and no freeze file has been written.

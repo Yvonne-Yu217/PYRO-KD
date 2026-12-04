@@ -1998,3 +1998,27 @@ container passed all 26 tests; cache migration copied 1,290 audited files with
 zero model calls. Coverage revision 56019 and dependent evaluation 56020 were
 submitted once, with receipts recorded. The 10-question matched-budget pilot
 and conditional text metrics have separate jobs and preserve frozen inputs.
+
+### IV-09: selection evidence was not carried into the final caption
+
+While reviewing the completed V-flat sequence, the agent found a development
+candidate at 46 seconds whose tentative description mentions a bloodied body
+and hand movement, but whose final P0 caption is "Dark room with light on wall."
+All four source frames were downloaded and inspected. They show a prominent
+bodily transformation; the tentative hand-action description is also imperfect.
+Thus the failure is not solved by treating the first description as truth.
+
+Code inspection confirms that generation receives frames and audio evidence
+but not the visual description used to select the event. Revisited AutoAD-Zero
+Sections 4.1/4.2 and Netflix's action-priority guidance. The plan now includes
+one bounded four-case generation probe: pass the tentative description while
+requiring image rechecking, correction of unsupported detail and the same
+nine-word budget/six-word retry. Cases are selected deterministically as the
+earliest V-flat event in the first four sorted development video IDs. No
+reference AD is read. The original coverage-only revision remains untouched.
+This is an agent diagnostic, not blinded human quality evidence.
+
+Probe source is 5c7856c6f19ffade2415cb22d9433afe34a87ff7 in analysis-v4.
+The script passes Python compilation and its launcher passes bash syntax
+checking. Real model behavior remains to be verified. A100 probe job 56052
+is dependent on pilot 56027, preserving sequential GPU execution.

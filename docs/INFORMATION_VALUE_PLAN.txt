@@ -34,6 +34,8 @@ The first implementation uses ASR plus detector-generated sound labels as audio 
 
 Development correction before test scoring: the first audio judge marked a visual action as partly conveyed when its only evidence was a Music label. Coverage now requires concrete evidence for the same factual content, rather than a related sound or mood. Missing evidence, music-only evidence, and generic ambience receive unknown and no penalty. A revised scalar prompt distinguishes full, partial, none and unknown using compact ASR text and concrete sound labels; partial still receives the predeclared 0.5 penalty. Visual descriptions, importance scores, candidate grid, scheduler and generation prompts stay fixed for this ablation. Preserve the original development outcomes and compare the revision on development before freezing.
 
+Development generation probe: the selected visual description is currently not passed to the final caption prompt. An inspected four-frame development window contains a prominent bodily transformation, while its final caption describes only room lighting; the initial visual description also misstates part of the action. Following AutoAD-Zero's description-to-summary structure, compare one fixed prompt that supplies the tentative description and asks the VLM to recheck it against the same images before compression. Use the earliest V-flat event in each of the first four lexicographically sorted development videos, the same nine-word limit and one six-word retry. Preserve the coverage-only experiment separately. This probe tests information retention without treating generated facts as verified truth; no new test inference precedes its review.
+
 4. Flat versus hierarchical
 
 Flat: all eligible candidates compete globally.
