@@ -2351,3 +2351,18 @@ CPU57207 is scheduled after successful57157 to audit post-export coverage,
 collect full candidate diagnostics, compact their summary and package all QA
 evidence into hash-bound700KB chunks. Helper source hashes and deployed source
 SHAs were verified before submission. It performs no model inference.
+
+### IV-25: parallel teammate reproduction handoff
+
+The user supplied a teammate request for the REFRAMED P1 bundle, development
+cache comparison access and coordination with jobs56120-56122. Slurm confirms
+all three original jobs completed0:0. The prompt is already0644, but its
+pyro-kd-derived parent is0700. A separate private comparison copy was therefore
+prepared instead of opening that entire derived-data tree. It contains the
+three training-only examples and all ten development caches,2,765 files and
+151,093,109bytes. Every source/copy SHA256 pair matches; symlinks are
+dereferenced, volatile locks omitted, original manifest bytes retained.
+Original data, outputs and permissions are unchanged. Recipient NetID was
+requested for a scoped read ACL; access remains private pending that answer.
+The copied manifests retain original absolute paths, so this is a comparison
+snapshot rather than a silently relocated inference cache.

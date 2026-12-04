@@ -12,9 +12,9 @@ results are verified and included in the seven-page checkpoint PDF.
 | Video-MME original run | 56138 | System-cancelled by0 after1h39m13; all6951 facts saved, no selection or QA outputs. |
 | Audio synthetic controls | 56185 | Cancelled by0 before allocation; no output. |
 | Audio-control continuation | 57154 | Completed0:0 in3m19s on A100b-19-64; 6/6 synthetic model controls and the music gate match expected behavior. |
-| Long-video A100 continuation | 57157 | Dependency-pending after successful CPU57151 and terminal controls57154; no GPU allocated while waiting. |
+| Long-video A100 continuation | 57157 | Allocated onb-19-15 after successful CPU57151; checking model startup. |
 | Long-video collection | 57207 | CPU audit and packaging after successful A10057157; no model inference. |
-| Long-video CPU continuation | 57151 | Submitted; frozen selection/export after complete fact audit. A100 answering follows successful completion. |
+| Long-video CPU continuation | 57151 | Completed0:0 in52m29s; all seven36-question exports verified. |
 
 OOD authentication works after the user's import. Owned command57134 was released and verified completed after1,278seconds.
 New command57205 (80e9d76a-04ab-4c43-a0c6-822052fab828) is attached onb-9-3
