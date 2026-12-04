@@ -1,5 +1,12 @@
 # Added experiment: verified development evidence
 
+The [coverage-only revision](development-coverage-revision.md) removes 58
+unsupported partial-coverage labels. AV-flat's final P0 temporal F1 improves
+from 0.256 to 0.302 and becomes identical to V-flat. AV_v2-shared remains
+0.312; these development results do not demonstrate superiority. The
+[machine-readable evidence](development-coverage-revision.json) preserves
+both revisions, source hashes and 12 exact final-control TTS checks.
+
 The latest-main baseline reproduction completed on one A100. Its measured
 narration durations show that avoiding dialogue does not prevent descriptions
 from overlapping one another. AV_v2/P0 has 193.878 excess narration-layer seconds

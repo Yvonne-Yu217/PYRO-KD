@@ -1308,3 +1308,18 @@ confirmed command56016 completed after1851seconds, despite showing29minutes
 remaining. Batch jobs were retained; GPU56019 was queued again after its
 third assigned node, and downstream jobs were pending. Replace only the
 ended command channel. Do not resubmit the workload chain.
+
+At04:23UTC command56075 (029fd927-5230-43fd-a2a9-6d1b1058d98d) was attached
+and doctor-verified on b-9-19. OOD authentication remained valid. GPU56019
+eventually ran on b-19-126 and completed0:0 in3m10s; CPU56020 completed0:0
+in3m56s. Revision audit passed. Development v5 artifacts were downloaded
+as outputs/information-value/dev-v5-results.zip (280877bytes), with 11 files.
+The final control TTS audit passed all12 condition/prior checks; aggregate
+evidence is docs/information-value-results/development-coverage-revision.*.
+
+CPU56063 completed0:0 in10m58s:490videos/22050candidates. Pilot56027 is
+running on b-19-35, CPU56030 started conditional BERTScore, and probe56052
+remains dependent on the pilot. No duplicate GPU jobs or test jobs submitted.
+The held-out launcher hpc/information_value_ego_heldout.sbatch is prepared
+with immutable a5df588 source, one A100/6CPU/48G/8h and explicit freeze/input
+hash guards. It has not been submitted and freeze-ego-v6.json does not exist.

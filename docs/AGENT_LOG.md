@@ -2050,3 +2050,28 @@ paired bootstrap intervals, exact McNemar tests and Holm adjustment. The
 reporter binds evaluation to prediction hashes and verifies condition labels
 and per-question frame budgets. Two tests cover retained missing predictions
 and rejected unmatched questions; 30 focused tests pass locally.
+
+### IV-11: concrete audio evidence removes the apparent AV distinction
+
+Coverage-only GPU job 56019 completed 0:0 in 3m10s on A100-SXM4 40 GB;
+CPU evaluation 56020 completed 0:0 in 3m56s. The new judge assigns 239 none
+and 90 unknown labels to 329 valid descriptions, removing all 58 old partial
+labels. Seven existing word-limit failures remain. AV now selects the same
+events as V on these development clips. P0 final temporal F1 rises from
+0.256 to 0.302 for AV-flat, while AV_v2-shared remains 0.312. The correction
+eliminates a harmful penalty but supplies no positive AV-versus-V evidence.
+
+The remote coverage-only audit passes on all 336 candidates and unchanged
+controls. Downloaded final artifacts additionally verify identical control
+caption text, waveform hashes, measured duration and playback time in all
+12 condition/prior checks. The reproducible reporting script and both
+revision summaries are retained. All new conditions have self-overlap below
+1e-12 seconds and zero detected VAD/Whisper speech collision. No independent
+human quality labels have been added.
+
+CPU 56063 completed 0:0 in 10m58s, preparing exactly 490 held-out videos and
+22,050 candidates through the label-free adapter. A bounded eight-hour
+resumable A100 launcher is prepared but not submitted; it requires a written
+freeze binding source and inputs. Pilot 56027 is still running. The native
+English proposal tab was updated and read back with completed evidence
+rather than a claim that the new selector wins. No test inference has run.
