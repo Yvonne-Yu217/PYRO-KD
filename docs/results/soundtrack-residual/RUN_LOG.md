@@ -132,3 +132,20 @@ selectors.
 Sentence cosine (all-mpnet-base-v2, after job 56443): U 0.314, V 0.306, A_cue 0.265, AV_v2 0.264, O 0.289,
 V_sr flat/hier 0.274/0.264, A_sr 0.255/0.245, AV_sr 0.291/0.293. U and V score highest with the lowest
 placement F1, so this metric does not track placement quality here; it is not used for any decision.
+
+## Exploratory metric: sound redundancy (defined 2026-12-04, before computing it)
+
+Added after the dev results above because dialogue redundancy sat at its floor; report as exploratory.
+Code: `src/evaluation/sound_redundancy.py`, `scripts/evaluate_sound_redundancy.py`, tests in
+`tests/test_sound_redundancy.py`.
+
+- A description *mentions* a sound concept when it contains one of that concept's words (fixed lexicon for
+  the 16 sound-paired concepts in `configs/soundtrack_residual.json`, same stemming as dialogue redundancy).
+- A mention is *heard* when any AudioSet label paired with the concept reaches posterior >= 0.2 within
+  +/-1.5 s of the moment (the method's own `audio.posterior_saturation` and `audio.window_seconds`).
+- Primary outcome: *sound-redundant rate*, the share of successful descriptions with >= 1 heard mention,
+  averaged per video. Secondary: mention rate, heard share of mentions.
+- Contrasts: the same three as before (AV_sr_flat - V_sr_flat, AV_sr_hier - AV_sr_flat,
+  AV_sr_flat - AV_v2), video-level paired bootstrap, 10,000 resamples, seed 0. Lower is better.
+- Caveat: it uses the tagger and concept-sound pairs AV_sr is built on, so it tests whether the generated
+  text follows the selector's intent, not redundancy as a listener perceives it.
