@@ -1928,3 +1928,26 @@ and validates P1 assets before model loading. The regression fixture now uses
 the actual training-bundle schema and checks leakage rejection. All21focused
 tests pass. Recovery must preserve prior outputs, validate cached P0 requests,
 and run only missing P1 work in a new immutable source/output directory.
+
+### IV-08: audio co-occurrence mistaken for factual coverage
+
+The completed development candidate inventory contains329valid descriptions:
+224none,58partial,47unknown and0full audio-coverage judgments. One visual
+statement about blood and a hand moving to a chest was labeled partial despite
+only a Music detector label and no ASR. Several other removed V-flat candidates
+likewise had visual detail unsupported by nearby audio evidence. These are
+errors in the audio proxy, independently of whether the visual descriptions
+are themselves correct. The original AV-flat placement F1(.256) is lower than
+V-flat(.311), and hierarchical allocation does not improve it.
+
+Revisited the Netflix guide's distinction between information discernible from
+audio and relevant visual detail, and the separation of salience from timing in
+What, When, and How. The amended plan now requires concrete same-content
+evidence. Generic music/ambience alone yields unknown with no penalty; the
+revised scalar prompt defines every label and rejects co-occurrence or mood
+as evidence. ASR words/confidence metadata are removed from the judgment prompt,
+while transcript content and concrete sound labels are retained. Partial remains
+0.5; no coefficient was selected against reference scores. Visual descriptions,
+importance, selection constraints and final caption prompts stay fixed.
+23focused tests pass, including a music-only negative control and the true P1
+bundle schema. Original failed judgments and all previous outputs are preserved.

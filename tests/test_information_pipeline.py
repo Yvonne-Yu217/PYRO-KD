@@ -29,7 +29,7 @@ class PipelineTests(unittest.TestCase):
             root=Path(tmp); image=root/'image.jpg';image.write_bytes(b'synthetic-test-image')
             candidate={'id':'video:00000','video_id':'video','event_time':2.,'frames':[str(image)]*4,
                        'frame_times':[1.,1.5,2.5,3.],'estimated_seconds':3.,
-                       'audio_evidence':{'streams':{'asr':'ok'},'speech':[],'events':[]}}
+                       'audio_evidence':{'streams':{'asr':'ok'},'speech':[{'start':1.,'end':2.,'text':'What was that?'}],'events':[]}}
             prepared={'qa':False,'videos':[{'video_id':'video','duration':30.,'k':2,'gaps':[[0.,30.]],
                                            'candidates':[candidate],'controls':{}}]}
             (root/'prepared.json').write_text(json.dumps(prepared))
