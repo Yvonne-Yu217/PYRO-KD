@@ -1249,3 +1249,21 @@ use hpc/import_information_visual_cache.py to copy only verified reusable calls
 into dev-v5; exclude old coverage requests and old selection/generation outputs.
 Then submit information_value_coverage_refine.sbatch and its dependent CPU
 information_value_v5_evaluate.sbatch. Neither job has been submitted yet.
+
+2026-12-04, after renewed login: CPU command session 56016
+(630c1c03-7b20-4499-8307-be8666114795) was created after confirming no active
+session or queued workload. Account and tools verified on b-9-4. Accounting
+confirmed P1 recovery 55546 COMPLETED 0:0 in 4m31s on A100 b-19-46 and
+evaluation 55547 COMPLETED 0:0 in 3m37s on b-10-200. P1 has 502 rows, seven
+explicit failures. The previous unknown states are now resolved.
+
+Deployed code-v5 at 5c4654247af6d9bea5064867a1bb0f0ac4420ec6 and analysis-v3
+at 3957aa3. Direct host invocation of the test-environment interpreter failed;
+the normal project container passed all 26 tests. Audited visual-cache import
+completed with 1,290 copied files and zero new model calls.
+
+Coverage revision GPU job 56019 submitted, tag burst-040b2ddcc2b14aa0,
+one A100/6 CPU/48G/1h, directory jobs/dev-v5-coverage. Dependent CPU job
+56020 submitted, tag burst-375d5c2c5e004aa7, afterok:56019, 4 CPU/16G/1h,
+directory jobs/dev-v5-evaluate. Its final step runs the reporting-only
+revision audit from analysis-v3. No test or QA inference submitted yet.
