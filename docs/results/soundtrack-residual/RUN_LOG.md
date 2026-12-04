@@ -182,3 +182,27 @@ Reading (exploratory; 10 clips; the metric shares AV_sr's tagger and pairs):
 - At the oracle times (where human describers placed AD), Qwen's descriptions are also low (0.089): the times
   humans chose tend to be ones where naming an audible sound is less likely. This is about the times, not
   the human text; scoring the human AD itself would test the premise directly (not done).
+
+## Freeze (2026-12-04, before the single test run)
+
+No selector constant was revised on dev (0 of the 2 allowed revisions used). Frozen at the commit tagged
+`sr-frozen-v1` (the commit that adds this section).
+
+- Method config `configs/soundtrack_residual.json`: sha256 a03e77e6…33c8, config_identity ae73029d7c3170a3
+- Concept bank `$SR_ROOT/sr_concept_bank.npz`: sha256 ad7be867…c1, bank_identity a3e3f264a8984a49
+- Splits `configs/reframed_splits.json`: sha256 96bc45ba…c22c6 (30 test clips, 10 movies x 3)
+- Test config `configs/experiments/reframed_test_soundtrack_residual.toml`: sha256 971795ae…bf0; differs from
+  the dev config only in experiment name, allow_test, split and subset
+- Test inputs: `$SR_ROOT/reports/test-bridge-inputs.sha256` (31 files in `reframed-test-bridge`, list sha256
+  8fec2b0b…c7) and `$SR_ROOT/reports/test-visual-inputs.sha256` (90 files, list sha256 dd230cfd…f28)
+- Model: Qwen2.5-VL-7B-Instruct @cc59489, P0, temperature 0, max_new_tokens 192, `USE_HUB_KERNELS=NO`
+
+Test analysis, as in the plan (section 5-6):
+- Primary: selector-only temporal F1 at +/-2 s vs human AD starts, per clip.
+- Contrasts: (1) AV_sr_flat - V_sr_flat, (2) AV_sr_hier - AV_sr_flat, (3) AV_sr_flat - AV_v2.
+  Movie-clustered paired bootstrap 95% CI (10,000 resamples, seed 0), Wilcoxon signed-rank on clip
+  differences, Holm across the three.
+- Descriptive only: generated-description metrics, dialogue redundancy, and the sound-mention diagnostic
+  (planned in section 6 as "partly circular"; the dev metric above implements it).
+- Still to do from the plan, not affecting the frozen method: failure review of >= 20 dev picks per
+  condition with frames; Piper TTS speech collision.
