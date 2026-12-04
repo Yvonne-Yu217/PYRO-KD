@@ -110,3 +110,21 @@ Thirty-eight targeted tests pass locally and in the Burst environment.
 Read the Agent Log for the real-model failure these tests initially missed.
 Automatic request/importance/coverage scores are proxies; independent human
 review and downstream QA are separate evidence.
+
+## December 4 interrupted-job continuation
+
+Job56138 was cancelled by0 after all6,951 candidate records were persisted.
+The complete frozen-input and candidate-binding audit is
+`video-mme-resume-facts-audit.json`; it verifies6,889 valid and62 failed records.
+Orchestration1a1fd69 separates selection/export (CPU57151) from answering
+(A10057157), retaining model sourceea536006 and export/report source3386d4a.
+The answer job depends on successful57151 and terminal independent probe57154.
+Original cancelled receipts56138 and56185 remain in accounting.
+
+Once selection and exports exist, run `scripts/audit_information_qa_export.py`
+to verify matched budgets and quantify temporal coverage lost at export.
+Run `scripts/diagnose_information_value.py` for candidate scores and costs, then
+`scripts/compact_information_diagnostics.py` for the committed summary.
+After all answers are scored, recompute `report_information_long_qa.py` on the
+downloaded inputs, predictions and evaluations and check it using
+`scripts/verify_information_qa_collection.py`. Preserve archive and source hashes.

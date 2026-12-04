@@ -12,6 +12,7 @@ results are verified and included in the seven-page checkpoint PDF.
 | Video-MME original run | 56138 | System-cancelled by0 after1h39m13; all6951 facts saved, no selection or QA outputs. |
 | Audio synthetic controls | 56185 | Cancelled by0 before allocation; no output. |
 | Audio-control continuation | 57154 | Submitted to A100 while independent CPU selection runs; unchanged seven synthetic controls. |
+| Long-video A100 continuation | 57157 | Dependency-pending after successful CPU57151 and terminal controls57154; no GPU allocated while waiting. |
 | Long-video CPU continuation | 57151 | Submitted; frozen selection/export after complete fact audit. A100 answering follows successful completion. |
 
 OOD authentication works after the user's import. Owned command57134 is attached
