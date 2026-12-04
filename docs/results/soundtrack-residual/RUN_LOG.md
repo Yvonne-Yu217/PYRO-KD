@@ -46,7 +46,9 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56380 | interactive | - | command channel (4 h) | ended early (~1 h), HTTP 500 again |
 | 2026-12-04 | 56433 | interactive | - | command channel (4 h), existing portal session | running |
 | 2026-12-04 | 56434 | c12m85-a100-1 | 4a141a4 | repro P0: generate + evaluate-generation + report (resubmit of 56403) | CANCELLED by uid 0 before starting (system side, like 56403) |
-| 2026-12-04 | 56443 | c12m85-a100-1 | 4a141a4 | fetch `all-mpnet-base-v2@main`; repro P0 generate/evaluate/report; re-evaluate + report soundtrack-residual | submitted |
+| 2026-12-04 | 56443 | c12m85-a100-1 | 4a141a4 | fetch `all-mpnet-base-v2@main`; repro P0 generate/evaluate/report; re-evaluate + report soundtrack-residual | COMPLETED (13 min). `main` resolves to the same commit e8c3b32. Determinism: U/V/A_cue/AV_v2/O generations in the two experiments are identical (64/74/91/92/68 of the same moments: same prompts and outputs). |
+| 2026-12-04 | 56433 | interactive | - | command channel | ended early (HTTP 500) |
+| 2026-12-04 | 56502 | interactive | - | command channel (4 h), existing portal session; waited ~15 min in the interactive queue | running |
 | 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | COMPLETED (24 min), all 11 runs. `sent_cos` unavailable: `all-mpnet-base-v2` was cached only at a pinned commit, not at `main`. The roberta-large pooler warnings come from BERTScore and are expected. |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
@@ -126,3 +128,7 @@ the speech gaps, which differ on rebuilt caches. Of those 19, only 5 outputs are
 the board (U 0.186 vs 0.223, V 0.270 vs 0.291, A_cue 0.439 vs 0.477-0.481, AV_v2 0.455 vs 0.480,
 O 0.590 vs 0.626), so the gap comes from both inputs (word limits) and generation (versions), not from the
 selectors.
+
+Sentence cosine (all-mpnet-base-v2, after job 56443): U 0.314, V 0.306, A_cue 0.265, AV_v2 0.264, O 0.289,
+V_sr flat/hier 0.274/0.264, A_sr 0.255/0.245, AV_sr 0.291/0.293. U and V score highest with the lowest
+placement F1, so this metric does not track placement quality here; it is not used for any decision.
