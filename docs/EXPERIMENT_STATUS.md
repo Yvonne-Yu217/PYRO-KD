@@ -1233,3 +1233,19 @@ P1-only recovery55546 submitted(tagburst-b6021563af9148eb),oneA1006CPU48G1h.
 All336facts exist,329valid and7word-limit failures. Coverage:224none,58partial,
 47unknown,0full. Pre-generation F1:V-flat0.311,AV-flat0.256,AV-hierarchical0.247,
 AV_v2-shared0.325. No improvement claim; investigate partial-coverage penalties.
+
+2026-12-04 00:27 UTC: status, sessions and queue all returned the explicit OOD
+authentication redirect again, about16minutes after renewal. A new private
+importer was opened and the user was notified. Job55546(P1 recovery) and
+55547(CPU actual-TTS evaluation, tagburst-5a8aa1dda5fa47a8) must be inspected,
+not resubmitted. Client source saves updated cookies after successful requests;
+no missing-save bug is established. Serialize subsequent Burst commands because
+all CLI processes share mutable session state. Exact server expiry is unknown.
+
+Next source is5c4654247af6d9bea5064867a1bb0f0ac4420ec6(code-v5,not yet deployed).
+It adds concrete-evidence coverage judgments and final-caption paired statistics.
+24focused local tests pass. After55546is terminal with completeP0/P1 artifacts,
+use hpc/import_information_visual_cache.py to copy only verified reusable calls
+into dev-v5; exclude old coverage requests and old selection/generation outputs.
+Then submit information_value_coverage_refine.sbatch and its dependent CPU
+information_value_v5_evaluate.sbatch. Neither job has been submitted yet.
