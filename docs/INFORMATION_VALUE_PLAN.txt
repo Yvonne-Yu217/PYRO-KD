@@ -105,3 +105,21 @@ MTG-AD (2026), guideline-based end-to-end evaluation: https://arxiv.org/abs/2610
 Course requirements: https://www.sainingxie.com/cv-fall2026/project/
 
 This work adapts these ideas; it does not claim novelty for fact extraction, memory, or constrained scheduling alone.
+
+9. Development iteration: context and information retention
+
+Added December 4 after the first evaluation and the user's request to continue improving the design. Initial evidence identifies three separate bottlenecks: AV/V selections collapse, short visual descriptions miss or misstate actions, and post-selection QA budget matching can remove hierarchical coverage. The first probe targets visual evidence quality; an audio penalty cannot recover a fact that was never extracted.
+
+Research basis: CoherentAD extracts detailed visual information before selecting concise descriptions with sequence context (https://arxiv.org/abs/2510.25440). Shot-by-Shot adds neighboring-shot context while explicitly identifying the target interval (https://arxiv.org/abs/2504.01020). NarrAD coordinates information across narration slots (https://ina.kaist.ac.kr/projects/narrad/). Netflix guidance prioritizes story-relevant, observable information and space for meaningful audio. We adapt these ideas using the existing local model and data; no movie scripts or new datasets enter the experiment.
+
+Probe membership: use only the existing ten REFRAMED development clips. Select the candidate nearest 25% and 75% of each clip's duration, using candidate ID to break ties. Add the four previously reviewed development probe windows as a separate regression set, deduplicating IDs. Persist membership, frames, prompts and source hashes before inference. All selected cases and failures remain in the analysis.
+
+Controlled 2-by-2 probe: compare the existing four target frames against the same four plus four surrounding context frames, bounded to eight seconds on each side. Identify target frames explicitly. Compare direct descriptions of at most 15 words against a structured observation of at most 60 words followed by compression to at most 15 words. Separate observable actions, interactions/objects and scene changes; do not supply the old tentative description, reference AD, dialogue or QA questions. Reuse the exact existing direct/four-frame outputs as the baseline. Keep Qwen snapshot cc594898, 768-pixel images and deterministic decoding fixed.
+
+Review: inspect every case against the common target/context contact sheet. Record supported information retained, unsupported assertions, missed visible events, compression losses and output failures. Label this as agent visual review; same-model support judgments are secondary diagnostics, not independent human evidence. Report systematic cases separately from the four known regressions.
+
+Development promotion rule: advance a representation only if systematic-case information gains exceed losses across at least three videos, unsupported-assertion cases do not increase, and output failures do not increase. Check the known regressions separately. If no variant passes, diagnose the failed visual evidence before adding scoring complexity. Do not infer improvement from a few favorable examples.
+
+Next controlled ablations after this gate: test context-aware importance separately from sequence redundancy, retain the exact selected description through final speech generation, and compare flat versus hierarchical allocation under the same measured-duration scheduler. Audio coverage must remain tied to explicit residual facts; do not force AV/V divergence. For QA, determine the common per-video K before selection so export preserves reservations. Validate this geometry without correctness labels first.
+
+Keep the completed first evaluation as a separate version. Make method decisions on development clips and the existing ten-question EgoSchema pilot, then record a new freeze before any wider rerun. Preserve every revision and cost. Continue until a development-supported improvement or a concrete, tested explanation of the remaining bottleneck is established.

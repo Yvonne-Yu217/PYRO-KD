@@ -2401,3 +2401,16 @@ resource pressure remains a hypothesis, not an established diagnosis. Reading
 the small prediction files through this endpoint verifies two complete
 conditions,72answers and zero errors. No browser credentials or secrets were
 printed, and no model source or output was changed.
+
+### IV-26: user-directed continuation beyond the first evaluation
+
+The user reiterated that completed results must drive diagnosis, literature
+review, redesign and further experiments. The task therefore continues beyond
+the first frozen matrix. Primary-source review of CoherentAD, Shot-by-Shot,
+NarrAD, Netflix and ADLAB supports testing visual context and information loss
+before adding scorer complexity. The native proposal tab now includes a
+development-only2-by-2 context/representation probe, deterministic systematic
+cases, the four known regressions, explicit review criteria and a promotion
+gate. The update was revision-guarded and all nine added paragraphs and the
+native heading were read back. No held-out correctness is used to choose a
+prompt. The original matrix and its recorded negative findings remain intact.

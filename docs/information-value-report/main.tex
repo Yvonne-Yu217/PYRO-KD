@@ -157,6 +157,8 @@ The fixed four-second grid can miss short actions. Four sparse frames can leave 
 
 A subsequent development experiment should test scene-level context and consistent character/object state before increasing the full evaluation budget. Sequence-aware selection in CoherentAD and the guide's story-relevance criterion motivate this direction~\cite{coherent,netflix}. It should also check whether the final writer expresses the selected fact: our generation probe shows that simply inserting a tentative description can preserve its error. These changes are future hypotheses, not evaluated improvements in this study.
 
+For future matched-budget QA, determine the common per-video budget before running either allocation method. This preserves the intended temporal reservations within that budget, instead of deleting some reservations during export. The present frozen diagnostic retains its original export policy.
+
 The results support a concrete engineering recommendation: retain event and playback times separately, validate whole spoken intervals, and require evidence for audio redundancy. Establishing better AD for listeners additionally requires independent judgments of grounding, important information retained and sequence coherence. The preserved artifacts and failure cases make those judgments possible without replacing them with the selector's own scores.
 
 \begin{thebibliography}{9}
