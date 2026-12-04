@@ -24,7 +24,7 @@ Cluster: NYU HPC Cloud Bursting via the `nyu-burst-ood` agent skill (developing)
 | 2026-12-04 | 56242 | n2c48m24 | 2136203 | REFRAMED dev+test rebuild (`sr_prepare_reframed.sbatch`), `--dependency=afterok:56241`, submitted with plain `sbatch` through `burst exec` because `burst submit` has no dependency option | pending (dependency) |
 | 2026-12-04 | 56241 | n2c48m24 | 2136203 | (outcome) | FAILED 2:0: `hpc/setup_env.sh` has an apostrophe ("the repo's") inside its single-quoted `singularity exec ... -c '...'` block (since f138229), so part of the install ran on the host and pip wrote ~180 packages to `~/.local` (python3.9 user site). Removed exactly those (all created 05:43-05:53 by this job); fixed the comment; jobs now set PYTHONNOUSERSITE=1. 56242 was cancelled by its failed dependency. |
 | 2026-12-04 | 56264 | n2c48m24 | 1a715ce | setup, third attempt | COMPLETED 0:0. torch 2.15.0+cu132, transformers 5.26.0, accelerate 1.16.0, faster-whisper 1.2.1, numpy 2.5.5, Python 3.14.10. Qwen2.5-VL-7B @cc59489 in `$SR_ROOT/hf_cache`; concept bank `$SR_ROOT/sr_concept_bank.npz` (identity a3e3f264a8984a49). |
-| 2026-12-04 | 56265 | n2c48m24 | 1a715ce | REFRAMED rebuild, `afterok:56264` | running; regenerated split membership identical to `configs/reframed_splits.json` (dev 10, test 30) |
+| 2026-12-04 | 56265 | n2c48m24 | 1a715ce | REFRAMED rebuild, `afterok:56264` | FAILED 1:0 after 27 min. Split membership identical to `configs/reframed_splits.json` (dev 10, test 30); all 40 clips downloaded and preprocessed. Then my script ran `check_audio_models.py` on the HF cache and before VAD (FileNotFoundError on a clip manifest). Fixed in c9b8c46. |
 | 2026-12-04 | 56272 | interactive | bccaf3f | new CPU command channel for the CLI (3 h), replacing 56221 | running |
 | 2026-12-04 | 56285 | n2c48m24 | bccaf3f | unit tests in the HPC env (`sr_tests.sbatch`) | COMPLETED: 646 tests OK (3 skipped) |
 
@@ -34,3 +34,4 @@ Cluster: NYU HPC Cloud Bursting via the `nyu-burst-ood` agent skill (developing)
 team's November environment. Selection is deterministic code and should match; Qwen generation may not. Any
 AV_v2 reproduction gap in description quality must be read with this in mind. The earlier dev pilot also used
 `max_new_tokens` 128, while `reframed_dev_av_v2.toml` uses 192.
+| 2026-12-04 | 56306 | n2c48m24 | c9b8c46 | REFRAMED rebuild rerun (preprocessed clips are skipped) | submitted |
