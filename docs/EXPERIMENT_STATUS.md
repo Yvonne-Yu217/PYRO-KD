@@ -1,6 +1,27 @@
 # Experiment status
 
-## Current checkpoint — 2026-11-23 13:46 UTC
+## Current information-value checkpoint — 2026-12-04 05:19 UTC
+
+The added experiment uses branch `research/ad-information-value-20261203`.
+The latest-main development baseline and revised development evaluation are
+complete. Canonical results are in `docs/information-value-results`; the
+English report draft is in `docs/information-value-report`.
+
+| Work | Job | Current status |
+| --- | --- | --- |
+| REFRAMED, 30 test clips | 56120 | Running on A100 b-19-53; P0 has 2,179 outputs and zero generation failures; P1 is running. |
+| Measured test TTS and evaluation | 56121 | Queued after successful 56120. |
+| Conditional test text metrics | 56166 | Queued after successful 56121. |
+| EgoSchema, 490 questions | 56122 | Queued after successful 56120. |
+| Video-MME, 12 videos / 36 questions | 56138 | Queued after successful 56122. |
+| Audio-judge synthetic controls | 56185 | Queued after successful 56138; post-freeze diagnostic only. |
+
+CPU command allocation 56160 is attached and verified on b-9-2. The saved
+OOD login works. All GPU jobs use `c12m85-a100-1` and the authorized course
+account, with immutable code and scratch outputs. Do not duplicate these jobs.
+The older checkpoints below are historical, not the current execution state.
+
+## Historical checkpoint — 2026-11-23 13:46 UTC
 
 All source-available MTG, REFRAMED and EgoSchema transfers are complete.
 The 12-video long Video-MME subset has complete verified media, VAD, visual,
@@ -1394,3 +1415,11 @@ captions-P0/P1-bertscore.json outputs using the same cached metric as developmen
 The report summarizer verifies identical final-file binding, temporal analysis
 and matched-pair counts before attaching these conditional scores. The check
 passed on real completed development artifacts, including both text reports.
+
+Audio-control diagnostic56185 submitted once, tag burst-be5f509ae8d940e5,
+jobs/audio-judge-controls-v1, afterok56138, oneA100/6CPU/48G/15min.
+Immutable analysis-audio-probe-v1 source is
+2a4cccb7fb0eaafe896d213394fe9ae78117a71d. Six agent-constructed text controls
+and one deterministic evidence-gate control test whether the frozen judge
+can distinguish explicit redundancy. Malformed replies remain diagnostic
+failures. This does not tune or alter the frozen benchmark selector.

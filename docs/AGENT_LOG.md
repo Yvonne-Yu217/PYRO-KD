@@ -2139,3 +2139,19 @@ fields and nested payloads still fail, and the question/prompt guard is unchange
 Two regression tests cover the precise exception and rejection boundaries;
 all38 focused tests pass. Candidate content is preserved rather than renamed
 or regenerated; the freeze must pass this audit before long inference.
+
+### IV-15: distinguish conservative judgments from an unresponsive judge
+
+The development audio correction yields no full or partial labels. Added six
+synthetic text controls with explicit full, partial and absent redundancy,
+plus a music-only unknown gate. Expected labels are agent-designed sanity
+conditions, not real-audio human annotations. The diagnostic is frozen separately
+at source2a4cccb and queued as56185 after all benchmark GPU jobs. Individual
+malformed outputs are retained. It cannot justify changing held-out methods.
+
+Command56160 is reused after sessions confirmed valid OOD login and queue
+confirmed the course account. REFRAMED56120 has completed P0 generation with
+2179 outputs and zero failures; P1 is still active. Full evaluation is pending.
+A separate conditional BERTScore CPU job56166 follows the measured TTS job56121.
+The English LaTeX report draft is built from verified aggregate artifacts and
+marks unfinished evaluations explicitly. No pending result is filled by a guess.

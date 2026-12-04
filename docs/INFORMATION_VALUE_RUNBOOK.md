@@ -95,7 +95,8 @@ original fixed-membership evaluator.
 
 The 30-clip REFRAMED exploratory evaluation, 490 EgoSchema questions and 36
 Video-MME questions remain gated by development inspection and a recorded
-freeze. They are not completed merely because their configs or data exist.
+freeze. Their freeze files are committed and the jobs are submitted; see the current
+checkpoint in `EXPERIMENT_STATUS.md` for completion evidence.
 MTG retains its Revision 1.5 development/pipeline role. Human quality ratings
 and member-specific manual contributions remain pending until actually supplied.
 
@@ -105,7 +106,7 @@ and member-specific manual contributions remain pending until actually supplied.
 python -m unittest discover -s tests -p 'test_information*.py' -v
 ```
 
-Thirty targeted tests pass locally; the earlier twenty-eight also passed in the Burst environment.
+Thirty-eight targeted tests pass locally and in the Burst environment.
 Read the Agent Log for the real-model failure these tests initially missed.
 Automatic request/importance/coverage scores are proxies; independent human
 review and downstream QA are separate evidence.
