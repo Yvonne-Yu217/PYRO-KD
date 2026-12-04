@@ -36,4 +36,9 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 `max_new_tokens` 128, while `reframed_dev_av_v2.toml` uses 192.
 | 2026-12-04 | 56306 | n2c48m24 | c9b8c46 | REFRAMED rebuild rerun (preprocessed clips are skipped) | COMPLETED 0:0 (1 h 35 min), but partial: AST/CLAP/Whisper checks passed; VAD, speech, event, onset and visual caches computed for 40/40 clips, 0 failed. Speech cues and bridges failed for dev and test: no local snapshot of `sentence-transformers/all-mpnet-base-v2` @e8c3b32 (the script loads it with `local_files_only`). The job exits 0 because each step is guarded with `|| echo`. |
 | 2026-12-04 | 56380 | interactive | d81892d | command channel (4 h), launched with the existing portal session (no new login) | running |
-| 2026-12-04 | 56396 | n2c48m24 | daaadd0 | speech cues + bridges only (`SR_ONLY_CUES=1`), after downloading the pinned sentence encoder | submitted |
+| 2026-12-04 | 56396 | n2c48m24 | daaadd0 | speech cues + bridges only (`SR_ONLY_CUES=1`), after downloading the pinned sentence encoder | COMPLETED (3 min). Speech-cue reports complete (all-mpnet-base-v2 @e8c3b32); bridges `reframed-dev-bridge` (10 clips) and `reframed-test-bridge` (30), each clip with `audio_cues.json`. |
+| 2026-12-04 | 56398 | c12m85-a100-1 | 33cfbdc | 15-min GPU check of the env | COMPLETED: A100-SXM4-40GB, driver 610.43.02, torch 2.15.0+cu132 sees CUDA 13.2, 4096^2 matmul ok |
+| 2026-12-04 | 56401 | n2c48m24 | 33cfbdc | `reframed_dev_av_v2_repro_p0`: selector-only + moments | submitted |
+| 2026-12-04 | 56402 | n2c48m24 | 33cfbdc | `reframed_dev_soundtrack_residual_v1`: selector-only + moments | submitted |
+| 2026-12-04 | 56403 | c12m85-a100-1 | 33cfbdc | repro P0: generate + evaluate-generation + report, `afterok:56401` | pending (dependency) |
+| 2026-12-04 | 56404 | c12m85-a100-1 | 33cfbdc | soundtrack-residual: generate + evaluate-generation + report, `afterok:56402`. Its U/V/A_cue/AV_v2/O runs have the same specs as 56403's, so they double as a determinism check. | pending (dependency) |
