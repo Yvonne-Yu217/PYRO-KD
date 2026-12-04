@@ -1,6 +1,6 @@
 # Experiment status
 
-## Current information-value checkpoint — 2026-12-04 20:15 UTC
+## Current information-value checkpoint — 2026-12-04 20:58 UTC
 
 Branch: `research/ad-information-value-20261203`. REFRAMED and EgoSchema
 results are verified and included in the seven-page checkpoint PDF.
@@ -13,9 +13,12 @@ results are verified and included in the seven-page checkpoint PDF.
 | Audio synthetic controls | 56185 | Cancelled by0 before allocation; no output. |
 | Audio-control continuation | 57154 | Completed0:0 in3m19s on A100b-19-64; 6/6 synthetic model controls and the music gate match expected behavior. |
 | Long-video A100 continuation | 57157 | Dependency-pending after successful CPU57151 and terminal controls57154; no GPU allocated while waiting. |
+| Long-video collection | 57207 | CPU audit and packaging after successful A10057157; no model inference. |
 | Long-video CPU continuation | 57151 | Submitted; frozen selection/export after complete fact audit. A100 answering follows successful completion. |
 
-OOD authentication works after the user's import. Owned command57134 was released and verified completed after1,278seconds. The cancellation reason beyond signal Terminated is unknown.
+OOD authentication works after the user's import. Owned command57134 was released and verified completed after1,278seconds.
+New command57205 (80e9d76a-04ab-4c43-a0c6-822052fab828) is attached onb-9-3
+for runtime inspection and collection automation. The cancellation reason beyond signal Terminated is unknown.
 All original receipts and failed outputs are preserved. New orchestration scripts
 are `hpc/information_value_long_select_resume.sbatch` and
 `hpc/information_value_long_answer_resume.sbatch`; both use frozen source worktrees.

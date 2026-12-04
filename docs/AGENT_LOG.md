@@ -2337,3 +2337,17 @@ A reviewable CSV now exports all1,470 completed EgoSchema question/condition
 rows, binding input, prediction and evaluation files and retaining answer
 indices, model outputs, failures and frame counts. It contains no question or
 option text. Its counts and correct-answer totals match the paired report.
+
+### IV-24: long-video runtime inspection and automatic collection
+
+After no suitable command allocation remained, owned57205 was launched and
+attached onb-9-3, then doctor verified the course account and tools. At38m55s
+of wall time, selection57151 had37m56s of actual CPU time,0 stderr bytes and
+zero restarts. The naive scorer recomputes lexical novelty against the selected
+set, giving approximately O(N K^2) comparisons; its frozen code is retained.
+No claim of a precise remaining time is possible without per-video progress.
+
+CPU57207 is scheduled after successful57157 to audit post-export coverage,
+collect full candidate diagnostics, compact their summary and package all QA
+evidence into hash-bound700KB chunks. Helper source hashes and deployed source
+SHAs were verified before submission. It performs no model inference.
