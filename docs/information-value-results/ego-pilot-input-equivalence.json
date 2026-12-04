@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "comparison": "all prepared fields identical except source commit",
+  "before_git_sha": "5c4654247af6d9bea5064867a1bb0f0ac4420ec6",
+  "after_git_sha": "a5df5889e53cf853ff66f77706bf49a50d080817",
+  "before_sha256": "9b2293b5f5131898d321edc25b93cbfc931865c53fa2134a87cc4865b6e3c533",
+  "after_sha256": "93d94028986d5285187df729df58144a1892e3e8f4011c79060326c75a890130",
+  "videos": 10,
+  "candidates": 450
+}
