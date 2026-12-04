@@ -12,6 +12,31 @@ from src.evaluation.significance import wilcoxon_signed_rank
 from src.experiments.io import write_json
 
 
+def paired_contrasts(placement,expected):
+    conditions=sorted({r['condition'] for r in placement})
+    for name in conditions:
+        ids=[r['video_id'] for r in placement if r['condition']==name]
+        if len(ids)!=len(set(ids)) or set(ids)!=set(expected): raise ValueError('paired coverage mismatch')
+    pairs=[('AV-flat','V-flat'),('AV-hierarchical','AV-flat'),('AV-flat','AV_v2-shared')]
+    by={(r['condition'],r['video_id']):r for r in placement}
+    contrasts=[]
+    for a,b in pairs:
+        if a not in conditions or b not in conditions: continue
+        groups=defaultdict(list)
+        for ident in sorted(expected):
+            left,right=by[a,ident],by[b,ident]
+            groups[left['group'] or ident].append((left['f1'],right['f1']))
+        x=[sum(p[0] for p in pairs)/len(pairs) for pairs in groups.values()]
+        y=[sum(p[1] for p in pairs)/len(pairs) for pairs in groups.values()]
+        contrast={'a':a,'b':b,'metric':'temporal_f1','estimand':'equal-weight movie mean',
+                  'clusters':len(groups),**paired_bootstrap_diff(x,y),**wilcoxon_signed_rank(x,y)}
+        if contrast['p_value'] is None: contrast['p_value']=1.0
+        contrasts.append(contrast)
+    for row,pvalue in zip(contrasts,holm_adjust([r['p_value'] for r in contrasts])):
+        row['holm_p']=pvalue
+    return contrasts
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',required=True,type=Path)
@@ -37,25 +62,9 @@ def main():
                         'macro_precision':sum(r['precision'] for r in rows)/len(rows),
                         'macro_recall':sum(r['recall'] for r in rows)/len(rows),
                         'mean_absolute_delay':sum(abs(c['delay_seconds']) for r in srows for c in r['selected'])/max(1,sum(r['realized_k'] for r in srows))})
-    pairs=[('AV-flat','V-flat'),('AV-hierarchical','AV-flat'),('AV-flat','AV_v2-shared')]
-    by={(r['condition'],r['video_id']):r for r in placement}
-    contrasts=[]
-    for a,b in pairs:
-        if a not in conditions or b not in conditions: continue
-        groups=defaultdict(list)
-        for ident in sorted(expected):
-            left,right=by[a,ident],by[b,ident]
-            groups[left['group'] or ident].append((left['f1'],right['f1']))
-        x=[sum(p[0] for p in pairs)/len(pairs) for pairs in groups.values()]
-        y=[sum(p[1] for p in pairs)/len(pairs) for pairs in groups.values()]
-        contrast={'a':a,'b':b,'metric':'temporal_f1','estimand':'equal-weight movie mean',
-                  'clusters':len(groups),**paired_bootstrap_diff(x,y),**wilcoxon_signed_rank(x,y)}
-        if contrast['p_value'] is None: contrast['p_value']=1.0
-        contrasts.append(contrast)
-    for row,pvalue in zip(contrasts,holm_adjust([r['p_value'] for r in contrasts])):
-        row['holm_p']=pvalue
+    contrasts=paired_contrasts(placement,expected)
     report={'scope':'exploratory, test-informed method; development results do not establish heldout improvement',
-            'human_review':'pending','primary_semantic_claim':'not established by temporal placement metrics',
+            'analysis_role':'descriptive pre-generation timing','human_review':'pending','primary_semantic_claim':'not established by temporal placement metrics',
             'coverage':{'expected_candidates':sum(len(v['candidates']) for v in prepared['videos']),
                         'processed_candidates':len(facts),'candidate_errors':dict(Counter(r['error'] for r in facts if r.get('error')))},
             'summary':summary,'contrasts':contrasts,

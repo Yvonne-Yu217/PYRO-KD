@@ -42,13 +42,17 @@ def main():
         temporal.append({'condition':s['condition'],'video_id':s['video_id'],'selected':len(times),
             'occupied_minute_bins':len({int(t//60) for t in times}),
             'event_span_seconds':max(times)-min(times) if times else 0.})
-    costs=defaultdict(lambda:{'requests':0,'errors':0,'output_tokens':0,'model_seconds':0.})
+    migration=args.root/'migration.json'
+    copied=json.loads(migration.read_text()).get('copied_sha256',{}) if migration.exists() else {}
+    costs=defaultdict(lambda:{'requests':0,'errors':0,'output_tokens':0,'model_seconds':0.,'new_requests':0,'new_model_seconds':0.})
     for path in (args.root/'requests').glob('*.json'):
         request=json.loads(path.read_text());ident=request['id'];r=request['result']
         stage=next((s for s in ('visual-description','importance','coverage') if ident.endswith(':'+s)),
                    'caption_shortening' if ident.endswith(':shorten') else 'caption_generation')
         item=costs[stage];item['requests']+=1;item['errors']+=bool(r.get('error'))
         item['output_tokens']+=r.get('new_tokens') or 0;item['model_seconds']+=r.get('latency_s') or 0.
+        if str(path.relative_to(args.root)) not in copied:
+            item['new_requests']+=1;item['new_model_seconds']+=r.get('latency_s') or 0.
     result={'scope':'development diagnostics; scoring proxies and coverage are not independent semantic quality ratings',
         'prepared_sha256':hashlib.sha256((args.root/'prepared.json').read_bytes()).hexdigest(),
         'videos':videos,'selection_comparisons':comparisons,'temporal_coverage':temporal,

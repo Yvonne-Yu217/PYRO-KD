@@ -11,6 +11,7 @@ from src.experiments.config import load_config
 from src.experiments.data import load_records
 from src.experiments.io import write_json
 from src.evaluation.metrics import match_timestamps,temporal_precision_recall_f1
+from scripts.report_information_value import paired_contrasts
 
 
 def main():
@@ -71,7 +72,9 @@ def main():
                         'conditional_bertscore_f1':sum(p['bertscore_f1'] for p in ps)/len(ps) if ps and signature else None})
     write_json(args.output,{'input_sha256':hashlib.sha256(args.input.read_bytes()).hexdigest(),
                             'scope':'all planned videos; conditional text scores use one-to-one temporal matches only',
-                            'bertscore_signature':signature,'summary':summary,'videos':rows,'text_pairs':pairs})
+                            'bertscore_signature':signature,'summary':summary,'videos':rows,'text_pairs':pairs,
+                            'paired_temporal_contrasts':paired_contrasts(rows,set(videos)),
+                            'analysis_role':'P0 final-caption timing is the declared temporal contrast; P1 is descriptive'})
     print(json.dumps(summary,indent=2))
 
 
