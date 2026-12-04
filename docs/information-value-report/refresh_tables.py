@@ -23,6 +23,11 @@ def save(name,text):
     (HERE/name).write_text(text+'\n')
 
 
+def probability(value, label='p'):
+    """Avoid presenting a small, nonzero probability as p=0.000."""
+    return '$'+label+('<0.001' if value<0.001 else f'={value:.3f}')+'$'
+
+
 def table(headers,rows,caption):
     return ('\\begin{table}[t]\n\\centering\\small\n\\begin{tabular}{l'+'r'*(len(headers)-1)+'}\n'
             '\\toprule\n'+' & '.join(headers)+'\\\\\n\\midrule\n'+
@@ -53,7 +58,7 @@ def main():
              'Frozen exploratory REFRAMED evaluation: all thirty clips retained. Timing does not establish semantic quality.')
         text+='\nThe three P0 movie-clustered contrasts are:\n\\begin{itemize}\n'
         for row in test['paired_contrasts']['P0']:
-            text+='\\item '+NAMES[row['a']]+' minus '+NAMES[row['b']]+f": {row['mean_diff']:.3f}, 95\\% bootstrap interval [{row['ci_low']:.3f}, {row['ci_high']:.3f}], Holm-adjusted $p={row['holm_p']:.3f}$.\n"
+            text+='\\item '+NAMES[row['a']]+' minus '+NAMES[row['b']]+f": {row['mean_diff']:.3f}, 95\\% bootstrap interval [{row['ci_low']:.3f}, {row['ci_high']:.3f}], Holm-adjusted "+probability(row['holm_p'])+'.\n'
         text+='\\end{itemize}'
         save('test-results.tex',text)
     else:
@@ -71,7 +76,7 @@ def main():
     text=table(['Condition','Pilot','Evaluation'],rows,'EgoSchema correct answers at matched per-question visual budgets. Pilot and evaluation are disjoint frozen partitions.')
     if ego:
         text+='\nEgoSchema adjusted paired comparisons: '
-        text+='; '.join(NAMES[r['a']]+' minus '+NAMES[r['b']]+f", {100*r['mean_diff']:.2f} percentage points, 95\\% interval [{100*r['ci_low']:.2f}, {100*r['ci_high']:.2f}], $p_{{Holm}}={r['holm_p']:.3f}$" for r in ego['contrasts'])+'.\n'
+        text+='; '.join(NAMES[r['a']]+' minus '+NAMES[r['b']]+f", {100*r['mean_diff']:.2f} percentage points, 95\\% interval [{100*r['ci_low']:.2f}, {100*r['ci_high']:.2f}], "+probability(r['holm_p'],r'p_{\mathrm{Holm}}') for r in ego['contrasts'])+'.\n'
     long=read('video-mme-paired.json') if (DATA/'video-mme-paired.json').exists() else None
     if long is None:
         pending.append('Video-MME diagnostic')
@@ -80,7 +85,7 @@ def main():
         assert long['denominator']==36 and long['clusters']==12
         rows=[[NAMES[name],f"{round(score*36)}/36",f"{100*score:.1f}\\%"] for name,score in long['accuracy'].items()]
         text+='\n'+table(['Condition','Correct','Accuracy'],rows,'Descriptive Video-MME results: twelve video clusters, three questions each. Audio influences selection only; answering uses frames.')
-        text+='\nVideo-clustered comparisons: '+ '; '.join(NAMES[r['a']]+' minus '+NAMES[r['b']]+f", {100*r['mean_diff']:.2f} percentage points, 95\\% interval [{100*r['ci_low']:.2f}, {100*r['ci_high']:.2f}], $p_{{Holm}}={r['holm_p']:.3f}$" for r in long['contrasts'])+'.\n'
+        text+='\nVideo-clustered comparisons: '+ '; '.join(NAMES[r['a']]+' minus '+NAMES[r['b']]+f", {100*r['mean_diff']:.2f} percentage points, 95\\% interval [{100*r['ci_low']:.2f}, {100*r['ci_high']:.2f}], "+probability(r['holm_p'],r'p_{\mathrm{Holm}}') for r in long['contrasts'])+'.\n'
     save('qa-results.tex',text)
     if pending:
         if test_path.exists():

@@ -1,0 +1,46 @@
+{
+  "scope": "All nonzero-coverage candidates; feasibility before any other narration is placed",
+  "policy": "reporting-only; no selections or generation outputs changed",
+  "source_sha256": {
+    "/scratch/yy5919/pyro-information-value-20261203/test-v5/prepared.json": "a9add8bf7cc0bb17720e61f5dcdbb5c1e10f577ae3915359698b5f5701a1e9a3",
+    "/scratch/yy5919/pyro-information-value-20261203/test-v5/selection.json": "293a0eb22b1574bbe594960dbabbcc9758461c77ebfc6919e8bd1303a551e9de",
+    "/scratch/yy5919/pyro-information-value-20261203/code-v5/src/selection/information_value.py": "4fc9aa6131552d6663b793dd94da17ca269c189b4017e041bbc209eb53dd37e3",
+    "/scratch/yy5919/pyro-information-value-20261203/test-v5/facts/584ebeb0315138212adc2e25af6bc43f8847acd274c3264fb5b7a7146d678a2f.json": "fd7e4e11b9aa43098f417cecac8d01621de5fc428954edb7b1aad1685c1eedbb",
+    "/scratch/yy5919/pyro-information-value-20261203/test-v5/facts/674a72843d3b3c7b2b3d3b625e26b2c3337c289eff065e35d48b12e15d98e084.json": "940b594a85e1002827a3b9042ae5c0aabb67ee2042b1f3c73e8fd2f4774a5fd4"
+  },
+  "audit_implementation_sha256": "e9f1a3009be0bac1798cfd3b188805cda31808fa7522487ca05466d4aa779e21",
+  "candidates": [
+    {
+      "id": "SPFnjwnUECib:00043",
+      "video_id": "SPFnjwnUECib",
+      "event_time": 174.0,
+      "facts": [
+        {
+          "text": "monster roars blue light shines through dark cave",
+          "importance": 3,
+          "coverage": "partial"
+        }
+      ],
+      "reserved_seconds": 3.0,
+      "initial_available_start": 174.0,
+      "within_total_cap": true,
+      "selected_by": []
+    },
+    {
+      "id": "mgjX94dRCtNB:00029",
+      "video_id": "mgjX94dRCtNB",
+      "event_time": 118.0,
+      "facts": [
+        {
+          "text": "woman in hospital bed talks to doctor.",
+          "importance": 3,
+          "coverage": "partial"
+        }
+      ],
+      "reserved_seconds": 3.0,
+      "initial_available_start": null,
+      "within_total_cap": true,
+      "selected_by": []
+    }
+  ]
+}

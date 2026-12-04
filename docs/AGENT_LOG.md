@@ -2208,3 +2208,20 @@ allocation56254. OOD confirmed completion after1142seconds while Ego56122
 continued on A100; queued dependent GPU jobs remained unchanged. Routine
 waiting now uses queue-only checks, avoiding replacement CPU allocations
 whose only purpose would be to wait for the long inference stage.
+
+### IV-19: separate inactive penalties from playback infeasibility
+
+A reporting-only diagnostic imports the frozen AD selection module and checks
+both nonzero-coverage test candidates before any narration occupies the timeline.
+The hospital conversation cannot fit the initial three-second interval; the
+roaring-monster candidate can fit at its event time, but is not selected even by
+the visual-only conditions. Thus scheduling alone does not explain both omissions.
+The audit binds source, prepared inputs, selections and both fact records, and
+changes no benchmark output. The report also distinguishes pointwise confidence
+intervals from Holm-adjusted p-values and avoids rounding small p-values to zero.
+
+At 07:21 UTC, Ego job56122 had processed10,385/22,050 candidates. Its230 fully
+processed videos all had valid evidence; nine token-limit failures and three
+visual-output failures were retained. A temporary command allocation56333 was
+used for this progress and feasibility audit, then released. The frozen GPU
+chain remains unchanged.
