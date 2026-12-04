@@ -5,6 +5,7 @@
 #   -> CLIP frame features -> bridged speech cues (min-silence 5, silence-scale 30) -> audio_cues.json
 # Membership comes from configs/reframed_splits.json and is checked before any download.
 #   sbatch --account=csci_ga_2271-2026fa --partition=n2c48m24 hpc/slurm/sr_prepare_reframed.sbatch
+#   (add --export=ALL,SR_ONLY_CUES=1 to redo only the speech cues and bridges)
 #SBATCH --job-name=sr-prep
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=20G
@@ -29,6 +30,8 @@ mkdir -p "$DATA" "$CACHE" "$REP"
 
 step() { echo "=== $(date -Is) $*"; }
 
+# SR_ONLY_CUES=1 reruns only the last step (speech cues + bridge) on finished caches.
+if [ "${SR_ONLY_CUES:-0}" != 1 ]; then
 step "metadata and membership check"
 in_env ro "python scripts/prepare_reframed.py --data-dir $DATA --cache-dir $CACHE --splits-out $REP/reframed_splits.regenerated.json"
 in_env ro "python - <<'PY'
@@ -63,6 +66,19 @@ in_env ro "python scripts/cache_onset_features.py --cache-dir $CACHE" || echo "o
 step "CLIP visual features"
 export HF_HUB_OFFLINE=0
 in_env ro "CUDA_VISIBLE_DEVICES= python scripts/cache_visual_features.py --cache-dir $CACHE --batch-size 32" || echo "visual exit $?"
+
+fi
+
+step "sentence encoder for speech cues (pinned, same as scripts/prepare_speech_cues.py)"
+export HF_HUB_OFFLINE=0
+in_env ro "python - <<'PY'
+import re
+from huggingface_hub import snapshot_download
+src = open('scripts/prepare_speech_cues.py').read()
+model = re.search(r\"^MODEL='([^']+)'\", src, re.M).group(1)
+revision = re.search(r\"^REVISION='([^']+)'\", src, re.M).group(1)
+print(model, revision, snapshot_download(model, revision=revision))
+PY"
 
 step "speech cues and bridge, per subset"
 for subset in dev test; do
