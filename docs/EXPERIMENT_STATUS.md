@@ -1323,3 +1323,36 @@ remains dependent on the pilot. No duplicate GPU jobs or test jobs submitted.
 The held-out launcher hpc/information_value_ego_heldout.sbatch is prepared
 with immutable a5df588 source, one A100/6CPU/48G/8h and explicit freeze/input
 hash guards. It has not been submitted and freeze-ego-v6.json does not exist.
+
+Long-video source ea536006d2ce71a3308ff5085084fdd598d1183d is deployed as
+code-long-v7; all33 focused tests pass locally and on HPC. CPU preparation
+56103 submitted once, tag burst-3c08f5aa59b14b29, directory
+jobs/long-qa-prepare-v7, 4CPU/16G/1h on n2c48m24. It uses exactly the twelve
+frozen Video-MME IDs and creates long-qa-v7/prepared.json without labels,
+questions or GPU inference. New long QA remains descriptive and unscored.
+
+Conditional BERTScore56030 completed0:0 in2m52s. All four revision/prior
+reports share roberta-large_L17_no-idf_version=0.3.12(hug_trans=5.22.2).
+The observed missing pooler weights are unused by token-embedding BERTScore;
+the encoder loaded. Scores are conditional on different temporally matched
+caption sets and cannot be read as whole-video or human quality. Downloaded
+archive outputs/information-value/dev-text-metrics.zip is50291bytes.
+
+REFRAMED test freeze-v5.json written after all sixteen probe images were inspected.
+The tentative-description generation change was not adopted: it copied an
+unsupported hand action and ambiguous spatial relation. GPU56120 submitted
+once, tag burst-32a4be59c9094b3c, jobs/reframed-test-v5, one A100/6CPU/48G/2h,
+pinned source5c46542 and all30 frozen clips. No test score existed at freeze.
+
+Dependent test CPU56121 submitted, tag burst-d879223b8acf43f9,
+jobs/reframed-test-evaluate-v5, afterok56120, 4CPU/16G/2h. It renders both
+priors and verifies measured TTS before final-caption temporal evaluation.
+
+Ego pilot56027 completed0:0 in11m47s; paired report is downloaded to
+docs/information-value-results/ego-pilot-paired.json. All450candidates and
+30answers are valid; accuracy U10/10,V-flat7/10,V-hierarchical8/10 atK15.
+freeze-ego-v6.json binds the490 inputs, source a5df588 and pilot report.
+The first freeze check failed on raw-versus-normalized config; normalized
+config equality was verified before the successful write. No input was changed.
+FullEgoGPU56122 submitted once, tag burst-277afd89521b4884,
+jobs/ego-heldout-v6, afterok56120, oneA100/6CPU/48G/8h. No duplicate job.

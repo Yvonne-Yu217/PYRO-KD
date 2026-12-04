@@ -2089,3 +2089,39 @@ verifies that coverage is actually requested and that V/AV can select evidence
 even when the whole soundtrack contains speech. All 33 focused tests pass.
 Active AD and EgoSchema jobs retain their previous immutable code. Long-video
 preparation/inference remain separate new outputs and have not run yet.
+
+The long-QA exporter also needs the original frozen question membership,
+subset and annotation hashes for the existing scorer. These are now retained
+without reading labels. Its reporter verifies seven matched frame budgets and
+clusters the 36 questions into twelve videos; two regression tests check
+missing-answer retention and mismatched question/video mappings. All 36 focused
+tests pass locally. The long diagnostic protocol was specified in the native
+proposal and read back before any new long-video inference or scoring.
+
+### IV-13: the generation hint preserves an earlier visual mistake
+
+GPU probe56052 completed0:0 in2m47s. All four outputs satisfy the nine-word
+limit. The agent inspected all sixteen original frames. The bodily-transformation
+case changed from room lighting to an unsupported hand-to-chest action copied
+from the tentative description. Another case copied a spatial relation not
+clearly established by the frames. The remaining examples changed wording or
+which visible detail was retained, without establishing a quality advantage.
+Decision: retain v5 generation for the core frozen experiment and keep this
+probe as failure analysis. This review is explicitly agent inspection, not a
+human annotation or quantitative quality benchmark.
+
+Ego pilot56027 completed0:0 in11m47s:450 valid candidates and30 valid answers.
+At matched K=15 (60frames/question), U answers10/10, V-flat7/10 and
+V-hierarchical8/10. All three Holm-adjusted McNemar comparisons are nonsignificant.
+The method is retained for the predeclared exploratory evaluation; no held-out
+correctness is used for tuning. The first freeze-check script incorrectly
+compared raw TOML to normalized configuration and failed before writing a
+freeze. Inspection confirmed only loader defaults/metadata differed; using the
+actual config loader passed. A premature download then failed because the
+freeze did not yet exist. The corrected freeze was written and downloaded.
+
+REFRAMED freeze records coverage-audit and probe-review hashes before test
+inference. TestGPU56120 and dependent CPU56121 are submitted. FullEgoGPU56122
+is dependent on56120, preserving sequential GPU execution. All source checkouts
+are immutable and output identities differ from historical runs. Human
+contribution statements and independent listener ratings remain pending.

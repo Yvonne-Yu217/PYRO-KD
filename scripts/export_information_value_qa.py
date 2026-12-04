@@ -26,6 +26,18 @@ def reference_geometry(question):
     return count,span
 
 
+def frozen_question_provenance(question):
+    """Keep the public question-file bindings required by the long-QA scorer."""
+    if question.get('dataset') != 'video-mme':
+        return {}
+    source = question.get('source_sha256', {})
+    fields = ('question_membership', 'subset', 'annotations')
+    if any(not isinstance(source.get(k), str) or len(source[k]) != 64 or
+           any(c not in '0123456789abcdef' for c in source[k]) for k in fields):
+        raise ValueError('missing frozen Video-MME question provenance')
+    return {k: source[k] for k in fields}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,required=True)
@@ -64,8 +76,8 @@ def main():
                        reference_frames=len(q['frames']),duration=manifest['media_info']['duration'],
                        evidence='frames',audio_context='none',
                        protocol_status='exploratory; matched realized budget; no AD gap restriction',
-                       source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest()
-                                      for p in (args.questions,args.root/'selection.json')})
+                       source_sha256={**frozen_question_provenance(q), **{str(p):hashlib.sha256(p.read_bytes()).hexdigest()
+                                      for p in (args.questions,args.root/'selection.json')}})
             build_qa_prompt(row)
             outputs[name].append(row)
     args.output.mkdir(parents=True,exist_ok=False)

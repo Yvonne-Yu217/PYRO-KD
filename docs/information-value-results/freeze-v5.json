@@ -1,0 +1,21 @@
+{
+  "status": "frozen",
+  "created_utc": "2026-12-04T04:48:30.649047+00:00",
+  "model_git_sha": "5c4654247af6d9bea5064867a1bb0f0ac4420ec6",
+  "test_prepared_sha256": "a9add8bf7cc0bb17720e61f5dcdbb5c1e10f577ae3915359698b5f5701a1e9a3",
+  "revision_audit_sha256": "fc33c5835d615e699be7b9ca8c45381580409cfe0b633a328df8d5ef317388ce",
+  "generation_probe_review_sha256": "b3ffc4e2fe208afc0c93278ab69f047faf498351186b464f5161f41d4b84da2d",
+  "primary_prior": "P0",
+  "secondary_prior": "P1",
+  "test_clips": 30,
+  "movie_clusters": 10,
+  "decision": "Retain coverage revision v5 and original generation; no prompt adoption from the four-case anchoring probe. Preserve negative development findings.",
+  "scope": "Exploratory: historical test outcomes and teammate strategy already inspected.",
+  "primary_contrasts": [
+    "AV-flat minus V-flat",
+    "AV-hierarchical minus AV-flat",
+    "AV-flat minus AV_v2-shared"
+  ],
+  "primary_metric": "Final playable-caption temporal F1, equal-weight movie means; paired bootstrap10000seed0, Wilcoxon, Holm3",
+  "semantic_quality": "Independent blinded human judgments pending."
+}

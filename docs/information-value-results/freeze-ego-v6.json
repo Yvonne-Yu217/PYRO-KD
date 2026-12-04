@@ -1,0 +1,26 @@
+{
+  "status": "frozen",
+  "created_utc": "2026-12-04T04:44:10.209617+00:00",
+  "model_git_sha": "a5df5889e53cf853ff66f77706bf49a50d080817",
+  "scope": "490 fixed EgoSchema questions; exploratory frame QA; no question-dependent selection",
+  "conditions": [
+    "U-matched",
+    "V-flat",
+    "V-hierarchical"
+  ],
+  "frames_per_moment": 4,
+  "window_seconds": 2,
+  "max_side": 768,
+  "candidate_stride_seconds": 4,
+  "rate_per_minute": 5,
+  "model_snapshot": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "input_sha256": {
+    "/scratch/yy5919/pyro-information-value-20261203/ego-heldout-v6/prepared.json": "28e89347ba60903578216bdd1ea672c36ea0ea81e9039062b0c8e4c6c8d94473",
+    "/scratch/yy5919/pyro-information-value-20261203/configs/egoschema-heldout-v6.toml": "b2827878e169219b2c1b29b94ba39789e1285a8c8a38ded05eaeb571498faf63",
+    "/scratch/yy5919/pyro-kd-derived/moments/egoschema-heldout-U-v1.jsonl": "8842c13b83452df42cd868f6dc6e332d20384a67c0e3c0235ef607548ecb1b18",
+    "/scratch/yy5919/pyro-information-value-20261203/code-label-free/configs/egoschema_pilot.json": "ca04605bc038d32f1422b02644da4e7c0f8a0cb6563080f51f9da77e16cfd63f",
+    "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-paired.json": "8fccd996518cec9dbe9e99bd18cac08054c0986037d249a3926f7a9efaf21ab8"
+  },
+  "development_decision": "Retain the predeclared visual-only method. All 450 pilot candidates and 30 answers are valid at K=15. Uniform wins the small pilot; do not optimize held-out correctness. The AD generation probe does not alter QA evidence selection.",
+  "statistical_family": "V-flat-U-matched, V-hierarchical-U-matched, V-hierarchical-V-flat; paired video bootstrap 10000 seed0, exact McNemar, Holm3"
+}

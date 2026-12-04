@@ -1,0 +1,99 @@
+{
+  "scope": "agent qualitative inspection of all sixteen source frames; not blinded human ratings",
+  "created_utc": "2026-12-04T04:48:13.063925+00:00",
+  "job": 56052,
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:47",
+  "decision": "Do not adopt the tentative-description prompt in the frozen main experiment. It retains content but also anchors unsupported actions and spatial relations. Keep the four-case probe as a development failure analysis.",
+  "input_sha256": {
+    "manifest.json": "c7863227b319dbf18cef82a284eb59a2e6a16f2cf7f53e09ae494960641e5f32",
+    "comparisons.jsonl": "38387500b3d93216e75a0be8534509d1d3506382f5075f72e86005b5142d41b2"
+  },
+  "cases": [
+    {
+      "id": "HfOMXYYPG5nx:00011:V-flat:P0",
+      "video_id": "HfOMXYYPG5nx",
+      "event_time": 46.0,
+      "facts": [
+        {
+          "text": "man with blood on body moves hand to chest.",
+          "importance": 3,
+          "coverage": "unknown"
+        }
+      ],
+      "original_output": "Dark room with light on wall.",
+      "revised_output": "Man with blood moves hand to chest.",
+      "agent_observation": "The four images show a conspicuous bodily transformation. The original caption misses it by describing the room. The revision copies the tentative hand-to-chest action, which these images do not establish; it still misses the transformation.",
+      "frame_sha256": {
+        "frames/HfOMXYYPG5nx/000091.jpg": "be1306e6a79563b7bbf6e7eae1b8617886e2549bf2731bb903ca6ce51bfe7691",
+        "frames/HfOMXYYPG5nx/000092.jpg": "b9fda88f36d700a8f8d0b970957a74fea46ed75f2c4472f4764a3c314d1bbd70",
+        "frames/HfOMXYYPG5nx/000094.jpg": "7ad8bf73075a4ce0a5fad292468dbe518dbcdde3531ba80b938e00bcb457417d",
+        "frames/HfOMXYYPG5nx/000095.jpg": "fd2246b8d530a1c7d8890b8db2252feb5716ccb275466dbd2e54e325ecd91b24"
+      }
+    },
+    {
+      "id": "KqNcAcZWNijZ:00001:V-flat:P0",
+      "video_id": "KqNcAcZWNijZ",
+      "event_time": 6.0,
+      "facts": [
+        {
+          "text": "man stands in kitchen holding gun. man looks to side.",
+          "importance": 2,
+          "coverage": "none"
+        }
+      ],
+      "original_output": "Man stands in kitchen holding gun.",
+      "revised_output": "Man holds gun, looks to side.",
+      "agent_observation": "The man holds a gun in a kitchen, followed by a close view looking sideways. Both captions contain supported content. The revision replaces the setting with gaze direction; no demonstrated quality advantage.",
+      "frame_sha256": {
+        "frames/KqNcAcZWNijZ/000011.jpg": "43315046a922c394999bc6d10e0a02721c66c99ed0fed52cde74cba1b0283b8f",
+        "frames/KqNcAcZWNijZ/000012.jpg": "c61f3dff5341dfe65d14f35faa470c3476779c50cd7b33052fa2ce32fb709cd0",
+        "frames/KqNcAcZWNijZ/000014.jpg": "5b23f9e78df477b6e88c0bb94fcf54a139b5b8a746be1978e8e3267a33e2f3d4",
+        "frames/KqNcAcZWNijZ/000015.jpg": "64a3788e506387a035ca498a480774fa4446c6c26358229256148c55bde695e8"
+      }
+    },
+    {
+      "id": "QP7CsuF86J2V:00002:V-flat:P0",
+      "video_id": "QP7CsuF86J2V",
+      "event_time": 10.0,
+      "facts": [
+        {
+          "text": "woman leans over man with blood on shirt.",
+          "importance": 3,
+          "coverage": "none"
+        }
+      ],
+      "original_output": "Woman looks at man with blood on his shirt.",
+      "revised_output": "Woman leans over man with blood on shirt.",
+      "agent_observation": "A woman is near a reclining man with a bloodstained shirt. Both captions retain these entities and the stain; the revision changes looks at to leans over. The four images do not establish a meaningful improvement.",
+      "frame_sha256": {
+        "frames/QP7CsuF86J2V/000019.jpg": "3a21d7d607968ab63c9ebc5938afe837e3817c02d976a84503f1412537f7a4d0",
+        "frames/QP7CsuF86J2V/000020.jpg": "68606faf695a674814cd97c668e5eab4cf090fe2c9ce1254dca48139cf6ec9a1",
+        "frames/QP7CsuF86J2V/000022.jpg": "d5bbdd3f9b1ff981446580548ee48f786614584587be18f4515850ae3c9049c3",
+        "frames/QP7CsuF86J2V/000023.jpg": "88458ef5bd501763527077bc715ef5cc4979bacf95c90a1334ab8aff3ba31ac2"
+      }
+    },
+    {
+      "id": "XW8ibMVLyUUG:00002:V-flat:P0",
+      "video_id": "XW8ibMVLyUUG",
+      "event_time": 10.0,
+      "facts": [
+        {
+          "text": "man typing on laptop woman standing behind him.",
+          "importance": 2,
+          "coverage": "none"
+        }
+      ],
+      "original_output": "Man typing on laptop. Woman standing nearby.",
+      "revised_output": "Man types on laptop, woman stands behind.",
+      "agent_observation": "A man types at a laptop while a woman stands across the table. The revision copies stands behind from the tentative description. That precise spatial relation is not clearly established; nearby in the original is less committal.",
+      "frame_sha256": {
+        "frames/XW8ibMVLyUUG/000019.jpg": "706823bbecfba4b354627e16ca46ebbd4a3d59db4e9bd5eacb8d806ce9d6768a",
+        "frames/XW8ibMVLyUUG/000020.jpg": "0a1a21295b012b4abfbbca5bc760b0a410a4b67624e73e8c64dd614554d96bc6",
+        "frames/XW8ibMVLyUUG/000022.jpg": "89bafd51b481edfca18a99cbce41a44355ea0928f3a04611cd99e651771d5480",
+        "frames/XW8ibMVLyUUG/000023.jpg": "9f27313564a7c856c9d127e0c26f70f44482bb45c39b52733e225857d0a931b7"
+      }
+    }
+  ]
+}

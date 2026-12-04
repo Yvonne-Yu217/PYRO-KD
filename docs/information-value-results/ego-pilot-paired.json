@@ -1,0 +1,93 @@
+{
+  "scope": "separate three-contrast EgoSchema diagnostic family",
+  "denominator": 10,
+  "resampling_unit": "video (one question each)",
+  "resamples": 10000,
+  "seed": 0,
+  "contrasts": [
+    {
+      "a": "V-flat",
+      "b": "U-matched",
+      "n": 10,
+      "mean_diff": -0.3,
+      "ci_low": -0.6,
+      "ci_high": 0.0,
+      "only_a": 0,
+      "only_b": 3,
+      "p_value": 0.25,
+      "holm_p": 0.75
+    },
+    {
+      "a": "V-hierarchical",
+      "b": "U-matched",
+      "n": 10,
+      "mean_diff": -0.2,
+      "ci_low": -0.5,
+      "ci_high": 0.0,
+      "only_a": 0,
+      "only_b": 2,
+      "p_value": 0.5,
+      "holm_p": 1.0
+    },
+    {
+      "a": "V-hierarchical",
+      "b": "V-flat",
+      "n": 10,
+      "mean_diff": 0.1,
+      "ci_low": 0.0,
+      "ci_high": 0.3,
+      "only_a": 1,
+      "only_b": 0,
+      "p_value": 1.0,
+      "holm_p": 1.0
+    }
+  ],
+  "accuracy": {
+    "U-matched": 1.0,
+    "V-flat": 0.7,
+    "V-hierarchical": 0.8
+  },
+  "status_counts": {
+    "U-matched": {
+      "valid": 10,
+      "invalid_answer": 0,
+      "generation_error": 0,
+      "missing": 0
+    },
+    "V-flat": {
+      "valid": 10,
+      "invalid_answer": 0,
+      "generation_error": 0,
+      "missing": 0
+    },
+    "V-hierarchical": {
+      "valid": 10,
+      "invalid_answer": 0,
+      "generation_error": 0,
+      "missing": 0
+    }
+  },
+  "split": "pilot",
+  "source_sha256": {
+    "U-matched": {
+      "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-evaluation/U-matched.json": "ec69eb31158f653e3ddc0cb2280ec4850f01192aebf1530556b2ba87a39380e7",
+      "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-predictions/U-matched.jsonl": "d130bdaccc5f9a5a57e98a949d60ecb439cfe127393d0d04a8d85a866cd3efea",
+      "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-inputs/U-matched.jsonl": "ba8f0c3486ee995a148c36577b095895440c68d5d10a7fbe8d8bdaa6b3609f01"
+    },
+    "V-flat": {
+      "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-evaluation/V-flat.json": "5ba39c1d3eec95a1c6a59fa1362b22391c2fc068b67487a33d2bd036883537d2",
+      "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-predictions/V-flat.jsonl": "9364d59113ec2663d3b8499b20daa6a233c91b190176d18fe58557bd9d6b2032",
+      "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-inputs/V-flat.jsonl": "7d6077408f3e0faff89615865ab8bc9a2749822f373f1bd45c3bc457f19b8fc3"
+    },
+    "V-hierarchical": {
+      "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-evaluation/V-hierarchical.json": "9f1cff87792b72ba48d9faf629a1daff3ae9b20970b61abc12a7ef05329d2823",
+      "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-predictions/V-hierarchical.jsonl": "60fe2ad2eb81262ec795bd04ec90996f19ec8aae53e499aca922b36def7735f5",
+      "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-inputs/V-hierarchical.jsonl": "dbb6f8a480e9d706e8baae5bc84cb04774327ba806c11083b464667ab2546e4e"
+    }
+  },
+  "budget": {
+    "min_k": 15,
+    "max_k": 15,
+    "total_frames_per_condition": 600
+  }
+}

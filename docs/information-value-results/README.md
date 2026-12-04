@@ -7,6 +7,22 @@ from 0.256 to 0.302 and becomes identical to V-flat. AV_v2-shared remains
 [machine-readable evidence](development-coverage-revision.json) preserves
 both revisions, source hashes and 12 exact final-control TTS checks.
 
+![Coverage correction](development-coverage-revision.png)
+
+The [four-case generation probe](generation-probe-review.json) was inspected
+against all sixteen source frames. Passing a tentative description retained
+content but also copied unsupported details, so this prompt change was not
+adopted. These are agent observations, not human quality ratings.
+
+The [matched-budget EgoSchema pilot](ego-pilot-paired.json) has 30 valid answers:
+U 10/10, V-flat 7/10, V-hierarchical 8/10, all at 60 frames/question. All three
+Holm-adjusted tests are nonsignificant. The full 490-question method is bound
+by [the freeze record](freeze-ego-v6.json). New held-out results are pending.
+
+[Conditional text metrics](development-conditional-text.json) retain match
+counts and the exact BERTScore signature. Different selections induce different
+matched caption sets, so these scores do not measure whole-video quality.
+
 The latest-main baseline reproduction completed on one A100. Its measured
 narration durations show that avoiding dialogue does not prevent descriptions
 from overlapping one another. AV_v2/P0 has 193.878 excess narration-layer seconds
