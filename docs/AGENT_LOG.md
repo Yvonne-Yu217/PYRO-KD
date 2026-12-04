@@ -2125,3 +2125,17 @@ inference. TestGPU56120 and dependent CPU56121 are submitted. FullEgoGPU56122
 is dependent on56120, preserving sequential GPU execution. All source checkouts
 are immutable and output identities differ from historical runs. Human
 contribution statements and independent listener ratings remain pending.
+
+### IV-14: sound-class labels were mistaken for answer labels
+
+Long-video CPU preparation56103 completed0:0 in5m46s:12videos/6951candidates.
+The freeze check rejected the prepared artifact because the generic QA guard
+forbids every field named label. Inspection found 2,597 occurrences at the
+audio-event class path (for example Music and Snicker), not question answers.
+No long freeze or GPU job was created by that failed check. Added a separate
+candidate-schema audit that allows a nonempty string only at the exact
+videos[].candidates[].audio_evidence.events[].label path. Other answer-like
+fields and nested payloads still fail, and the question/prompt guard is unchanged.
+Two regression tests cover the precise exception and rejection boundaries;
+all38 focused tests pass. Candidate content is preserved rather than renamed
+or regenerated; the freeze must pass this audit before long inference.
