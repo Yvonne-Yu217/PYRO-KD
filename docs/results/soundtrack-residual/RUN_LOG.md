@@ -49,8 +49,9 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56443 | c12m85-a100-1 | 4a141a4 | fetch `all-mpnet-base-v2@main`; repro P0 generate/evaluate/report; re-evaluate + report soundtrack-residual | COMPLETED (13 min). `main` resolves to the same commit e8c3b32. Determinism: U/V/A_cue/AV_v2/O generations in the two experiments are identical (64/74/91/92/68 of the same moments: same prompts and outputs). |
 | 2026-12-04 | 56433 | interactive | - | command channel | ended early (HTTP 500) |
 | 2026-12-04 | 56502 | interactive | - | command channel (4 h), existing portal session; waited ~15 min in the interactive queue | running |
-| 2026-12-04 | 56564 | n2c48m24 | 328e038 (`sr-frozen-v1`) | **test**: selector-only + moments, `PYRO_CACHE=reframed-test-bridge` | running |
-| 2026-12-04 | 56565 | c12m85-a100-1 | sr-frozen-v1 (+ b4de0c0, analysis script only; not in the output-code hash) | **test**: generate + evaluate-generation + report, `afterok:56564` | pending (dependency) |
+| 2026-12-04 | 56564 | n2c48m24 | 328e038 (`sr-frozen-v1`) | **test**: selector-only + moments, `PYRO_CACHE=reframed-test-bridge` | COMPLETED (2 min 44 s; ran at b4de0c0 = tag + analysis script; ~25 min in the CPU queue) |
+| 2026-12-04 | 56565 | c12m85-a100-1 | sr-frozen-v1 (+ b4de0c0, analysis script only; not in the output-code hash) | **test**: generate + evaluate-generation + report, `afterok:56564` | CANCELLED by uid 0 at 11:00:01 while pending, never started |
+| 2026-12-04 | 56575 | c12m85-a100-1 | b4de0c0 | **test**: generate + evaluate-generation + report (resubmit, no dependency) | submitted |
 | 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | COMPLETED (24 min), all 11 runs. `sent_cos` unavailable: `all-mpnet-base-v2` was cached only at a pinned commit, not at `main`. The roberta-large pooler warnings come from BERTScore and are expected. |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
@@ -208,3 +209,48 @@ Test analysis, as in the plan (section 5-6):
   (planned in section 6 as "partly circular"; the dev metric above implements it).
 - Still to do from the plan, not affecting the frozen method: failure review of >= 20 dev picks per
   condition with frames; Piper TTS speech collision.
+
+## Cluster note: pending GPU jobs cancelled on the hour
+
+56434 (09:00:01) and 56565 (11:00:01) were cancelled by uid 0 while still pending with no node assigned;
+56403 sat "user env retrieval failed, requeued held" and was cancelled at 08:54. GPU jobs that started
+within a few minutes (56398, 56435, 56443) ran normally. Pending `c12m85-a100-1` jobs seem to be swept at
+the top of the hour; resubmit if one has not started by then. Not confirmed with HPC staff.
+
+## TEST RESULT (frozen, single run, 2026-12-04): predeclared contrasts on selector-only F1
+
+REFRAMED frozen test, 30 clips from 10 movies (3 each); `eval/selection_metrics.json` and
+`eval/sr_contrasts.json` in `$SR_ROOT/outputs/experiments/reframed_test_soundtrack_residual_v1`.
+
+| selector | macro F1 [95% CI] | P | R | silent-GT recall |
+|---|---|---|---|---|
+| U | 0.311 [0.243, 0.378] | 0.404 | 0.269 | 0.583 |
+| V | 0.367 [0.312, 0.419] | 0.439 | 0.362 | 0.167 |
+| A_cue | 0.485 [0.422, 0.545] | 0.557 | 0.506 | 0.000 |
+| AV_v2 | 0.517 [0.452, 0.577] | 0.597 | 0.531 | 0.000 |
+| O (oracle) | 0.839 [0.784, 0.891] | 1.000 | 0.750 | 0.750 |
+| V_sr_flat | 0.465 [0.403, 0.522] | 0.541 | 0.481 | 0.750 |
+| V_sr_hier | 0.448 [0.381, 0.510] | 0.520 | 0.466 | 0.667 |
+| A_sr_flat | 0.416 [0.361, 0.468] | 0.483 | 0.432 | 0.417 |
+| A_sr_hier | 0.424 [0.369, 0.475] | 0.486 | 0.441 | 0.500 |
+| AV_sr_flat | 0.465 [0.406, 0.520] | 0.542 | 0.480 | 0.583 |
+| AV_sr_hier | 0.444 [0.384, 0.500] | 0.518 | 0.459 | 0.417 |
+
+Predeclared contrasts (movie-clustered paired bootstrap, 10,000 resamples, seed 0; Wilcoxon on clip
+differences; Holm across the three):
+
+| contrast | mean diff [95% CI] | Wilcoxon p | Holm p |
+|---|---|---|---|
+| (1) AV_sr_flat - V_sr_flat | -0.000 [-0.014, +0.013] | 0.813 | 0.813 |
+| (2) AV_sr_hier - AV_sr_flat | -0.021 [-0.056, +0.012] | 0.191 | 0.382 |
+| (3) AV_sr_flat - AV_v2 | -0.052 [-0.103, -0.000] | 0.099 | 0.297 |
+
+Reading:
+- (1) The soundtrack discount does not change timing quality on test (difference 0.000, CI within +/-0.014).
+  On dev it cost 0.05; that did not replicate.
+- (2) Hierarchical allocation does not help; the point estimate is negative.
+- (3) AV_sr_flat is 0.052 F1 below the team's AV_v2. The clustered CI just reaches zero and the Holm-adjusted
+  test is not significant, so this is a likely deficit, not a demonstrated one. No contrast is significant.
+- Descriptive: the concept-bank score replicates its dev gain over change-based V (V_sr_flat 0.465 vs V
+  0.367), and the label-free 1-s grid recovers far more human AD placed in long speech-free stretches
+  (silent-GT recall 0.58-0.75 vs 0.00 for A_cue and AV_v2). AV_v2 remains the best non-oracle selector.
