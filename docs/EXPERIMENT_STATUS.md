@@ -1,6 +1,6 @@
 # Experiment status
 
-## Current information-value checkpoint — 2026-12-04 05:46 UTC
+## Current information-value checkpoint — 2026-12-04 06:02 UTC
 
 The added experiment uses branch `research/ad-information-value-20261203`.
 The latest-main development baseline and revised development evaluation are
@@ -17,7 +17,9 @@ English report draft is in `docs/information-value-report`.
 | Audio-judge synthetic controls | 56185 | Queued after successful 56138; post-freeze diagnostic only. |
 
 CPU command allocation 56160 ended after 2,210 seconds. Replacement 56254
-(305b70f6-45f5-45c1-af16-e83eaa9f4941) is attached and doctor-verified on b-9-3. The saved
+(305b70f6-45f5-45c1-af16-e83eaa9f4941) was stopped after result collection;
+OOD confirms it ended after1,142seconds. No command allocation is needed
+while the long GPU stages run; queue monitoring remains available. The saved
 OOD login works. All GPU jobs use `c12m85-a100-1` and the authorized course
 account, with immutable code and scratch outputs. Do not duplicate these jobs.
 The older checkpoints below are historical, not the current execution state.
@@ -1444,3 +1446,11 @@ there are six P1 generation failures and no extra measured-duration rejection.
 All detected speech collision is zero; maximum condition numerical self-overlap
 is below3e-13 seconds. Paired contrasts do not establish superiority.
 The native proposal and final report still need the complete QA results.
+
+At06:00UTC, Ego56122 had2819/22050 candidate records and remained RUNNING.
+An earlier1791-record audit found1 word-limit and7 token-limit failures; all
+are retained. Long56138 and controls56185 remain dependency-pending.
+After all REF artifacts were collected, command56254 was explicitly stopped;
+queue confirmed completed after1142seconds, with Ego still running. Subsequent
+queue checks do not need a Jupyter allocation. Create a replacement only when
+logs, recovery or final artifacts actually require the command channel.

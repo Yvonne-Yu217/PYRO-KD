@@ -2202,3 +2202,9 @@ and2173 valid P1 condition rows remain playable; six P1 failures are retained.
 Conditional text metrics use161 versus177 matched P0 pairs for flat and the
 teammate control, so a small BERTScore difference is not an overall quality gain.
 The full silent and audio-bearing QA experiments continue unchanged.
+
+After collecting all REFRAMED artifacts, the agent stopped its own command
+allocation56254. OOD confirmed completion after1142seconds while Ego56122
+continued on A100; queued dependent GPU jobs remained unchanged. Routine
+waiting now uses queue-only checks, avoiding replacement CPU allocations
+whose only purpose would be to wait for the long inference stage.
