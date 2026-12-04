@@ -1899,3 +1899,18 @@ The plan now states that projected shared-scheduler baseline controls retain
 shortlisted event pools, so their comparison does not isolate scoring from
 candidate-pool differences. AV-versus-V and flat-versus-hierarchical do share
 identical pools. This clarification precedes new-method development scores.
+
+### Verified outputs versus pending access
+
+The reproduced latest-main baseline has804/804prepared prediction IDs,
+719valid descriptions and85explicit failures. Actual Piper timing was measured
+for all719valid descriptions. A plotted AV/P0 example has description intervals
+[28.5,45.1233125] and[37.5,62.1178125], producing7.6233125seconds simultaneous
+narration despite zero detected speech collision. The figure was rendered and
+visually inspected. This reproduces a known limitation already discussed in
+the historical report; it is not a newly discovered research contribution.
+
+At00:08UTC onDecember4,OOD credentials expired and `sessions` independently
+confirmed the authentication redirect. The user was asked to renew via the
+skill's private local importer. GPU55418 and CPU55419 were not resubmitted;
+their final results remain unverified until access returns.

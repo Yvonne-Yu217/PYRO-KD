@@ -1214,3 +1214,13 @@ these remain in the10-clip denominator. Actual AV/P0 TTS totals644.751seconds,
 including193.878seconds excess narration-layer duration; AV/P1 totals876.480
 with340.041excess seconds. Detected speech collision is0.243/0.049seconds,
 showing that dialogue avoidance alone does not prevent narration self-overlap.
+
+2026-12-04 00:08 UTC: both the progress command and `burst sessions` report
+"OOD login expired or redirected away from Burst." Authentication renewal is
+required. A local auth-web importer was opened and the user was asked to import
+an authenticated dashboard request privately. Final states of GPU55418,
+CPU55419 and command session55400 are currently unverified. Do not resubmit
+these jobs. Last verified new-method progress was90/336 candidates,2description
+word-limit failures, with coverage unknown30/none46/partial12 among88valid
+candidates. All reproduced baseline outputs and measured timing summaries are
+already downloaded under outputs/information-value.
