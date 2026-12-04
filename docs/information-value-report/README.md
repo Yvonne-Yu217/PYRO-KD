@@ -22,8 +22,8 @@ denominators and TTS counts. QA reports are produced by the paired reporters
 and retain their prediction/input hashes.
 
 The December 4 checkpoint has seven pages, including references and the Agent
-Log. It contains the completed thirty-clip REFRAMED evaluation and explicitly
-pending full QA results. Every page was rendered and visually checked. The
+Log. It contains the completed thirty-clip REFRAMED and 490-question EgoSchema
+evaluations; Video-MME remains explicitly pending. Every page was rendered and visually checked. The
 readable checkpoint is `output/pdf/information-value-report-checkpoint.pdf`.
 After the remaining results arrive, refresh the tables and abstract, rebuild
 the final PDF, and inspect every page again.
