@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-12-04T20:17:09.598460+00:00",
+  "freeze_sha256": "6fe5e453a76ea921f38494dc47b149297977abffe87f3bc0d77ff74e23792f42",
+  "prepared_sha256": "19ca7a5d672539915da6e4b6294b12116fcb02078e8190baf4db0563e7c4fc94",
+  "fact_count": 6951,
+  "outcome_counts": {
+    "valid": 6889,
+    "visual description empty or exceeds 15 words": 60,
+    "hit_token_limit: max_new_tokens=128": 2
+  },
+  "fact_file_sha256_map_digest": "0818172925cfb1227843ad6a389d961f5e06db10f430f413fbe4bf98855d026c",
+  "checks": "Exact membership, frozen inputs, source commits, per-candidate inputs and all file hashes",
+  "original_job": "56138",
+  "original_state": "CANCELLED by 0",
+  "resume_scope": "Reuse all facts including failures; frozen CPU selection/export then frozen GPU QA"
+}

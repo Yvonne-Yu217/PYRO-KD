@@ -136,5 +136,17 @@
     "tag": "burst-be5f509ae8d940e5",
     "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/audio-judge-controls-v1",
     "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "57151",
+    "tag": "burst-084edcc57477488c",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/long-select-resume-v1",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "57154",
+    "tag": "burst-a6bcba22a5134d3f",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/audio-judge-controls-resume-v1",
+    "partition": "c12m85-a100-1"
   }
 ]

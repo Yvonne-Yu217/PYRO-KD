@@ -11,7 +11,8 @@ results are verified and included in the seven-page checkpoint PDF.
 | EgoSchema, 490 questions | 56122 | Completed 0:0; U319, V-flat317, V-hierarchical314 correct; all1470 predictions valid. |
 | Video-MME original run | 56138 | System-cancelled by0 after1h39m13; all6951 facts saved, no selection or QA outputs. |
 | Audio synthetic controls | 56185 | Cancelled by0 before allocation; no output. |
-| Long-video continuation | Not yet submitted | Audit cached facts, run unchanged selection/export on CPU, then answer on A100. |
+| Audio-control continuation | 57154 | Submitted to A100 while independent CPU selection runs; unchanged seven synthetic controls. |
+| Long-video CPU continuation | 57151 | Submitted; frozen selection/export after complete fact audit. A100 answering follows successful completion. |
 
 OOD authentication works after the user's import. Owned command57134 is attached
 onb-9-6 for recovery. The cancellation reason beyond signal Terminated is unknown.

@@ -2310,3 +2310,13 @@ digest of all fact file hashes. Failed candidate outputs remain in the cache.
 The original selector, export, answering model/prompt and evaluation code are
 unchanged; no candidate inference is repeated and no held-out tuning occurs.
 Original cancelled-job receipts remain in compute accounting.
+
+The cache audit passes:6,889 valid facts,60 empty/over-limit outputs and2 token
+limit failures. CPU57151 resumes selection/export from1a1fd69 orchestration;
+GPU57154 runs the unchanged synthetic audio probe independently while CPU
+selection proceeds. Initial log reads occurred while the CPU node was still
+CONFIGURING, before Slurm created its logs; scontrol confirms the expected
+paths and resources. No duplicate job was submitted. The native proposal tab
+was updated with the interruption and recovery, with scoped revision guarding
+and verified readback. A reporting-only post-export audit checks matched K and
+quantifies any loss of hierarchical coverage caused by the frozen exporter.
