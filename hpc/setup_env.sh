@@ -38,7 +38,7 @@ EOF
 source /ext3/env.sh
 conda install -y -q ffmpeg pip           # ffmpeg: frame/audio cache, yt-dlp merging, torchcodec
 pip install -q --upgrade torch torchvision
-# Project dependencies (mirrors pyproject.toml). Not `pip install -e .`: the repo's
+# Project dependencies (mirrors pyproject.toml). Not `pip install -e .`: the repo
 # src/ packages are named datasets/utils/..., which would shadow Hugging Face `datasets`.
 # opencv-python-headless: the container has no libGL for the GUI build.
 pip install -q --upgrade tqdm torchmetrics opencv-python-headless librosa silero-vad \

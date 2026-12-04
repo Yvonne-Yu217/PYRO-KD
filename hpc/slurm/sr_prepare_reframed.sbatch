@@ -15,7 +15,7 @@ set -euo pipefail
 # inside the container, conda would then try to install into that read-only env. Start clean.
 unset CONDA_PREFIX CONDA_DEFAULT_ENV CONDA_SHLVL CONDA_EXE CONDA_PYTHON_EXE CONDA_PROMPT_MODIFIER _CE_CONDA _CE_M PYTHONPATH PYTHONHOME VIRTUAL_ENV
 for v in $(env | grep -oE '^CONDA_PREFIX_[0-9]+'); do unset "$v"; done
-export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/slurm/bin
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/slurm/bin PYTHONNOUSERSITE=1
 SR_ROOT="${SR_ROOT:-/scratch/$USER/pyro-sr}"
 export ENV_DIR="$SR_ROOT/env" HF_HOME="$SR_ROOT/hf_cache"
 cd "$SR_ROOT/PYRO-KD"
