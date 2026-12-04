@@ -227,11 +227,20 @@ def do_select(root, args):
     print(json.dumps([{k:r[k] for k in ('video_id','condition','realized_k','requested_k')} for r in all_rows]),flush=True)
 
 
+def prior_examples(cfg,root,prior):
+    if prior=='P0': return ()
+    from src.generation.priors import load_exemplars
+    from src.experiments.generation_stage import check_exemplar_leakage
+    examples=load_exemplars(Path(get(cfg,'generation.exemplars_path')))
+    check_exemplar_leakage(examples,{v['video_id'] for v in read(root/'prepared.json')['videos']})
+    return examples
+
+
 def generate(cfg,root,args,backend=None):
     from src.generation.prompts import build_prompt
+    exemplars = prior_examples(cfg,root,args.prior)
     backend = backend or get_backend(cfg)
     rows = []
-    exemplars = read(Path(get(cfg,'generation.exemplars_path'))) if args.prior=='P1' else ()
     for selected in read(root/'selection.json'):
         for c in selected['selected']:
             ident = c['id']+':'+args.prior
@@ -309,6 +318,7 @@ def main():
     elif args.stage=='dev':
         if args.limit or args.allow_partial or read(args.output/'prepared.json')['qa']:
             raise ValueError('dev requires complete AD inputs; QA uses facts/select/export separately')
+        prior_examples(cfg,args.output,'P1')  # validate source assets before loading weights
         backend = get_backend(cfg)
         facts(cfg,args.output,args,backend)
         do_select(args.output,args)

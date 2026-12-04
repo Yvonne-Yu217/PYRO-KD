@@ -1914,3 +1914,17 @@ At00:08UTC onDecember4,OOD credentials expired and `sessions` independently
 confirmed the authentication redirect. The user was asked to renew via the
 skill's private local importer. GPU55418 and CPU55419 were not resubmitted;
 their final results remain unverified until access returns.
+
+### IV-07: P1 fixture did not match the real training bundle
+
+After authentication returned, accounting confirmed GPU55418 FAILED1:0 after
+10m14s and dependent CPU55419 was cancelled by the scheduler without running.
+All336 candidate outputs and502valid P0 condition rows were completed. P1
+failed before its first request with KeyError('exemplars'): the real training
+bundle uses `examples` and must pass through the established provenance-aware
+loader. The synthetic test used a simplified `exemplars` object and missed it.
+The pipeline now reuses the baseline loader, checks evaluated-video exclusion,
+and validates P1 assets before model loading. The regression fixture now uses
+the actual training-bundle schema and checks leakage rejection. All21focused
+tests pass. Recovery must preserve prior outputs, validate cached P0 requests,
+and run only missing P1 work in a new immutable source/output directory.

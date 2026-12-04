@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from scripts.run_information_value import facts,do_select,generate,digest
+from scripts.run_information_value import facts,do_select,generate,digest,prior_examples
 
 
 class ScriptedBackend:
@@ -49,10 +49,19 @@ class PipelineTests(unittest.TestCase):
             self.assertTrue(all(r['frames']==candidate['frames'] and r['event_time']==2. for r in rows))
             self.assertEqual(backend.calls.count('video:00000:P0'),1)
             exemplars=root/'exemplars.json'
-            exemplars.write_text(json.dumps({'exemplars':[{'text':x} for x in ['A person waits.','The door closes.','Rain falls.']]}))
+            bundle={'schema':'reframed-train-exemplars-v1','source_sha256':{'train':'synthetic'},
+                    'excluded_movie_ids':['eval-movie'],'examples':[
+                        {'text':x,'video_id':f'train-{i}','movie_id':f'train-movie-{i}',
+                         'split':'train','track':'us','start':0.,'end':1.}
+                        for i,x in enumerate(['A person waits.','The door closes.','Rain falls.'])]}
+            exemplars.write_text(json.dumps(bundle))
             args.prior='P1'
             generate({'generation':{'exemplars_path':str(exemplars)}},root,args,backend)
             self.assertEqual(backend.calls.count('video:00000:P1'),1)
+            bundle['examples'][0]['video_id']='video'
+            exemplars.write_text(json.dumps(bundle))
+            with self.assertRaisesRegex(ValueError,'evaluated videos'):
+                prior_examples({'generation':{'exemplars_path':str(exemplars)}},root,'P1')
 
     def test_missing_candidate_output_cannot_silently_complete_selection(self):
         with tempfile.TemporaryDirectory() as tmp:
