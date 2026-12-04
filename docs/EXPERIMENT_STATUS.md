@@ -1224,3 +1224,12 @@ these jobs. Last verified new-method progress was90/336 candidates,2description
 word-limit failures, with coverage unknown30/none46/partial12 among88valid
 candidates. All reproduced baseline outputs and measured timing summaries are
 already downloaded under outputs/information-value.
+
+At00:21UTC,code-v4 pinned8a2b542 recovered dev-v4 from dev-v3 after verifying
+unchanged fact/selection logic and replaying502P0rows from cached requests with
+zero model calls. Exact original P0 bytes retained (SHA256
+c824bcd18ba8b0b15aee1adcf44ba922e12f8c8b96b824a16223b2663bd69bd9).
+P1-only recovery55546 submitted(tagburst-b6021563af9148eb),oneA1006CPU48G1h.
+All336facts exist,329valid and7word-limit failures. Coverage:224none,58partial,
+47unknown,0full. Pre-generation F1:V-flat0.311,AV-flat0.256,AV-hierarchical0.247,
+AV_v2-shared0.325. No improvement claim; investigate partial-coverage penalties.
