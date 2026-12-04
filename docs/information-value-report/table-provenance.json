@@ -1,0 +1,11 @@
+{
+  "source_sha256": {
+    "docs/information-value-results/development-coverage-revision.json": "4e7445fff843a861c8f4203af179e3f5b078fa9e0e08a263470d57a360ecbbf1",
+    "docs/information-value-results/ego-pilot-paired.json": "8fccd996518cec9dbe9e99bd18cac08054c0986037d249a3926f7a9efaf21ab8"
+  },
+  "pending": [
+    "REFRAMED test",
+    "EgoSchema held-out",
+    "Video-MME diagnostic"
+  ]
+}

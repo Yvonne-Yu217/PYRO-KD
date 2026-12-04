@@ -1,0 +1,168 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,graphicx,amsmath,url,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\columnsep}{0.24in}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\newcommand{\Acue}{A\textsubscript{cue}}
+\title{Choosing What to Describe: Auditing Visual Information Value and Audio Redundancy in PYRO-KD}
+\author{PYRO-KD team\\\small Added research experiment, Agent Track\\\small Human author names and individual contributions require team completion}
+\date{4 December 2026; draft for team review}
+\begin{document}
+\maketitle
+\begin{abstract}
+A large change in a video is not necessarily important to its story, and an audible event may not need to be narrated. We investigate whether explicit visual descriptions, local importance scores, audio redundancy judgments and sequence memory provide better selection signals for audio description (AD). A shared scheduler reserves complete narration intervals and checks synthesized speech durations. Development experiments expose two failures: an audio judge penalizes visual facts based on merely related sounds, and passing a tentative description into final generation can preserve its mistakes. A coverage-only correction improves development AV-flat timing F1 from 0.256 to 0.302, but makes it identical to visual-only selection and does not outperform the teammate selector's 0.312 under the shared scheduler. All new conditions eliminate measured narration self-overlap, with shorter captions and fewer selections than the unchanged baseline. \input{abstract-results.tex}
+\end{abstract}
+
+\section{Question and motivation}
+Audio description conveys visual information that a blind or low-vision viewer would otherwise miss. Selecting a large image difference answers whether the picture changed. It does not establish whether the change matters, whether the soundtrack already explains it, or whether a spoken description can fit. These distinctions motivate the added experiment in the project's Revision 1.5 proposal.
+
+Consider a person quietly putting a key in a pocket. This can matter more than a large camera movement. Conversely, a crash can produce a large visual and acoustic change while its sound already conveys part of the event. Even then, the sound may not reveal who caused the crash or what happened to a character. Audio redundancy must therefore concern specific information, rather than simultaneous activity in two modalities.
+
+We ask three questions. First, does a score based on visual information and audio redundancy improve selection relative to the teammate's cue-driven method? Second, does reserving coverage across temporal segments improve a global greedy selection? Third, does the evidence selected for AD also support video question answering? The last question tests transfer of a question-independent selection policy; the selector never reads the question.
+
+The contribution is a controlled implementation and failure analysis. Visual fact extraction, memory and constrained scheduling already appear in prior AD research. We adapt those ideas within the existing PYRO-KD data, model and compute budget, and preserve exact inputs and failed outputs so that changes in results can be traced to their causes.
+
+\section{Guidance and related work}
+Netflix's AD guidance prioritizes relevant actions and characters, factual wording and room for dialogue, meaningful sounds and silence~\cite{netflix}. We use these priorities to separate informational value from the availability of a quiet interval. Our fixed word and narration budgets are engineering choices, not requirements from that guide.
+
+AutoAD-Zero generates detailed visual descriptions before compressing them into concise AD~\cite{autoadzero}. This motivates an intermediate visual representation. Our four-case development probe tests whether passing that representation to a final image-conditioned writer preserves the selected information. The probe also exposes the risk of anchoring the writer to an incorrect intermediate description.
+
+CoherentAD selects descriptions across a sequence and evaluates narrative retention and repetition~\cite{coherent}. We use global memory to discourage repeated candidate wording, but lexical overlap is a simpler proxy than narrative coherence. It can penalize repeated words even when they describe distinct events, and miss paraphrases of the same event.
+
+What, When, and How formulates selection and scheduling as constrained global optimization, using language models and a mixed-integer program~\cite{whatwhenhow}. Our implementation instead uses greedy marginal utility and a bounded scheduling rule. REFRAMED supplies a realistic movie AD benchmark in which timing and content decisions are coupled~\cite{reframed}. MTG-AD emphasizes guideline-based end-to-end assessment, including rendered speech~\cite{mtg}. Accordingly, we distinguish reference timing, text similarity, actual speech feasibility and downstream QA rather than treating any one score as AD quality.
+
+\section{Method}
+\subsection{Shared candidate evidence}
+We reuse validated media and feature caches. Every four seconds, a candidate contains four frames spanning two seconds. Each candidate records an event time independently of its eventual narration time. A frozen Qwen2.5-VL-7B produces a visual description of at most 15 words, without nearby audio, reference AD or QA labels. Empty or over-limit descriptions are explicit failures.
+
+A separate scalar prompt rates local visual usefulness: 3 for a clear action or consequential scene change, 2 for useful setting or spatial context, and 1 for incidental appearance or generic static detail. This short window cannot establish full-story importance. The score is an ordinal model judgment, not a calibrated probability or an independent quality annotation.
+
+The audio judge receives the tentative visual description together with nearby ASR text and detector-generated sound labels. Speech is drawn from a window of 15 seconds on either side of the event; sound events are within five seconds. These representations omit aspects of the raw soundtrack. Missing evidence, music-only evidence and generic ambience receive unknown coverage and no penalty. Otherwise, full and partial coverage require concrete assertions also communicated by the audio evidence. Commands, mood and co-occurrence do not establish that a visible action occurred.
+
+\subsection{Visual and audio-visual utility}
+For candidate $i$, let $s_i\in\{1,2,3\}$ be local importance and $c_i$ audio coverage. Full, partial and none coverage map to $1$, $0.5$ and $0$; unknown also incurs zero penalty but remains a distinct recorded category. Let $r(i,S)$ be the maximum Jaccard overlap between the content-word sets of candidate $i$ and any already selected description in $S$. Then
+\begin{align}
+u_V(i\mid S)&=\frac{s_i}{3}\bigl(1-r(i,S)\bigr),\\
+u_{AV}(i\mid S)&=u_V(i\mid S)(1-c_i).
+\end{align}
+The implementation supports several facts but the frozen extractor emits one description per candidate. Stable candidate IDs break utility ties. This can favor earlier events when both importance and novelty fail to discriminate; we retain the tie rule throughout evaluation.
+
+\Acue{} remains an audio-only control. It selects timestamps using the original speech, non-speech and gap cues and does not inspect the generated visual facts. Uniform selection is the U control. The teammate AV\_v2 control combines its existing cue signals. For shared-scheduler AD comparisons, their shortlists are projected to the closest common candidate window. This aligns generation and scheduling, but preserves different candidate pools. The AV-versus-V and hierarchical-versus-flat comparisons share the exact candidate pool and isolate their respective mechanisms more directly.
+
+\subsection{Flat and hierarchical allocation}
+Flat allocation lets all eligible candidates compete globally for at most $K$ slots. After each selection, novelty and scheduling feasibility are recomputed. Candidates with nonpositive utility are not used merely to fill the budget.
+
+Hierarchical allocation uses fixed 60-second bins, which do not depend on visual features. Half of $K$, rounded down, is reserved across eligible bins in proportion to their duration, using largest-remainder integer allocation. Bins take turns using these reservations, and any unfilled slots return to the global competition. Both phases use the same global novelty memory and occupied narration intervals. The method therefore tests whether temporal coverage compensates for imperfect utility scores; it does not claim that quotas improve the optimum of the same unconstrained objective.
+
+\subsection{Narration feasibility and generation}
+An AD candidate first reserves three seconds within detected speech-free gaps. Its playback may begin at most 0.5 seconds before or three seconds after the event. The entire reserved interval must fit without overlapping another narration, and total narration is capped at 20\% of video duration. The cap and tolerances are fixed development settings.
+
+The final writer receives the selected frames and nearby audio evidence. P0 is the existing plain prompt; P1 includes the existing guideline and training-only exemplar prior. Both use a nine-word limit and one retry requesting at most six words. Over-limit or failed responses remain logged. The four-case tentative-description addition was not adopted.
+
+Piper then renders each valid caption. With deterministic synthesis settings, the measured waveform is played at $1.2\times$ speed. We schedule using its actual duration or reject it if no feasible interval remains. Text and evidence frames never change during this stage, and rejected descriptions are not replaced using test outcomes. Reserving three seconds initially can underuse capacity when the final speech is shorter; this is a limitation of the two-stage heuristic.
+
+\subsection{Question answering}
+QA uses the selected event frames and bypasses AD playback constraints. EgoSchema is silent and uses only V-flat, V-hierarchical and U. Video-MME retains audio-informed selection, while every answering condition uses the same frame-only prompt. Audio availability and narration feasibility are separate settings.
+
+For each video, we match the realized number of moments across compared conditions and recompute uniform sampling at that budget. Each moment contributes four frames over two seconds. Selection remains question-independent. EgoSchema uses a maximum frame side of 768 pixels; Video-MME uses 224 pixels, matching the existing benchmark protocol. Every frozen question stays in the accuracy denominator, including invalid or missing answers.
+
+\section{Data and experimental protocol}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{p{.25\columnwidth}p{.65\columnwidth}}
+\toprule
+Dataset & Frozen role and membership\\
+\midrule
+MTG-AD & Existing 10-video development/pipeline subset; historical smoke evidence, no new full test claim.\\
+REFRAMED & 10 development clips; 30 test clips from 10 movies.\\
+EgoSchema & 10 pilot questions; 490 evaluation questions, one per video.\\
+Video-MME & 12 long videos and 36 questions; descriptive diagnostic.\\
+\bottomrule
+\end{tabular}
+\caption{The added experiment retains Revision 1.5's data roles.}
+\end{table}
+
+The baseline is the latest main source \texttt{3840197}, reproduced unchanged on the ten REFRAMED development clips. The new development candidate set has 336 windows; the test set has 1,180. EgoSchema preparation contains 450 pilot and 22,050 evaluation windows. Video-MME contains 6,951 windows. These are prepared evidence counts, not successful model-output counts.
+
+The same local Qwen2.5-VL-7B snapshot, \texttt{cc594898}, is used for extraction, judgments, generation and answering without fine-tuning. Paid API usage is zero. A100-SXM4 40 GB allocations execute GPU stages; separate CPU jobs validate inputs and synthesize speech. Immutable checkouts and output directories preserve failed development attempts, the original audio judge and its correction.
+
+All method changes are made on development material. Historical test outcomes and the teammate design were already known, so the new evaluation is explicitly exploratory. Freeze records bind source revisions, prepared inputs, question membership and development checks before new evaluation inference. The generation probe was reviewed before the test freeze. QA candidates are prepared from explicit video IDs without opening answer-bearing dataset adapters; frozen label-free question files are attached only for answering, and answer files are opened by evaluation.
+
+\subsection{Measurements and inference}
+The main temporal measure is final playable-caption placement F1 within two seconds of professional AD starts under P0. We separately report pre-generation placement and P1. For the three AD contrasts, we first average clip F1 within each movie, then compare equal-weight movie means. We use 10,000 paired bootstrap resamples with seed zero, paired Wilcoxon tests and Holm correction across AV-flat versus V-flat, AV-hierarchical versus AV-flat, and AV-flat versus AV\_v2-shared. The AV-without-coverage ablation is identical to V-flat and is not an extra hypothesis test.
+
+EgoSchema has a separate three-contrast family: each new visual method versus matched uniform sampling, and hierarchical versus flat. We use paired video bootstrap intervals, exact two-sided McNemar tests and Holm correction. Video-MME diagnostics use video-clustered mean accuracy and the three AV contrasts; 36 correlated questions do not count as 36 independent videos.
+
+Operational measures include attempts, valid outputs, realized $K$, rendered seconds, event-to-playback delay, narration self-overlap and collision with the union of VAD and Whisper speech detections. Excess narration-layer duration is the sum of narration durations minus their temporal union. It is not the duration with any overlap. Conditional BERTScore uses only temporally matched reference pairs and preserves match counts; a higher conditional score can result from evaluating a different subset. Independent human grounding, importance, redundancy and sequence ratings have not been collected.
+
+\section{Results and failure analysis}
+\subsection{The unchanged baseline reproduces self-overlap}
+The development baseline produces all 804 prepared predictions: 719 valid outputs and 85 explicit errors. Under P0, final valid-caption timing F1 is 0.223 for U, 0.291 for V, 0.481 for \Acue{} and 0.480 for AV\_v2. These are unchanged-pipeline results, not shared-scheduler controls.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.91\textwidth]{../information-value-results/baseline-overlap-example.pdf}
+\caption{Measured narration overlap in the unchanged development baseline. Both captions avoid detected dialogue, yet their spoken intervals overlap. The new scheduler tracks entire narration intervals. Source captions, waveform hashes and timing records are preserved in the accompanying artifacts.}
+\end{figure*}
+
+Actual synthesis reveals 193.878 excess narration-layer seconds for AV\_v2/P0 and 340.041 for P1, despite only 0.243 and 0.049 seconds of detected speech collision. Two captions can each fit a dialogue gap while covering one another. In an inspected example, their measured intervals overlap for 7.62 seconds. This reproduces the scheduling weakness already identified in the historical project report.
+
+\subsection{A corrected audio judge removes a harmful penalty}
+\input{development-table.tex}
+Of 336 candidate windows, 329 produce valid visual descriptions and seven fail the 15-word limit. The initial audio judge gives 58 partial-coverage labels, including a bodily action whose only nearby audio evidence is Music. Penalizing that visual information is unsupported by the evidence.
+
+The concrete-evidence correction changes those 58 labels to 51 none and seven unknown. Across all valid candidates, the corrected distribution is 239 none and 90 unknown. The audit verifies unchanged visual descriptions, importance and failure status, and unchanged V/shared-control selection and generation. A second audit verifies identical final control caption text, waveform hashes, measured durations and playback times in all 12 condition/prior comparisons.
+
+AV-flat's final P0 timing F1 rises from 0.256 to 0.302, exactly matching V-flat. AV-hierarchical rises from 0.247 to 0.273, matching V-hierarchical. The teammate AV\_v2-shared remains at 0.312. The correction fixes a harmful penalty but provides no evidence that audio redundancy improves these development selections. Full and partial labels are absent after correction, so the audio term cannot distinguish candidates here.
+
+All new development conditions have negligible numerical self-overlap, below $10^{-12}$ seconds per condition, and zero detected speech collision. However, they also generate shorter descriptions and retain fewer moments than the unchanged baseline. That end-to-end comparison does not isolate the effect of the scheduler or selector. Under P0, all 502 selected condition rows survive; P1 retains 487 after seven generation failures and eight measured-duration rejections. Counts repeated across conditions are not independent captions.
+
+Conditional BERTScore is 0.867 for corrected AV-flat/P0 on 31 temporally matched pairs and 0.864 for AV\_v2-shared on 32 pairs. The different matched sets and small difference do not establish an overall text-quality advantage. Both use the same RoBERTa-large layer-17, no-IDF metric signature.
+
+\subsection{Passing a description can preserve its error}
+The earliest V-flat event in each of the first four sorted development video IDs defines a fixed four-case probe. A revised prompt supplies the tentative description and asks the VLM to recheck it against the same frames before compression. All four outputs meet the word budget.
+
+The agent inspected all sixteen frames. In the bodily-transformation case, the original final caption describes room lighting. The revised caption instead repeats the tentative claim that a man moves a hand to his chest; the images do not establish that action and the main transformation is still missed. Another example copies a spatial relation that is not clearly supported. The remaining cases change wording or retained details without establishing a quality advantage. We therefore do not adopt this prompt in the frozen experiment. This is agent qualitative analysis, not blinded human evidence.
+
+\subsection{Frozen exploratory evaluation}
+\input{test-results.tex}
+\input{qa-results.tex}
+
+\section{Interpretation and limitations}
+The development findings distinguish three mechanisms. First, joint interval bookkeeping prevents narration from covering other narration, even when a speech detector alone would accept both. Second, audio penalties are useful only if they identify concrete redundant information. A conservative judge can remove harmful penalties while collapsing AV to V. Third, choosing an apparently useful visual fact does not guarantee that the final generator expresses it accurately.
+
+Generic local visual importance also differs from question relevance. The EgoSchema pilot has no failed candidate descriptions or answers, yet matched uniform sampling answers 10/10 questions, compared with 7/10 for V-flat and 8/10 for V-hierarchical. All three adjusted comparisons are nonsignificant. This is a small development observation, not evidence that uniform sampling always wins. It motivates evaluating transfer on the full frozen set rather than optimizing the pilot's correctness.
+
+The fixed four-second grid can miss short actions. Four sparse frames can leave motion ambiguous. Local importance lacks global narrative context, lexical novelty cannot reliably recognize semantic repetition, and ASR plus sound labels omit information available in the actual soundtrack. A fixed narration cap does not capture professional decisions to preserve meaningful music or silence. The 30 movie clips and twelve long videos limit generalization, and historical outcome exposure prevents a confirmatory claim.
+
+The results support a concrete engineering recommendation: retain event and playback times separately, validate whole spoken intervals, and require evidence for audio redundancy. Establishing better AD for listeners additionally requires independent judgments of grounding, important information retained and sequence coherence. The preserved artifacts and failure cases make those judgments possible without replacing them with the selector's own scores.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{netflix} Netflix. \emph{Audio Description Style Guide v2.5}. \href{https://partnerhelp.netflixstudios.com/hc/en-us/articles/215510667-Audio-Description-Style-Guide-v2-5}{Online style guide}.
+\bibitem{autoadzero} J. Xie et al. \emph{AutoAD-Zero: A Training-Free Framework for Zero-Shot Audio Description}. 2024. \url{https://arxiv.org/abs/2407.15850}.
+\bibitem{coherent} E. Khandelwal et al. \emph{More than a Moment: Towards Coherent Sequences of Audio Descriptions}. 2025. \url{https://arxiv.org/abs/2510.25440}.
+\bibitem{whatwhenhow} I. Sterner et al. \emph{What, When, and How: Audio Description as Constrained Global Optimization}. 2026. \url{https://arxiv.org/abs/2609.30121}.
+\bibitem{reframed} I. Sterner et al. \emph{REFRAMED: Towards Realistic Audio Description Generation for Movies}. 2026. \url{https://arxiv.org/abs/2608.09765}.
+\bibitem{mtg} S. Venugopalan et al. \emph{Mind The Gap (MTG-AD): Dataset and Fine-grained Evaluation for End-to-End Inline Audio Descriptions}. 2026. \url{https://arxiv.org/abs/2610.39955}.
+\bibitem{course} S. Xie. \emph{Computer Vision, Fall 2026: Project Requirements}. \href{https://www.sainingxie.com/cv-fall2026/project/}{Course project page}.
+\end{thebibliography}
+
+\clearpage
+\onecolumn
+\appendix
+\section{Agent Log}
+\textbf{Tools and division of work.} The user identified the research concern that visual change need not imply important, audio-exclusive information, requested flat versus hierarchical comparisons, specified the repository and Revision 1.5 data, and authorized branch pushes and A100 execution. The agent researched guidelines and papers, drafted the experiment tab, implemented selectors and reports, submitted and monitored jobs, and inspected development frames. Tools were Git, Python, unit tests, the developing NYU Burst OOD CLI, Slurm, Google Docs tools, local Qwen/Piper inference and LaTeX. The user performed browser authentication import. Team-member-specific manual contributions and author names remain for the team to supply truthfully.
+
+\textbf{Where the agent and models failed.} The first structured extraction smoke emitted malformed or hallucinated facts; the pipeline switched to the established visual prompt and separate scalar judgments before scaling. P1 generation failed because the loader expected the wrong exemplar schema; the existing loader and separation check repaired it with audited cache reuse. The first audio judge inferred partial coverage from merely related sounds. A four-case generation hint then copied errors from its tentative description despite an explicit rechecking instruction. Generic EgoSchema preparation unnecessarily opened an answer-bearing adapter, and the initial long-QA path incorrectly treated every QA video as silent.
+
+\textbf{Diagnosis and verification.} Scalar extraction was inspected on real GPU outputs, not only synthetic tests. A coverage-only migration preserved visual requests and controlled outputs; final TTS audits checked waveform hashes, durations and playback times. EgoSchema preparation was rewritten to use explicit video IDs, and regenerated pilot inputs were exactly equivalent apart from source metadata. Audio-bearing QA now retains audio evidence while bypassing AD playback constraints. A separate schema check distinguishes sound-class labels from answer labels without weakening the question/prompt guard. The first freeze checker compared raw TOML to normalized configuration and failed before writing a freeze; it was corrected to use the actual loader.
+
+\textbf{Infrastructure and result integrity.} Cloud-node startup failures caused Slurm to requeue the same job. Ended Jupyter command allocations were distinguished from expired authentication and from independently running batch jobs. Source checkouts were never edited underneath live inference. Failed outputs and negative pilot results remain in the record, all frozen questions stay in denominators, and no paid API or fabricated human annotation was used. The chronological \texttt{docs/AGENT\_LOG.md}, execution status, launchers, freeze hashes and per-example artifacts provide the detailed evidence behind this appendix.
+
+\textbf{Manual work still required.} This agent-run workflow does not supply team members' personal contributions, a human code walkthrough or independent listener ratings. The course's Agent Track permits these tools but requires the team to explain the system and its failures~\cite{course}.
+\end{document}

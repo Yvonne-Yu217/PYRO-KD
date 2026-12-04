@@ -1369,3 +1369,17 @@ afterok56122, oneA100/6CPU/48G/4h. It runs seven matched-budget frame-only
 QA conditions at224px and scores only after all252 inference requests.
 Current GPU chain:56120 REF ->56122 Ego ->56138 Video-MME. CPU56121 follows
 REF independently. Preserve this chain; do not resubmit pending jobs.
+
+At approximately05:03UTC, command56075 returnedHTTP500 and sessions/queue
+confirmed it completed after2270seconds, despite a displayed22minutes left.
+OOD login remained valid; GPU56120 continued onb-19-53, while56121/56122/56138
+retained their dependencies. With no active command session, launched CPU
+command56160, UUID609d5ea7-ab65-431d-9395-ed73ec7e3f27. It was still starting
+at the last inventory check; attach and doctor once running. Do not relaunch.
+
+A new LaTeX draft under docs/information-value-report has compiled successfully.
+Tables consume canonical aggregate artifacts and expose pending evaluations.
+The real-artifact AD summarizer was checked against completed dev-v5 outputs
+(8conditions per prior,10videos,336candidates). It has not yet summarized test
+results because those jobs are unfinished. The draft needs final table refresh,
+PDF rebuild and complete visual inspection after result collection.
