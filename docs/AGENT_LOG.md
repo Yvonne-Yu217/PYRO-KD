@@ -2320,3 +2320,11 @@ paths and resources. No duplicate job was submitted. The native proposal tab
 was updated with the interruption and recovery, with scoped revision guarding
 and verified readback. A reporting-only post-export audit checks matched K and
 quantifies any loss of hierarchical coverage caused by the frozen exporter.
+
+Audio-control continuation57154 completed0:0 in3m19s on A100b-19-64.
+All six model judgments match the intended synthetic labels; the deterministic
+music gate also returns unknown. This establishes simple behavioral sanity,
+not real-audio accuracy or dataset coverage-label validity. The full report
+is downloaded asaudio-judge-controls.json with source2a4cccb and the frozen
+development configuration binding. CPU57151 continues; A10057157 waits on its
+success, with no GPU allocated while waiting.

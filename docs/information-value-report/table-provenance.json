@@ -3,7 +3,8 @@
     "docs/information-value-results/development-coverage-revision.json": "4e7445fff843a861c8f4203af179e3f5b078fa9e0e08a263470d57a360ecbbf1",
     "docs/information-value-results/reframed-test-summary.json": "cdadf722eaa5e66c2d5d6fbdb2742d199f62cb4a74c23b408a28bef9afc4d074",
     "docs/information-value-results/ego-pilot-paired.json": "8fccd996518cec9dbe9e99bd18cac08054c0986037d249a3926f7a9efaf21ab8",
-    "docs/information-value-results/ego-heldout-paired.json": "c86154bee0e80464b31ffaefd47353c46f408b741b13aca003816a8ab3819ce6"
+    "docs/information-value-results/ego-heldout-paired.json": "c86154bee0e80464b31ffaefd47353c46f408b741b13aca003816a8ab3819ce6",
+    "docs/information-value-results/audio-judge-controls.json": "13ca92b91303815d3b50156d57d9bedaae5dd81767176a5d37c4467d902e0d47"
   },
   "pending": [
     "Video-MME diagnostic"

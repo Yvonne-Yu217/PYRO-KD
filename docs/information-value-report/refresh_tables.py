@@ -88,6 +88,15 @@ def main():
         text+='\n'+table(['Condition','Correct','Accuracy'],rows,'Descriptive Video-MME results: twelve video clusters, three questions each. Audio influences selection only; answering uses frames.')
         text+='\nVideo-clustered comparisons: '+ '; '.join(NAMES[r['a']]+' minus '+NAMES[r['b']]+f", {100*r['mean_diff']:.2f} percentage points, 95\\% interval [{100*r['ci_low']:.2f}, {100*r['ci_high']:.2f}], "+probability(r['holm_p'],r'p_{\mathrm{Holm}}') for r in long['contrasts'])+'.\n'
     save('qa-results.tex',text)
+    controls_path=DATA/'audio-judge-controls.json'
+    if controls_path.exists():
+        controls=read(controls_path.name)
+        model=[r for r in controls['cases'] if r['kind']=='model judgment']
+        assert len(model)==6 and controls['deterministic_controls']==1
+        agreement=sum(r['agrees'] for r in model)
+        save('audio-control-results.tex',f'A post-freeze diagnostic tests six agent-constructed text pairs. The frozen judge agrees with the intended labels on {agreement}/6, including literal and paraphrased full coverage, attribute and clause-level partial coverage, unrelated speech and a command that does not establish an action. The separate music-only evidence gate returns unknown. These simple controls show that the judge can produce discriminating labels; they do not measure real-audio accuracy or establish its recall of redundant information in movies.')
+    else:
+        save('audio-control-results.tex','')
     if pending:
         if ego is not None:
             save('abstract-results.tex','On 490 EgoSchema questions, matched uniform sampling scores 65.10\\%, versus 64.69\\% for flat and 64.08\\% for hierarchical visual selection; none of the three paired differences is significant. The twelve-video Video-MME diagnostic is in progress.')
