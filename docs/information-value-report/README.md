@@ -21,7 +21,9 @@ caption scores to actual final prediction bytes and checks all frozen video
 denominators and TTS counts. QA reports are produced by the paired reporters
 and retain their prediction/input hashes.
 
-The first compiled draft has five main-text pages, one reference page and one
-Agent Log page. Full-run results will replace pending entries. The final PDF
-must be rebuilt, rendered and visually inspected after those updates; this
-draft is not a completed held-out report.
+The December 4 checkpoint has seven pages, including references and the Agent
+Log. It contains the completed thirty-clip REFRAMED evaluation and explicitly
+pending full QA results. Every page was rendered and visually checked. The
+readable checkpoint is `output/pdf/information-value-report-checkpoint.pdf`.
+After the remaining results arrive, refresh the tables and abstract, rebuild
+the final PDF, and inspect every page again.
