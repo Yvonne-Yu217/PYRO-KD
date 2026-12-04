@@ -39,7 +39,7 @@ def main():
                          'k_realized': evidence['k_realized'], 'frames': len(evidence['frames'])})
         sources.update({str(p): sha(p) for p in (rp, pp, ip)})
     with args.output.open('x', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
     provenance = {'scope': 'Per-question scored outputs; option indices are zero-based; no question or option text',

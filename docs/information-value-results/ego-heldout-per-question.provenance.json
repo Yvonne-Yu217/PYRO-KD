@@ -1,8 +1,8 @@
 {
   "scope": "Per-question scored outputs; option indices are zero-based; no question or option text",
   "rows": 1470,
-  "csv_sha256": "116ff0bf86f97143fdd43cde770acaf00046fad0770f16fc6a6ea855ba890d30",
-  "exporter_sha256": "d610fa3f33dbd1eaa7ac33a63f2affb0644c63e3e42d8887aa045959d9d05302",
+  "csv_sha256": "c79e3c4bf11c9fa91255b53d7b863197952e2ee722daa71b893ed6b890042899",
+  "exporter_sha256": "f18682a405d0ae6e2d1ec2e27f604468f83109624fc623b66a4fea1197443212",
   "source_sha256": {
     "outputs/information-value/ego-heldout-results/qa-evaluation/U-matched.json": "13acaafc3a298a15b1193525e0d993371d1fbb1e34f647cef88083648229c85c",
     "outputs/information-value/ego-heldout-results/qa-predictions/U-matched.jsonl": "02892ff1af5742537ad91ee31f0c68a49d9fc508c6c379cc6e8c20d80c16cdfc",
