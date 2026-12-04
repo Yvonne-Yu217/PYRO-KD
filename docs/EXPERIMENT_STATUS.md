@@ -1267,3 +1267,16 @@ one A100/6 CPU/48G/1h, directory jobs/dev-v5-coverage. Dependent CPU job
 56020 submitted, tag burst-375d5c2c5e004aa7, afterok:56019, 4 CPU/16G/1h,
 directory jobs/dev-v5-evaluate. Its final step runs the reporting-only
 revision audit from analysis-v3. No test or QA inference submitted yet.
+
+EgoSchema pilot input preparation completed 10 videos / 450 candidates in
+ego-pilot-v5. A100 pilot job 56027 (tag burst-0cbcfa6852f44432) is queued after
+56019; it exports matched realized budgets, validates all frames, runs all
+three conditions and opens labels only for final scoring. Test-v5 preparation
+completed 30 clips / 1,180 candidates without model inference or scoring.
+
+Conditional BERTScore CPU job 56030 (tag burst-ef963384426a46ca) is queued
+after 56020. It evaluates both priors in v4/v5 using the existing cached
+roberta-large and records its metric signature; no paid API or new model
+download. These conditional scores are secondary and retain temporal match
+counts. At 03:58 UTC, GPU56019 remained CONFIGURING on b-19-12; no output
+log existed yet. Its dependent jobs were pending, not running.

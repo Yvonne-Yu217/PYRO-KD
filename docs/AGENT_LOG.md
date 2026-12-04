@@ -1979,3 +1979,22 @@ noncoverage facts and unchanged V/shared-control selection and generation.
 Regression checks accept a coverage-label change but reject importance or
 playback drift. All 26 focused tests pass locally. This audit does not alter
 the pinned v5 model code and has not yet been executed on the remote revision.
+
+### Verified P1 recovery and measured-duration evaluation
+
+Renewed OOD authentication succeeded. A new CPU command allocation 56016 was
+created only after the session inventory and queue showed no active workload.
+Slurm accounting verified jobs 55546 and 55547 COMPLETED with exit 0:0.
+The actual A100 was an SXM4 40 GB. P0 keeps all 502 selected condition rows;
+P1 keeps 487 after seven generation failures and eight measured-duration
+rejections. Both priors have negligible self-overlap and no detected speech
+collision across all new conditions. Shorter captions and fewer retained
+selections also contribute, so the unchanged-baseline comparison does not
+isolate the scheduling or selector mechanism.
+
+The first test command incorrectly invoked a container-dependent interpreter
+from the host. It failed before migration. Running through the existing
+container passed all 26 tests; cache migration copied 1,290 audited files with
+zero model calls. Coverage revision 56019 and dependent evaluation 56020 were
+submitted once, with receipts recorded. The 10-question matched-budget pilot
+and conditional text metrics have separate jobs and preserve frozen inputs.
