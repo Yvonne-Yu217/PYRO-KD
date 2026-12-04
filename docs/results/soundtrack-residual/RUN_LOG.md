@@ -73,3 +73,12 @@ References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-resu
   not identified.
 - Consequence: comparisons inside my experiments use identical inputs and are fair. Absolute numbers are not
   directly comparable with the team's; A_cue is 0.026 F1 lower on my caches.
+
+## Waiting on Yvonne (read access requested, 2026-12-04)
+
+- `prompts/reframed-train-p1.json` in `/scratch/yy5919/pyro-kd-derived`: needed for the AV_v2 P1 reproduction
+  (a separate experiment, since the exemplar hash is part of the experiment identity).
+- REFRAMED derived caches: would let the reproduction run on identical inputs (see the reproduction check).
+- `cache/egoschema` frames and the EgoSchema label file: needed to run caption QA (PR #30) for the first time
+  on real data. Decision: wait for access rather than rebuild EgoSchema, so the caption and frame-QA runs
+  keep identical pixels, which the protocol checks.
