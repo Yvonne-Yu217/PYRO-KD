@@ -17,6 +17,9 @@ for v in $(env | grep -oE '^CONDA_PREFIX_[0-9]+'); do unset "$v"; done
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/slurm/bin PYTHONNOUSERSITE=1
 SR_ROOT="${SR_ROOT:-/scratch/$USER/pyro-sr}"
 export ENV_DIR="$SR_ROOT/env" HF_HOME="$SR_ROOT/hf_cache" HF_HUB_OFFLINE=1
+# transformers >= 5.2x swaps layers for Hugging Face Hub kernels by default and fetches them at load time,
+# which fails offline (job 56404). Keep the plain PyTorch path the configs ask for (attn_impl = "sdpa").
+export USE_HUB_KERNELS=NO
 export REFRAMED_ROOT="$SR_ROOT/datasets/reframed"
 export PYRO_CACHE="${PYRO_CACHE:-$SR_ROOT/cache/reframed-dev-bridge}"
 export PYRO_OUTPUTS="$SR_ROOT/outputs"
