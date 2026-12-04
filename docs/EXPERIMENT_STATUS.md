@@ -1383,3 +1383,14 @@ The real-artifact AD summarizer was checked against completed dev-v5 outputs
 (8conditions per prior,10videos,336candidates). It has not yet summarized test
 results because those jobs are unfinished. The draft needs final table refresh,
 PDF rebuild and complete visual inspection after result collection.
+
+Command56160 is now attached and doctor-verified onb-9-2, endpoint
+https://ood.burst.hpc.nyu.edu/node/b-9-2/11536/. Doctor confirmed the course
+account and unchanged batch chain. No authentication import was needed.
+
+Conditional test text metrics CPU56166 submitted, tag burst-1e3ad3e8bc694410,
+jobs/reframed-test-text-v5, afterok56121,4CPU/16G/1h. It writes separate
+captions-P0/P1-bertscore.json outputs using the same cached metric as development.
+The report summarizer verifies identical final-file binding, temporal analysis
+and matched-pair counts before attaching these conditional scores. The check
+passed on real completed development artifacts, including both text reports.

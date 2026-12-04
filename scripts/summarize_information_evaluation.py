@@ -28,11 +28,19 @@ def main():
     if coverage['expected_candidates']!=coverage['processed_candidates']:
         raise ValueError('incomplete candidate coverage')
     summary,per_video,contrasts=[],[],{}
+    text_signatures={}
     for prior in ('P0','P1'):
         folder=args.prefix+'-final-'+prior
         final=read(folder+'/final.jsonl',True)
         tts=read(folder+'/report.json')['videos']
         captions=read(analysis+'/captions-'+prior+'.json')
+        text_path=analysis+'/captions-'+prior+'-bertscore.json'
+        text_metrics=read(text_path) if (args.root/text_path).exists() else None
+        if text_metrics is not None:
+            if (text_metrics['input_sha256']!=captions['input_sha256'] or
+                text_metrics['paired_temporal_contrasts']!=captions['paired_temporal_contrasts']):
+                raise ValueError('text metric source/temporal analysis changed')
+            text_signatures[prior]=text_metrics['bertscore_signature']
         if captions['input_sha256']!=sources[folder+'/final.jsonl']:
             raise ValueError('caption score bound to another final output')
         if len({r['id'] for r in final})!=len(final):
@@ -43,6 +51,11 @@ def main():
             raise ValueError('valid-caption count mismatch')
         contrasts[prior]=captions['paired_temporal_contrasts']
         for row in captions['summary']:
+            if text_metrics is not None:
+                text_row=next(r for r in text_metrics['summary'] if r['condition']==row['condition'])
+                if {k:v for k,v in row.items() if k!='conditional_bertscore_f1'}!={k:v for k,v in text_row.items() if k!='conditional_bertscore_f1'}:
+                    raise ValueError('conditional text sample or caption count changed')
+                row=text_row
             ts=[r for r in tts if r['condition']==row['condition']]
             vs=[r for r in captions['videos'] if r['condition']==row['condition']]
             if len(ts)!=args.expected_videos or row['videos']!=args.expected_videos:
@@ -66,6 +79,7 @@ def main():
     result={'scope':'Frozen exploratory REFRAMED evaluation; historical outcomes known',
             'summary':summary,'coverage':coverage,'paired_contrasts':contrasts,
             'costs':diagnostics['costs'],'cost_scope':diagnostics['cost_scope'],
+            'bertscore_signatures':text_signatures,
             'source_sha256':sources,'human_quality_ratings':'pending'}
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'reframed-test-summary.json').write_text(json.dumps(result,indent=2)+'\n')

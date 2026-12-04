@@ -70,6 +70,8 @@ QA uses the selected event frames and bypasses AD playback constraints. EgoSchem
 
 For each video, we match the realized number of moments across compared conditions and recompute uniform sampling at that budget. Each moment contributes four frames over two seconds. Selection remains question-independent. EgoSchema uses a maximum frame side of 768 pixels; Video-MME uses 224 pixels, matching the existing benchmark protocol. Every frozen question stays in the accuracy denominator, including invalid or missing answers.
 
+When a selection exceeds the matched count, export retains its highest recorded marginal-utility events and restores chronological order. This post-selection matching can remove a hierarchical reservation; the QA comparison therefore evaluates the exported evidence, rather than a fresh hierarchical optimization at the reduced budget. The AD allocation comparison uses the original untrimmed selections.
+
 \section{Data and experimental protocol}
 \begin{table}[t]
 \centering\small
