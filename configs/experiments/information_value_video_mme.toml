@@ -1,0 +1,20 @@
+# Frozen Revision 1.5 twelve-video membership; descriptive QA only.
+[experiment]
+name = "information_value_video_mme"
+seed = 0
+task = "qa"
+allow_test = true
+[dataset]
+name = "video-mme"
+split = "test"
+subset = ["808", "802", "710", "729", "616", "604", "864", "857", "898", "891", "753", "763"]
+[paths]
+cache_root = "/scratch/yy5919/pyro-kd-derived/cache/video-mme-pr22-bridge-v1"
+output_root = "/scratch/yy5919/pyro-information-value-20261203/long-qa-v7"
+[k_rule]
+rate_per_minute = 5.0
+[models.qwen]
+model = "/home/yy5919/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5"
+batch_size = 1
+max_side = 224
+attn_impl = "sdpa"

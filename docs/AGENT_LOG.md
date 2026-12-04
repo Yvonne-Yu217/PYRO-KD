@@ -2075,3 +2075,17 @@ resumable A100 launcher is prepared but not submitted; it requires a written
 freeze binding source and inputs. Pilot 56027 is still running. The native
 English proposal tab was updated and read back with completed evidence
 rather than a claim that the new selector wins. No test inference has run.
+
+### IV-12: audio availability and narration feasibility are different axes
+
+The first QA path treated every QA video as silent, suppressing all coverage
+judgments and AV variants. This fits EgoSchema but cannot implement the planned
+audio-bearing Video-MME diagnostic. Added an explicit audio-QA mode restricted
+to the frozen Video-MME membership. It validates VAD-gated ASR and all required
+audio streams, retains audio-based selectors and coverage scoring, and still
+bypasses narration placement constraints. Candidate preparation reads explicit
+video IDs, never question/answer annotations. A synthetic integration test
+verifies that coverage is actually requested and that V/AV can select evidence
+even when the whole soundtrack contains speech. All 33 focused tests pass.
+Active AD and EgoSchema jobs retain their previous immutable code. Long-video
+preparation/inference remain separate new outputs and have not run yet.

@@ -111,19 +111,24 @@ def request(backend, root, ident, prompt, images=(), max_tokens=256):
 
 
 def candidate_records(cfg):
-    """Silent QA candidates need frozen video IDs, never answer-bearing records."""
+    """QA candidates need frozen video IDs, never answer-bearing records."""
     from src.datasets.adapters import VideoRecord
     from src.experiments.data import load_records
-    if cfg['dataset']['name'] != 'egoschema':
+    if cfg['dataset']['name'] not in ('egoschema', 'video-mme'):
         return load_records(cfg)
     ids = cfg['dataset']['subset']
     if (not isinstance(ids, list) or not ids or
         any(not isinstance(ident, str) or not ident for ident in ids) or
         len(set(ids)) != len(ids)):
-        raise ValueError('EgoSchema candidate preparation requires explicit unique frozen video IDs')
-    return [VideoRecord(dataset='egoschema', video_id=ident,
+        raise ValueError('QA candidate preparation requires explicit unique frozen video IDs')
+    return [VideoRecord(dataset=cfg['dataset']['name'], video_id=ident,
                         split=cfg['dataset'].get('split', 'test'), duration=None,
                         video_path=None, group=ident) for ident in ids]
+
+
+def uses_audio(data):
+    """Playback constraints and availability of audio are separate decisions."""
+    return not data['qa'] or data.get('audio_qa', False)
 
 
 def prepare(cfg, root, args):
@@ -140,8 +145,17 @@ def prepare(cfg, root, args):
             raise ValueError(f'{record.video_id}: {reason}')
         context, available = load_context(record, cfg, need_visual=True)
         context.ground_truth = None  # no reference AD in deployable candidates
-        if context.audio_features is None and not args.qa:
+        audio_qa = getattr(args, 'audio_qa', False)
+        if context.audio_features is None and (not args.qa or audio_qa):
             raise ValueError(f'{record.video_id}: required VAD unavailable {available}')
+        if audio_qa and (context.audio_cues is None or available.get('audio_cues') != 'ok'):
+            raise ValueError(f'{record.video_id}: validated audio cues required for audio QA')
+        if audio_qa:
+            cues = context.audio_cues
+            if ((cues.get('asr') or {}).get('source') != 'whisper-vad-gated' or
+                any(not str(cues.get('streams', {}).get(s, '')).startswith('ok')
+                    for s in ('asr', 'tagger', 'clap', 'acoustic'))):
+                raise ValueError(f'{record.video_id}: incomplete audio streams or ASR gating')
         duration = context.duration
         candidates = []
         for i in range(math.ceil(duration / args.stride)):
@@ -159,9 +173,11 @@ def prepare(cfg, root, args):
         for name, spec in [('U', {'name':'U','kind':'U'}),
                            ('A_cue', {'name':'A_cue','kind':'two_stage','options':{'weights':{'vn':0.,'av_disagreement':0.,'gf':.5,'nse':.5,'sc':.5},'candidate_streams':['nse','sc'],'diversity':'mmr'}}),
                            ('AV_v2', {'name':'AV_v2','kind':'two_stage','options':__import__('src.selection.registry',fromlist=['PRESETS']).PRESETS['AV_v2']})]:
-            if args.qa and name != 'U':
+            if args.qa and not audio_qa and name != 'U':
                 continue
             result = run_selector(spec, context, k_for(record, duration, cfg))
+            if audio_qa and result.status != 'ok':
+                raise ValueError(f'{record.video_id}: {name} control failed: {result.status}')
             controls[name] = {'times': result.times, 'status': result.status, 'details': result.details}
         hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in cache.glob('*.json')}
         videos.append({'video_id': record.video_id, 'duration': duration, 'k': k_for(record,duration,cfg),
@@ -170,6 +186,8 @@ def prepare(cfg, root, args):
                        'speech': (context.audio_features or {}).get('speech',[]), 'candidates': candidates})
     data = {'config': cfg, 'qa': args.qa, 'stride': args.stride, 'videos': videos,
             'git_sha': subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()}
+    if getattr(args, 'audio_qa', False):
+        data['audio_qa'] = True
     path = root/'prepared.json'
     if path.exists() and read(path) != data:
         raise ValueError('prepared inputs changed; use new directory')
@@ -208,7 +226,7 @@ def facts(cfg, root, args, backend=None):
                 if rating.get('error'): raise ValueError(rating['error'])
                 importance=int(scalar_reply(rating['text'],{'1','2','3'}))
                 out['facts']=[{'text':raw['text'],'importance':importance}]
-                out['facts'][0]['coverage']=coverage_label(backend,root,c,raw['text'],data['qa'])
+                out['facts'][0]['coverage']=coverage_label(backend,root,c,raw['text'],not uses_audio(data))
                 out['coverage_version']=COVERAGE_VERSION
             except (ValueError,KeyError,TypeError) as exc:
                 out['error'] = str(exc)
@@ -229,7 +247,7 @@ def refine_coverage(cfg,root,args,backend):
             if out.get('error') or out.get('coverage_version')==COVERAGE_VERSION: continue
             if len(out['facts'])!=1: raise ValueError('expected one cached visual description')
             try:
-                out['facts'][0]['coverage']=coverage_label(backend,root,c,out['facts'][0]['text'],data['qa'])
+                out['facts'][0]['coverage']=coverage_label(backend,root,c,out['facts'][0]['text'],not uses_audio(data))
                 out['coverage_version']=COVERAGE_VERSION
             except (ValueError,KeyError,TypeError) as exc:
                 out['error']=str(exc)
@@ -252,7 +270,7 @@ def do_select(root, args):
             else:
                 cs.append(read(p))
         variants = [('V-flat',False,'flat'),('V-hierarchical',False,'hierarchical')]
-        if not data['qa']:
+        if uses_audio(data):
             variants += [('AV-flat',True,'flat'),('AV-hierarchical',True,'hierarchical'),('AV-no-coverage',False,'flat')]
         for name,penalty,mode in variants:
             chosen = select(cs,k=v['k'],duration=v['duration'],gaps=v['gaps'],mode=mode,audio_penalty=penalty,qa=data['qa'])
@@ -346,12 +364,17 @@ def main():
     p.add_argument('--limit',type=int)
     p.add_argument('--allow-partial',action='store_true')
     p.add_argument('--qa',action='store_true')
+    p.add_argument('--audio-qa',action='store_true',help='audio-bearing QA; keep audio selection without AD playback constraints')
     p.add_argument('--stride',type=float,default=4.0)
     p.add_argument('--prior',choices=['P0','P1'],default='P0')
     args = p.parse_args()
     if args.stride <= 0:
         p.error('positive stride required')
     cfg=load_config(args.config,args.set)
+    if args.audio_qa and (not args.qa or cfg['dataset']['name'] != 'video-mme'):
+        p.error('--audio-qa requires --qa and the frozen Video-MME configuration')
+    if args.qa and cfg['dataset']['name'] == 'video-mme' and not args.audio_qa:
+        p.error('Video-MME candidates require explicit --audio-qa')
     args.output.mkdir(parents=True,exist_ok=True)
     implementation = {str(p.relative_to(Path(__file__).resolve().parents[1])):
         hashlib.sha256(p.read_bytes()).hexdigest() for p in

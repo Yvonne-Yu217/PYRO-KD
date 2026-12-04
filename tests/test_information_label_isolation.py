@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.run_information_value import candidate_records
+from scripts.run_information_value import candidate_records, uses_audio
 
 
 class CandidateLabelIsolationTests(unittest.TestCase):
@@ -15,6 +15,18 @@ class CandidateLabelIsolationTests(unittest.TestCase):
         for value in ('all', ['a', 'a'], [], ['']):
             with self.assertRaisesRegex(ValueError, 'unique frozen video IDs'):
                 candidate_records({'dataset': {'name': 'egoschema', 'subset': value}})
+
+    def test_video_mme_never_reads_annotations(self):
+        config = {'dataset': {'name': 'video-mme', 'subset': ['808', '802'], 'split': 'test'}}
+        with patch('src.experiments.data.load_records', side_effect=AssertionError('annotations read')):
+            records = candidate_records(config)
+        self.assertEqual([r.video_id for r in records], ['808', '802'])
+        self.assertTrue(all(r.dataset == 'video-mme' and not r.qa and r.ad is None for r in records))
+
+    def test_audio_evidence_is_independent_of_playback_constraints(self):
+        self.assertTrue(uses_audio({'qa': False}))
+        self.assertFalse(uses_audio({'qa': True}))
+        self.assertTrue(uses_audio({'qa': True, 'audio_qa': True}))
 
 
 if __name__ == '__main__':

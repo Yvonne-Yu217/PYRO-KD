@@ -24,6 +24,24 @@ class ScriptedBackend:
 
 
 class PipelineTests(unittest.TestCase):
+    def test_audio_qa_uses_audio_but_can_select_without_any_speech_gap(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            root=Path(tmp); image=root/'image.jpg'; image.write_bytes(b'synthetic')
+            candidate={'id':'v:00000','video_id':'v','event_time':2.,'frames':[str(image)]*4,
+                       'frame_times':[1.,1.5,2.5,3.],'estimated_seconds':3.,
+                       'audio_evidence':{'speech':[{'start':0.,'end':5.,'text':'Look over here.'}],'events':[]}}
+            prepared={'qa':True,'audio_qa':True,'videos':[{'video_id':'v','duration':5.,'k':1,
+                        'gaps':[],'candidates':[candidate],'controls':{}}]}
+            (root/'prepared.json').write_text(json.dumps(prepared))
+            backend=ScriptedBackend(); args=SimpleNamespace(limit=None,allow_partial=False)
+            facts({},root,args,backend)
+            self.assertIn('v:00000:coverage',backend.calls)
+            do_select(root,args)
+            selections=json.loads((root/'selection.json').read_text())
+            self.assertEqual({s['condition'] for s in selections},
+                {'V-flat','V-hierarchical','AV-flat','AV-hierarchical','AV-no-coverage'})
+            self.assertTrue(all(s['realized_k']==1 and s['qa'] and s['narration_seconds']==0 for s in selections))
+
     def test_facts_selection_and_both_priors_share_grounded_input(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
             root=Path(tmp); image=root/'image.jpg';image.write_bytes(b'synthetic-test-image')
