@@ -2022,3 +2022,17 @@ Probe source is 5c7856c6f19ffade2415cb22d9433afe34a87ff7 in analysis-v4.
 The script passes Python compilation and its launcher passes bash syntax
 checking. Real model behavior remains to be verified. A100 probe job 56052
 is dependent on pilot 56027, preserving sequential GPU execution.
+
+### IV-10: generic QA adapter unnecessarily opened the answer file
+
+Preparing EgoSchema candidates used the generic adapter, which reads the
+answer-bearing public subset to identify labeled videos. The new candidate
+serialization never includes QA items, and model inference reads the prepared
+artifact rather than that adapter, but the claim that preparation never opened
+the answer file was incorrect. Candidate preparation now constructs records
+directly from the explicit frozen video-ID list without opening question or
+answer files. A regression test makes the generic adapter fail if called;
+explicit membership and duplicate rejection are tested. All 28 focused tests
+pass locally. Before interpreting the queued pilot, regenerate its candidate
+inputs through this path and compare them with the original inputs, allowing
+only source-commit metadata to differ. Preserve both preparation histories.

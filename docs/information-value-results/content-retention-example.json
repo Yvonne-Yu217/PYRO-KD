@@ -1,0 +1,26 @@
+{
+  "video_id": "HfOMXYYPG5nx",
+  "candidate_id": "HfOMXYYPG5nx:00011",
+  "event_time": 46.0,
+  "tentative_visual_description": "man with blood on body moves hand to chest.",
+  "outputs": {
+    "P0": {
+      "output": "Dark room with light on wall.",
+      "tts_duration_seconds": 1.45525,
+      "input_file_sha256": "fd056035c1f4cf371061414a1ac75b0cfd48bb21aade82dd7dff870757f72440"
+    },
+    "P1": {
+      "output": "Person with blood-covered body moves arm.",
+      "tts_duration_seconds": 1.97875,
+      "input_file_sha256": "8fe38a6f58a7fefa5e7a0dc317ca9d213750657e94deee8f1af4f531d4543289"
+    }
+  },
+  "frame_sha256": {
+    "000091": "be1306e6a79563b7bbf6e7eae1b8617886e2549bf2731bb903ca6ce51bfe7691",
+    "000092": "b9fda88f36d700a8f8d0b970957a74fea46ed75f2c4472f4764a3c314d1bbd70",
+    "000094": "7ad8bf73075a4ce0a5fad292468dbe518dbcdde3531ba80b938e00bcb457417d",
+    "000095": "fd2246b8d530a1c7d8890b8db2252feb5716ccb275466dbd2e54e325ecd91b24"
+  },
+  "inspection": "Agent inspected all four frames. Prominent bodily transformation is visible. P0 focuses on lighting; P1 retains bodily detail but omits the transformation. The tentative hand-to-chest action is not established by this inspection.",
+  "scope": "One development failure case; not human annotation or a random-sample quality estimate."
+}

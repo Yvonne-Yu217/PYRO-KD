@@ -110,12 +110,28 @@ def request(backend, root, ident, prompt, images=(), max_tokens=256):
     return result
 
 
+def candidate_records(cfg):
+    """Silent QA candidates need frozen video IDs, never answer-bearing records."""
+    from src.datasets.adapters import VideoRecord
+    from src.experiments.data import load_records
+    if cfg['dataset']['name'] != 'egoschema':
+        return load_records(cfg)
+    ids = cfg['dataset']['subset']
+    if (not isinstance(ids, list) or not ids or
+        any(not isinstance(ident, str) or not ident for ident in ids) or
+        len(set(ids)) != len(ids)):
+        raise ValueError('EgoSchema candidate preparation requires explicit unique frozen video IDs')
+    return [VideoRecord(dataset='egoschema', video_id=ident,
+                        split=cfg['dataset'].get('split', 'test'), duration=None,
+                        video_path=None, group=ident) for ident in ids]
+
+
 def prepare(cfg, root, args):
-    from src.experiments.data import load_records, load_context, k_for
+    from src.experiments.data import load_context, k_for
     from src.utils.cache_checks import read_manifest, media_cache_problem
     from src.utils.media import frame_window
     from src.selection.registry import run_selector
-    records = load_records(cfg)
+    records = candidate_records(cfg)
     videos = []
     for record in records:
         cache = Path(get(cfg, 'paths.cache_root')) / record.video_id
