@@ -1731,3 +1731,17 @@ hpc/submit.sh, because the agent's search filtered out whole lines containing
 submit_stage.sh. Also from that review: updated the launcher-era presets and log file
 names in hpc/README.md, marked its old findings as historical, and gave
 scripts/make_smoke_moments.py a complete command.
+
+## 2026-12-04 — report claims corrected after a results check
+
+Agent: Claude Code, at Prajanya's request. Compared docs/report with the committed
+result files: refresh_tables.py reproduced all five tables, the checked test numbers
+matched, and the P0/P1 length figures reproduced from the local, uncommitted dev
+outputs. Corrected claims in main.tex: the A_cue-versus-V lead mixes cues with gap
+snapping; U, V and O lost 105, 83 and 23 moments per prompt to a zero word budget;
+the comparison families were declared after selector results; removed the claim that
+placement feasibility matters as much as importance; redefined self-overlap as the
+exporter computes it; softened "did not change timing"; added the AV trigger/suppress
+numbers. Rebuilt main.pdf with tectonic (12 pages, no undefined references or overfull
+boxes; page 6 read). No new inference. Not verified: the long-video count range
+1,484 to 1,494 (no committed source found), references and dataset facts.

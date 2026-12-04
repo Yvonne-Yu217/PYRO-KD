@@ -11,11 +11,11 @@
 \newcommand{\Acue}{A\textsubscript{cue}}
 \title{Cue-Driven Keyframe Selection for Audio Description and Video QA\\\large PYRO-KD report draft}
 \author{PYRO-KD team\\\small Agent Track workflow; research project\\\small Human author names, contributions, and original track declaration require team confirmation}
-\date{Draft of 30 November 2026; experimental results frozen 23 November 2026}
+\date{Draft of 4 December 2026; experimental results frozen 23 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Audio description (AD) is narration that tells blind and low-vision viewers what happens on screen, spoken in the pauses between dialogue. We study how to choose the moments that an AD system describes. Our system, PYRO-KD, separates two questions: which moments are worth describing, judged from visual change, speech and non-speech sounds, and where a description can be spoken, judged from the speech-free gaps in the soundtrack. We compared five ways of choosing moments, with a fixed number of moments per video and a frozen vision-language model writing the descriptions. On 30 test clips from ten movies, choosing moments from audio cues matched the timing of professional AD best: placement F1 was 0.505, against 0.389 for visual change and 0.311 for evenly spaced moments. An oracle that uses the professional AD start times reached 0.839. After the model wrote descriptions, the audio-cue selector still outperformed the visual selector under both prompts after correction for multiple comparisons. Adding visual cues to the audio cues did not improve timing, and adding AD guidelines and professional examples to the prompt did not change timing but made development descriptions about five words longer. Of 3,398 description requests, 3,108 produced valid descriptions, and descriptions that each fit a pause still overlapped each other. On two question-answering benchmarks, no selector or audio-context comparison was significant. We have not yet collected human ratings, so this report makes no claim about how good the descriptions sound to listeners.
+Audio description (AD) is narration that tells blind and low-vision viewers what happens on screen, spoken in the pauses between dialogue. We study how to choose the moments that an AD system describes. Our system, PYRO-KD, separates two questions: which moments are worth describing, judged from visual change, speech and non-speech sounds, and where a description can be spoken, judged from the speech-free gaps in the soundtrack. We compared five ways of choosing moments, with a fixed number of moments per video and a frozen vision-language model writing the descriptions. On 30 test clips from ten movies, the selector that uses audio cues and moves moments into speech-free gaps matched the timing of professional AD best: placement F1 was 0.505, against 0.389 for visual change and 0.311 for evenly spaced moments. An oracle that uses the professional AD start times reached 0.839. After the model wrote descriptions, this selector still outperformed the visual selector, which does not use the gaps, under both prompts after correction for multiple comparisons. Adding visual cues to the audio cues did not improve timing. Adding AD guidelines and professional examples to the prompt changed timing by no significant amount but made development descriptions about five words longer. Of 3,880 requested moments, 3,398 reached the model and 3,108 produced valid descriptions, and descriptions that each fit a pause still overlapped each other. On two question-answering benchmarks, no selector or audio-context comparison was significant. We have not yet collected human ratings, so this report makes no claim about how good the descriptions sound to listeners.
 \end{abstract}
 
 \section{Introduction}
@@ -62,7 +62,7 @@ The audio-only selector, \Acue{}, uses the speech cues and non-speech sounds but
 The speech cues behind every \Acue{} and AV result came from a cache bridge, which reused speech features computed earlier on the cluster instead of running the project's own speech-cue module. The bridge differs from that module in two ways. It scores semantic shift as the cosine distance between each pair of consecutive speech chunks, without the module's window, threshold and peak-picking steps, and it matches a shorter list of deictic phrases. The frozen selector weights were also tuned on bridged cues. \texttt{docs/AUDIO\_STACK.md} documents the bridge and lists every affected result.
 
 \subsection{Selectors}
-Every selector chooses the same number of moments for a video, so selectors differ only in which moments they choose. A video of $T$ seconds receives $K=\max(1,\operatorname{round}(5T/60))$ moments, about five per minute. We compared five selectors:
+Every selector is asked for the same number of moments for a video. A video of $T$ seconds receives $K=\max(1,\operatorname{round}(5T/60))$ moments, about five per minute. We compared five selectors:
 \begin{itemize}
 \item U places moments evenly through the video.
 \item V chooses the frames with the highest local visual novelty, with a bonus for frames at shot boundaries.
@@ -71,7 +71,7 @@ Every selector chooses the same number of moments for a video, so selectors diff
 \item O, the oracle, uses the start times of the professional AD. O measures how much room for improvement remains and cannot be deployed.
 \end{itemize}
 
-\Acue{} and AV score candidate moments in two steps, which keeps importance separate from timing. They first find candidate events from their cues. They then move each candidate into a nearby speech-free gap that is long enough for a description, keep chosen moments at least two seconds apart, and choose the $K$ best candidates. A video with few candidates or few long gaps can yield fewer than $K$ moments; we report these shortfalls and do not pad them.
+\Acue{} and AV score candidate moments in two steps, which keeps importance separate from timing. They first find candidate events from their cues. They then move each candidate into a nearby speech-free gap that is long enough for a description, keep chosen moments at least two seconds apart, and choose the $K$ best candidates. A video with few candidates or few long gaps can yield fewer than $K$ moments; we report these shortfalls and do not pad them. Selectors therefore differ in which moments they choose, in how many they return and in how many of those leave room for a description.
 
 \subsection{Description generation}
 A frozen vision-language model wrote one description for each chosen moment from four frames spanning two seconds around the moment. Each description has a word budget of $\lfloor 3\Delta t\rfloor$ words, where $\Delta t$ is the length in seconds of the speech-free gap that starts at the moment. A 2.5-second gap, for example, allows seven words. We tested two prompts. Prompt P0 asks plainly for a description within the word budget. Prompt P1 adds a short summary of AD guidelines and three professional descriptions taken from the training split. Both prompts include the same audio timeline, a short text list of nearby speech and sound events. We decoded at temperature zero.
@@ -79,7 +79,7 @@ A frozen vision-language model wrote one description for each chosen moment from
 A description is valid when the model finishes it within the token limit and it stays within its word budget. We kept invalid descriptions in every count and never shortened them to fit.
 
 \section{Experimental setup}
-We fixed the data, models and analysis plan before running the test conditions, and we report every planned condition, including those we could not run.
+We fixed the data, models and conditions before running the test conditions, and we report every planned condition, including those we could not run. We declared the families of statistical comparisons later (Section~\ref{sec:metrics}).
 
 \subsection{Data}
 REFRAMED~\cite{reframed}, a movie AD benchmark with professional AD tracks and dialogue subtitles, is our primary benchmark. We used a fixed subset of 30 test clips from ten movies and a separate development subset of 10 clips. The proposal allows reducing the test set to 30 clips, and we did not change the membership after seeing results. The professional examples in prompt P1 come from the training split only.
@@ -118,7 +118,7 @@ Every metric keeps all requested moments and all test clips in its denominator, 
 
 Text similarity applies only to valid descriptions that match a professional AD start in time. BERTScore~\cite{bertscore} compares the words of the two texts using contextual embeddings, sentence-embedding cosine~\cite{sbert} compares their overall meaning, and OpenCLIP text similarity compares them in the OpenCLIP embedding space. These scores describe the matched descriptions only and do not measure overall quality.
 
-We synthesized every valid description with the Piper text-to-speech system~\cite{piper} at 1.2 times normal speed. A description fits when its audio does not overlap speech detected by VAD or Whisper. Fitting is judged for each description alone, so we separately measured self-overlap, the time during which two or more descriptions play at once. If two four-second descriptions start two seconds apart, for example, each may fit a pause, but they overlap for two seconds.
+We synthesized every valid description with the Piper text-to-speech system~\cite{piper} at 1.2 times normal speed. A description fits when its audio does not overlap speech detected by VAD or Whisper. Fitting is judged for each description alone, so we separately measured self-overlap, the summed time of extra narration layers inside speech-free gaps. A second in which two descriptions play counts once, and a second in which three play counts twice. If two four-second descriptions start two seconds apart in one pause, for example, each may fit that pause, but they add two seconds of self-overlap.
 
 Question answering accepts only a single answer letter and counts missing, unreadable and failed answers as wrong. For comparisons, we treated movies (REFRAMED) or videos (question answering) as the unit, because clips from one movie are not independent. We computed 95\% bootstrap intervals~\cite{efron} with 10,000 resamples and two-sided Wilcoxon signed-rank tests~\cite{wilcoxon}, which compare paired values without assuming a normal distribution. Within each declared family of comparisons, the Holm correction~\cite{holm} adjusts each p-value for the number of tests. The intervals hold for each comparison separately, not for the family jointly. We declared the REFRAMED comparison families after we had seen the selector results, so they are not preregistered.
 
@@ -159,10 +159,14 @@ Moments two seconds apart do not prevent their descriptions from overlapping. Su
 The Whisper-based sound baseline produced no bracketed sound tags, such as ``[music]'', on any of the ten development clips. This result shows a limitation of the baseline; it does not show that the clips contain no sounds. Measuring missed or invented sound events requires human labels, which we do not have.
 
 \section{Test results}
-On the 30 test clips, audio-cue selection matched professional timing best, before and after description generation, and no question-answering comparison was significant.
+On the 30 test clips, audio-cue selection with gap snapping matched professional timing best among the deployable selectors, before and after description generation, and no question-answering comparison was significant.
 
 \subsection{Selectors before generation}
-\Acue{} and AV chose moments closest to the professional AD starts among the deployable selectors (Table~\ref{tab:selectors}). All 31 selector configurations, the five core selectors plus the ablation variants, cover all 30 test clips. Before any description was written, placement F1 was 0.311 for U, 0.389 for V, 0.505 for \Acue{}, 0.494 for AV and 0.839 for the oracle O. The full results files also contain the ablation variants: speech cues only, sounds only, trigger and suppress weights, sound source, event-time and gap placement, per-class weights, and memory novelty.
+\Acue{} and AV chose moments closest to the professional AD starts among the deployable selectors (Table~\ref{tab:selectors}). All 31 selector configurations, the five core selectors plus the ablation variants, cover all 30 test clips. Before any description was written, placement F1 was 0.311 for U, 0.389 for V, 0.505 for \Acue{}, 0.494 for AV and 0.839 for the oracle O. The lead of \Acue{} over V does not isolate audio cues against visual cues, because \Acue{} also moves moments into speech-free gaps and V does not. AV, which also moves moments, scored 0.457 when we kept its moments at the event times instead, still above the 0.389 of V. This descriptive pair of numbers does not settle the question: AV and V differ in more than their cues, and we did not run \Acue{} without gap snapping.
+
+For the trigger or suppress question, AV scored 0.494 with a positive non-speech sound weight and 0.470 with a negative one, a difference of 0.024 (95\% interval [$-0.020$, 0.066], Holm-adjusted $p=1.0$). This test does not show which direction is better.
+
+The full results files also contain the ablation variants: speech cues only, sounds only, trigger and suppress weights, sound source, event-time and gap placement, per-class weights, and memory novelty.
 
 \begin{table}[h]
 \centering\small
@@ -171,7 +175,9 @@ On the 30 test clips, audio-cue selection matched professional timing best, befo
 \end{table}
 
 \subsection{Descriptions}
-All ten Qwen conditions completed, and 3,108 of 3,398 requests produced valid descriptions (Table~\ref{tab:formal}). The 290 failures comprise 256 descriptions over their word budget and 34 that reached the token limit; no prepared moment is missing. We synthesized all 3,108 valid descriptions, and 3,024 fit their pause. The ten paid-API conditions remain in the table as deferred. Figure~\ref{fig:formalcoverage} shows how many moments each stage lost.
+Many chosen moments never reached the model. A moment whose word budget is zero is not sent, and under each prompt this removed 105 of the 388 moments of U, 83 of V and 23 of O, but none of \Acue{} or AV. Across the ten Qwen conditions, 3,880 moments were requested, 3,820 were chosen and 3,398 were sent to the model. Because F1 after generation counts only valid descriptions, this loss lowers U, V and O and helps explain the lead of \Acue{}.
+
+All ten Qwen conditions completed, and 3,108 of the 3,398 inputs produced valid descriptions (Table~\ref{tab:formal}). The 290 failures comprise 256 descriptions over their word budget and 34 that reached the token limit; no prepared moment is missing. We synthesized all 3,108 valid descriptions, and 3,024 fit their pause. The ten paid-API conditions remain in the table as deferred. Figure~\ref{fig:formalcoverage} shows how many moments each stage lost.
 
 \begin{table*}[t]
 \centering\scriptsize
@@ -225,6 +231,8 @@ Small samples, machine-detected speech and sounds, and the missing human evaluat
 
 VAD and the sound detector make errors that we have not measured. Without human labels, our speech-free gaps and sound classes have unknown error rates. Text similarity can reward shared wording without checking what the frames show, and a model that hears audio may describe what it hears rather than what it sees. Measuring these failures needs human or otherwise independent checks.
 
+The comparison of \Acue{} and AV with U and V combines two differences, the cues and the use of speech-free gaps, and we did not run a design that separates them.
+
 The \Acue{} and AV results depend on the bridged speech cues described in Section~\ref{sec:audio}, and the project's own speech-cue module might rank moments differently. Budgets of eight words or fewer cause most budget failures (Section~\ref{sec:p1}), so the budget rule itself affects how many moments yield valid descriptions.
 
 Several planned parts of the study are missing. EgoSchema has no audio, so it cannot support audio claims. Cue2Narrate was unavailable. The paid-model conditions, the rubric judge, the 60 blinded peer comparisons and the sound-event labels are deferred. We did not fill any of these gaps with invented annotations or proxy ratings, so the local experiments do not complete every requirement of the proposal.
@@ -235,20 +243,20 @@ We have prepared but not run the two evaluations of description quality. The pro
 The blinded team comparison is ready to distribute but has no ratings yet. It compares 60 pairs of descriptions across three contrasts: AV against \Acue{}, V against U, and P1 against P0 for \Acue{}. Two of the five team members rate each pair, so each member rates 24 pairs, and no member sees the same clip twice. Raters score both descriptions from 1 to 5 on four criteria, flag overlap with dialogue and with other descriptions, and state a preference. The project log records the five reviewer packages as built; distribution and a check of the audio mixes by a listener are pending. We wrote the analysis before any rating: for each criterion, the paired difference averaged within movies, 95\% bootstrap intervals over movies, and exact signed-rank tests with Holm correction over 12 tests, withheld until all ratings are in. The raters built the systems, so the results will be exploratory team judgments, not a user study.
 
 \section{What we learned}
-Our results suggest that where a description can be spoken matters as much as what is worth describing. \Acue{} and AV move moments into speech-free gaps, and on the test clips neither placed a moment inside speech, against 79 moments for U and 63 for V. Moving AV's moments into gaps raised its placement F1 from 0.457 at the event time to 0.494, although that difference was not significant after Holm correction (adjusted $p=1.0$).
+Moving moments into speech-free gaps keeps them usable, but our data do not show how much it adds to timing agreement. \Acue{} and AV move moments into gaps, and on the test clips neither placed a moment inside speech, against 79 moments for U and 63 for V. Moving AV's moments into gaps raised its placement F1 from 0.457 at the event time to 0.494, although that difference was not significant after Holm correction (adjusted $p=1.0$).
 
 Adding cues did not improve timing. AV, which adds visual novelty to the \Acue{} signals, scored 0.081 lower in placement F1 than \Acue{} under P0 (95\% interval [$-0.178$, $-0.001$], Holm-adjusted $p=0.74$). Signed and per-class sound weights also produced no comparison that survived correction.
 
-Prompt P1 changed the style of descriptions but not their timing. No comparison of P1 against P0 survived correction for any of the five selectors, and P1 made development descriptions longer, mainly where budgets were large (Section~\ref{sec:p1}).
+Prompt P1 changed the style of descriptions, and we detected no change in their timing. No comparison of P1 against P0 survived correction for any of the five selectors, and P1 made development descriptions longer, mainly where budgets were large (Section~\ref{sec:p1}).
 
-A description that fits its own pause does not make a working schedule. Descriptions that each avoided dialogue still played over each other for 7,651.939 seconds in total across the ten Qwen conditions. A joint scheduler, such as the one of Sterner et al.~\cite{sterner2026}, is the clearest missing component.
+A description that fits its own pause does not make a working schedule. Self-overlap totaled 7,651.939 seconds across the ten Qwen conditions, although 3,024 of the 3,108 descriptions each fit their pause. A joint scheduler, such as the one of Sterner et al.~\cite{sterner2026}, is the clearest missing component.
 
 Keeping every requested moment in the denominator exposed errors that average scores would hide. During review we found and fixed several silent failures of this kind (Appendix~\ref{sec:agentlog}).
 
 \section{Reproducibility and conclusion}
 We froze the source code for every inference run and recorded the code, configuration and input of each run. The test descriptions used source commit \texttt{09abb6c}, the long-video audio conditions used \texttt{a7e0e1a}, and their visual controls used \texttt{1f5fb60}. We reused model weights and cached features only after compatibility checks. The agent log records each change and failure, and the reproduction guide records commands, artifact locations and the order of stages. Large data, model weights and raw outputs remain outside the Git repository.
 
-On this fixed test set, selectors that use audio cues placed descriptions closer to professional AD than evenly spaced moments, but description generation and narration introduced substantial further failures. Our results do not yet show that listeners prefer these descriptions or that the selectors help long-video question answering at an equal frame budget. An audio timeline raised the number of valid descriptions at identical moments, without evidence of better content. Neither long-video nor EgoSchema question answering showed a significant difference after correction. The human and paid-model evaluations, and the limits on frame budget, remain open.
+On this fixed test set, selectors that use audio cues and speech-free gaps placed descriptions closer to professional AD than evenly spaced moments, but description generation and narration introduced substantial further failures. Our results do not yet show that listeners prefer these descriptions or that the selectors help long-video question answering at an equal frame budget. An audio timeline raised the number of valid descriptions at identical moments, without evidence of better content. Neither long-video nor EgoSchema question answering showed a significant difference after correction. The human and paid-model evaluations, and the limits on frame budget, remain open.
 
 \begin{thebibliography}{99}\small
 \bibitem{proposal} PYRO-KD team. \emph{Cue-Driven Keyframe Selection for Long-Video Audio Description \& QA: Revision 1.5}. Project proposal. Local copy: \texttt{docs/PROPOSAL\_REVISION\_1\_5.txt}.
@@ -293,6 +301,8 @@ The agents used shell and Python, Git and GitHub, the Slurm scheduler, read-only
 
 \subsection{Where agents and integrations failed}
 Agents made and fixed the following errors. The fixes apply to later runs unless the text says otherwise.
+
+\textbf{Overstated claims in an earlier draft.} A later check of this report found no wrong number in the tables but found claims beyond the evidence: a selector comparison that mixed cues with gap use, unreported moments with a zero word budget, a statement about when the analysis plan was fixed, and an unsupported conclusion about speech-free gaps. This draft corrects the wording without new inference.
 
 \textbf{Stale output reuse.} The early experiment runner could reuse outputs after a configuration change. The runner now ties each output to its source files, configuration, split membership and P1 examples, and rejects older outputs that lack a matching identity. Tests cover changed inputs and safe reuse.
 
