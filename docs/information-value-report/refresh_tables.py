@@ -83,7 +83,10 @@ def main():
         text+='\nVideo-clustered comparisons: '+ '; '.join(NAMES[r['a']]+' minus '+NAMES[r['b']]+f", {100*r['mean_diff']:.2f} percentage points, 95\\% interval [{100*r['ci_low']:.2f}, {100*r['ci_high']:.2f}], $p_{{Holm}}={r['holm_p']:.3f}$" for r in long['contrasts'])+'.\n'
     save('qa-results.tex',text)
     if pending:
-        save('abstract-results.tex','Full frozen evaluation is in progress. This draft reports completed development evidence and does not yet claim held-out selector improvement.')
+        if test_path.exists():
+            save('abstract-results.tex','The frozen thirty-clip movie evaluation also yields identical AV/V selections and no statistically established selector improvement. Full QA evaluation is in progress.')
+        else:
+            save('abstract-results.tex','Full frozen evaluation is in progress. This draft reports completed development evidence and does not yet claim held-out selector improvement.')
     else:
         save('abstract-results.tex','We additionally report thirty movie test clips, 490 EgoSchema questions and a twelve-video, 36-question Video-MME diagnostic with fixed denominators and paired analyses. Historical outcome exposure makes these added evaluations exploratory. Independent human AD quality ratings remain pending.')
     (HERE/'table-provenance.json').write_text(json.dumps({'source_sha256':SOURCES,'pending':pending},indent=2)+'\n')
