@@ -105,7 +105,7 @@ DRY_RUN=1 bash hpc/submit_stage.sh audio-cues      # print the sbatch command wi
 bash hpc/submit_stage.sh tests                      # CPU unit tests on a compute node
 ```
 
-`hpc/submit_stage.sh` maps each stage to CPU or GPU resources from the cluster profile (`hpc/profiles/cloud_bursting.sh`, or `torch.sh`, which needs its partitions filled in). Jobs requeue safely because every stage resumes. The recorded Revision 1.5 jobs use the course Cloud Bursting cluster; Torch download paths are historical source locations. Frozen configs record the validated local dataset paths. The original generation scripts (`hpc/submit.sh`, `scripts/run_ad_vlm.py`) still work and are documented in [hpc/README.md](hpc/README.md).
+`hpc/submit_stage.sh` maps each stage to CPU or GPU resources from the cluster profile (`hpc/profiles/cloud_bursting.sh`, or `torch.sh`, which needs its partitions filled in). Jobs requeue safely because every stage resumes. The recorded Revision 1.5 jobs use the course Cloud Bursting cluster; Torch download paths are historical source locations. Frozen configs record the validated local dataset paths. `scripts/run_ad_vlm.py` can also be run directly; see [hpc/README.md](hpc/README.md).
 
 ## Selector-only evaluation with the original script
 

@@ -1723,5 +1723,11 @@ hpc/config.sh, hpc/prepare_data.sh, scripts/make_smoke_moments.py, src/datasets/
 docs/CAPTION_QA_PROTOCOL.md and DEVELOPMENT_LOG.md. Kept on purpose: DEVELOPMENT_LOG.md,
 docs/slides, docs/FROZEN_PREPARATION_COMMANDS.md, the freeze and derive scripts that may
 have produced frozen inputs, and historical mentions in this log and EXPERIMENT_STATUS.md.
-Verification: 948 passed, 6,018 subtests; a repository-wide search finds no remaining live
-reference to a removed file. Everything removed stays in git history.
+Verification: 948 passed, 6,018 subtests. Everything removed stays in git history.
+
+Correction (4 Dec): the first version of this entry claimed no live reference to a removed
+file remained. That was wrong: Kiran's review of PR 33 found README.md still pointing at
+hpc/submit.sh, because the agent's search filtered out whole lines containing
+submit_stage.sh. Also from that review: updated the launcher-era presets and log file
+names in hpc/README.md, marked its old findings as historical, and gave
+scripts/make_smoke_moments.py a complete command.
