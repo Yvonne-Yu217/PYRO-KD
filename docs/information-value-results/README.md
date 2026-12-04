@@ -51,14 +51,13 @@ The initial audio-coverage penalty reduced pre-generation timing F1 from
 0.311 for V-flat to 0.256 for AV-flat. AV-hierarchical scored 0.247. These are
 development diagnostics, not final playable-caption scores. One inspected
 judgment treated a Music label as partial evidence for a visible bodily action.
-The next revision requires concrete same-content audio evidence and reuses
-the visual and importance inference. Its GPU run is job 56019, with dependent
-CPU evaluation and control audit 56020.
+The completed revision requires concrete same-content audio evidence and reuses
+the visual and importance inference. GPU 56019 and dependent CPU evaluation
+and control audit 56020 completed successfully; their results lead this page.
 
-Outstanding work is to evaluate the coverage-only revision, freeze the method
-and run the planned exploratory test and QA comparisons. The ten-question
-EgoSchema pilot is queued as job 56027. Independent human semantic judgments
-remain pending.
+The method is frozen and the planned exploratory test and full QA jobs are
+running or dependency-queued. The completed ten-question EgoSchema pilot is
+reported above. Independent human semantic judgments remain pending.
 The results here establish an operational failure mode; they do not establish
 that the new selector improves semantic quality.
 

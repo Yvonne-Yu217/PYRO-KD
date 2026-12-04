@@ -8,7 +8,8 @@ It must describe tooling and division of work, agent failures, and diagnosis and
 verification. The course gives the greatest weight to failures and verification.
 This file is the chronological evidence record. The final appendix should use
 the three sections below, selecting concrete cases with artifact and commit links.
-The December 3 experiment is ongoing; its final appendix is not yet assembled.
+The December 3 experiment is ongoing. A draft appendix is assembled in
+`docs/information-value-report/main.tex`; full frozen evaluation is pending.
 
 ### 1. Tooling and division of work
 
@@ -30,8 +31,8 @@ are still pending. Agent visual inspection must not be reported as a human study
 | Case | Agent error or failed approach | Evidence and diagnosis | Correction and verification status |
 |---|---|---|---|
 | IV-01 | Incorrectly attributed absent job logs to a filename mismatch. | `burst_cli.py` already forces `batch-%j.out`; Slurm showed a cloud node still starting, with no batch step yet. | Corrected the user-facing claim. Job 55300 later produced the expected logs and completed with exit `0:0`. |
-| IV-02 | Assumed structured model output was a JSON object. | Job 55303 failed with `AttributeError` at `validate_facts`; the model emitted a bare array. | Validate supported root types and reject malformed roots explicitly. Regression tests pass. A new GPU validation is still required. |
-| IV-03 | A syntactically plausible model result was visually wrong. | The first window shows a plane and car; the model emitted “the dog is running” and omitted importance. Agent subsequently inspected all four source frames (000003, 000004, 000006, 000007); none shows a dog. Raw request/result is retained in `dev-v2/requests`. | Do not assign a fabricated score. Replace the failed structured-extraction prompt with the established P0 visual description prompt and separate scalar judgments. Revised real-data smoke is pending. |
+| IV-02 | Assumed structured model output was a JSON object. | Job 55303 failed with `AttributeError` at `validate_facts`; the model emitted a bare array. | Validate supported root types and reject malformed roots explicitly. Regression tests passed. The subsequent real GPU smoke exposed a semantic failure, recorded in IV-03. |
+| IV-03 | A syntactically plausible model result was visually wrong. | The first window shows a plane and car; the model emitted “the dog is running” and omitted importance. Agent subsequently inspected all four source frames (000003, 000004, 000006, 000007); none shows a dog. Raw request/result is retained in `dev-v2/requests`. | Do not assign a fabricated score. Replace the failed structured-extraction prompt with the established P0 visual description prompt and separate scalar judgments. The revised real-data smoke and full development run completed; later failures and controlled corrections are recorded in IV-06 through IV-15. |
 | IV-04 | Claimed a dependency change had succeeded before reading its command result. | `scontrol update` returned “Unspecified error”; job 55307 remained `DependencyNeverSatisfied`. | Corrected the claim, cancelled only the unstarted agent-owned job, verified cancellation and no assigned node, then submitted replacement 55320. |
 | IV-05 | Initial shared-scheduler controls used timestamp order as priority. | Code inspection showed chronological rank would preferentially retain early events. | Preserve the original selector scores; uniform candidates retain equal priority. Fixed before new-method inference. |
 
@@ -39,11 +40,11 @@ are still pending. Agent visual inspection must not be reported as a human study
 
 | Claim | Evidence | What it establishes |
 |---|---|---|
-| Latest baseline was reproduced on development inputs | All five selector runs on 10 REFRAMED development clips; output root `/scratch/yy5919/pyro-information-value-20261203/baseline-results` | Selection-only timing metrics; no claim of semantic quality. |
+| Latest baseline was reproduced on development inputs | All five selector runs on 10 REFRAMED development clips; output root `/scratch/yy5919/pyro-information-value-20261203/baseline-results` | 804 generated outputs, 719 valid, and measured TTS for every valid caption; semantic quality remains separate. |
 | GPU allocation is an A100 | Job 55300 `nvidia-smi`: A100-SXM4-40GB, 40960 MiB; Slurm exit `0:0`, elapsed 4m08s | Actual GPU execution and four valid baseline captions. |
 | Four baseline captions fit when spoken | Pinned Piper rendering and measured 1.2x WAV evaluation: 20.895 seconds, zero VAD/Whisper collision and zero narration self-overlap | Measured timing for these four captions only. |
-| New scheduling/cache invariants hold in tests | 19 targeted local tests, including non-overlap, quota redistribution, missing-audio handling, changed-image/model/prompt rejection and corrupt-cache refusal | Software behavior on test inputs; new-model quality remains unverified. |
-| Final new-method result is ready | Pending complete real-data smoke, development review, freeze, evaluation and artifact checks | Do not declare improvement or completion before these gates pass. |
+| New scheduling/cache invariants hold in tests | 38 targeted local and HPC tests, including non-overlap, quota redistribution, cache identity, label-free QA preparation and matched-budget reporting | Software behavior plus real development diagnostics; these tests do not establish model quality. |
+| Final new-method result is ready | Smoke, development review and freeze are complete; test/QA jobs and artifact checks are still running | Do not declare improvement or completion before these gates pass. |
 
 Incremental implementation commits include `c54e20b`, `ddc45dd`, `9a29ab9`,
 `d6ddd3b`, `ddfcb5c` and `a2d676d`. Exact jobs, commands and artifact locations
