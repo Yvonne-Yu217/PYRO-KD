@@ -45,8 +45,9 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 
 | 2026-12-04 | 56380 | interactive | - | command channel (4 h) | ended early (~1 h), HTTP 500 again |
 | 2026-12-04 | 56433 | interactive | - | command channel (4 h), existing portal session | running |
-| 2026-12-04 | 56434 | c12m85-a100-1 | 4a141a4 | repro P0: generate + evaluate-generation + report (resubmit of 56403) | submitted |
-| 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | submitted |
+| 2026-12-04 | 56434 | c12m85-a100-1 | 4a141a4 | repro P0: generate + evaluate-generation + report (resubmit of 56403) | CANCELLED by uid 0 before starting (system side, like 56403) |
+| 2026-12-04 | 56443 | c12m85-a100-1 | 4a141a4 | fetch `all-mpnet-base-v2@main`; repro P0 generate/evaluate/report; re-evaluate + report soundtrack-residual | submitted |
+| 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | COMPLETED (24 min), all 11 runs. `sent_cos` unavailable: `all-mpnet-base-v2` was cached only at a pinned commit, not at `main`. The roberta-large pooler warnings come from BERTScore and are expected. |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
@@ -82,3 +83,46 @@ References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-resu
 - `cache/egoschema` frames and the EgoSchema label file: needed to run caption QA (PR #30) for the first time
   on real data. Decision: wait for access rather than rebuild EgoSchema, so the caption and frame-QA runs
   keep identical pixels, which the protocol checks.
+
+## Dev results, P0 (job 56435; one experiment, identical inputs for every selector)
+
+Generation-matrix macro F1 (placement with real word counts, +/-2 s) and text metrics; selector-only F1 for reference.
+Dialogue redundancy = share of an AD's content words found in the ASR within +/-10 s (`eval/dialogue_redundancy.json`).
+
+| selector | selector-only F1 | generated F1 [95% CI] | over budget | BERTScore | CLIP text | redundancy mean / any-overlap / video macro |
+|---|---|---|---|---|---|---|
+| U | 0.340 | 0.186 [0.071, 0.314] | 0.387 | 0.858 | 0.451 | 0.012 / 0.038 / 0.009 |
+| V | 0.323 | 0.270 [0.166, 0.369] | 0.202 | 0.865 | 0.473 | 0.004 / 0.032 / 0.003 |
+| A_cue | 0.488 | 0.439 [0.360, 0.518] | 0.058 | 0.865 | 0.456 | 0.009 / 0.058 / 0.018 |
+| AV_v2 | 0.483 | 0.455 [0.367, 0.539] | 0.075 | 0.865 | 0.452 | 0.009 / 0.045 / 0.015 |
+| O | 0.932 | 0.590 [0.382, 0.764] | 0.217 | 0.867 | 0.461 | 0.005 / 0.032 / 0.004 |
+| V_sr_flat | 0.434 | 0.395 [0.318, 0.477] | 0.084 | 0.867 | 0.460 | 0.009 / 0.047 / 0.018 |
+| V_sr_hier | 0.423 | 0.362 [0.282, 0.450] | 0.091 | 0.868 | 0.454 | 0.008 / 0.036 / 0.016 |
+| A_sr_flat | 0.400 | 0.345 [0.235, 0.459] | 0.086 | 0.869 | 0.456 | 0.014 / 0.049 / 0.034 |
+| A_sr_hier | 0.368 | 0.316 [0.206, 0.429] | 0.078 | 0.866 | 0.450 | 0.010 / 0.035 / 0.031 |
+| AV_sr_flat | 0.381 | 0.343 [0.269, 0.431] | 0.074 | 0.865 | 0.457 | 0.008 / 0.035 / 0.016 |
+| AV_sr_hier | 0.411 | 0.349 [0.267, 0.445] | 0.091 | 0.866 | 0.469 | 0.011 / 0.048 / 0.018 |
+
+Predeclared contrasts on dialogue redundancy (video means, n=10, bootstrap 95% CI, seed 0):
+AV_sr_flat - V_sr_flat -0.002 [-0.005, 0.000]; AV_sr_hier - AV_sr_flat +0.002 [0.000, +0.006];
+AV_sr_flat - AV_v2 +0.001 [-0.004, +0.008].
+
+Reading (dev, 10 clips, exploratory):
+- Timing: no soundtrack-residual variant beats A_cue or AV_v2 (AV_sr_flat - AV_v2 = -0.11 generated F1).
+  V_sr beats plain V by +0.11 to +0.13, so the concept-bank importance helps on its own; subtracting audio
+  coverage (AV_sr) lowers it again. Hierarchical vs flat is mixed (+0.006 AV, -0.03 V, -0.03 A).
+- Redundancy is at the floor for every selector: about 1% of content words, 3-6% of descriptions with any
+  overlap. Qwen P0 descriptions of frames rarely restate dialogue, so this metric cannot show the benefit the
+  method targets, and the three predeclared contrasts are all within +/-0.002. Sound-event redundancy (AD
+  naming a sound the tagger hears) is not measured; adding it now would be post hoc and exploratory.
+- BERTScore (0.858-0.869) and CLIP text (0.450-0.473) barely separate selectors.
+
+## Description quality vs the team's earlier runs
+
+U has identical timestamps here and in the team's pilot (`reframed_local_dev_pilot_v1`), so it isolates the
+generation side. Of 62 shared U moments, only 19 prompts are identical: each moment's word limit comes from
+the speech gaps, which differ on rebuilt caches. Of those 19, only 5 outputs are identical (pilot used
+`max_new_tokens` 128 vs 192 here, and torch/transformers versions differ). Generated F1 is lower across
+the board (U 0.186 vs 0.223, V 0.270 vs 0.291, A_cue 0.439 vs 0.477-0.481, AV_v2 0.455 vs 0.480,
+O 0.590 vs 0.626), so the gap comes from both inputs (word limits) and generation (versions), not from the
+selectors.
