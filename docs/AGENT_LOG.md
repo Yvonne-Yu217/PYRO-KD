@@ -2332,3 +2332,8 @@ success, with no GPU allocated while waiting.
 Owned command57134 was released after transfers and submission; OOD confirms
 it completed after1,278seconds. CPU selection57151 remains active and dependent
 A10057157 has no allocated GPU. No authentication renewal is required.
+
+A reviewable CSV now exports all1,470 completed EgoSchema question/condition
+rows, binding input, prediction and evaluation files and retaining answer
+indices, model outputs, failures and frame counts. It contains no question or
+option text. Its counts and correct-answer totals match the paired report.

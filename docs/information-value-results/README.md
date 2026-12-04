@@ -27,7 +27,8 @@ The [full EgoSchema evaluation](ego-heldout-paired.json) is complete: matched
 uniform sampling scores319/490 (65.10%), V-flat317/490 (64.69%) and
 V-hierarchical314/490 (64.08%). All1,470 answers are valid and all three
 Holm-adjusted paired p-values are1.00. Every condition uses29,200 frames.
-[Local collection verification](ego-heldout-collection-verification.json)
+[Per-question results](ego-heldout-per-question.csv) preserve every score, answer
+index, model output and frame budget. [Local collection verification](ego-heldout-collection-verification.json)
 reproduces scores, source hashes and paired statistics. The
 [candidate diagnostics](ego-heldout-diagnostics-summary.json) retain22,034 valid
 candidates and16 failures, with identical flat/hierarchical sets on126/490
