@@ -149,3 +149,35 @@ Code: `src/evaluation/sound_redundancy.py`, `scripts/evaluate_sound_redundancy.p
   AV_sr_flat - AV_v2), video-level paired bootstrap, 10,000 resamples, seed 0. Lower is better.
 - Caveat: it uses the tagger and concept-sound pairs AV_sr is built on, so it tests whether the generated
   text follows the selector's intent, not redundancy as a listener perceives it.
+
+### Sound-redundancy results (dev, P0, `eval/sound_redundancy.json`, computed after the definition commit 9bf4924)
+
+| selector | descriptions | redundant (pooled / video macro) | mention rate (video macro) | heard share of mentions | generated F1 |
+|---|---|---|---|---|---|
+| U | 53 | 0.151 / 0.183 | 0.588 | 0.192 | 0.186 |
+| V | 62 | 0.177 / 0.160 | 0.481 | 0.197 | 0.270 |
+| A_cue | 86 | 0.140 / 0.106 | 0.416 | 0.189 | 0.439 |
+| AV_v2 | 89 | 0.146 / 0.113 | 0.415 | 0.195 | 0.455 |
+| O | 63 | 0.111 / 0.089 | 0.486 | 0.160 | 0.590 |
+| V_sr_flat | 85 | 0.200 / 0.143 | 0.468 | 0.238 | 0.395 |
+| V_sr_hier | 83 | 0.169 / 0.119 | 0.446 | 0.203 | 0.362 |
+| A_sr_flat | 82 | 0.085 / 0.050 | 0.378 | 0.129 | 0.345 |
+| A_sr_hier | 86 | 0.116 / 0.077 | 0.383 | 0.182 | 0.316 |
+| AV_sr_flat | 85 | 0.118 / 0.088 | 0.425 | 0.145 | 0.343 |
+| AV_sr_hier | 83 | 0.108 / 0.082 | 0.382 | 0.136 | 0.349 |
+
+Contrasts on the sound-redundant rate (video level, n=10, bootstrap 95% CI, seed 0; lower is better):
+- AV_sr_flat - V_sr_flat: -0.055 [-0.110, 0.000]
+- AV_sr_hier - AV_sr_flat: -0.006 [-0.021, +0.003]
+- AV_sr_flat - AV_v2: -0.025 [-0.054, 0.000]
+
+Reading (exploratory; 10 clips; the metric shares AV_sr's tagger and pairs):
+- Unlike dialogue redundancy, this metric is off the floor: half the descriptions name a sound-paired concept,
+  and 5-18% (video macro) name one the tagger hears nearby.
+- The residual term does what it is built to do: AV_sr_flat produces fewer sound-redundant descriptions
+  than V_sr_flat (0.088 vs 0.143, about 40% fewer) and somewhat fewer than AV_v2 (0.088 vs 0.113). Both
+  intervals reach zero, so on dev this is a direction, not an effect.
+- It costs placement: AV_sr_flat is 0.05 generated F1 below V_sr_flat and 0.11 below AV_v2.
+- Hierarchical vs flat: no difference here.
+- The oracle O (human AD times) is also low (0.089), so human describers at those times often do not name
+  sounds the tagger hears; this supports the premise, within the metric's limits.
