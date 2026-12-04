@@ -252,5 +252,5 @@ Reading:
 - (3) AV_sr_flat is 0.052 F1 below the team's AV_v2. The clustered CI just reaches zero and the Holm-adjusted
   test is not significant, so this is a likely deficit, not a demonstrated one. No contrast is significant.
 - Descriptive: the concept-bank score replicates its dev gain over change-based V (V_sr_flat 0.465 vs V
-  0.367), and the label-free 1-s grid recovers far more human AD placed in long speech-free stretches
-  (silent-GT recall 0.58-0.75 vs 0.00 for A_cue and AV_v2). AV_v2 remains the best non-oracle selector.
+  0.367). Silent-GT recall (0.58-0.75 for the sr selectors vs 0.00 for A_cue and AV_v2) rests on only 8 of
+  548 human AD starts in 6 clips, so it is anecdotal. AV_v2 remains the best non-oracle selector.
