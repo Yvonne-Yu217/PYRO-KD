@@ -2366,3 +2366,16 @@ Original data, outputs and permissions are unchanged. Recipient NetID was
 requested for a scoped read ACL; access remains private pending that answer.
 The copied manifests retain original absolute paths, so this is a comparison
 snapshot rather than a silently relocated inference cache.
+
+The user subsequently requested access for all users. At 21:23 UTC the isolated
+copy was opened with directory mode 0755 and read-only files for other users.
+All 2,765 copied entries passed SHA256SUMS; all copied files and directories were
+checked for other-user readability/traversal and absence of other-user write
+permission. The original derived-data root remains 0700. The share includes an
+access receipt and updated README; no message was sent to the teammate.
+
+A100 continuation 57157 was requeued once during cloud-node configuration,
+before model inference began, and assigned a replacement node. The original
+selection and exports remain intact; no duplicate job or changed method was
+submitted. The report generator now retains actual QA counts in its final
+abstract after all results arrive. The current draft compiles to seven pages.

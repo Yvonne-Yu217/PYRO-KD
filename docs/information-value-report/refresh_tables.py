@@ -105,7 +105,12 @@ def main():
         else:
             save('abstract-results.tex','Full frozen evaluation is in progress. This draft reports completed development evidence and does not yet claim held-out selector improvement.')
     else:
-        save('abstract-results.tex','We additionally report thirty movie test clips, 490 EgoSchema questions and a twelve-video, 36-question Video-MME diagnostic with fixed denominators and paired analyses. Historical outcome exposure makes these added evaluations exploratory. Independent human AD quality ratings remain pending.')
+        ego_scores=[100*ego['accuracy'][name] for name in ('U-matched','V-flat','V-hierarchical')]
+        long_counts={name:round(score*36) for name,score in long['accuracy'].items()}
+        save('abstract-results.tex',
+             f'On 490 EgoSchema questions, matched uniform sampling scores {ego_scores[0]:.2f}\\%, versus {ego_scores[1]:.2f}\\% for flat and {ego_scores[2]:.2f}\\% for hierarchical visual selection. '
+             f'On the twelve-video Video-MME diagnostic, uniform, AV-flat and AV-hierarchical answer {long_counts["U-matched"]}, {long_counts["AV-flat"]} and {long_counts["AV-hierarchical"]} of 36 questions correctly. '
+             'Historical outcome exposure makes these added evaluations exploratory. Independent human AD quality ratings remain pending.')
     accounting_path=DATA/'compute-accounting.json'
     if accounting_path.exists():
         accounting=read(accounting_path.name)
