@@ -29,12 +29,15 @@ def main():
     selections=json.loads((args.root/'selection.json').read_text())
     by={(s['condition'],s['video_id']):s for s in selections}
     comparisons=[]
-    for a,b in [('AV-flat','V-flat'),('AV-hierarchical','AV-flat'),('V-hierarchical','V-flat')]:
+    for a,b in [('AV-flat','V-flat'),('AV-hierarchical','V-hierarchical'),
+                ('AV-hierarchical','AV-flat'),('V-hierarchical','V-flat')]:
         for v in prepared['videos']:
             if (a,v['video_id']) not in by: continue
             left={c['id'] for c in by[a,v['video_id']]['selected']}
             right={c['id'] for c in by[b,v['video_id']]['selected']}
             comparisons.append({'a':a,'b':b,'video_id':v['video_id'],'identical':left==right,
+                'identical_order':[c['id'] for c in by[a,v['video_id']]['selected']]==
+                                  [c['id'] for c in by[b,v['video_id']]['selected']],
                 'selected_jaccard':len(left&right)/len(left|right) if left|right else None})
     temporal=[]
     for s in selections:
@@ -53,8 +56,19 @@ def main():
         item['output_tokens']+=r.get('new_tokens') or 0;item['model_seconds']+=r.get('latency_s') or 0.
         if str(path.relative_to(args.root)) not in copied:
             item['new_requests']+=1;item['new_model_seconds']+=r.get('latency_s') or 0.
-    result={'scope':'development diagnostics; scoring proxies and coverage are not independent semantic quality ratings',
+    nonzero=[]
+    for c in facts:
+        if c.get('error') or not any(f['coverage'] in ('full','partial') for f in c['facts']):
+            continue
+        nonzero.append({'id':c['id'],'video_id':c['video_id'],'facts':c['facts'],
+            'selected_by':[s['condition'] for s in selections if s['video_id']==c['video_id']
+                           and any(x['id']==c['id'] for x in s['selected'])]})
+    fact_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in sorted((args.root/'facts').glob('*.json'))}
+    result={'scope':'candidate diagnostics; scoring proxies and coverage are not independent semantic quality ratings',
         'prepared_sha256':hashlib.sha256((args.root/'prepared.json').read_bytes()).hexdigest(),
+        'selection_sha256':hashlib.sha256((args.root/'selection.json').read_bytes()).hexdigest(),
+        'fact_files_sha256':fact_hashes,'nonzero_coverage_candidates':nonzero,
         'videos':videos,'selection_comparisons':comparisons,'temporal_coverage':temporal,
         'costs':dict(costs),'cost_scope':'unique persisted requests; excludes model loading, CPU preparation and failed earlier revisions'}
     args.output.parent.mkdir(parents=True,exist_ok=True)
