@@ -1,0 +1,140 @@
+[
+  {
+    "job_id": "55300",
+    "tag": "burst-d6663bf4a9ad4dd6",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/baseline-smoke",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "55303",
+    "tag": "burst-1b0feaaae1cc485b",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/facts-smoke",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "55307",
+    "tag": "burst-2af2b4c05ab845a8",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/baseline-dev",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "55320",
+    "tag": "burst-25a49050d8be4158",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/baseline-dev-r1",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "55323",
+    "tag": "burst-9ddcbf74bc5f4cab",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/facts-smoke-v3",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "55393",
+    "tag": "burst-ad6b32d29e694c4f",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/baseline-evaluate",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "55418",
+    "tag": "burst-15b2e5ee708f4bca",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/dev-v3",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "55419",
+    "tag": "burst-1c3c651e018d4e2d",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/dev-v3-evaluate",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "55546",
+    "tag": "burst-b6021563af9148eb",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/dev-v4-p1",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "55547",
+    "tag": "burst-5a8aa1dda5fa47a8",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/dev-v4-evaluate",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "56019",
+    "tag": "burst-040b2ddcc2b14aa0",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/dev-v5-coverage",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "56020",
+    "tag": "burst-375d5c2c5e004aa7",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/dev-v5-evaluate",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "56027",
+    "tag": "burst-0cbcfa6852f44432",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/ego-pilot-v5",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "56030",
+    "tag": "burst-ef963384426a46ca",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/dev-text-metrics",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "56052",
+    "tag": "burst-9a8d6602e4904e3e",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/caption-plan-probe-v1",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "56063",
+    "tag": "burst-bc1f420242ab4920",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/ego-heldout-prepare-v6",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "56103",
+    "tag": "burst-3c08f5aa59b14b29",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/long-qa-prepare-v7",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "56120",
+    "tag": "burst-32a4be59c9094b3c",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/reframed-test-v5",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "56121",
+    "tag": "burst-d879223b8acf43f9",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/reframed-test-evaluate-v5",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "56122",
+    "tag": "burst-277afd89521b4884",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/ego-heldout-v6",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "56138",
+    "tag": "burst-cf25e4876f1341a3",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/long-qa-v7",
+    "partition": "c12m85-a100-1"
+  },
+  {
+    "job_id": "56166",
+    "tag": "burst-1e3ad3e8bc694410",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/reframed-test-text-v5",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "56185",
+    "tag": "burst-be5f509ae8d940e5",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/audio-judge-controls-v1",
+    "partition": "c12m85-a100-1"
+  }
+]
