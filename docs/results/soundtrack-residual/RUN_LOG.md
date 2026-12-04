@@ -51,7 +51,7 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56502 | interactive | - | command channel (4 h), existing portal session; waited ~15 min in the interactive queue | running |
 | 2026-12-04 | 56564 | n2c48m24 | 328e038 (`sr-frozen-v1`) | **test**: selector-only + moments, `PYRO_CACHE=reframed-test-bridge` | COMPLETED (2 min 44 s; ran at b4de0c0 = tag + analysis script; ~25 min in the CPU queue) |
 | 2026-12-04 | 56565 | c12m85-a100-1 | sr-frozen-v1 (+ b4de0c0, analysis script only; not in the output-code hash) | **test**: generate + evaluate-generation + report, `afterok:56564` | CANCELLED by uid 0 at 11:00:01 while pending, never started |
-| 2026-12-04 | 56575 | c12m85-a100-1 | b4de0c0 | **test**: generate + evaluate-generation + report (resubmit, no dependency) | submitted |
+| 2026-12-04 | 56575 | c12m85-a100-1 | b4de0c0 | **test**: generate + evaluate-generation + report (resubmit, no dependency) | COMPLETED (finished about 07:32 by the watcher's clock), all 11 runs. Redundancy metrics computed afterward on the login node from its outputs (same scripts as dev). |
 | 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | COMPLETED (24 min), all 11 runs. `sent_cos` unavailable: `all-mpnet-base-v2` was cached only at a pinned commit, not at `main`. The roberta-large pooler warnings come from BERTScore and are expected. |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
@@ -254,3 +254,41 @@ Reading:
 - Descriptive: the concept-bank score replicates its dev gain over change-based V (V_sr_flat 0.465 vs V
   0.367). Silent-GT recall (0.58-0.75 for the sr selectors vs 0.00 for A_cue and AV_v2) rests on only 8 of
   548 human AD starts in 6 clips, so it is anecdotal. AV_v2 remains the best non-oracle selector.
+
+### Test, descriptive only: generated descriptions and redundancy
+
+Not part of the predeclared test; reported as planned (section 6). Generated F1 counts only descriptions
+that pass the word budget; `errors` in `tables/generation_matrix.md` are over-budget rows, not crashes.
+
+| selector | generated F1 [95% CI] | BERTScore | CLIP text | dialogue overlap (mean / any) | sound-redundant (pooled / video macro) | mention rate (macro) | heard share |
+|---|---|---|---|---|---|---|---|
+| U | 0.265 [0.202, 0.327] | 0.866 | 0.410 | 0.007 / 0.029 | 0.066 / 0.054 | 0.365 | 0.098 |
+| V | 0.318 [0.253, 0.382] | 0.867 | 0.406 | 0.008 / 0.044 | 0.056 / 0.073 | 0.454 | 0.079 |
+| A_cue | 0.499 [0.427, 0.570] | 0.868 | 0.422 | 0.006 / 0.040 | 0.085 / 0.073 | 0.376 | 0.131 |
+| AV_v2 | 0.542 [0.465, 0.617] | 0.868 | 0.417 | 0.007 / 0.040 | 0.086 / 0.075 | 0.417 | 0.122 |
+| O (oracle) | 0.692 [0.591, 0.780] | 0.871 | 0.422 | 0.006 / 0.029 | 0.065 / 0.066 | 0.390 | 0.099 |
+| V_sr_flat | 0.453 [0.385, 0.517] | 0.870 | 0.453 | 0.007 / 0.036 | 0.085 / 0.065 | 0.398 | 0.121 |
+| V_sr_hier | 0.433 [0.360, 0.500] | 0.872 | 0.453 | 0.008 / 0.042 | 0.087 / 0.077 | 0.376 | 0.140 |
+| A_sr_flat | 0.374 [0.313, 0.432] | 0.869 | 0.435 | 0.010 / 0.045 | 0.003 / 0.006 | 0.289 | 0.006 |
+| A_sr_hier | 0.381 [0.326, 0.432] | 0.870 | 0.448 | 0.010 / 0.045 | 0.008 / 0.011 | 0.315 | 0.016 |
+| AV_sr_flat | 0.447 [0.381, 0.509] | 0.869 | 0.445 | 0.007 / 0.039 | 0.053 / 0.047 | 0.363 | 0.086 |
+| AV_sr_hier | 0.426 [0.360, 0.490] | 0.871 | 0.450 | 0.008 / 0.045 | 0.068 / 0.063 | 0.364 | 0.119 |
+
+Sound-redundant rate, same three contrasts (video level, movie-clustered bootstrap, 10,000 resamples,
+seed 0, no test; 29 clips, because one clip has no scorable description in one of the runs; lower is better):
+- AV_sr_flat - V_sr_flat: -0.018 [-0.045, +0.000]
+- AV_sr_hier - AV_sr_flat: +0.017 [+0.003, +0.031]
+- AV_sr_flat - AV_v2: -0.031 [-0.049, -0.013]
+
+Reading (descriptive; the metric shares AV_sr's tagger and concept-sound pairs, so it is partly circular):
+- The direction seen on dev holds on test: AV_sr_flat names a sound the tagger hears less often than V_sr_flat
+  (about 0.05 vs 0.07 macro) and than AV_v2 (0.047 vs 0.075). On test this comes with no timing cost
+  against V_sr_flat (contrast 1 above), but still 0.052 selector F1 below AV_v2.
+- A_sr (audio-residual only) nearly eliminates heard mentions (0.006) but places worse (0.416 selector F1).
+- Hierarchical allocation is slightly more sound-redundant than flat here.
+- Dialogue overlap stays at its floor (under 1% of words) for every selector, as on dev.
+- BERTScore and CLIP text barely separate selectors; the sr selectors have slightly higher CLIP text
+  (0.435-0.453 vs 0.406-0.422), which may reflect the concept bank favoring visually nameable moments.
+
+Files: `eval/dialogue_redundancy.json`, `eval/sound_redundancy.json` in the test experiment directory;
+summary script `$SR_ROOT/reports/sr_test_redundancy.py`.
