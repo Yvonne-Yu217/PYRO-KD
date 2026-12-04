@@ -2328,3 +2328,16 @@ not real-audio accuracy or dataset coverage-label validity. The full report
 is downloaded asaudio-judge-controls.json with source2a4cccb and the frozen
 development configuration binding. CPU57151 continues; A10057157 waits on its
 success, with no GPU allocated while waiting.
+
+### IV-24: AV selector refactor on `fix/av-selector-refactor` (2026-12-04)
+
+- **Branch & environment**: Created isolated branch `fix/av-selector-refactor` from `origin/research/ad-information-value-20261203` (`32b4991`). Offline `uv sync --offline` could not fetch `torch==2.14.1+cu126` or missing wheels (`sentence-transformers`, `scenedetect`, `opencv-python`, `transformers`), so core modules follow the repository's lazy-import pattern and local verification ran under `.venv/bin/python` with cached `numpy` (`2.5.5`) and `Pillow` (`13.0.0`) from `/home/daksh/.cache/uv/archive-v0`.
+- **Changes implemented**:
+  - `src/selection/semantic_memory.py`: Added `SentenceTransformerEncoder` (default `sentence-transformers/all-MiniLM-L6-v2`) and `SemanticMemory` with batch preloading, unit-vector validation, and calibrated repetition scoring (`calibrated_repetition`) to replace surface Jaccard overlap.
+  - `src/selection/dynamic_candidates.py`: Added `DynamicWindowConfig`, `pixel_motion_intensity`, `combined_motion_curve`, `detect_scene_boundaries` (reusing cached `visual_features["shots"]` or PySceneDetect `ContentDetector`), `dynamic_frame_window` (strict shot clamping), and `generate_dynamic_candidates` (scene onsets, motion peaks, max-gap fill, and adaptive window spans). During validation, fixed `_robust_normalize` from 95th-percentile scaling to `max` scaling after a single-frame spike in a 24-frame clip flattened to 1.0 under 95th-percentile normalization.
+  - `src/selection/raw_audio_coverage.py`: Added `load_mono_wav`, `extract_audio_window`, `CLAPCrossModalEncoder` (`laion/clap-htsat-unfused`), `PrecomputedAudioTrackAdapter` (AudioCLIP/ImageBind compatibility), `raw_audio_coverage_from_vectors` (with silence and generic-soundtrack contrast gating), and `score_candidate_raw_audio`.
+  - `src/selection/information_value.py`: Added `coverage_penalty` (`hybrid`, `raw`, `discrete`), upgraded `utility()` and `select()` to support `SemanticMemory` / precomputed semantic embeddings and raw acoustic penalties while preserving `available_slot`, occupied-interval tracking, hierarchical quotas, and `qa` mode.
+  - `scripts/run_information_value.py`: Wired dynamic candidate extraction, raw audio embedding extraction/scoring (stored under top-level `raw_audio`, kept out of `audio_evidence` prompts), semantic memory selection, new CLI flags, and 5-file `implementation.json` immutability hashing.
+- **Verification**:
+  - `.venv/bin/python -m unittest discover -s tests -p 'test_information*.py' -v`: 38 passed, 0 failed.
+  - `PYTHONPATH=".:/home/daksh/.cache/uv/archive-v0/GBay8QDT6C_Lymqa:/home/daksh/.cache/uv/archive-v0/B6zf67PzZ5an9uNg" .venv/bin/python -m unittest tests/test_semantic_memory.py tests/test_dynamic_candidates.py tests/test_raw_audio_coverage.py tests/test_av_refactor_integration.py -v`: 14 passed, 0 failed (using deterministic synthetic encoders and synthetic local development caches; no real Qwen2.5-VL-7B, SentenceTransformer, CLAP, or Piper weights were executed locally).

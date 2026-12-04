@@ -6,6 +6,7 @@ are opened only by evaluation. Failures remain in the candidate denominator.
 """
 from __future__ import annotations
 import argparse
+from dataclasses import asdict
 import hashlib
 import json
 import math
@@ -16,7 +17,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.experiments.config import load_config, get
 from src.experiments.io import write_json
+from src.selection.dynamic_candidates import DynamicWindowConfig, generate_dynamic_candidates
 from src.selection.information_value import select, validate_facts, validate_coverage
+from src.selection.raw_audio_coverage import (
+    DEFAULT_RAW_AUDIO_MODEL,
+    GENERIC_SOUND_PROMPTS,
+    RAW_AUDIO_VERSION,
+    CLAPCrossModalEncoder,
+    RawAudioConfig,
+    extract_audio_window,
+    load_mono_wav,
+    score_candidate_raw_audio,
+)
+from src.selection.semantic_memory import (
+    DEFAULT_SEMANTIC_MODEL,
+    SemanticMemory,
+    SentenceTransformerEncoder,
+)
 
 FACT_PROMPT = '''These four chronological frames span two seconds. Extract one to three
 distinct observable visual facts useful to a blind viewer. Do not invent names,
@@ -131,13 +148,43 @@ def uses_audio(data):
     return not data['qa'] or data.get('audio_qa', False)
 
 
-def prepare(cfg, root, args):
+def raw_audio_config(args):
+    return RawAudioConfig(
+        model_name=getattr(args, 'raw_audio_model', DEFAULT_RAW_AUDIO_MODEL),
+        window_seconds=float(getattr(args, 'raw_audio_window', 3.0)),
+        sim_low=float(getattr(args, 'raw_sim_low', 0.20)),
+        sim_high=float(getattr(args, 'raw_sim_high', 0.45)),
+        silence_db=float(getattr(args, 'silence_db', -50.0)),
+    )
+
+
+def prepare(cfg, root, args, audio_encoder=None, detect_fn=None, motion_fn=None):
     from src.experiments.data import load_context, k_for
+    from src.utils.audio_features import resolve_audio_path
     from src.utils.cache_checks import read_manifest, media_cache_problem
     from src.utils.media import frame_window
     from src.selection.registry import run_selector
     records = candidate_records(cfg)
+    candidate_mode = getattr(args, 'candidate_mode', 'dynamic')
+    num_frames = int(getattr(args, 'num_frames', 4))
+    stride = float(getattr(args, 'stride', 4.0))
+    audio_coverage_mode = getattr(args, 'audio_coverage_mode', 'hybrid')
+    no_raw_audio = bool(getattr(args, 'no_raw_audio', False))
+    raw_cfg = raw_audio_config(args)
+    dyn_cfg = (
+        DynamicWindowConfig(
+            num_frames=num_frames,
+            min_window_seconds=float(getattr(args, 'min_window', 1.5)),
+            max_window_seconds=float(getattr(args, 'max_window', 3.0)),
+            min_separation_seconds=float(getattr(args, 'min_separation', 1.5)),
+            max_gap_seconds=float(getattr(args, 'max_gap', 6.0)),
+            motion_source=getattr(args, 'motion_source', 'hybrid'),
+        )
+        if candidate_mode == 'dynamic'
+        else None
+    )
     videos = []
+    raw_audio_model_used = None
     for record in records:
         cache = Path(get(cfg, 'paths.cache_root')) / record.video_id
         manifest, reason = read_manifest(cache)
@@ -157,18 +204,86 @@ def prepare(cfg, root, args):
                     for s in ('asr', 'tagger', 'clap', 'acoustic'))):
                 raise ValueError(f'{record.video_id}: incomplete audio streams or ASR gating')
         duration = context.duration
+        if candidate_mode == 'dynamic':
+            raw_specs = generate_dynamic_candidates(
+                manifest,
+                duration,
+                visual_features=context.visual_features,
+                config=dyn_cfg,
+                detect_fn=detect_fn,
+                motion_fn=motion_fn,
+            )
+        elif candidate_mode == 'fixed':
+            raw_specs = []
+            for i in range(math.ceil(duration / stride)):
+                t = min(duration - .001, i * stride + stride / 2)
+                frames = frame_window(manifest, t, num_frames, 2.0)
+                raw_specs.append({
+                    'event_time': t,
+                    'frames': [f.path for f in frames],
+                    'frame_times': [f.timestamp for f in frames],
+                })
+        else:
+            raise ValueError(f'unknown candidate_mode: {candidate_mode!r}')
+
+        cues = context.audio_cues or {}
+        asr = (cues.get('asr') or {}).get('segments', [])
         candidates = []
-        for i in range(math.ceil(duration / args.stride)):
-            t = min(duration - .001, i * args.stride + args.stride / 2)
-            frames = frame_window(manifest, t, 4, 2.0)
-            cues = context.audio_cues or {}
-            asr = (cues.get('asr') or {}).get('segments', [])
+        for i, spec in enumerate(raw_specs):
+            t = spec['event_time']
             speech = [s for s in asr if s['end'] >= t - 15 and s['start'] <= t + 15]
             events = [e for e in cues.get('events', []) if abs(e['time'] - t) <= 5]
             audio = {"streams": cues.get('streams', {}), "speech": speech, "events": events}
-            candidates.append({"id": f'{record.video_id}:{i:05d}', 'video_id': record.video_id,
-                'event_time': t, 'frames': [f.path for f in frames], 'frame_times': [f.timestamp for f in frames],
-                'audio_evidence': audio, 'estimated_seconds': 3.0})
+            candidates.append({
+                **spec,
+                "id": f'{record.video_id}:{i:05d}',
+                'video_id': record.video_id,
+                'audio_evidence': audio,
+                'estimated_seconds': 3.0,
+            })
+
+        want_audio = not args.qa or audio_qa
+        if want_audio and not no_raw_audio and audio_coverage_mode != 'discrete' and candidates:
+            wav_path = resolve_audio_path(manifest, cache)
+            has_wav = wav_path is not None and wav_path.is_file()
+            if has_wav or (audio_encoder is not None and hasattr(audio_encoder, 'embedding_at')):
+                if audio_encoder is None:
+                    audio_encoder = CLAPCrossModalEncoder(raw_cfg.model_name)
+                raw_audio_model_used = getattr(audio_encoder, 'model_id', raw_cfg.model_name)
+                waveform, sr = (
+                    load_mono_wav(wav_path, raw_cfg.sample_rate)
+                    if has_wav
+                    else (None, raw_cfg.sample_rate)
+                )
+                if hasattr(audio_encoder, 'embedding_at'):
+                    for cand in candidates:
+                        rms_db = (
+                            extract_audio_window(waveform, sr, cand['event_time'], raw_cfg.window_seconds)[1]
+                            if waveform is not None
+                            else -20.0
+                        )
+                        emb = audio_encoder.embedding_at(cand['event_time'])
+                        cand['raw_audio'] = {
+                            'model': raw_audio_model_used,
+                            'window_seconds': raw_cfg.window_seconds,
+                            'rms_db': round(float(rms_db), 3),
+                            'embedding': [round(float(x), 6) for x in emb],
+                        }
+                else:
+                    windows = [
+                        extract_audio_window(waveform, sr, cand['event_time'], raw_cfg.window_seconds)
+                        for cand in candidates
+                    ]
+                    embeddings = audio_encoder.encode_audio([w for w, _ in windows], sr)
+                    if len(embeddings) != len(candidates):
+                        raise ValueError('audio_encoder returned wrong number of embeddings')
+                    for cand, (_, rms_db), emb in zip(candidates, windows, embeddings):
+                        cand['raw_audio'] = {
+                            'model': raw_audio_model_used,
+                            'window_seconds': raw_cfg.window_seconds,
+                            'rms_db': round(float(rms_db), 3),
+                            'embedding': [round(float(x), 6) for x in emb],
+                        }
         controls = {}
         for name, spec in [('U', {'name':'U','kind':'U'}),
                            ('A_cue', {'name':'A_cue','kind':'two_stage','options':{'weights':{'vn':0.,'av_disagreement':0.,'gf':.5,'nse':.5,'sc':.5},'candidate_streams':['nse','sc'],'diversity':'mmr'}}),
@@ -184,7 +299,9 @@ def prepare(cfg, root, args):
                        'available': available, 'cache_hashes': hashes, 'controls': controls,
                        'gaps': [(g['start'],g['end']) for g in (context.audio_features or {}).get('gaps',[])],
                        'speech': (context.audio_features or {}).get('speech',[]), 'candidates': candidates})
-    data = {'config': cfg, 'qa': args.qa, 'stride': args.stride, 'videos': videos,
+    data = {'config': cfg, 'qa': args.qa, 'stride': stride, 'candidate_mode': candidate_mode,
+            'dynamic_config': asdict(dyn_cfg) if dyn_cfg is not None else None,
+            'raw_audio_model': raw_audio_model_used, 'videos': videos,
             'git_sha': subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()}
     if getattr(args, 'audio_qa', False):
         data['audio_qa'] = True
@@ -201,10 +318,14 @@ def get_backend(cfg):
     return HFVLMBackend(spec['model'], {**spec, 'batch_size':1})
 
 
-def facts(cfg, root, args, backend=None):
+def facts(cfg, root, args, backend=None, audio_encoder=None):
     from src.generation.prompts import build_prompt
     data = read(root/'prepared.json')
     backend = backend or get_backend(cfg)
+    raw_cfg = raw_audio_config(args)
+    audio_coverage_mode = getattr(args, 'audio_coverage_mode', 'hybrid')
+    no_raw_audio = bool(getattr(args, 'no_raw_audio', False))
+    generic_embeddings = None
     count = 0
     for v in data['videos']:
         for c in v['candidates']:
@@ -215,7 +336,9 @@ def facts(cfg, root, args, backend=None):
                 continue
             out = {**c, 'input_hash':digest(c)}
             try:
-                prompt = build_prompt('P0',c['event_time'],4,2.0,15)
+                num_frames = len(c['frames'])
+                span = float(c.get('window_span_seconds', 2.0))
+                prompt = build_prompt('P0',c['event_time'],num_frames,span,15)
                 raw = request(backend,root,c['id']+':visual-description',prompt,c['frames'],max_tokens=128)
                 if raw.get('error'):
                     raise ValueError(raw['error'])
@@ -225,8 +348,28 @@ def facts(cfg, root, args, backend=None):
                                  IMPORTANCE_PROMPT+json.dumps(raw['text']),max_tokens=16)
                 if rating.get('error'): raise ValueError(rating['error'])
                 importance=int(scalar_reply(rating['text'],{'1','2','3'}))
-                out['facts']=[{'text':raw['text'],'importance':importance}]
-                out['facts'][0]['coverage']=coverage_label(backend,root,c,raw['text'],not uses_audio(data))
+                fact_row = {'text':raw['text'],'importance':importance}
+                fact_row['coverage']=coverage_label(backend,root,c,raw['text'],not uses_audio(data))
+                if uses_audio(data) and c.get('raw_audio') and audio_coverage_mode != 'discrete' and not no_raw_audio:
+                    if c.get('audio_text_embedding') is None and audio_encoder is None:
+                        model_name = data.get('raw_audio_model') or raw_cfg.model_name
+                        audio_encoder = CLAPCrossModalEncoder(model_name)
+                    if generic_embeddings is None and audio_encoder is not None:
+                        generic_embeddings = audio_encoder.encode_text(list(GENERIC_SOUND_PROMPTS))
+                    raw_res = score_candidate_raw_audio(
+                        c,
+                        raw['text'],
+                        encoder=audio_encoder,
+                        config=raw_cfg,
+                        generic_embeddings=generic_embeddings or (),
+                        text_embedding=c.get('audio_text_embedding'),
+                    )
+                    if raw_res is not None:
+                        fact_row['raw_audio_coverage'] = raw_res['raw_audio_coverage']
+                        fact_row['raw_audio_similarity'] = raw_res['raw_audio_similarity']
+                        fact_row['raw_audio_gated_reason'] = raw_res['gated_reason']
+                        out['raw_audio_version'] = RAW_AUDIO_VERSION
+                out['facts']=[fact_row]
                 out['coverage_version']=COVERAGE_VERSION
             except (ValueError,KeyError,TypeError) as exc:
                 out['error'] = str(exc)
@@ -256,9 +399,13 @@ def refine_coverage(cfg,root,args,backend):
                               'error':out.get('error')}),flush=True)
 
 
-def do_select(root, args):
+def do_select(root, args, semantic_memory=None):
     data = read(root/'prepared.json')
-    all_rows = []
+    similarity_mode = getattr(args, 'similarity_mode', 'auto')
+    similarity_floor = float(getattr(args, 'similarity_floor', 0.0))
+    audio_mode = getattr(args, 'audio_coverage_mode', 'hybrid')
+    raw_cfg = raw_audio_config(args)
+    video_candidates = []
     for v in data['videos']:
         cs = []
         for c in v['candidates']:
@@ -269,11 +416,45 @@ def do_select(root, args):
                 cs.append({**c,'error':'not_processed'})
             else:
                 cs.append(read(p))
+        video_candidates.append((v, cs))
+
+    if semantic_memory is None and similarity_mode == 'semantic':
+        needs_encoder = any(
+            f.get('embedding') is None
+            for _, cs in video_candidates
+            for c in cs
+            if not c.get('error')
+            for f in c.get('facts', [])
+        )
+        if needs_encoder:
+            semantic_memory = SemanticMemory(
+                SentenceTransformerEncoder(getattr(args, 'semantic_model', DEFAULT_SEMANTIC_MODEL)),
+                similarity_floor=similarity_floor,
+            )
+    elif semantic_memory is None and similarity_floor > 0.0 and similarity_mode != 'lexical':
+        semantic_memory = SemanticMemory(similarity_floor=similarity_floor)
+
+    all_rows = []
+    for v, cs in video_candidates:
         variants = [('V-flat',False,'flat'),('V-hierarchical',False,'hierarchical')]
         if uses_audio(data):
             variants += [('AV-flat',True,'flat'),('AV-hierarchical',True,'hierarchical'),('AV-no-coverage',False,'flat')]
         for name,penalty,mode in variants:
-            chosen = select(cs,k=v['k'],duration=v['duration'],gaps=v['gaps'],mode=mode,audio_penalty=penalty,qa=data['qa'])
+            chosen = select(
+                cs,
+                k=v['k'],
+                duration=v['duration'],
+                gaps=v['gaps'],
+                mode=mode,
+                audio_penalty=penalty,
+                qa=data['qa'],
+                memory=semantic_memory,
+                similarity_mode=similarity_mode,
+                audio_mode=audio_mode,
+                raw_sim_low=raw_cfg.sim_low,
+                raw_sim_high=raw_cfg.sim_high,
+                silence_db=raw_cfg.silence_db,
+            )
             all_rows.append({'video_id':v['video_id'],'condition':name,'partial':args.allow_partial,**chosen})
         # Shared scheduler controls use only each original selector's chosen events,
         # projected to the nearest common window. Explicitly report this projection.
@@ -316,7 +497,9 @@ def generate(cfg,root,args,backend=None):
             ident = c['id']+':'+args.prior
             budget = 9  # three seconds at the shared 3 words/second estimate
             audio = json.dumps(c['audio_evidence'],ensure_ascii=False)
-            prompt = build_prompt(args.prior,c['event_time'],4,2,budget,exemplars=exemplars,
+            num_frames = len(c['frames'])
+            span = float(c.get('window_span_seconds', 2.0))
+            prompt = build_prompt(args.prior,c['event_time'],num_frames,span,budget,exemplars=exemplars,
                                   audio_timeline_text='Nearby audio evidence: '+audio)
             result = request(backend,root,ident,prompt,c['frames'],max_tokens=128)
             attempts = [result]
@@ -367,18 +550,54 @@ def main():
     p.add_argument('--audio-qa',action='store_true',help='audio-bearing QA; keep audio selection without AD playback constraints')
     p.add_argument('--stride',type=float,default=4.0)
     p.add_argument('--prior',choices=['P0','P1'],default='P0')
+    p.add_argument('--candidate-mode',choices=['dynamic','fixed'],default='dynamic')
+    p.add_argument('--num-frames',type=int,default=4)
+    p.add_argument('--min-window',type=float,default=1.5)
+    p.add_argument('--max-window',type=float,default=3.0)
+    p.add_argument('--min-separation',type=float,default=1.5)
+    p.add_argument('--max-gap',type=float,default=6.0)
+    p.add_argument('--motion-source',choices=['hybrid','pixel_diff','visual_novelty'],default='hybrid')
+    p.add_argument('--similarity-mode',choices=['semantic','auto','lexical'],default='semantic')
+    p.add_argument('--semantic-model',default=DEFAULT_SEMANTIC_MODEL)
+    p.add_argument('--similarity-floor',type=float,default=0.0)
+    p.add_argument('--audio-coverage-mode',choices=['hybrid','raw','discrete'],default='hybrid')
+    p.add_argument('--raw-audio-model',default=DEFAULT_RAW_AUDIO_MODEL)
+    p.add_argument('--raw-audio-window',type=float,default=3.0)
+    p.add_argument('--raw-sim-low',type=float,default=0.20)
+    p.add_argument('--raw-sim-high',type=float,default=0.45)
+    p.add_argument('--silence-db',type=float,default=-50.0)
+    p.add_argument('--no-raw-audio',action='store_true')
     args = p.parse_args()
     if args.stride <= 0:
         p.error('positive stride required')
+    if args.num_frames < 1:
+        p.error('positive num-frames required')
+    if args.min_window <= 0 or args.max_window < args.min_window:
+        p.error('valid min-window <= max-window required')
+    if args.min_separation <= 0 or args.max_gap <= 0 or args.raw_audio_window <= 0:
+        p.error('positive min-separation, max-gap and raw-audio-window required')
+    if args.raw_sim_high <= args.raw_sim_low:
+        p.error('raw-sim-high must exceed raw-sim-low')
+    if not 0.0 <= args.similarity_floor < 1.0:
+        p.error('similarity-floor must be in [0.0, 1.0)')
     cfg=load_config(args.config,args.set)
     if args.audio_qa and (not args.qa or cfg['dataset']['name'] != 'video-mme'):
         p.error('--audio-qa requires --qa and the frozen Video-MME configuration')
     if args.qa and cfg['dataset']['name'] == 'video-mme' and not args.audio_qa:
         p.error('Video-MME candidates require explicit --audio-qa')
     args.output.mkdir(parents=True,exist_ok=True)
-    implementation = {str(p.relative_to(Path(__file__).resolve().parents[1])):
-        hashlib.sha256(p.read_bytes()).hexdigest() for p in
-        (Path(__file__).resolve(), Path(__file__).resolve().parents[1]/'src/selection/information_value.py')}
+    repo_root = Path(__file__).resolve().parents[1]
+    tracked_files = (
+        Path(__file__).resolve(),
+        repo_root/'src/selection/information_value.py',
+        repo_root/'src/selection/semantic_memory.py',
+        repo_root/'src/selection/dynamic_candidates.py',
+        repo_root/'src/selection/raw_audio_coverage.py',
+    )
+    implementation = {
+        str(p.relative_to(repo_root)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in tracked_files
+    }
     guard = args.output/'implementation.json'
     if guard.exists() and read(guard) != implementation:
         raise ValueError('implementation changed; use a new output directory')

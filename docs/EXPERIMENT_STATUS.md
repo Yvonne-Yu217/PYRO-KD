@@ -1474,3 +1474,11 @@ At11:46UTC, queue and sessions both returned confirmed OOD authentication expiry
 Last successful queue observation at11:45:32UTC:long56138 running34minutes,
 controls56185 pending. Command56576 was already stopped and verified complete.
 User-performed credential import is requested; do not resubmit existing jobs.
+
+## AV Selector Refactor (`fix/av-selector-refactor`, 2026-12-04)
+
+- **Scope**: Refactored candidate extraction, semantic repetition memory, and raw acoustic redundancy scoring on `fix/av-selector-refactor` (branched from `origin/research/ad-information-value-20261203` `32b4991`), preserving the shared interval scheduler and 5-file `implementation.json` hash guard.
+- **Local Verification Commands & Results**:
+  - `.venv/bin/python -m unittest discover -s tests -p 'test_information*.py' -v` -> 38/38 passed.
+  - `PYTHONPATH=".:/home/daksh/.cache/uv/archive-v0/GBay8QDT6C_Lymqa:/home/daksh/.cache/uv/archive-v0/B6zf67PzZ5an9uNg" .venv/bin/python -m unittest tests/test_semantic_memory.py tests/test_dynamic_candidates.py tests/test_raw_audio_coverage.py tests/test_av_refactor_integration.py -v` -> 14/14 passed (synthetic encoders & synthetic dev caches; real model weights not present in local sandbox).
+- **Next Action**: Sync the HPC environment (`Qwen2.5-VL-7B-Instruct`, `sentence-transformers/all-MiniLM-L6-v2`, `laion/clap-htsat-unfused`, `scenedetect`, Piper TTS) and run a bounded 4-candidate development smoke and full dev evaluation in a fresh output directory on Slurm/A100 before touching held-out splits.
