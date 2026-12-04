@@ -1,0 +1,37 @@
+{
+  "status": "frozen",
+  "created_utc": "2026-12-04T04:55:06.058545+00:00",
+  "model_git_sha": "ea536006d2ce71a3308ff5085084fdd598d1183d",
+  "qa_export_report_git_sha": "3386d4a1d389480005605b63995c7e6a47435652",
+  "input_sha256": {
+    "/scratch/yy5919/pyro-information-value-20261203/long-qa-v7/prepared.json": "19ca7a5d672539915da6e4b6294b12116fcb02078e8190baf4db0563e7c4fc94",
+    "/scratch/yy5919/pyro-information-value-20261203/code-long-v7/configs/experiments/information_value_video_mme.toml": "2234e93a048ca5b4e0de9045ff9ae2946b55350424d3378e3f407e8f7cdfa717",
+    "/scratch/yy5919/pyro-kd-derived/moments/video-mme-long-U-none-v1.jsonl": "6a68106eca8c17a085950bf0ac8ed0d201e2d8827f8db717182a923355029175",
+    "/scratch/yy5919/pyro-information-value-20261203/code-long-v7/configs/video_mme_long_questions.json": "89fbfe9305bb8cdff028c67829a95369affc1095795911c001d5cf56422b397a",
+    "/scratch/yy5919/pyro-information-value-20261203/code-long-v7/configs/video_mme_long_subset.json": "5966315180cbd7650d4c99b2469cd55c167688f39d0dab2e4bf7d2e6f84a5f03"
+  },
+  "candidate_audit": {
+    "passed": true,
+    "audio_event_class_fields": 2597,
+    "scope": "schema audit; only audio_evidence.events[].label is a permitted sound-class field"
+  },
+  "scope": "Descriptive fixed twelve-video, 36-question Video-MME diagnostic; historical outcomes already known",
+  "conditions": [
+    "U-matched",
+    "V-flat",
+    "V-hierarchical",
+    "AV-flat",
+    "AV-hierarchical",
+    "A_cue-shared",
+    "AV_v2-shared"
+  ],
+  "answering_context": "frames only, no audio timeline; four frames/two-second event window at224px; same realized K across all seven conditions per video",
+  "selection": "question independent; audio influences A and AV selection; no AD playback constraints",
+  "contrasts": [
+    "AV-flat minus V-flat",
+    "AV-hierarchical minus AV-flat",
+    "AV-flat minus AV_v2-shared"
+  ],
+  "statistics": "12video clusters, equal-weight video accuracy, bootstrap10000seed0, Wilcoxon, Holm3; descriptive",
+  "test_tuning": "none; reuse the development-frozen importance, coverage and allocation rules"
+}

@@ -1356,3 +1356,16 @@ The first freeze check failed on raw-versus-normalized config; normalized
 config equality was verified before the successful write. No input was changed.
 FullEgoGPU56122 submitted once, tag burst-277afd89521b4884,
 jobs/ego-heldout-v6, afterok56120, oneA100/6CPU/48G/8h. No duplicate job.
+
+Long preparation56103 completed0:0 in5m46s (12videos/6951candidates).
+The first long freeze failed because generic QA label rejection also rejects
+audio event class labels. Exact-path audit source3386d4a in analysis-long-v8
+passed38 focused tests and the real prepared input (2597 audio class fields).
+Question/prompt answer rejection remains unchanged. freeze-long-v7.json now
+binds prepared input, fixed36questions, membership, sourceea53600 and
+export/report/audit source3386d4a; no candidate content changed.
+LongGPU56138 submitted once, tag burst-cf25e4876f1341a3, jobs/long-qa-v7,
+afterok56122, oneA100/6CPU/48G/4h. It runs seven matched-budget frame-only
+QA conditions at224px and scores only after all252 inference requests.
+Current GPU chain:56120 REF ->56122 Ego ->56138 Video-MME. CPU56121 follows
+REF independently. Preserve this chain; do not resubmit pending jobs.
