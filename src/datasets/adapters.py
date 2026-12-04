@@ -230,7 +230,7 @@ class ReframedAdapter:
                 continue
             report.counts[split] = {"clips": len(clips), "movies": len({c.movie_id for c in clips}),
                                     "with_ad": sum(bool(c.ad_us or c.ad_uk) for c in clips)}
-        report.unvalidated.append("video downloads: not verified in this project (docs/week1_spec.md)")
+        report.unvalidated.append("video downloads: not verified in this project")
         return report
 
 
