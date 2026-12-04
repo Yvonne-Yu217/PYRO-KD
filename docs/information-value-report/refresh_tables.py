@@ -72,8 +72,9 @@ def main():
     for name in ('U-matched','V-flat','V-hierarchical'):
         a=f"{round(pilot['accuracy'][name]*10)}/10"
         b=f"{round(ego['accuracy'][name]*490)}/490" if ego is not None else 'Pending'
-        rows.append([NAMES[name],a,b])
-    text=table(['Condition','Pilot','Evaluation'],rows,'EgoSchema correct answers at matched per-question visual budgets. Pilot and evaluation are disjoint frozen partitions.')
+        c=f"{100*ego['accuracy'][name]:.2f}\\%" if ego is not None else '--'
+        rows.append([NAMES[name],a,b,c])
+    text=table(['Condition','Pilot','Evaluation','Acc.'],rows,'EgoSchema correct answers and evaluation accuracy at matched per-question visual budgets. Pilot and evaluation are disjoint frozen partitions.')
     if ego:
         text+='\nEgoSchema adjusted paired comparisons: '
         text+='; '.join(NAMES[r['a']]+' minus '+NAMES[r['b']]+f", {100*r['mean_diff']:.2f} percentage points, 95\\% interval [{100*r['ci_low']:.2f}, {100*r['ci_high']:.2f}], "+probability(r['holm_p'],r'p_{\mathrm{Holm}}') for r in ego['contrasts'])+'.\n'
@@ -88,7 +89,9 @@ def main():
         text+='\nVideo-clustered comparisons: '+ '; '.join(NAMES[r['a']]+' minus '+NAMES[r['b']]+f", {100*r['mean_diff']:.2f} percentage points, 95\\% interval [{100*r['ci_low']:.2f}, {100*r['ci_high']:.2f}], "+probability(r['holm_p'],r'p_{\mathrm{Holm}}') for r in long['contrasts'])+'.\n'
     save('qa-results.tex',text)
     if pending:
-        if test_path.exists():
+        if ego is not None:
+            save('abstract-results.tex','On 490 EgoSchema questions, matched uniform sampling scores 65.10\\%, versus 64.69\\% for flat and 64.08\\% for hierarchical visual selection; none of the three paired differences is significant. The twelve-video Video-MME diagnostic is in progress.')
+        elif test_path.exists():
             save('abstract-results.tex','The frozen thirty-clip movie evaluation also yields identical AV/V selections and no statistically established selector improvement. Full QA evaluation is in progress.')
         else:
             save('abstract-results.tex','Full frozen evaluation is in progress. This draft reports completed development evidence and does not yet claim held-out selector improvement.')

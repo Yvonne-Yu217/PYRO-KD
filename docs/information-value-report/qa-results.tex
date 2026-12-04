@@ -1,14 +1,16 @@
 \begin{table}[t]
 \centering\small
-\begin{tabular}{lrr}
+\begin{tabular}{lrrr}
 \toprule
-Condition & Pilot & Evaluation\\
+Condition & Pilot & Evaluation & Acc.\\
 \midrule
-Uniform (matched) & 10/10 & Pending\\
-V-flat & 7/10 & Pending\\
-V-hierarchical & 8/10 & Pending\\
+Uniform (matched) & 10/10 & 319/490 & 65.10\%\\
+V-flat & 7/10 & 317/490 & 64.69\%\\
+V-hierarchical & 8/10 & 314/490 & 64.08\%\\
 \bottomrule
 \end{tabular}
-\caption{EgoSchema correct answers at matched per-question visual budgets. Pilot and evaluation are disjoint frozen partitions.}
+\caption{EgoSchema correct answers and evaluation accuracy at matched per-question visual budgets. Pilot and evaluation are disjoint frozen partitions.}
 \end{table}
+EgoSchema adjusted paired comparisons: V-flat minus Uniform (matched), -0.41 percentage points, 95\% interval [-2.86, 2.04], $p_{\mathrm{Holm}}=1.000$; V-hierarchical minus Uniform (matched), -1.02 percentage points, 95\% interval [-3.47, 1.43], $p_{\mathrm{Holm}}=1.000$; V-hierarchical minus V-flat, -0.61 percentage points, 95\% interval [-2.04, 0.61], $p_{\mathrm{Holm}}=1.000$.
+
 \textit{The frozen 36-question Video-MME diagnostic is pending; no absent output is treated as a zero score.}

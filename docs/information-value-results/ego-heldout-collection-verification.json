@@ -1,0 +1,58 @@
+{
+  "scope": "Downloaded outputs rescored against recorded evaluation labels; paired statistics and source hashes reproduced exactly",
+  "paired_report_sha256": "c86154bee0e80464b31ffaefd47353c46f408b741b13aca003816a8ab3819ce6",
+  "verifier_sha256": "bb9a34d1f0576b56cf7eea88539a05fab44d0f3c1515efb0618a879751223e3f",
+  "conditions": {
+    "U-matched": {
+      "correct": 319,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 1849.562,
+      "generation_latency_records": 490,
+      "model_load_seconds": 14.79988845400112,
+      "peak_gpu_memory_bytes": 21027082752,
+      "sidecar_sha256": "c0e09efcd7989e1a124f57545997eb941eb5de9e8ae538990edf08092c089a77",
+      "attempts_sha256": "d2a4d2659556b72421f46720de219509a9201d48ffd3dd2412d5fbd2b137abd7"
+    },
+    "V-flat": {
+      "correct": 317,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 1829.408,
+      "generation_latency_records": 490,
+      "model_load_seconds": 14.028097485999751,
+      "peak_gpu_memory_bytes": 21025495040,
+      "sidecar_sha256": "d4ae54c00e0dc2e1a39b969fa1179a8f49703c271a00337eb652b9fa1a400c73",
+      "attempts_sha256": "94194870b04021b69cec9b45bb101bff696867849d8ab6e7eb198d1613522cd9"
+    },
+    "V-hierarchical": {
+      "correct": 314,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 1852.73,
+      "generation_latency_records": 490,
+      "model_load_seconds": 14.050348387998383,
+      "peak_gpu_memory_bytes": 21025495040,
+      "sidecar_sha256": "2c1975f2225403dc1af59f64389ae61755485a557dc56821685894f383b50ab4",
+      "attempts_sha256": "acc8f4e1b9373a912542c7e42b7c169d3eebbc40f742756d45be872230267306"
+    }
+  }
+}

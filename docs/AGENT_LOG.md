@@ -2258,3 +2258,26 @@ is11cd23a21fd145c7b685faaa3570639059848c802be8998648851d7971e270f8;
 downloaded SHA, ZIP CRC and exact paths pass. At09:33UTC the first14 uniform
 answers were persisted and recent outputs were valid. Command56441 was then
 released while the GPU chain continued.
+
+### IV-21: completed full EgoSchema evaluation
+
+Job56122 completed0:0 after5h42m25s with zero restarts. All1,470 answers are
+valid. U-matched scores319/490 (65.10%), V-flat317/490 (64.69%) and
+V-hierarchical314/490 (64.08%). All three Holm-adjusted exact McNemar p-values
+are1.00. Paired differences and bootstrap intervals include no established gain.
+The code and methods were not changed after inspecting these results.
+
+The8,392,473-byte output archive was downloaded in12 bounded parts; assembled
+SHA256 a8de51f12bd461cd353d9906b90ee06b361b93b4fbb4e55f9449ea39b627fc4f,
+ZIP CRC and member paths pass. Local paired recomputation matches every
+statistic, budget and source-file hash. Raw predictions were rescored against
+the recorded evaluation labels, and generation fingerprints match provenance
+and attempt records. Each condition has one generation attempt. An initial
+reporting helper read the wrong latency field and returned zero; inspection
+of the raw schema corrected it to batch_latency_s, verified at batch_size1.
+That initial draft is retained locally and no zero-time result is published.
+
+The native experiment tab and report sources now include the full results.
+Command56576 was attached onb-9-4 only after no active command allocation was
+found. Long-video job56138 started independently on A100b-19-9 after Ego
+completed successfully. Controls56185 remains dependent on the long job.

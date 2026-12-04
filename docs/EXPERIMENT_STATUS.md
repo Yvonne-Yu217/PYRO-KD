@@ -1463,3 +1463,11 @@ At09:33UTC, U-matched had14 persisted answers; recent outputs were valid.
 No QA scores have been computed yet. Long56138 and controls56185 remain
 dependency-pending. Temporary command56441 was used for the completed candidate
 audit and input collection, then released. See Agent Log IV-20 for archive hashes.
+
+At11:10UTC, Ego56122 completed0:0 in5h42m25s with no restarts. All1,470 answers
+are valid. Correct/490:U319,V-flat317,V-hierarchical314; all three Holm-adjusted
+McNemar p-values1.00. Downloaded raw predictions, evaluations and provenance
+passed hash/CRC checks, local rescoring and exact paired-statistic reproduction.
+Canonical ego-heldout-paired.json and the collection verification are committed.
+The native proposal and report sources are updated. Long56138 has started on
+A100b-19-9; controls56185 remains dependency-pending.
