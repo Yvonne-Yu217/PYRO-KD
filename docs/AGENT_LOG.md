@@ -2250,3 +2250,11 @@ Temporary command56441 was created only after the inventory showed no active
 command allocation; it is attached onb-9-2 under the course account. The GPU
 job remains unchanged. At09:31UTC all three490-question exports passed their
 frozen-input bindings, and the job proceeded to QA model loading.
+
+The three exported inputs were independently checked for identical question
+membership and matched per-question budgets:29,200 frames per condition,
+with K6-15 and all490 questions retained. The861,374-byte input archive SHA256
+is11cd23a21fd145c7b685faaa3570639059848c802be8998648851d7971e270f8;
+downloaded SHA, ZIP CRC and exact paths pass. At09:33UTC the first14 uniform
+answers were persisted and recent outputs were valid. Command56441 was then
+released while the GPU chain continued.

@@ -1454,3 +1454,12 @@ After all REF artifacts were collected, command56254 was explicitly stopped;
 queue confirmed completed after1142seconds, with Ego still running. Subsequent
 queue checks do not need a Jupyter allocation. Create a replacement only when
 logs, recovery or final artifacts actually require the command channel.
+
+At09:23UTC, Ego56122 completed all22,050 candidate records. Reporting-only
+diagnostics verify22,034 valid candidates and16 failures, preserved in the
+committed compact audit. The three490-question exports passed frozen bindings
+and an independent matched-budget check:29,200 frames per condition, K6-15.
+At09:33UTC, U-matched had14 persisted answers; recent outputs were valid.
+No QA scores have been computed yet. Long56138 and controls56185 remain
+dependency-pending. Temporary command56441 was used for the completed candidate
+audit and input collection, then released. See Agent Log IV-20 for archive hashes.
