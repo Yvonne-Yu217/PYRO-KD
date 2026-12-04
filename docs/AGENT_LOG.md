@@ -2281,3 +2281,14 @@ The native experiment tab and report sources now include the full results.
 Command56576 was attached onb-9-4 only after no active command allocation was
 found. Long-video job56138 started independently on A100b-19-9 after Ego
 completed successfully. Controls56185 remains dependent on the long job.
+
+### IV-22: authentication expiry during the long-video run
+
+At11:45:32UTC, the queue showed long56138 running for34minutes and controls56185
+dependency-pending. The next queue check returned an explicit OOD-login expiry;
+`./burst sessions` independently confirmed the authentication redirect. No
+command allocation remained active:56576 had been stopped and verified complete.
+The agent opened the skill's local user-performed import flow and requested
+renewal without exposing credentials. Existing bounded batch jobs were left
+untouched. The latest seven-page checkpoint already includes completed and
+locally verified REFRAMED and EgoSchema results; long-video results remain pending.

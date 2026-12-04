@@ -1471,3 +1471,8 @@ passed hash/CRC checks, local rescoring and exact paired-statistic reproduction.
 Canonical ego-heldout-paired.json and the collection verification are committed.
 The native proposal and report sources are updated. Long56138 has started on
 A100b-19-9; controls56185 remains dependency-pending.
+
+At11:46UTC, queue and sessions both returned confirmed OOD authentication expiry.
+Last successful queue observation at11:45:32UTC:long56138 running34minutes,
+controls56185 pending. Command56576 was already stopped and verified complete.
+User-performed credential import is requested; do not resubmit existing jobs.
