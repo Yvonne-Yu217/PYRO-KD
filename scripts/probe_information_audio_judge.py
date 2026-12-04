@@ -32,9 +32,14 @@ def main():
     rows=[]
     for ident,visual,speech,expected in CASES:
         c={'id':'synthetic:'+ident,'audio_evidence':{'speech':[{'start':0.,'end':2.,'text':speech}],'events':[]}}
-        observed=coverage_label(backend,args.output,c,visual)
+        error=None
+        try:
+            observed=coverage_label(backend,args.output,c,visual)
+        except (ValueError,KeyError,TypeError) as exc:
+            observed=None;error=str(exc)
         rows.append({'id':ident,'visual':visual,'speech':speech,'expected':expected,
-                     'observed':observed,'agrees':observed==expected,'kind':'model judgment'})
+                     'observed':observed,'agrees':observed==expected,'error':error,
+                     'kind':'model judgment'})
     c={'id':'synthetic:music-unknown','audio_evidence':{'speech':[],'events':[{'time':1.,'label':'Music'}]}}
     observed=coverage_label(backend,args.output,c,'A woman opens the red door.')
     rows.append({'id':'music-unknown','expected':'unknown','observed':observed,
