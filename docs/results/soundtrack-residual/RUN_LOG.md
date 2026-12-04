@@ -49,6 +49,8 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56443 | c12m85-a100-1 | 4a141a4 | fetch `all-mpnet-base-v2@main`; repro P0 generate/evaluate/report; re-evaluate + report soundtrack-residual | COMPLETED (13 min). `main` resolves to the same commit e8c3b32. Determinism: U/V/A_cue/AV_v2/O generations in the two experiments are identical (64/74/91/92/68 of the same moments: same prompts and outputs). |
 | 2026-12-04 | 56433 | interactive | - | command channel | ended early (HTTP 500) |
 | 2026-12-04 | 56502 | interactive | - | command channel (4 h), existing portal session; waited ~15 min in the interactive queue | running |
+| 2026-12-04 | 56564 | n2c48m24 | 328e038 (`sr-frozen-v1`) | **test**: selector-only + moments, `PYRO_CACHE=reframed-test-bridge` | running |
+| 2026-12-04 | 56565 | c12m85-a100-1 | sr-frozen-v1 (+ b4de0c0, analysis script only; not in the output-code hash) | **test**: generate + evaluate-generation + report, `afterok:56564` | pending (dependency) |
 | 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | COMPLETED (24 min), all 11 runs. `sent_cos` unavailable: `all-mpnet-base-v2` was cached only at a pinned commit, not at `main`. The roberta-large pooler warnings come from BERTScore and are expected. |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
