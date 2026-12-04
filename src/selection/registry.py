@@ -12,6 +12,9 @@ outputs; `kind` picks the implementation:
      unchanged; needs visual features
 - two_stage: the proposal's fused selector (src/selection/two_stage.py); AV,
      A_cue and V_mem are presets of it (see PRESETS)
+- soundtrack_residual: V_sr / A_sr / AV_sr (src/selection/soundtrack_residual.py),
+     which rank visual importance not conveyed by the soundtrack; options:
+     {"variant", "concept_bank": path to the .npz text bank, "config": optional path}
 
 Every selector receives the same K and returns times in seconds; nothing here
 generates text, so selector-only runs never touch an MLLM.
@@ -23,13 +26,13 @@ from dataclasses import dataclass, field
 import json
 from typing import Any
 
-from src.selection import two_stage
+from src.selection import soundtrack_residual, two_stage
 from src.selection.cues import CueBundle, build_cue_bundle
 from src.selection.hierarchical import select_hierarchical
 from src.utils.audio_selector import AudioSelector
 from src.utils.selection import oracle_timestamps, uniform_timestamps
 
-KINDS = ("U", "O", "A", "V", "two_stage")
+KINDS = ("U", "O", "A", "V", "two_stage", "soundtrack_residual")
 
 # Presets of the two-stage selector. Weights are untuned placeholders.
 PRESETS: dict[str, dict[str, Any]] = {
@@ -72,6 +75,7 @@ DEFAULT_SPECS: dict[str, dict[str, Any]] = {
     "AV_v2": {"name": "AV_v2", "kind": "two_stage", "options": PRESETS["AV_v2"]},
     "A_cue": {"name": "A_cue", "kind": "two_stage", "options": PRESETS["A_cue"]},
     "V_mem": {"name": "V_mem", "kind": "two_stage", "options": PRESETS["V_mem"]},
+    **{v: {"name": v, "kind": "soundtrack_residual", "options": {"variant": v}} for v in soundtrack_residual.VARIANTS},
 }
 
 
@@ -125,7 +129,7 @@ def resolve_spec(spec: str | dict) -> dict:
     spec = json.loads(json.dumps(spec))
     base = DEFAULT_SPECS.get(spec.get("base", ""), {})
     merged = {**base, **{k: v for k, v in spec.items() if k != "base"}}
-    if "base" in spec and base.get("kind") == "two_stage":
+    if "base" in spec and base.get("kind") in ("two_stage", "soundtrack_residual"):
         options = json.loads(json.dumps(base.get("options", {})))
         for key, value in spec.get("options", {}).items():
             if isinstance(value, dict) and isinstance(options.get(key), dict):
@@ -138,6 +142,12 @@ def resolve_spec(spec: str | dict) -> dict:
     merged.setdefault("name", merged["kind"])
     if merged["kind"] == "two_stage":
         two_stage.merge_config(merged.get("options"))  # validate early
+    if merged["kind"] == "soundtrack_residual":
+        options = merged.get("options", {})
+        if options.get("variant") not in soundtrack_residual.VARIANTS:
+            raise ValueError(f"soundtrack_residual needs options.variant in {soundtrack_residual.VARIANTS}")
+        if merged.get("budget", "flat") not in ("flat", "hierarchical"):
+            raise ValueError("budget must be 'flat' or 'hierarchical'")
     return merged
 
 
@@ -146,6 +156,8 @@ def spec_uses_visual(spec: str | dict) -> bool:
     spec = resolve_spec(spec)
     if spec["kind"] == "V":
         return True
+    if spec["kind"] == "soundtrack_residual":
+        return spec["options"]["variant"] in soundtrack_residual.VISUAL_VARIANTS
     if spec["kind"] != "two_stage":
         return False
     weights = two_stage.merge_config(spec.get("options"))["weights"]
@@ -178,6 +190,8 @@ def run_selector(spec: str | dict, context: SelectionContext, k: int) -> Selecti
         picks = VisualCueSelector(**spec.get("options", {})).select(context.visual_features, k)
         return Selection(name, [c.time for c in picks], "ok", k,
                          [{"time": c.time, "score": c.score, "novelty": c.novelty, "shot_boundary": c.shot_boundary} for c in picks])
+    if kind == "soundtrack_residual":
+        return _run_soundtrack_residual(spec, context, k)
     options = spec.get("options", {})
     cfg = two_stage.merge_config(options)
     uses_visual = spec_uses_visual(spec)
@@ -194,3 +208,33 @@ def run_selector(spec: str | dict, context: SelectionContext, k: int) -> Selecti
     ):
         status = "ok_degraded"  # ran without the NSE/SC streams; see diagnostics
     return Selection(name, result.times, status, k, result.selected, result.diagnostics)
+
+
+def _run_soundtrack_residual(spec: dict, context: SelectionContext, k: int) -> Selection:
+    options = spec.get("options", {})
+    variant = options["variant"]
+    cfg = soundtrack_residual.load_config(options.get("config"))
+    identity = soundtrack_residual.config_identity(cfg)
+    if options.get("config_identity") != identity:
+        # The identity is part of the spec, so it is part of the run id: editing the concept bank or
+        # any constant then gives a new run instead of silently reusing selections made with the old one.
+        raise ValueError(f"{spec['name']}: options.config_identity must be {identity!r} for the current "
+                         f"soundtrack-residual config (got {options.get('config_identity')!r})")
+    visual = variant in soundtrack_residual.VISUAL_VARIANTS
+    if visual and context.visual_features is None:
+        return Selection(spec["name"], [], "missing_visual_features", k, diagnostics={"reason": context.missing.get("visual")})
+    bank = None
+    if visual:
+        if not options.get("concept_bank"):
+            raise ValueError(f"{spec['name']}: options.concept_bank (built by scripts/build_sr_concept_bank.py) is required")
+        bank = soundtrack_residual.load_bank(options["concept_bank"], cfg)
+    bundle = context.bundle(use_visual=visual)
+    result = soundtrack_residual.select(variant, bundle, k, cfg, bank, context.audio_cues, spec.get("budget", "flat"))
+    result.diagnostics["concept_bank_identity"] = soundtrack_residual.bank_identity(cfg)
+    result.diagnostics["config_identity"] = identity
+    status = result.status
+    if status == "ok" and visual is False and context.audio_cues is None:
+        status = "ok_degraded"
+    if status == "ok" and variant == "AV_sr" and context.audio_cues is None:
+        status = "ok_degraded"
+    return Selection(spec["name"], result.times, status, k, result.selected, result.diagnostics)
