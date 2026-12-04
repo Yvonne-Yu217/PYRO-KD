@@ -1,0 +1,102 @@
+[
+  {
+    "run_id": "ad-AV-P0-qwen-tl1-79bcb4d9",
+    "rendered_videos": 10,
+    "rendered_captions": 88,
+    "spoken_seconds": 644.7505625,
+    "self_overlap_seconds": 193.87837499999998,
+    "vad_collision_seconds": 0.24293749999999648,
+    "vad_whisper_collision_seconds": 0.24293749999999648,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  },
+  {
+    "run_id": "ad-AV-P1-qwen-tl1-dac8fac5",
+    "rendered_videos": 10,
+    "rendered_captions": 87,
+    "spoken_seconds": 876.4796875,
+    "self_overlap_seconds": 340.0408125000001,
+    "vad_collision_seconds": 0.04925000000000068,
+    "vad_whisper_collision_seconds": 0.04925000000000068,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  },
+  {
+    "run_id": "ad-A_cue-P0-qwen-tl1-c0d4ba9a",
+    "rendered_videos": 10,
+    "rendered_captions": 86,
+    "spoken_seconds": 689.293875,
+    "self_overlap_seconds": 221.733875,
+    "vad_collision_seconds": 0.0,
+    "vad_whisper_collision_seconds": 0.0,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  },
+  {
+    "run_id": "ad-A_cue-P1-qwen-tl1-e8cbf325",
+    "rendered_videos": 10,
+    "rendered_captions": 88,
+    "spoken_seconds": 871.0225,
+    "self_overlap_seconds": 334.8280625,
+    "vad_collision_seconds": 0.0,
+    "vad_whisper_collision_seconds": 0.0,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  },
+  {
+    "run_id": "ad-O-P0-qwen-tl1-db7ac04b",
+    "rendered_videos": 9,
+    "rendered_captions": 65,
+    "spoken_seconds": 495.732625,
+    "self_overlap_seconds": 105.18462499999998,
+    "vad_collision_seconds": 0.025999999999982037,
+    "vad_whisper_collision_seconds": 0.025999999999982037,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  },
+  {
+    "run_id": "ad-O-P1-qwen-tl1-f8c053b2",
+    "rendered_videos": 9,
+    "rendered_captions": 66,
+    "spoken_seconds": 666.776625,
+    "self_overlap_seconds": 184.28381249999998,
+    "vad_collision_seconds": 0.6021874999999923,
+    "vad_whisper_collision_seconds": 0.6021874999999923,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  },
+  {
+    "run_id": "ad-U-P0-qwen-tl1-96c8c3df",
+    "rendered_videos": 8,
+    "rendered_captions": 54,
+    "spoken_seconds": 464.45912500000003,
+    "self_overlap_seconds": 65.85112500000007,
+    "vad_collision_seconds": 0.03949999999999676,
+    "vad_whisper_collision_seconds": 0.03949999999999676,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  },
+  {
+    "run_id": "ad-U-P1-qwen-tl1-d85da580",
+    "rendered_videos": 8,
+    "rendered_captions": 56,
+    "spoken_seconds": 675.363375,
+    "self_overlap_seconds": 195.0265,
+    "vad_collision_seconds": 0.0,
+    "vad_whisper_collision_seconds": 0.0,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  },
+  {
+    "run_id": "ad-V-P0-qwen-tl1-841606d1",
+    "rendered_videos": 9,
+    "rendered_captions": 66,
+    "spoken_seconds": 489.85425,
+    "self_overlap_seconds": 153.51856250000003,
+    "vad_collision_seconds": 0.434500000000007,
+    "vad_whisper_collision_seconds": 0.434500000000007,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  },
+  {
+    "run_id": "ad-V-P1-qwen-tl1-78d72b2d",
+    "rendered_videos": 9,
+    "rendered_captions": 63,
+    "spoken_seconds": 655.053875,
+    "self_overlap_seconds": 261.637875,
+    "vad_collision_seconds": 0.37437500000000057,
+    "vad_whisper_collision_seconds": 0.37437500000000057,
+    "scope": "Rendered captions only; combine with fixed-denominator generation coverage."
+  }
+]

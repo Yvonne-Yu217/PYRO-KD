@@ -1951,3 +1951,25 @@ while transcript content and concrete sound labels are retained. Partial remains
 importance, selection constraints and final caption prompts stay fixed.
 23focused tests pass, including a music-only negative control and the true P1
 bundle schema. Original failed judgments and all previous outputs are preserved.
+
+### Recovery handoff and durable report artifacts
+
+At 00:39 UTC on December 4, the user's import acknowledgement was followed by
+another explicit authentication redirect from `burst sessions`. The saved
+login file's modification time was still 00:22:22 UTC; the acknowledgement
+referred to an earlier importer URL. No successful renewal was inferred from
+the acknowledgement alone. A new private import endpoint was provided, and
+jobs 55546/55547 were left untouched pending access.
+
+The English proposal tab now records the P1 schema failure, completed P0
+coverage, initial negative AV/hierarchical timing results and the planned
+coverage-only correction. Its changed paragraph was read back and verified.
+The local plan mirror was synchronized with that tab. Twenty-four focused
+tests passed locally, including movie-weighted paired statistics.
+
+Downloaded baseline aggregates, measured timing bindings and the inspected
+overlap figure were preserved in `docs/information-value-results`. Artifact
+hashes, all ten conditions, 804 observed predictions, 85 explicit failures and
+719 rendered descriptions were checked. This supports a reproducible classroom
+failure analysis while new-selector final TTS and test comparisons remain
+unfinished. No new test inference or human judgments were claimed.

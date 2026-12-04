@@ -2,8 +2,10 @@
 
 The research plan is in `INFORMATION_VALUE_PLAN.txt`. `AGENT_LOG.md` records
 failures and verification; `EXPERIMENT_STATUS.md` records live job identities.
-The unchanged latest-main baseline is `3840197`. The revised development model
-code is pinned at `6387fb1`; later reporting-only commits are recorded separately.
+The unchanged latest-main baseline is `3840197`. The first completed visual/P0
+development code is `6387fb1`; `8a2b542` fixes the P1 exemplar loader. The next
+coverage-only revision is pinned at `5c4654247af6d9bea5064867a1bb0f0ac4420ec6`.
+Its launchers are committed separately and validate that exact model-code SHA.
 
 ## Reproduction sequence
 
@@ -76,7 +78,7 @@ and member-specific manual contributions remain pending until actually supplied.
 python -m unittest discover -s tests -p 'test_information*.py' -v
 ```
 
-Nineteen targeted tests currently pass locally; the earlier seventeen also pass in the Burst environment.
+Twenty-four targeted tests pass locally; the earlier seventeen also passed in the Burst environment.
 Read the Agent Log for the real-model failure these tests initially missed.
 Automatic request/importance/coverage scores are proxies; independent human
 review and downstream QA are separate evidence.

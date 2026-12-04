@@ -1,0 +1,20 @@
+{
+  "scope": "Reproduced latest-main REFRAMED development baseline; 10 clips. Aggregate/timing artifacts only.",
+  "baseline_git_sha": "38401973cac76e692f3c4b9e39cb84d0d6412b90",
+  "gpu_job": 55320,
+  "cpu_job": 55393,
+  "verified_exit_codes": {
+    "55320": "0:0",
+    "55393": "0:0"
+  },
+  "remote_root": "/scratch/yy5919/pyro-information-value-20261203",
+  "files": {
+    "baseline-results.md": "8650d1349d9acdf0a396dc8c8d37ed64046d96494460ba9aee1a73675c85db4a",
+    "baseline-results.csv": "1d94ba3c6b6d0cfb01d2de4691be7826cadedeb34cec8ca6f314d5f9538e7444",
+    "baseline-coverage-summary.json": "ac9f0335de995753631fb4eb8025467df91748bd595ca34b303556cc4135d054",
+    "baseline-actual-tts-summary.json": "972ce61a0dfab84ce33ded7e3126a168b86b4aaa6d566328279b2be62441565d",
+    "baseline-overlap-example.json": "3535a68675a18abec64ba8736d64b1293a7e6f16273484ef81023cde16261af7",
+    "baseline-overlap-example.pdf": "6963b2998de9620e48e1b29c549ee65c1e0ba7e878cdcbaa9829e15ce1269cae",
+    "baseline-overlap-example.png": "24303ebac9222167e658160fee4491920f37c75fedf4648bf08658a70a751421"
+  }
+}

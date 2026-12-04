@@ -1,58 +1,100 @@
 Audio Description Selection: Information Value and Budget Allocation
+
 Track: Agent Track | Format: Research project | Added experiment, December 3, 2026
+
 Status: development experiments in progress. Baseline source: main 3840197. Historical test results and the teammate AV_v2 design have already been inspected; repeated evaluation on those test sets is exploratory.
 
 1. Question and rationale
+
 Can explicit selection of important visual facts that are not already conveyed by audio improve AD over change-driven selectors? Does hierarchical allocation improve coverage compared with flat allocation?
+
 AD guidelines prioritize relevant visual information, factual grounding, concise wording, and space for dialogue, meaningful sounds and silence. Large image/audio changes are candidate cues, not evidence of importance. The method separates event evidence from narration playback time and enforces non-overlapping narration.
 
 2. Data: same roles and membership as Revision 1.5
+
 MTG-AD: the existing 10 development videos for pipeline checks and debugging; no claim of a completed full MTG test evaluation.
+
 REFRAMED: the existing 10 development clips for method decisions; the frozen 30 test clips from 10 movies for exploratory AD evaluation.
+
 EgoSchema: the existing 10 pilot questions and 490 held-out questions; visual-only, because the videos have no audio.
+
 Video-MME: the existing 12 audio-bearing long videos and 36 questions for long-video diagnostics. No new dataset is introduced. Existing human AD and answer labels are evaluation-only, except the explicitly labeled O oracle.
 
 3. Method
+
 Cache a common, label-free candidate grid of short video windows. Use four frames across two seconds per candidate; begin with a four-second candidate stride, fixed before the pilot. Keep event time, evidence frames and playback time separate.
+
 A frozen Qwen2.5-VL-7B first extracts short, observable visual facts without audio or reference AD. A separate text pass scores factual importance and whether nearby ASR/audio-event evidence fully, partly or does not convey each fact; unknown coverage stays unknown. These scores are automatic proxies requiring review, not calibrated probabilities.
+
 V ranks visually supported important facts and discourages repeated content. AV adds a penalty for facts already conveyed by audio. A_cue remains an audio-only selection baseline; it must not inspect visual facts to select timestamps. U is uniform; O uses reference timestamps only as an upper bound.
+
 Use a shared scheduler for controlled comparisons: choose only feasible narration intervals, keep playback near event time, reserve the full estimated duration, then verify actual TTS duration. Shorten with a bounded retry or record failure; never silently truncate a sentence or pad weak candidates to reach K. QA uses event frames without AD gap constraints.
+
 The first implementation uses ASR plus detector-generated sound labels as audio evidence. It cannot establish complete redundancy with the raw soundtrack. Costs of candidate inference and scoring are reported separately.
+
 Development correction before test scoring: the first audio judge marked a visual action as partly conveyed when its only evidence was a Music label. Coverage now requires concrete evidence for the same factual content, rather than a related sound or mood. Missing evidence, music-only evidence, and generic ambience receive unknown and no penalty. A revised scalar prompt distinguishes full, partial, none and unknown using compact ASR text and concrete sound labels; partial still receives the predeclared 0.5 penalty. Visual descriptions, importance scores, candidate grid, scheduler and generation prompts stay fixed for this ablation. Preserve the original development outcomes and compare the revision on development before freezing.
 
 4. Flat versus hierarchical
+
 Flat: all eligible candidates compete globally.
+
 Hierarchical: fixed 60-second bins, avoiding visual information leakage into an audio-only selector. Reserve a small duration-proportional coverage share for bins with eligible candidates; distribute remaining slots by positive marginal utility, cap by usable capacity and redistribute unused slots. Retain global redundancy memory and scheduling constraints across bins.
+
 Both conditions reuse the same candidates, scores, prompts, model, decoding, maximum K and narration-time budget. K follows the existing dataset-specific rule. Begin with a total narration cap of 20% of video duration; this is an engineering setting to validate on development data, not a professional guideline. Report realized K and duration; coverage does not justify filling every gap.
+
 Hierarchical is a hypothesis, not a presumed winner. A globally optimal solution for the same objective cannot be improved merely by adding quota constraints; the experiment tests robustness of imperfect scores and coverage across time.
 
 5. Comparisons and execution order
+
 First reproduce the latest teammate strategy (AV_v2) and its U/V/A_cue/AV controls on development caches, preserving exact source/config/input hashes. Run a bounded real GPU smoke before scaling.
+
 Core new matrix: V-flat, V-hierarchical, AV-flat, AV-hierarchical. Add AV without the audio-coverage penalty to isolate that mechanism. Keep P0 and one frozen local Qwen model fixed initially; run P1 for the frozen comparison after the pilot, retaining existing exemplar separation. Historical API/Omni experiments remain separate; paid API budget is zero.
+
 For an end-to-end baseline, run the teammate implementation unchanged. Shared-scheduler controls align narration constraints and generation, but retain the original selector's shortlisted events projected to the common grid. They do not isolate content scoring from candidate-pool differences. The AV-versus-V and hierarchical-versus-flat contrasts reuse the exact same candidate pool and isolate those mechanisms more directly.
+
 After development review and a recorded freeze, run REFRAMED test once per frozen revision, then visual-only EgoSchema and the long Video-MME diagnostic. Match realized visual budgets for controlled QA; report unmatched conditions separately. CPU preprocessing precedes A100 work. Use isolated immutable source checkouts and bounded resumable Slurm jobs under scratch.
 
 6. Evaluation and decision rules
+
 Primary semantic evidence: importance, visual grounding, audio redundancy and sequence repetition. Independent blinded human review is pending until real labels are supplied; automatic judge/proxy scores are labeled as such and cannot alone establish user benefit. Do not score selection quality solely using its own ranking score.
+
 Operational metrics: coverage at every stage, invalid/over-budget outputs, actual TTS dialogue collision and narration self-overlap, event-to-playback delay, realized K/seconds, GPU time and model calls.
+
 Secondary metrics: reference temporal P/R/F1 at ±2 seconds, conditional text similarity, and fixed-denominator QA accuracy. Report pre-generation placement separately from valid-caption placement.
+
 Predeclared new contrasts: AV-flat minus V-flat; AV-hierarchical minus AV-flat; AV-flat minus AV_v2 under the shared scheduler. For temporal inference, use final playable-caption F1 under P0; pre-generation placement and P1 are descriptive checks. This reporting detail is fixed during development, before any new-method test scoring. The no-coverage-penalty ablation is identical to V-flat and is not a separate hypothesis test. This correction was made before any successful new-method development inference. Use movie-clustered paired bootstrap intervals on REFRAMED, video clusters on Video-MME, and Holm correction across the three primary contrasts. Other contrasts are descriptive.
+
 Inspect development failures, correct verified bugs or revise hypotheses, record changes, then refreeze. A weak or negative effect is reportable. Do not tune held-out correctness, redefine exclusions after seeing outcomes, or claim superiority without supporting evidence. Success means a reproducible, explainable result with verified artifacts, not a desired ranking.
 
 7. Deliverables and checkpoints
+
 Checkpoint A: verified current baseline and development failure inventory.
+
 Checkpoint B: tested selector/scheduler implementation, real GPU smoke, and development pilot.
+
 Checkpoint C: frozen exploratory evaluation, paired tables, traceable examples and compute accounting.
+
 Deliver a 4–9 page LaTeX research report excluding references, reproducible code with incremental commits, and an Agent Log appendix recording tool contributions, failures, corrections and verification. Human contribution statements and the team code walkthrough remain team responsibilities.
-Execution update, December 3–4: the unchanged baseline completed 804/804 prepared predictions on A100, with 719 valid descriptions and 85 explicit failures. Actual Piper evaluation found AV_v2 excess narration-layer duration of 193.878 seconds under P0 and 340.041 under P1, with detected speech collision of only 0.243/0.049 seconds. This reproduces the historical scheduling weakness. The first new-method structured-output smoke failed and hallucinated an unrelated visual statement. Its replacement uses the established P0 15-word description prompt followed by separate scalar usefulness and coverage judgments. Four corrected smoke windows completed and passed a narrow agent grounding check, while remaining generic about action relationships. Full development inference and dependent CPU evaluation were submitted as 55418 and 55419. Final outputs await verification after OOD login renewal. Initial narration reservation is three seconds with a nine-word generation budget and one shortening retry. Repetition uses a lexical proxy; matched-budget EgoSchema QA preserves the frozen four-frame/two-second windows.
+
+Execution update, December 3: the unchanged latest-main baseline completed all ten development conditions on A100 (804 predictions, 719 valid, 85 explicit errors, no missing prepared prediction IDs). P0 valid-caption temporal F1 is 0.223 for U, 0.291 for V, 0.481 for A_cue and 0.480 for AV_v2. Actual Piper evaluation completed for all 719 valid descriptions. AV_v2 has 193.878 excess narration-layer seconds under P0 and 340.041 under P1, despite only 0.243 and 0.049 seconds of detected speech collision. Excess layer duration is summed narration duration minus its timeline union. These results reproduce the historical scheduler's self-overlap problem; they do not establish semantic quality.
+
+Implementation: three-second initial narration reservation and nine-word captions, with one shortening retry; measured TTS determines final feasibility. The first structured-output smoke hallucinated an unrelated statement. Its replacement uses the established P0 visual description prompt (15-word limit) followed by scalar local-usefulness and audio-coverage judgments. The corrected four-window smoke was visually checked by the agent. Full development produced 336 candidate records (329 valid, seven word-limit failures) and 502 valid P0 condition rows. P1 then failed because its exemplar loader assumed the wrong JSON schema. The loader was fixed and the completed visual/P0 requests were replay-verified without new inference; P1 recovery and dependent TTS evaluation are jobs 55546 and 55547, whose final states await restored OOD access. Pre-generation temporal F1 was 0.311 for V-flat, 0.256 for AV-flat, 0.247 for AV-hierarchical and 0.325 for AV_v2-shared. The audio-evidence correction in Section 3 will be evaluated on development before a freeze. No new-method test or QA inference has run. Lexical repetition and local usefulness remain proxies; V-flat and AV without the coverage penalty reuse the same outputs.
 
 8. Sources
+
 Netflix Audio Description Style Guide v2.5: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215510667-Audio-Description-Style-Guide-v2-5
+
 AutoAD-Zero (ACCV 2024), visual facts followed by AD compression: https://arxiv.org/abs/2407.15850
+
 CoherentAD (2025), sequence coherence and repetition: https://arxiv.org/abs/2510.25440
+
 REFRAMED (2026), joint content and timing evaluation: https://arxiv.org/abs/2608.09765
+
 What, When, and How (2026), constrained selection/scheduling: https://arxiv.org/abs/2609.30121
+
 MTG-AD (2026), guideline-based end-to-end evaluation: https://arxiv.org/abs/2610.39955
+
 Course requirements: https://www.sainingxie.com/cv-fall2026/project/
+
 This work adapts these ideas; it does not claim novelty for fact extraction, memory, or constrained scheduling alone.
 
