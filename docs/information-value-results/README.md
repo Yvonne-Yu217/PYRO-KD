@@ -19,19 +19,23 @@ already identified in the historical report.
 The first new-method development run produced 336 candidate records, with
 329 valid visual descriptions and seven word-limit failures. All 502 P0
 condition rows completed, but the job failed before P1 inference because its
-exemplar loader expected the wrong schema. Recovery preserves these artifacts
-and uses the existing provenance-aware exemplar loader.
+exemplar loader expected the wrong schema. Recovery completed successfully
+using the existing provenance-aware loader and verified cached visual/P0 calls.
+The [v4 table](development-v4.md) reports final measured-duration results for
+both priors, including generation failures and scheduling rejections.
 
 The initial audio-coverage penalty reduced pre-generation timing F1 from
 0.311 for V-flat to 0.256 for AV-flat. AV-hierarchical scored 0.247. These are
 development diagnostics, not final playable-caption scores. One inspected
 judgment treated a Music label as partial evidence for a visible bodily action.
 The next revision requires concrete same-content audio evidence and reuses
-the visual and importance inference. Its GPU run has not yet been submitted.
+the visual and importance inference. Its GPU run is job 56019, with dependent
+CPU evaluation and control audit 56020.
 
-Outstanding work is to verify recovery jobs 55546/55547, evaluate the
-coverage-only revision, freeze the method and run the planned exploratory
-test and QA comparisons. Independent human semantic judgments remain pending.
+Outstanding work is to evaluate the coverage-only revision, freeze the method
+and run the planned exploratory test and QA comparisons. The ten-question
+EgoSchema pilot is queued as job 56027. Independent human semantic judgments
+remain pending.
 The results here establish an operational failure mode; they do not establish
 that the new selector improves semantic quality.
 
