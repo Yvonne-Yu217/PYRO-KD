@@ -144,12 +144,17 @@ All 1,180 test candidates have persisted records: 1,170 valid descriptions and t
 
 EgoSchema extraction yields 22,034 valid candidates and sixteen failures: eleven token-limit failures and five empty or over-limit descriptions. Importance scores are 3 for 15,065 candidates, 2 for 6,916 and 1 for 53. Flat and hierarchical selection produce identical sets on 126 of 490 videos, with mean set Jaccard overlap 0.800. Both select fifteen moments on 476 videos and six to fourteen on the remaining fourteen. Before export, flat already covers an average of 2.982 of the three minute bins, versus all three for hierarchical selection. Thus temporal quotas have little room to improve coarse three-bin coverage on these short videos.
 
+\subsection{Compute and execution}
+\input{compute-results.tex}
+
 \section{Interpretation and limitations}
 The development findings distinguish three mechanisms. First, joint interval bookkeeping prevents narration from covering other narration, even when a speech detector alone would accept both. Second, audio penalties are useful only if they identify concrete redundant information. A conservative judge can remove harmful penalties while collapsing AV to V. Third, choosing an apparently useful visual fact does not guarantee that the final generator expresses it accurately.
 
 Generic local visual importance also differs from question relevance. The full EgoSchema evaluation yields 319, 317 and 314 correct answers for matched uniform, flat and hierarchical sampling, respectively, with no invalid answers. All three adjusted paired comparisons are nonsignificant, and their intervals include both gains and losses. The large pilot gaps (10/10 versus 7/10 and 8/10) do not persist at that scale on the full set. The proposed candidate extraction and importance stages require 3.37 hours of measured model calls, while answering takes approximately 0.51 hours per condition. This added scoring cost has no established accuracy benefit here; these call durations exclude loading and I/O.
 
 The fixed four-second grid can miss short actions. Four sparse frames can leave motion ambiguous. Local importance lacks global narrative context, lexical novelty cannot reliably recognize semantic repetition, and ASR plus sound labels omit information available in the actual soundtrack. A fixed narration cap does not capture professional decisions to preserve meaningful music or silence. The 30 movie clips and twelve long videos limit generalization, and historical outcome exposure prevents a confirmatory claim.
+
+A subsequent development experiment should test scene-level context and consistent character/object state before increasing the full evaluation budget. Sequence-aware selection in CoherentAD and the guide's story-relevance criterion motivate this direction~\cite{coherent,netflix}. It should also check whether the final writer expresses the selected fact: our generation probe shows that simply inserting a tentative description can preserve its error. These changes are future hypotheses, not evaluated improvements in this study.
 
 The results support a concrete engineering recommendation: retain event and playback times separately, validate whole spoken intervals, and require evidence for audio redundancy. Establishing better AD for listeners additionally requires independent judgments of grounding, important information retained and sequence coherence. The preserved artifacts and failure cases make those judgments possible without replacing them with the selector's own scores.
 

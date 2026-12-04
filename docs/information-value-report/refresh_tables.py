@@ -106,6 +106,16 @@ def main():
             save('abstract-results.tex','Full frozen evaluation is in progress. This draft reports completed development evidence and does not yet claim held-out selector improvement.')
     else:
         save('abstract-results.tex','We additionally report thirty movie test clips, 490 EgoSchema questions and a twelve-video, 36-question Video-MME diagnostic with fixed denominators and paired analyses. Historical outcome exposure makes these added evaluations exploratory. Independent human AD quality ratings remain pending.')
+    accounting_path=DATA/'compute-accounting.json'
+    if accounting_path.exists():
+        accounting=read(accounting_path.name)
+        assert not accounting['active_jobs']
+        gpu=accounting['gpu_allocation_hours']
+        cpu=accounting['cpu_allocation_hours']
+        jobs=len(accounting['jobs'])
+        save('compute-results.tex',f'The {jobs} receipt-verified added-experiment batch jobs allocated {gpu:.2f} GPU-hours and {cpu:.2f} CPU-hours, including development failures and cancelled jobs. These are Slurm allocation-time totals, not integrated GPU utilization or a billing invoice. Temporary command allocations and historical media/feature caching are excluded; recorded restart counts are retained, while accounting may omit earlier startup attempts. No paid API calls were made.')
+    else:
+        save('compute-results.tex','Batch allocation accounting will be finalized after the remaining jobs become terminal. Recorded model-call times exclude loading and I/O.')
     (HERE/'table-provenance.json').write_text(json.dumps({'source_sha256':SOURCES,'pending':pending},indent=2)+'\n')
     print(json.dumps({'sources':len(SOURCES),'pending':pending}))
 

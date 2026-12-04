@@ -15,8 +15,7 @@ results are verified and included in the seven-page checkpoint PDF.
 | Long-video A100 continuation | 57157 | Dependency-pending after successful CPU57151 and terminal controls57154; no GPU allocated while waiting. |
 | Long-video CPU continuation | 57151 | Submitted; frozen selection/export after complete fact audit. A100 answering follows successful completion. |
 
-OOD authentication works after the user's import. Owned command57134 is attached
-onb-9-6 for recovery. The cancellation reason beyond signal Terminated is unknown.
+OOD authentication works after the user's import. Owned command57134 was released and verified completed after1,278seconds. The cancellation reason beyond signal Terminated is unknown.
 All original receipts and failed outputs are preserved. New orchestration scripts
 are `hpc/information_value_long_select_resume.sbatch` and
 `hpc/information_value_long_answer_resume.sbatch`; both use frozen source worktrees.
