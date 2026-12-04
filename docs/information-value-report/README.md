@@ -3,8 +3,8 @@
 This English LaTeX report develops the December 3 added experiment separately
 from the historical report in `docs/report`. It includes the course Agent Log
 appendix, completed development evidence, exact data roles and explicitly
-pending frozen evaluations. Human author names and individual contributions
-must be completed by the team from their actual work.
+pending frozen evaluations. Authorship details are deferred at the user's request;
+the report focuses on results and reproducible evidence.
 
 Regenerate tables from the canonical aggregate artifacts, then compile:
 
