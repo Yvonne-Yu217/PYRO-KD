@@ -51,8 +51,9 @@ set -e
 step "audio models (pinned) and VAD"
 in_env ro "python scripts/download_audio_models.py --cache-dir $HF_HOME/hub --report $REP/audio-models.json"
 export HF_HUB_OFFLINE=1
-in_env ro "python scripts/check_audio_models.py --cache-dir $HF_HOME/hub --model-report $REP/audio-models.json --report $REP/audio-models-check.json"
 in_env ro "python scripts/cache_audio_features.py --cache-dir $CACHE" || echo "VAD exit $?"
+# The check reads two fixed dev clips' media caches and their VAD, so it runs after VAD on $CACHE.
+in_env ro "python scripts/check_audio_models.py --cache-dir $CACHE --model-report $REP/audio-models.json --report $REP/audio-models-check.json"
 
 step "Whisper words, AST/CLAP, onsets"
 in_env ro "CUDA_VISIBLE_DEVICES= python scripts/cache_speech_features.py --cache-dir $CACHE --model-report $REP/audio-models.json" || echo "speech exit $?"
