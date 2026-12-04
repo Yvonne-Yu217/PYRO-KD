@@ -2156,3 +2156,22 @@ confirmed the course account. REFRAMED56120 has completed P0 generation with
 A separate conditional BERTScore CPU job56166 follows the measured TTS job56121.
 The English LaTeX report draft is built from verified aggregate artifacts and
 marks unfinished evaluations explicitly. No pending result is filled by a guess.
+
+### IV-16: frozen test coverage does not change selection
+
+REFRAMED GPU56120 completed0:0 in35m40s. Both priors contain2179 condition
+rows; P0 has no generation failures and P1 has6. All1180 candidate records
+exist, including10 word-limit failures. A reporting-only audit at6df98f7
+binds every fact file and selection.json:856 none,312 unknown,2 partial,0 full.
+Neither partial candidate appears in any selected set. AV/V ordered selections
+are identical for both allocation methods on all30 test clips. This is evidence
+of an inactive selection intervention, not a human audio-coverage accuracy claim.
+No test-driven method change was made.
+
+CPU56121 and GPU56122 initially lacked batch logs while scontrol reported
+CONFIGURING, even though sacct displayed RUNNING. Their batch steps then
+started normally. Ego's log verifies the frozen inputs and A100-SXM4-40GB.
+The final measured-TTS and QA outputs remain pending. Receipt-bound accounting
+now records actual allocated CPUs (12 for these GPU jobs and24 for CPU jobs),
+which exceed the requested6 and4. Allocation-hours are not utilization or an
+invoice; earlier requeue/startup costs may be absent from current sacct records.
