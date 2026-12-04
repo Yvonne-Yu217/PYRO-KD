@@ -23,7 +23,19 @@ AV/V selections on all thirty clips: neither of the two partial-coverage
 candidates was selected. Conditional BERTScore uses different temporal matches
 and is not a whole-video semantic-quality estimate.
 
-The full EgoSchema and Video-MME QA results remain in progress.
+The [full EgoSchema evaluation](ego-heldout-paired.json) is complete: matched
+uniform sampling scores319/490 (65.10%), V-flat317/490 (64.69%) and
+V-hierarchical314/490 (64.08%). All1,470 answers are valid and all three
+Holm-adjusted paired p-values are1.00. Every condition uses29,200 frames.
+[Local collection verification](ego-heldout-collection-verification.json)
+reproduces scores, source hashes and paired statistics. The
+[candidate diagnostics](ego-heldout-diagnostics-summary.json) retain22,034 valid
+candidates and16 failures, with identical flat/hierarchical sets on126/490
+videos and mean Jaccard0.800.
+
+Video-MME resumes from6,951 audited cached facts after system cancellation.
+The [resume audit](video-mme-resume-facts-audit.json) verifies6,889 valid and62
+failed candidates; original cancelled jobs remain in accounting.
 
 The [coverage-only revision](development-coverage-revision.md) removes 58
 unsupported partial-coverage labels. AV-flat's final P0 temporal F1 improves
@@ -42,7 +54,7 @@ adopted. These are agent observations, not human quality ratings.
 The [matched-budget EgoSchema pilot](ego-pilot-paired.json) has 30 valid answers:
 U 10/10, V-flat 7/10, V-hierarchical 8/10, all at 60 frames/question. All three
 Holm-adjusted tests are nonsignificant. The full 490-question method is bound
-by [the freeze record](freeze-ego-v6.json). New held-out results are pending.
+by [the freeze record](freeze-ego-v6.json). Full evaluation results are reported above.
 
 [Conditional text metrics](development-conditional-text.json) retain match
 counts and the exact BERTScore signature. Different selections induce different
@@ -80,9 +92,9 @@ The completed revision requires concrete same-content audio evidence and reuses
 the visual and importance inference. GPU 56019 and dependent CPU evaluation
 and control audit 56020 completed successfully; their results lead this page.
 
-The method is frozen and the planned exploratory test and full QA jobs are
-running or dependency-queued. The completed ten-question EgoSchema pilot is
-reported above. Independent human semantic judgments remain pending.
+REFRAMED and full EgoSchema are complete. Video-MME selection and QA are
+resuming with frozen methods and all cached candidate failures preserved.
+Independent human semantic judgments remain pending.
 The results here establish an operational failure mode; they do not establish
 that the new selector improves semantic quality.
 
