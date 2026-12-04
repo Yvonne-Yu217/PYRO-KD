@@ -1,4 +1,29 @@
-# Added experiment: verified development evidence
+# Added experiment: verified results
+
+The frozen REFRAMED evaluation is complete on all 30 clips from ten movies.
+[Final metrics](reframed-test-summary.json) bind the ten downloaded scoring and
+measured-speech files; [per-video rows](reframed-test-per-video.csv) retain every
+planned clip. Both priors have zero detected speech collision and negligible
+numerical narration self-overlap.
+
+| Shared-scheduler condition | P0 temporal F1 | P1 temporal F1 | P0 valid captions |
+| --- | ---: | ---: | ---: |
+| Uniform | 0.264 | 0.264 | 227 |
+| Audio cue | 0.421 | 0.421 | 275 |
+| Teammate AV_v2 | 0.450 | 0.450 | 277 |
+| V-flat / AV-flat | 0.402 | 0.394 | 280 |
+| V-hierarchical / AV-hierarchical | 0.414 | 0.405 | 280 |
+
+The P0 hierarchical-minus-flat difference is 0.0111, with movie-bootstrap
+95% interval [-0.0111, 0.0340] and Holm-adjusted p=0.902. AV-flat minus the
+teammate control is -0.0474, interval [-0.1204, 0.0158], adjusted p=0.902.
+These comparisons do not establish a selector improvement. The
+[coverage audit](reframed-test-coverage-audit.json) verifies identical ordered
+AV/V selections on all thirty clips: neither of the two partial-coverage
+candidates was selected. Conditional BERTScore uses different temporal matches
+and is not a whole-video semantic-quality estimate.
+
+The full EgoSchema and Video-MME QA results remain in progress.
 
 The [coverage-only revision](development-coverage-revision.md) removes 58
 unsupported partial-coverage labels. AV-flat's final P0 temporal F1 improves

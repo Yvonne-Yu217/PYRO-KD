@@ -2187,3 +2187,18 @@ UI timer still showed23minutes. OOD authentication remained valid and the batch
 jobs were unaffected. Replacement command56254 was launched only after the
 inventory showed no active command allocation. This is a transfer-ordering
 error and command-lifetime issue, not missing or corrupted experimental data.
+
+### IV-18: completed AD evaluation does not establish a selector gain
+
+Test CPU56121 and conditional-text56166 completed0:0. All three downloaded
+archives passed hash and CRC checks. The aggregate checker binds10 source
+files and retains all30 clips in each of8 conditions/prior. P0 F1 is.4024 for
+V/AV-flat,.4136 for V/AV-hierarchical and.4498 for AV_v2-shared. The hierarchical
+paired difference is.0111 (95% movie-bootstrap interval[-.0111,.0340],Holm
+p=.902); new flat minus teammate is-.0474 (interval[-.1204,.0158],p=.902).
+No selector superiority is claimed. Every new condition has zero detected
+speech collision and numerical self-overlap below3e-13seconds. All2179 P0
+and2173 valid P1 condition rows remain playable; six P1 failures are retained.
+Conditional text metrics use161 versus177 matched P0 pairs for flat and the
+teammate control, so a small BERTScore difference is not an overall quality gain.
+The full silent and audio-bearing QA experiments continue unchanged.

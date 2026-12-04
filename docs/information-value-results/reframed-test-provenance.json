@@ -1,0 +1,45 @@
+{
+  "scope": "frozen exploratory AD evaluation",
+  "jobs": [
+    {
+      "job_id": 56120,
+      "role": "GPU inference",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 2140
+    },
+    {
+      "job_id": 56121,
+      "role": "measured TTS and evaluation",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 840
+    },
+    {
+      "job_id": 56166,
+      "role": "conditional text similarity",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 106
+    }
+  ],
+  "model_git_sha": "5c4654247af6d9bea5064867a1bb0f0ac4420ec6",
+  "selection_audit_git_sha": "6df98f7da3c2521d84fe728bf4c9b7d1ce78e34a",
+  "archives": [
+    {
+      "name": "test-v5-final-P0-results.zip",
+      "bytes": 949795,
+      "sha256": "d95b39847f2a5d39cf88157787535be647832bc5416558c389bab3fe809cd1f1"
+    },
+    {
+      "name": "test-v5-final-P1-results.zip",
+      "bytes": 952223,
+      "sha256": "97d3277f0c03170721cb6d439717e9eef95f597bf629dcd9b6cf6e2c6e55123b"
+    },
+    {
+      "name": "test-v5-analysis-results.zip",
+      "bytes": 201263,
+      "sha256": "048669e8d17e0f811f3f27b1cfda5bb58390b155131abe27f393b69d861b254f"
+    }
+  ]
+}

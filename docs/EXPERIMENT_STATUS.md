@@ -1,6 +1,6 @@
 # Experiment status
 
-## Current information-value checkpoint — 2026-12-04 05:41 UTC
+## Current information-value checkpoint — 2026-12-04 05:46 UTC
 
 The added experiment uses branch `research/ad-information-value-20261203`.
 The latest-main development baseline and revised development evaluation are
@@ -10,14 +10,14 @@ English report draft is in `docs/information-value-report`.
 | Work | Job | Current status |
 | --- | --- | --- |
 | REFRAMED, 30 test clips | 56120 | Completed 0:0 in 35m40s on A100 b-19-53; 2,179 outputs per prior, zero P0 and six P1 generation failures. |
-| Measured test TTS and evaluation | 56121 | OOD reports completed; exact exit state and full artifacts need collection. |
-| Conditional test text metrics | 56166 | Dependency released; cloud node starting. |
+| Measured test TTS and evaluation | 56121 | Completed 0:0 in 14m; both priors verified and downloaded. |
+| Conditional test text metrics | 56166 | Completed 0:0 in 1m46s; both reports verified and downloaded. |
 | EgoSchema, 490 questions | 56122 | Running on A100 b-19-83; candidate extraction active. |
 | Video-MME, 12 videos / 36 questions | 56138 | Queued after successful 56122. |
 | Audio-judge synthetic controls | 56185 | Queued after successful 56138; post-freeze diagnostic only. |
 
 CPU command allocation 56160 ended after 2,210 seconds. Replacement 56254
-(305b70f6-45f5-45c1-af16-e83eaa9f4941) is starting; attach when ready. The saved
+(305b70f6-45f5-45c1-af16-e83eaa9f4941) is attached and doctor-verified on b-9-3. The saved
 OOD login works. All GPU jobs use `c12m85-a100-1` and the authorized course
 account, with immutable code and scratch outputs. Do not duplicate these jobs.
 The older checkpoints below are historical, not the current execution state.
@@ -1433,3 +1433,14 @@ session67074 was still active and failed with FileNotFoundError; it was rerun
 only after the download exited0. No remote output was changed.
 Replacement command56254 (305b70f6-45f5-45c1-af16-e83eaa9f4941) was launched
 once after sessions/queue confirmed no suitable active command allocation.
+
+TestCPU56121 completed0:0 in14m; conditional metric56166 completed0:0 in1m46s.
+All three local result archives passed SHA256 and ZIP CRC checks. The canonical
+summarizer validated10 source files,8 conditions/prior,all30 clips and1180
+candidate records. Test P0 final F1:U.264474,Acue.420815,AVv2.449822,
+V/AVflat.402412,V/AVhierarchical.413552. P1 flat.39419,hierarchical.40535,
+AVv2.44999. All planned2179 P0 rows and all2173 valid P1 rows remain playable;
+there are six P1 generation failures and no extra measured-duration rejection.
+All detected speech collision is zero; maximum condition numerical self-overlap
+is below3e-13 seconds. Paired contrasts do not establish superiority.
+The native proposal and final report still need the complete QA results.
