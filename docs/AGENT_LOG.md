@@ -2175,3 +2175,15 @@ The final measured-TTS and QA outputs remain pending. Receipt-bound accounting
 now records actual allocated CPUs (12 for these GPU jobs and24 for CPU jobs),
 which exceed the requested6 and4. Allocation-hours are not utilization or an
 invoice; earlier requeue/startup costs may be absent from current sacct records.
+
+### IV-17: wait for transfer completion before verifying the file
+
+The P0 archive download returned an active tool session rather than completion.
+The agent incorrectly proceeded to local validation, which failed because the
+file did not yet exist. After polling session67074 to exit0, SHA256 and ZIP CRC
+checks passed on949795bytes. The CLI also reported terminal-cleanup failure;
+sessions/queue confirmed command56160 had ended after2210seconds while its
+UI timer still showed23minutes. OOD authentication remained valid and the batch
+jobs were unaffected. Replacement command56254 was launched only after the
+inventory showed no active command allocation. This is a transfer-ordering
+error and command-lifetime issue, not missing or corrupted experimental data.

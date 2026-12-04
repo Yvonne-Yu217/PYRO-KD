@@ -1,6 +1,6 @@
 # Experiment status
 
-## Current information-value checkpoint — 2026-12-04 05:19 UTC
+## Current information-value checkpoint — 2026-12-04 05:41 UTC
 
 The added experiment uses branch `research/ad-information-value-20261203`.
 The latest-main development baseline and revised development evaluation are
@@ -9,14 +9,15 @@ English report draft is in `docs/information-value-report`.
 
 | Work | Job | Current status |
 | --- | --- | --- |
-| REFRAMED, 30 test clips | 56120 | Running on A100 b-19-53; P0 has 2,179 outputs and zero generation failures; P1 is running. |
-| Measured test TTS and evaluation | 56121 | Queued after successful 56120. |
-| Conditional test text metrics | 56166 | Queued after successful 56121. |
-| EgoSchema, 490 questions | 56122 | Queued after successful 56120. |
+| REFRAMED, 30 test clips | 56120 | Completed 0:0 in 35m40s on A100 b-19-53; 2,179 outputs per prior, zero P0 and six P1 generation failures. |
+| Measured test TTS and evaluation | 56121 | OOD reports completed; exact exit state and full artifacts need collection. |
+| Conditional test text metrics | 56166 | Dependency released; cloud node starting. |
+| EgoSchema, 490 questions | 56122 | Running on A100 b-19-83; candidate extraction active. |
 | Video-MME, 12 videos / 36 questions | 56138 | Queued after successful 56122. |
 | Audio-judge synthetic controls | 56185 | Queued after successful 56138; post-freeze diagnostic only. |
 
-CPU command allocation 56160 is attached and verified on b-9-2. The saved
+CPU command allocation 56160 ended after 2,210 seconds. Replacement 56254
+(305b70f6-45f5-45c1-af16-e83eaa9f4941) is starting; attach when ready. The saved
 OOD login works. All GPU jobs use `c12m85-a100-1` and the authorized course
 account, with immutable code and scratch outputs. Do not duplicate these jobs.
 The older checkpoints below are historical, not the current execution state.
@@ -1423,3 +1424,12 @@ Immutable analysis-audio-probe-v1 source is
 and one deterministic evidence-gate control test whether the frozen judge
 can distinguish explicit redundancy. Malformed replies remain diagnostic
 failures. This does not tune or alter the frozen benchmark selector.
+
+Command56160 ended after2210seconds while OOD displayed23minutes remaining.
+P0 archive download finished with a terminal-cleanup warning. Its949795bytes
+match SHA256 d95b39847f2a5d39cf88157787535be647832bc5416558c389bab3fe809cd1f1,
+and ZIP CRC validation passed. A premature local validation ran while download
+session67074 was still active and failed with FileNotFoundError; it was rerun
+only after the download exited0. No remote output was changed.
+Replacement command56254 (305b70f6-45f5-45c1-af16-e83eaa9f4941) was launched
+once after sessions/queue confirmed no suitable active command allocation.
