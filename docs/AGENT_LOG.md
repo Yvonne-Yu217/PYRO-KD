@@ -2414,3 +2414,22 @@ cases, the four known regressions, explicit review criteria and a promotion
 gate. The update was revision-guarded and all nine added paragraphs and the
 native heading were read back. No held-out correctness is used to choose a
 prompt. The original matrix and its recorded negative findings remain intact.
+
+The frozen context probe is implemented and pushed at73b19e7. Fourteen local
+probe/selector tests passed. On resume at approximately22:44UTC, two serialized
+`burst sessions` calls failed at HTTPS transport; an unauthenticated HTTPS
+connection also timed out after10seconds. The system reported the NYU VPN
+services disconnected. The user was asked to restore VPN, not to reimport
+credentials. No new submission was attempted. First-matrix jobs57157/57207 and
+owned command allocation57347 require fresh status checks; their completion
+or cleanup cannot be inferred from the lost connection.
+
+While access is pending, a hash-bound visual-review template and promotion-gate
+calculator were implemented. Every frozen case and all four variants must be
+reviewed; context-only evidence, altered outputs and incomplete fields are
+rejected. Mixed gain/loss cases enter both counts, regression cases are reported
+separately, and failure/unsupported-assertion increases block promotion. This
+operational definition was written before second-probe inference. Eighteen
+combined tests passed, including checks against omitted failures, context-only
+evidence, incomplete review and changed outputs. These are agent review tools,
+not independent human quality labels.
