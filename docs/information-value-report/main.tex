@@ -146,6 +146,7 @@ EgoSchema extraction yields 22,034 valid candidates and sixteen failures: eleven
 
 \subsection{Compute and execution}
 \input{compute-results.tex}
+The greedy implementation recomputes lexical similarity against all previously selected descriptions at each step, giving roughly $O(NK^2)$ comparisons for $N$ candidates and budget $K$. This adds CPU work without additional model calls. Incrementally caching each candidate's maximum redundancy is a possible implementation optimization; this evaluation retains the frozen implementation.
 
 \section{Interpretation and limitations}
 The development findings distinguish three mechanisms. First, joint interval bookkeeping prevents narration from covering other narration, even when a speech detector alone would accept both. Second, audio penalties are useful only if they identify concrete redundant information. A conservative judge can remove harmful penalties while collapsing AV to V. Third, choosing an apparently useful visual fact does not guarantee that the final generator expresses it accurately.
