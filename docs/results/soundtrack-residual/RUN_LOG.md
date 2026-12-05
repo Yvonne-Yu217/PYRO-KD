@@ -136,6 +136,13 @@ References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-resu
   frame-QA predictions on the same pixels (sha256 recorded in the `*-captions-qa.jsonl.report.json` files).
 - Open choice before held-out (protocol step 6): over-budget captions dropped (default) or truncated. No
   pilot caption was over budget, so the pilot gives no evidence either way.
+- **Freeze (user, 2026-12-05, after the pilot and before any held-out inference): over-budget captions are
+  truncated** (`--over-budget truncate`); every other setting stays at the protocol default. Passed to
+  `build_caption_qa_inputs.py` through `OVER_BUDGET` in `qa_caption_run.sbatch`, which refuses a held-out run
+  without it. Deviation from protocol step 6: the team's plan configs on main
+  (`configs/egoschema_caption_qa_plan.json`, comparisons config) were not marked frozen, because that is team
+  code; the freeze is recorded here and in each `*-captions-qa.jsonl.report.json` (`over_budget`). The pilot ran
+  with drop, which gives identical inputs because no pilot caption was over budget.
 
 ## Cache comparison with Yvonne's share (2026-12-05): the VAD version explains the reproduction gap
 

@@ -5,6 +5,7 @@
 # resubmitting after a requeue continues where it stopped.
 #   sbatch --account=csci_ga_2271-2026fa --partition=c12m85-a100-1 --gres=gpu:1 \
 #          --export=ALL,SPLIT=pilot hpc/slurm/qa_caption_run.sbatch
+# OVER_BUDGET=drop|truncate (protocol step 6) must be given for heldout; the pilot defaults to drop.
 #SBATCH --job-name=qa-caption
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=20G
@@ -16,6 +17,7 @@ for v in $(env | grep -oE '^CONDA_PREFIX_[0-9]+'); do unset "$v"; done
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/slurm/bin PYTHONNOUSERSITE=1
 SR_ROOT="${SR_ROOT:-/scratch/$USER/pyro-sr}"
 SPLIT="${SPLIT:?set SPLIT=pilot or heldout}"
+if [ "$SPLIT" = heldout ]; then OVER_BUDGET="${OVER_BUDGET:?freeze OVER_BUDGET=drop or truncate before held-out}"; else OVER_BUDGET="${OVER_BUDGET:-drop}"; fi
 export ENV_DIR="$SR_ROOT/env" HF_HOME="$SR_ROOT/hf_cache" HF_HUB_OFFLINE=1 USE_HUB_KERNELS=NO
 MODEL="$HF_HOME/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5"
 ANSWERS=/scratch/yy5919/mtg-ad-transfer/Evaluation-datasets/egoschema/subset_answers.json
@@ -25,7 +27,7 @@ O="$SR_ROOT/qa/egoschema/$SPLIT"
 mkdir -p "$O"
 cd "$QAW"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "QA checkout is dirty"; exit 1; }
-echo "[job] ${SLURM_JOB_ID:-local} on $(hostname) | QA commit $(git rev-parse HEAD) | split $SPLIT"
+echo "[job] ${SLURM_JOB_ID:-local} on $(hostname) | QA commit $(git rev-parse HEAD) | split $SPLIT | over-budget $OVER_BUDGET"
 source hpc/config.sh
 step() { echo "=== $(date -Is) $*"; }
 if command -v nvidia-smi >/dev/null 2>&1 && [ -e /dev/nvidia0 ]; then
@@ -55,7 +57,7 @@ done
 
 step "3. QA inputs"
 for C in U V_local; do
-  [ -e "$O/$C-captions-qa.jsonl" ] || in_env ro "python scripts/build_caption_qa_inputs.py --evidence captions --frame-inputs $O/$C-frames.jsonl --moments $O/$C-moments.jsonl --captions $O/$C-captions.jsonl --expected-model $MODEL --expected-max-side 768 --expected-max-new-tokens 128 --frame-predictions $O/frame-$C.jsonl --output $O/$C-captions-qa.jsonl"
+  [ -e "$O/$C-captions-qa.jsonl" ] || in_env ro "python scripts/build_caption_qa_inputs.py --evidence captions --frame-inputs $O/$C-frames.jsonl --moments $O/$C-moments.jsonl --captions $O/$C-captions.jsonl --expected-model $MODEL --expected-max-side 768 --expected-max-new-tokens 128 --frame-predictions $O/frame-$C.jsonl --over-budget $OVER_BUDGET --output $O/$C-captions-qa.jsonl"
 done
 [ -e "$O/question-only-qa.jsonl" ] || in_env ro "python scripts/build_caption_qa_inputs.py --evidence none --frame-inputs $O/U-frames.jsonl --output $O/question-only-qa.jsonl"
 
