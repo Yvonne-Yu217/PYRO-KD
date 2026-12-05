@@ -1,5 +1,7 @@
 # Added experiment: verified results
 
+[Read the complete results report, including the Agent Log](../../output/pdf/information-value-report.pdf).
+
 The frozen REFRAMED evaluation is complete on all 30 clips from ten movies.
 [Final metrics](reframed-test-summary.json) bind the ten downloaded scoring and
 measured-speech files; [per-video rows](reframed-test-per-video.csv) retain every
@@ -133,7 +135,23 @@ evidence quality before further selector changes. The completed
 systematic windows, direct8 has1 gain/11 losses, dense4 has3/8 and dense8
 has2/14 relative to direct4. Unsupported-assertion cases rise from6 to12,8
 and12, respectively. None passes the frozen development gate. The4 known
-regressions remain separate. A same-image input-order control is running.
+regressions remain separate. The completed
+[same-image target-order control](target-order-review-summary.json) has2 gain
+cases and9 losses (1 mixed), with11 unsupported-assertion cases versus6 for
+direct4 and zero generation failures. It also fails the unchanged gate.
+[All24 detailed reviews](target-order-review.json) reuse the original target
+facts and direct4/direct8 reviews unchanged. Against chronological direct8,
+the [diagnostic comparison](target-order-diagnostic.json) finds6 gains and2
+losses on the20 systematic cases. Better target presentation repairs some
+errors, but does not establish an improvement over the original4-frame input.
+No held-out rerun uses these unsuccessful variants.
+
+[Final batch accounting](compute-accounting.json) verifies32 terminal jobs:
+9.88 allocated GPU-hours and161.25 CPU-hours, retaining failures and restart
+counts. Temporary command allocations and historical caching are excluded.
+All24 new captions and48 cached controls are preserved in
+[target-order-results.json](target-order-results.json); request fingerprints
+and the manifest are bound by [download verification](target-order-download-verification.json).
 Independent human semantic judgments remain pending.
 The results here establish an operational failure mode; they do not establish
 that the new selector improves semantic quality.

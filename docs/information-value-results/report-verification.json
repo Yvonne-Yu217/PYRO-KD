@@ -1,0 +1,9 @@
+{
+  "pdf_sha256": "c3e4c1ee75c0dbe88807192686781dd492c532629fde8937fa03d0919a629b2f",
+  "main_tex_sha256": "3413f3bd5e31102aeea3d129fe8884c7b42543b3754bd655837fb39345d5352e",
+  "pages": 9,
+  "visual_review": "Every rendered page inspected by the agent; no clipped text, overlapping elements or unresolved references.",
+  "table_provenance_sha256": "71c1879a1aa0ae8969047ca246ce62266cbf3e3c627f7e7c7f947e3cc86efe4d",
+  "batch_jobs_terminal": 32,
+  "command_cleanup": "57619 cancellation requested and OOD verified terminal; prior57568 system-cancelled"
+}

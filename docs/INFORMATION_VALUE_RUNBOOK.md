@@ -128,3 +128,27 @@ Run `scripts/diagnose_information_value.py` for candidate scores and costs, then
 After all answers are scored, recompute `report_information_long_qa.py` on the
 downloaded inputs, predictions and evaluations and check it using
 `scripts/verify_information_qa_collection.py`. Preserve archive and source hashes.
+
+
+## Completed evaluations and context diagnostics
+
+The canonical first-evaluation artifacts are under
+`docs/information-value-results`. REFRAMED30, EgoSchema490 and Video-MME36
+are all complete. Video-MME GPU57157 finished every answer but failed at the
+final scorer import; CPU57570 scored and packaged the unchanged predictions.
+The seven prediction hashes were checked before and after recovery.
+
+The context diagnostic uses immutable source73b19e7 and output directory
+`context-probe-v1` beneath the scratch base. CPU57571 and A10057578 completed
+successfully. The twenty systematic cases and four known regressions are
+reviewed separately; no alternative passes the development gate.
+
+The input-order control uses immutable sourcedf18b10, worktree
+`code-target-order-v1` and output directory `target-order-v1`. CPU57598 freezes
+exactly the same image set; A10057599 runs only the target_last8 variant and
+reuses the direct4/direct8 controls. Frozen manifest SHA256:
+`778dd48a3ae993fec726c2a4d528190d150e9cefc455ffdcf54e7ac742545809`.
+Use `scripts/review_information_context.py --variants direct4 direct8 target_last8`
+with the unchanged contact-sheet inventory and target facts. Keep the original
+chronological image positions for evidence references, even though inference
+uses a different presentation order.

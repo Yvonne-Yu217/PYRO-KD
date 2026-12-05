@@ -9,8 +9,8 @@ verification. The course gives the greatest weight to failures and verification.
 This file is the chronological evidence record. The final appendix should use
 the three sections below, selecting concrete cases with artifact and commit links.
 The December 3 experiment has completed its frozen REFRAMED, EgoSchema and
-Video-MME evaluations. The added context probe is also complete; a same-image
-input-order control is running. The report appendix is assembled in
+Video-MME evaluations. The added context and same-image input-order probes are also complete;
+neither supports replacing the original four-frame representation. The report appendix is assembled in
 `docs/information-value-report/main.tex`.
 
 ### 1. Tooling and division of work
@@ -2526,3 +2526,45 @@ Review tooling now accepts an explicit variant set while enforcing the same
 direct4 baseline, exact row membership, source binding, target evidence and
 promotion gate. Seven targeted tests passed. Cached controls and prior target
 facts are reused unchanged. No held-out labels choose this input-order control.
+
+
+During monitoring, the owned submission endpoint returned HTTP500. The required
+OOD sessions/queue checks succeeded, proving authentication remained valid;
+allocation57568 was terminal after1,889seconds. GPU57599 remained queued under
+its original receipt on the A100 partition. No duplicate inference was submitted.
+A replacement CPU-only command allocation was requested for monitoring and final
+accounting, using the same course profile and imported login.
+
+Replacement command57619 (849426a5-a107-458c-9109-ba5d94a93ffc) passed doctor
+on b-9-1 under csci_ga_2271-2026fa. The same GPU57599 subsequently started on
+b-19-69; its log verifies an A100-SXM4-40GB and the unchanged24-case manifest.
+All24 hash-verified contact sheets were re-inspected before reading target-last
+outputs. Twelve focused review/probe/collection tests passed. The report table
+builder now derives development probe rows from the canonical review summaries.
+
+
+A10057599 completed0:0 in3m32s with one recorded restart. All72 rows (48 cached
+controls and24 new captions) and48 request fingerprints were downloaded and
+verified. Agent review reuses prior target facts and control judgments exactly.
+On20 systematic cases, target_last8 has2 gains/9 losses (1mixed), gains on2
+videos,11 unsupported-assertion cases versus6, and0 failures for both. It fails
+the unchanged gate. Against unsuccessful direct8 it has6 gains/2 losses;
+4regressions have1 gain/1 loss against direct4, reported separately.
+The original4-frame representation is retained. No held-out rerun follows.
+
+Final receipt-bound accounting includes32 terminal batch jobs,9.883333 allocated
+GPU-hours and161.246667 CPU-hours. Raw sacct and receipt hashes verify locally;
+command nodes and historical caching are excluded. The proposal experiment tab
+records the control outcome and report decision. Readback verified Revision1.5
+and the other tabs' content; the only unrelated metadata difference was a
+refreshed temporary image URL. The report keeps the common-K-before-selection
+repair as future work, not an evaluated quality improvement.
+
+
+Released owned command57619 after all batch jobs and downloads completed;
+OOD queue verified its terminal state after543seconds. No active experiment
+jobs remain. The final9-page PDF was compiled with no undefined references or
+overfull boxes; every page was rendered and visually inspected. It includes
+all three frozen evaluations, both development follow-ups, measured resource
+accounting, references and the Agent Log appendix. Team contribution names and
+independent human quality judgments were not invented.

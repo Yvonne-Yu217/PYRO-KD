@@ -134,6 +134,20 @@ def main():
              f'On 490 EgoSchema questions, matched uniform sampling scores {ego_scores[0]:.2f}\\%, versus {ego_scores[1]:.2f}\\% for flat and {ego_scores[2]:.2f}\\% for hierarchical visual selection. '
              f'On the twelve-video Video-MME diagnostic, uniform, AV-flat and AV-hierarchical answer {long_counts["U-matched"]}, {long_counts["AV-flat"]} and {long_counts["AV-hierarchical"]} of 36 questions correctly. '
              'Historical outcome exposure makes these added evaluations exploratory. Independent human AD quality ratings remain pending.')
+    if (DATA/'context-probe-review-summary.json').exists():
+        summary=read('context-probe-review-summary.json')['cohorts']['systematic']['comparisons']
+        base=summary['direct8']
+        rows=[['Direct, 4 frames','---','---',str(base['baseline_unsupported_cases']),str(base['baseline_failures'])]]
+        for variant,label in [('direct8','Direct, 8 frames'),('dense4','Observe/compress, 4'),('dense8','Observe/compress, 8')]:
+            counts=summary[variant]
+            rows.append([label]+[str(counts[k]) for k in ('gain_cases','loss_cases','variant_unsupported_cases','variant_failures')])
+        if (DATA/'target-order-review-summary.json').exists():
+            counts=read('target-order-review-summary.json')['cohorts']['systematic']['comparisons']['target_last8']
+            rows.append(['Target last, 8 frames']+[str(counts[k]) for k in ('gain_cases','loss_cases','variant_unsupported_cases','variant_failures')])
+        content=table(['Variant','Gain','Loss','Unsup.','Fail'],rows,
+            'Agent visual review of 20 systematic development windows. Gain and loss count windows with added or omitted supported target facts relative to direct four-frame descriptions; mixed windows count in both. Unsup. counts windows with at least one unsupported assertion. Four known regressions are reported separately.')
+        content=content.replace(r'\end{table}',r'\label{tab:context}'+'\n'+r'\end{table}')
+        save('context-results.tex',content)
     accounting_path=DATA/'compute-accounting.json'
     if accounting_path.exists():
         accounting=read(accounting_path.name)
@@ -151,7 +165,7 @@ def main():
              f'{accounting["cpu_allocation_hours"]:.2f} CPU-hours, including failed and cancelled jobs. '
              'These are Slurm resource-time totals rather than GPU utilization. '
              'Temporary command allocations and historical cache preparation are excluded. '
-             'A separate development context probe is running and is not included in this subtotal. '
+             'Separate development context and input-order probes are not included in this subtotal. '
              'No paid API calls were made.')
     else:
         save('compute-results.tex','Batch allocation accounting will be finalized after the remaining jobs become terminal. Recorded model-call times exclude loading and I/O.')

@@ -1,0 +1,160 @@
+{
+  "scope": "Diagnostic comparison against unsuccessful chronological direct8; not the promotion comparator",
+  "review_sha256": "5e480b3da6c2740a7cef6e0f2c4d19c45e7632e3ced3cb8e23004b8e43b66d67",
+  "cohorts": {
+    "systematic": {
+      "gain_cases": 6,
+      "loss_cases": 2,
+      "cases": [
+        {
+          "case_id": "CxWby8RuUwU6:00004",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "CxWby8RuUwU6:00013",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "HfOMXYYPG5nx:00009",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "HfOMXYYPG5nx:00029",
+          "gained": [],
+          "lost": [
+            "flames_creature"
+          ]
+        },
+        {
+          "case_id": "KqNcAcZWNijZ:00006",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "KqNcAcZWNijZ:00018",
+          "gained": [
+            "turn_back"
+          ],
+          "lost": []
+        },
+        {
+          "case_id": "QP7CsuF86J2V:00008",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "QP7CsuF86J2V:00024",
+          "gained": [
+            "hand_raised"
+          ],
+          "lost": []
+        },
+        {
+          "case_id": "XW8ibMVLyUUG:00009",
+          "gained": [],
+          "lost": [
+            "standing_seated"
+          ]
+        },
+        {
+          "case_id": "XW8ibMVLyUUG:00029",
+          "gained": [
+            "seated_woman"
+          ],
+          "lost": []
+        },
+        {
+          "case_id": "eFTqT0_Z632j:00008",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "eFTqT0_Z632j:00025",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "l5lLQICPOcnb:00007",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "l5lLQICPOcnb:00023",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "nhzM_vBuMrVq:00011",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "nhzM_vBuMrVq:00033",
+          "gained": [
+            "driver"
+          ],
+          "lost": []
+        },
+        {
+          "case_id": "q78W0DyIxH79:00007",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "q78W0DyIxH79:00023",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "v2gCnXXTSp6W:00009",
+          "gained": [
+            "suited_exchange"
+          ],
+          "lost": []
+        },
+        {
+          "case_id": "v2gCnXXTSp6W:00027",
+          "gained": [
+            "face_other"
+          ],
+          "lost": []
+        }
+      ]
+    },
+    "regression": {
+      "gain_cases": 3,
+      "loss_cases": 0,
+      "cases": [
+        {
+          "case_id": "HfOMXYYPG5nx:00011",
+          "gained": [
+            "appendages"
+          ],
+          "lost": []
+        },
+        {
+          "case_id": "KqNcAcZWNijZ:00001",
+          "gained": [
+            "other_man"
+          ],
+          "lost": []
+        },
+        {
+          "case_id": "QP7CsuF86J2V:00002",
+          "gained": [],
+          "lost": []
+        },
+        {
+          "case_id": "XW8ibMVLyUUG:00002",
+          "gained": [
+            "typing"
+          ],
+          "lost": []
+        }
+      ]
+    }
+  }
+}

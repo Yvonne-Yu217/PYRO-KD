@@ -1,6 +1,6 @@
 # Experiment status
 
-## Current information-value checkpoint — 2026-12-05 01:47 UTC
+## Current information-value checkpoint — 2026-12-05 02:03 UTC
 
 Branch: `research/ad-information-value-20261203`. All frozen first-evaluation
 results have been scored, downloaded, hash-verified and reproduced locally.
@@ -11,12 +11,13 @@ results have been scored, downloaded, hash-verified and reproduced locally.
 | EgoSchema490 questions | 56122 | Completed0:0; U319, flat317, hierarchical314 correct. |
 | Video-MME36 questions | 57157 / 57570 | GPU inference complete; original job failed only at scoring; CPU recovery completed0:0 with unchanged predictions. |
 | Context probe24 cases | 57571 / 57578 | Completed0:0; all96 rows and209 request fingerprints verified; no variant passes the20-case development gate. |
-| Same-image target-order control | 57598 / 57599 | Preparation completed0:0; A100 cloud node configuring. Manifest778dd48a, inference source df18b10. |
+| Same-image target-order control | 57598 / 57599 | Both completed0:0; GPU3m32s after one requeue. All24 new outputs verified; target-last fails the same development gate. |
 
 See `docs/information-value-results/README.md` for all scores, comparisons and
-case-level audits. Phase1 cost is9.72 allocated GPU-hours across28 batch jobs;
-final accounting will add the two context jobs and two target-order jobs.
-Temporary command allocation57568 is reused. The isolated teammate handoff
+case-level audits. Final accounting covers32 terminal batch jobs:9.88 allocated GPU-hours and
+161.25 CPU-hours. Phase1 remains separately preserved. Owned command57568 was
+system-cancelled after31m29s; replacement57619 was released after collection and OOD verified it terminal
+after543seconds. No added-experiment batch job remains active. The isolated teammate handoff
 at `/scratch/yy5919/pyro-repro-share-20261204` remains complete.
 
 ## Historical information-value checkpoint — 2026-12-04 21:38 UTC

@@ -72,3 +72,13 @@ with `--root outputs/information-value/target-order-v1` and
 and reviews for direct4/direct8, then inspect every target_last8 output against
 the same evidence. Passing still requires the original direct4 comparison;
 improvement over direct8 alone diagnoses the ordering issue.
+
+
+The input-order run57599 completed0:0 in3m32s after one configuration-stage
+restart. All72 result rows and48 request fingerprints were verified. The
+20-case direct4 comparison has2 gains/9 losses and11 unsupported-assertion cases
+versus6, with zero failures; it fails the original gate. The exact-image
+comparison against chronological direct8 has6 gains/2 losses. The unchanged
+four-frame representation is retained; no held-out variant rerun is performed.
+See `target-order-review.json`, `target-order-review-summary.json` and
+`target-order-diagnostic.json` in the canonical results directory.
