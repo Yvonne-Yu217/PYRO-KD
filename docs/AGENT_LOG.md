@@ -2455,3 +2455,33 @@ an isolated detached worktree under scratch. CPU preparation57571 freezes the
 development cases, cached baseline requests and image hashes, and prepares
 contact sheets before any probe GPU inference. Its receipt and the scoring
 recovery receipt are retained alongside the original failed/cancelled jobs.
+
+CPU57570 completed0:0 in2m54s. The collection download verified all36 archive
+members, chunk/archive hashes and the full candidate diagnostic. Local paired
+statistics reproduce exactly. The generic scorer verifier initially rejected
+Video-MME's extra domain field despite identical scores; it now verifies that
+field against the SHA-bound frozen subset and compares every scorer field
+exactly. Two targeted tests cover wrong domain labels, changed correctness and
+unexpected fields. All252 per-question rows were exported with a provenance
+sidecar. No predictions or official answers were edited.
+
+The completed long diagnostic scores U/V-flat19, AV-flat/AV_v2-shared20 and
+V-hierarchical/AV-hierarchical/A_cue-shared21 correct out of36; all adjusted
+planned comparisons have p=1.00. The export audit verifies removal of1,055 of
+2,314 selected moments from each new method. Both hierarchical variants lose
+minute-bin coverage on6/12 videos. First-evaluation accounting verifies28
+terminal batch jobs and9.7222 GPU-hours, with original failures/cancellations
+included. The proposal's own experiment tab was updated and read back; a
+transient connector disconnect was reconciled by reading unchanged revision
+before retrying. Revision1.5 and the phase-two plan were preserved.
+
+CPU preparation57571 completed0:0 in7seconds. Its24 cases comprise20 systematic
+and4 regression windows, manifest SHA256
+79d60e3b4a0163ab9da32dabf6f9da8f033331a5e6d14a65c599d95c2dd6eccf.
+All24 contact sheets were downloaded and hash-verified, visually inspected,
+and target facts recorded before inspecting new variant outputs. Baseline
+captions had been read, so this is not blinded review. A10057578 was submitted
+afterok57571:57570; its actual GPU is an A100-SXM4-40GB. The first-evaluation
+report now includes all three completed datasets and the28-job subtotal;
+all eight PDF pages were rendered and visually checked. Phase-two results
+remain separate and pending.

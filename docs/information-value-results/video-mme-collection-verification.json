@@ -1,0 +1,126 @@
+{
+  "scope": "Downloaded outputs rescored against recorded evaluation labels; paired statistics and source hashes reproduced exactly",
+  "paired_report_sha256": "ceac593c6c89ea047f484ee2c14a1c6baab4245e5b0119bb70f2c379c8771de2",
+  "verifier_sha256": "fa0554d802b00ca2fba15232037bebbaaad43ae2595a24b822aa181a91b42346",
+  "conditions": {
+    "U-matched": {
+      "correct": 19,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 155.11,
+      "generation_latency_records": 36,
+      "model_load_seconds": 150.351667195,
+      "peak_gpu_memory_bytes": 23723348992,
+      "sidecar_sha256": "1125427f9cc68672027a9a9cb39dd5818ca486f8a2e8e71da185abaa6a1d1108",
+      "attempts_sha256": "a44b1c85be1db5841be04dd456441dfac7832b88e4ca61850c783bec7d6c5c92"
+    },
+    "V-flat": {
+      "correct": 19,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 156.002,
+      "generation_latency_records": 36,
+      "model_load_seconds": 15.245587658999966,
+      "peak_gpu_memory_bytes": 23722548224,
+      "sidecar_sha256": "93e4315728f9b43607cba93e4f600851a30a6e614c9db15acbcf7fa9fa5844ee",
+      "attempts_sha256": "4389fa6dec00d8716dc5b35df4fb20ce42875c64fc6b755cb19a706a54b4fe4b"
+    },
+    "V-hierarchical": {
+      "correct": 21,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 157.403,
+      "generation_latency_records": 36,
+      "model_load_seconds": 15.414306858000032,
+      "peak_gpu_memory_bytes": 23722548224,
+      "sidecar_sha256": "0b5ea9586b31ee9eb168f6d6d7a3aed8331a5017e3594ebdbf58c10fd61519bd",
+      "attempts_sha256": "33d3e3c2fee3d048284de4af19b97f2b283b91f5ddce521cf568e8f3e43558d8"
+    },
+    "AV-flat": {
+      "correct": 20,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 157.18,
+      "generation_latency_records": 36,
+      "model_load_seconds": 15.238138789000004,
+      "peak_gpu_memory_bytes": 23721747456,
+      "sidecar_sha256": "c523093e68b708d88184b2db906ef914f19beb3bf7130bed96b6bf4867db3848",
+      "attempts_sha256": "2f1d8c7509e89d0d6fb5d03f2240872302a377d326dd092e19077ce249ffd92c"
+    },
+    "AV-hierarchical": {
+      "correct": 21,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 158.537,
+      "generation_latency_records": 36,
+      "model_load_seconds": 17.880217693000077,
+      "peak_gpu_memory_bytes": 23720946176,
+      "sidecar_sha256": "04c66353a5094dc67341003a18e10a2b3656eb9ad54907edc666e6123a0799b8",
+      "attempts_sha256": "cd654114db06609e0c67a05d16034b198d925b37b47685c13f91c181c19657ae"
+    },
+    "A_cue-shared": {
+      "correct": 21,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 156.258,
+      "generation_latency_records": 36,
+      "model_load_seconds": 15.872451168999987,
+      "peak_gpu_memory_bytes": 23712937472,
+      "sidecar_sha256": "c4860f91aed5f28f93358682b59dc5c52e74cdce07b20b856524b2238321a86c",
+      "attempts_sha256": "d5b49c1f0f3c37b2d1947856e713f3e777000160f26176785c1150e9d41255d1"
+    },
+    "AV_v2-shared": {
+      "correct": 20,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      },
+      "recorded_attempts": 1,
+      "measured_generation_seconds": 155.40800000000002,
+      "generation_latency_records": 36,
+      "model_load_seconds": 16.795671145000142,
+      "peak_gpu_memory_bytes": 23709342720,
+      "sidecar_sha256": "5c6719920215619b910f8d239c1cc0314c585db1d550490c7d56078d36508781",
+      "attempts_sha256": "89dd44dfc96c6371cb238616e5b840d78aed122a2c6311f617fb7c0382092eb1"
+    }
+  }
+}

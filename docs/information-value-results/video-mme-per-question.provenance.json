@@ -1,0 +1,29 @@
+{
+  "scope": "Per-question scored outputs; option indices are zero-based; no question or option text",
+  "rows": 252,
+  "csv_sha256": "faa2d9afd7c558120a2d2e02619b2b519350360edb526e3697ea91d1be4e0319",
+  "exporter_sha256": "f18682a405d0ae6e2d1ec2e27f604468f83109624fc623b66a4fea1197443212",
+  "source_sha256": {
+    "outputs/information-value/video-mme-results/qa-evaluation/U-matched.json": "1b7d4a2d65c63d71ddaf2492493fe0a5ab1d9e7bc71f70497278cfcab685ad89",
+    "outputs/information-value/video-mme-results/qa-predictions/U-matched.jsonl": "20d1c88ed3bcd976e7e630ddc4ecaed0572c6a6941f48eae54e6c29c090c78b4",
+    "outputs/information-value/video-mme-results/qa-inputs/U-matched.jsonl": "0a8c777827470aff7582714e7e7dc663720b36b2fdbca2cc70c9c0fbf278e7c6",
+    "outputs/information-value/video-mme-results/qa-evaluation/V-flat.json": "2f2653fc259bd38ee931ef5870f608416999cbe4f5027515f3d09662867ec90c",
+    "outputs/information-value/video-mme-results/qa-predictions/V-flat.jsonl": "77cc716ab09086b32899387baed46b3f762abfda65766e8e3b82a9b80b28077a",
+    "outputs/information-value/video-mme-results/qa-inputs/V-flat.jsonl": "59fcc86cdf854936435784ccbb148dcb6c20d2e47e33c5bbb999a93e538df3e2",
+    "outputs/information-value/video-mme-results/qa-evaluation/V-hierarchical.json": "6ec5168281b2e9cc8fe7408e3453bfabce927308792616f635a10d279dfd2fcb",
+    "outputs/information-value/video-mme-results/qa-predictions/V-hierarchical.jsonl": "7be5c7aedbf607f77f46751c0b76e65a5e920a10c3fbb559721fd971c78de3d1",
+    "outputs/information-value/video-mme-results/qa-inputs/V-hierarchical.jsonl": "45ef4f0bf25a918e8347715c36b93d9b99d7c81c52262af490130aed7b634904",
+    "outputs/information-value/video-mme-results/qa-evaluation/AV-flat.json": "dff6d8544ad706bccee63cbad82b016d9dd974cf56929bc5b68d1537daa73a70",
+    "outputs/information-value/video-mme-results/qa-predictions/AV-flat.jsonl": "9c69774a9f0c20dc146867dcd9c780caf3daf474736fd04abf79de490f586373",
+    "outputs/information-value/video-mme-results/qa-inputs/AV-flat.jsonl": "54892ed0840dea1d87d65009e00023dc4f5d4378db49802028cd75c7f26305ce",
+    "outputs/information-value/video-mme-results/qa-evaluation/AV-hierarchical.json": "18b5fb7fe0ebe5b55ce8497cc50f2ba91ca86d73d27d5ac1b6b4b40a813721ad",
+    "outputs/information-value/video-mme-results/qa-predictions/AV-hierarchical.jsonl": "d2ca03787ae22c16e3b5805f28fa791b81695be5904225c7c0c726ee7ec5ab1f",
+    "outputs/information-value/video-mme-results/qa-inputs/AV-hierarchical.jsonl": "e6dd7fc3d56bb2e1e93af41356e8cf6e720b5f65bc2b6ae789f0ff3a47069f8b",
+    "outputs/information-value/video-mme-results/qa-evaluation/A_cue-shared.json": "d9de0ed375d6e4fc6dd9bd913c0214e6b350385bdcfa42bf569a0a636f026ef5",
+    "outputs/information-value/video-mme-results/qa-predictions/A_cue-shared.jsonl": "8fee47c59a87414e5edf5fc197d914c2e8aefd2f6232bd1f89ef150702768ab0",
+    "outputs/information-value/video-mme-results/qa-inputs/A_cue-shared.jsonl": "22deff151df3dd62f3a51d59b053a904476308b9133f72974dd736799de6fb45",
+    "outputs/information-value/video-mme-results/qa-evaluation/AV_v2-shared.json": "90a5c69806a728377647925b988532e545434c489be03897033338e4aef36aa4",
+    "outputs/information-value/video-mme-results/qa-predictions/AV_v2-shared.jsonl": "a001ff9a434f61546432b708559d8e772f9b639c02022ea4619a40abb6d091b0",
+    "outputs/information-value/video-mme-results/qa-inputs/AV_v2-shared.jsonl": "1c54d3ebf724b5ab20e6019b95a89b0d41bb5efc29f49eba1a3524516410a0b1"
+  }
+}

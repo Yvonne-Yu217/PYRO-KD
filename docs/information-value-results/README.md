@@ -34,9 +34,41 @@ reproduces scores, source hashes and paired statistics. The
 candidates and16 failures, with identical flat/hierarchical sets on126/490
 videos and mean Jaccard0.800.
 
-Video-MME resumes from6,951 audited cached facts after system cancellation.
-The [resume audit](video-mme-resume-facts-audit.json) verifies6,889 valid and62
-failed candidates; original cancelled jobs remain in accounting.
+The [Video-MME evaluation](video-mme-paired.json) is complete on all36 questions
+from12 videos. All252 answers are valid, at15,108 frames per condition.
+
+| Condition | Correct | Accuracy |
+| --- | ---: | ---: |
+| Uniform matched | 19/36 | 52.78% |
+| V-flat | 19/36 | 52.78% |
+| V-hierarchical | 21/36 | 58.33% |
+| AV-flat | 20/36 | 55.56% |
+| AV-hierarchical | 21/36 | 58.33% |
+| Audio cue shared | 21/36 | 58.33% |
+| Teammate AV_v2 shared | 20/36 | 55.56% |
+
+All three planned video-clustered comparisons have Holm-adjusted p=1.00.
+[Per-question rows](video-mme-per-question.csv),
+[collection verification](video-mme-collection-verification.json) and
+[download verification](video-mme-download-verification.json) bind the scores
+to the frozen predictions and inputs. The7-condition,12-video subset is descriptive.
+
+The [export audit](video-mme-export-audit.json) identifies a design limitation:
+matching K after selection removes1,055 of2,314 moments from each new selector.
+Both hierarchical variants lose previously occupied minute bins in6/12 videos;
+both flat variants lose bins in8/12. Uniform covers33.92 minute bins per video
+on average, versus32.67 for hierarchical and31.25 for flat. The next method
+must determine common K before selection to preserve its coverage decisions.
+The [candidate audit](video-mme-diagnostics-summary.json) finds only22 partial/full
+audio-coverage labels among6,889 valid candidates. Pre-export AV/V mean Jaccard
+is0.994 for flat and0.986 for hierarchical; audio changes very few selections.
+
+The [resume audit](video-mme-resume-facts-audit.json) verifies all6,951 cached
+candidate records, including62 failures. GPU57157 completed inference but failed
+at scoring because the base environment lacked pyarrow. CPU57570 reused all
+predictions unchanged and completed scoring, auditing and packaging0:0.
+[First-evaluation accounting](compute-accounting-phase1.json) retains28 batch
+jobs, including failures and cancellations:9.72 allocated GPU-hours.
 
 The [coverage-only revision](development-coverage-revision.md) removes 58
 unsupported partial-coverage labels. AV-flat's final P0 temporal F1 improves
@@ -93,8 +125,9 @@ The completed revision requires concrete same-content audio evidence and reuses
 the visual and importance inference. GPU 56019 and dependent CPU evaluation
 and control audit 56020 completed successfully; their results lead this page.
 
-REFRAMED and full EgoSchema are complete. Video-MME selection and QA are
-resuming with frozen methods and all cached candidate failures preserved.
+REFRAMED, full EgoSchema and the Video-MME diagnostic are complete. A separate
+[development context probe](../INFORMATION_CONTEXT_REVIEW.md) now tests visual
+evidence quality before further selector changes. Its results are pending.
 Independent human semantic judgments remain pending.
 The results here establish an operational failure mode; they do not establish
 that the new selector improves semantic quality.

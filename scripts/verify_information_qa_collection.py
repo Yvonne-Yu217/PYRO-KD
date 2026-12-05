@@ -13,6 +13,17 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_scores(report, rescored, domains=None):
+    """Check scorer fields exactly, plus frozen Video-MME domain annotations."""
+    for key, value in rescored.items():
+        if key != 'rows':
+            assert report[key] == value, key
+    expected = []
+    for row in rescored['rows']:
+        expected.append({**row, 'domain':domains[row['video_id']]} if domains is not None else row)
+    assert report['rows'] == expected, 'scored rows or frozen domain metadata differ'
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root', type=Path, required=True)
@@ -33,7 +44,13 @@ def main():
         options = {r['num_options'] for r in predictions}
         assert len(options) == 1
         rescored = score_qa(predictions, {r['id']: r['answer_index'] for r in report['rows']}, options.pop())
-        assert all(report[k] == v for k, v in rescored.items())
+        domains = None
+        if {r.get('dataset') for r in predictions} == {'video-mme'}:
+            subset_path = Path(__file__).resolve().parents[1]/'configs/video_mme_long_subset.json'
+            assert sha(subset_path) == report['subset_sha256']
+            subset = json.loads(subset_path.read_text())
+            domains = {v['video_id']:v['domain'] for v in subset['videos']}
+        verify_scores(report, rescored, domains)
         sidecar = pp.with_suffix('.jsonl.provenance.json')
         provenance = json.loads(sidecar.read_text())
         assert {r['run_fingerprint'] for r in predictions} == {provenance['run_fingerprint']}

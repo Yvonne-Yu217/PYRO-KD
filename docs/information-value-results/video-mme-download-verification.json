@@ -1,0 +1,8 @@
+{
+  "scope": "Read-only OOD Files download; all chunks, archive, members and full diagnostic hashes checked",
+  "qa_manifest_sha256": "c9ba34ab10a156ef271ca556eebb919ff9162cfb864254e689a60f6c01da95f4",
+  "qa_archive_sha256": "49060aba2e9a92b541aae41f0c1d6dc2e2944ada86f8ab0f36b24fbea5bce1c0",
+  "members": 36,
+  "diagnostics_sha256": "dc3eff8f896ce6ac2cc3cb7e8c171d35f6c207c25257f5a2e360d6186e26b861",
+  "paired_sha256": "ceac593c6c89ea047f484ee2c14a1c6baab4245e5b0119bb70f2c379c8771de2"
+}

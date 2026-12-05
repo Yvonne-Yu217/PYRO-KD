@@ -1,0 +1,775 @@
+{
+  "scope": "candidate diagnostics; scoring proxies and coverage are not independent semantic quality ratings",
+  "full_audit_file": "video-mme-diagnostics.json",
+  "full_audit_sha256": "dc3eff8f896ce6ac2cc3cb7e8c171d35f6c207c25257f5a2e360d6186e26b861",
+  "summarizer_sha256": "3df3d850148cf95742b3f7b3eff05206f5e05f2c90665e35acd21493f398f38d",
+  "prepared_sha256": "19ca7a5d672539915da6e4b6294b12116fcb02078e8190baf4db0563e7c4fc94",
+  "selection_sha256": "b29b568316c8d133976dba58523ee15b03b878b1a4700119ac2e6c34c2759eef",
+  "video_count": 12,
+  "candidates": 6951,
+  "valid": 6889,
+  "importance": {
+    "1": 65,
+    "2": 4638,
+    "3": 2186
+  },
+  "coverage": {
+    "full": 12,
+    "none": 6594,
+    "partial": 10,
+    "unknown": 273
+  },
+  "errors": {
+    "hit_token_limit: max_new_tokens=128": 2,
+    "visual description empty or exceeds 15 words": 60
+  },
+  "selection_comparisons": [
+    {
+      "a": "AV-flat",
+      "b": "V-flat",
+      "videos": 12,
+      "identical_sets": 7,
+      "identical_order": 7,
+      "mean_jaccard": 0.9936749147809021
+    },
+    {
+      "a": "AV-hierarchical",
+      "b": "V-hierarchical",
+      "videos": 12,
+      "identical_sets": 8,
+      "identical_order": 8,
+      "mean_jaccard": 0.9862533444564695
+    },
+    {
+      "a": "AV-hierarchical",
+      "b": "AV-flat",
+      "videos": 12,
+      "identical_sets": 0,
+      "identical_order": 0,
+      "mean_jaccard": 0.7927995485914446
+    },
+    {
+      "a": "V-hierarchical",
+      "b": "V-flat",
+      "videos": 12,
+      "identical_sets": 0,
+      "identical_order": 0,
+      "mean_jaccard": 0.7894009015707029
+    }
+  ],
+  "temporal_coverage": {
+    "V-flat": {
+      "videos": 12,
+      "selected_counts": {
+        "153": 1,
+        "161": 1,
+        "165": 1,
+        "166": 1,
+        "173": 1,
+        "174": 1,
+        "175": 1,
+        "201": 1,
+        "220": 1,
+        "230": 1,
+        "243": 1,
+        "253": 1
+      },
+      "mean_occupied_minute_bins": 38.833333333333336,
+      "mean_event_span_seconds": 2300.4268248333333
+    },
+    "V-hierarchical": {
+      "videos": 12,
+      "selected_counts": {
+        "153": 1,
+        "161": 1,
+        "165": 1,
+        "166": 1,
+        "173": 1,
+        "174": 1,
+        "175": 1,
+        "201": 1,
+        "220": 1,
+        "230": 1,
+        "243": 1,
+        "253": 1
+      },
+      "mean_occupied_minute_bins": 39.083333333333336,
+      "mean_event_span_seconds": 2301.7601581666668
+    },
+    "AV-flat": {
+      "videos": 12,
+      "selected_counts": {
+        "153": 1,
+        "161": 1,
+        "165": 1,
+        "166": 1,
+        "173": 1,
+        "174": 1,
+        "175": 1,
+        "201": 1,
+        "220": 1,
+        "230": 1,
+        "243": 1,
+        "253": 1
+      },
+      "mean_occupied_minute_bins": 38.833333333333336,
+      "mean_event_span_seconds": 2300.4268248333333
+    },
+    "AV-hierarchical": {
+      "videos": 12,
+      "selected_counts": {
+        "153": 1,
+        "161": 1,
+        "165": 1,
+        "166": 1,
+        "173": 1,
+        "174": 1,
+        "175": 1,
+        "201": 1,
+        "220": 1,
+        "230": 1,
+        "243": 1,
+        "253": 1
+      },
+      "mean_occupied_minute_bins": 39.083333333333336,
+      "mean_event_span_seconds": 2301.7601581666668
+    },
+    "AV-no-coverage": {
+      "videos": 12,
+      "selected_counts": {
+        "153": 1,
+        "161": 1,
+        "165": 1,
+        "166": 1,
+        "173": 1,
+        "174": 1,
+        "175": 1,
+        "201": 1,
+        "220": 1,
+        "230": 1,
+        "243": 1,
+        "253": 1
+      },
+      "mean_occupied_minute_bins": 38.833333333333336,
+      "mean_event_span_seconds": 2300.4268248333333
+    },
+    "U-shared": {
+      "videos": 12,
+      "selected_counts": {
+        "153": 1,
+        "161": 1,
+        "165": 1,
+        "166": 1,
+        "173": 1,
+        "174": 1,
+        "175": 1,
+        "201": 1,
+        "220": 1,
+        "230": 1,
+        "243": 1,
+        "253": 1
+      },
+      "mean_occupied_minute_bins": 38.833333333333336,
+      "mean_event_span_seconds": 2293.0
+    },
+    "A_cue-shared": {
+      "videos": 12,
+      "selected_counts": {
+        "11": 1,
+        "14": 1,
+        "16": 1,
+        "53": 1,
+        "122": 1,
+        "124": 2,
+        "141": 1,
+        "155": 1,
+        "156": 1,
+        "165": 1,
+        "181": 1
+      },
+      "mean_occupied_minute_bins": 28.5,
+      "mean_event_span_seconds": 2255.7990395
+    },
+    "AV_v2-shared": {
+      "videos": 12,
+      "selected_counts": {
+        "11": 1,
+        "14": 1,
+        "16": 1,
+        "53": 1,
+        "121": 1,
+        "125": 1,
+        "128": 1,
+        "143": 1,
+        "153": 1,
+        "166": 1,
+        "168": 1,
+        "194": 1
+      },
+      "mean_occupied_minute_bins": 28.583333333333332,
+      "mean_event_span_seconds": 2255.2801736666665
+    }
+  },
+  "costs": {
+    "importance": {
+      "requests": 6889,
+      "errors": 0,
+      "output_tokens": 13778,
+      "model_seconds": 423.68899999999957,
+      "new_requests": 6889,
+      "new_model_seconds": 423.68899999999957
+    },
+    "visual-description": {
+      "requests": 6951,
+      "errors": 2,
+      "output_tokens": 71454,
+      "model_seconds": 2605.5059999999917,
+      "new_requests": 6951,
+      "new_model_seconds": 2605.5059999999917
+    },
+    "coverage": {
+      "requests": 6626,
+      "errors": 0,
+      "output_tokens": 13252,
+      "model_seconds": 588.837000000006,
+      "new_requests": 6626,
+      "new_model_seconds": 588.837000000006
+    }
+  },
+  "cost_scope": "unique persisted requests; excludes model loading, CPU preparation and failed earlier revisions",
+  "videos": [
+    {
+      "video_id": "808",
+      "candidates": 526,
+      "valid": 521,
+      "errors": {
+        "visual description empty or exceeds 15 words": 5
+      },
+      "importance": {
+        "3": 152,
+        "2": 363,
+        "1": 6
+      },
+      "coverage": {
+        "none": 518,
+        "partial": 1,
+        "unknown": 2
+      }
+    },
+    {
+      "video_id": "802",
+      "candidates": 729,
+      "valid": 721,
+      "errors": {
+        "visual description empty or exceeds 15 words": 8
+      },
+      "importance": {
+        "2": 552,
+        "3": 156,
+        "1": 13
+      },
+      "coverage": {
+        "none": 720,
+        "unknown": 1
+      }
+    },
+    {
+      "video_id": "710",
+      "candidates": 496,
+      "valid": 487,
+      "errors": {
+        "visual description empty or exceeds 15 words": 9
+      },
+      "importance": {
+        "2": 366,
+        "3": 117,
+        "1": 4
+      },
+      "coverage": {
+        "none": 487
+      }
+    },
+    {
+      "video_id": "729",
+      "candidates": 690,
+      "valid": 681,
+      "errors": {
+        "visual description empty or exceeds 15 words": 8,
+        "hit_token_limit: max_new_tokens=128": 1
+      },
+      "importance": {
+        "2": 582,
+        "3": 99
+      },
+      "coverage": {
+        "none": 673,
+        "unknown": 6,
+        "partial": 2
+      }
+    },
+    {
+      "video_id": "616",
+      "candidates": 662,
+      "valid": 660,
+      "errors": {
+        "visual description empty or exceeds 15 words": 2
+      },
+      "importance": {
+        "2": 470,
+        "3": 180,
+        "1": 10
+      },
+      "coverage": {
+        "none": 656,
+        "partial": 1,
+        "unknown": 1,
+        "full": 2
+      }
+    },
+    {
+      "video_id": "604",
+      "candidates": 458,
+      "valid": 452,
+      "errors": {
+        "visual description empty or exceeds 15 words": 6
+      },
+      "importance": {
+        "2": 300,
+        "3": 138,
+        "1": 14
+      },
+      "coverage": {
+        "none": 450,
+        "unknown": 1,
+        "full": 1
+      }
+    },
+    {
+      "video_id": "864",
+      "candidates": 605,
+      "valid": 596,
+      "errors": {
+        "visual description empty or exceeds 15 words": 9
+      },
+      "importance": {
+        "3": 151,
+        "2": 437,
+        "1": 8
+      },
+      "coverage": {
+        "none": 585,
+        "unknown": 9,
+        "full": 1,
+        "partial": 1
+      }
+    },
+    {
+      "video_id": "857",
+      "candidates": 498,
+      "valid": 496,
+      "errors": {
+        "visual description empty or exceeds 15 words": 2
+      },
+      "importance": {
+        "2": 372,
+        "3": 124
+      },
+      "coverage": {
+        "unknown": 106,
+        "none": 389,
+        "partial": 1
+      }
+    },
+    {
+      "video_id": "898",
+      "candidates": 521,
+      "valid": 521,
+      "errors": {},
+      "importance": {
+        "3": 230,
+        "2": 285,
+        "1": 6
+      },
+      "coverage": {
+        "unknown": 138,
+        "none": 383
+      }
+    },
+    {
+      "video_id": "891",
+      "candidates": 758,
+      "valid": 757,
+      "errors": {
+        "hit_token_limit: max_new_tokens=128": 1
+      },
+      "importance": {
+        "2": 468,
+        "3": 289
+      },
+      "coverage": {
+        "none": 743,
+        "unknown": 6,
+        "full": 6,
+        "partial": 2
+      }
+    },
+    {
+      "video_id": "753",
+      "candidates": 524,
+      "valid": 516,
+      "errors": {
+        "visual description empty or exceeds 15 words": 8
+      },
+      "importance": {
+        "2": 364,
+        "3": 152
+      },
+      "coverage": {
+        "none": 516
+      }
+    },
+    {
+      "video_id": "763",
+      "candidates": 484,
+      "valid": 481,
+      "errors": {
+        "visual description empty or exceeds 15 words": 3
+      },
+      "importance": {
+        "3": 398,
+        "2": 79,
+        "1": 4
+      },
+      "coverage": {
+        "none": 474,
+        "unknown": 3,
+        "full": 2,
+        "partial": 2
+      }
+    }
+  ],
+  "nonzero_coverage_candidates": [
+    {
+      "id": "729:00471",
+      "video_id": "729",
+      "facts": [
+        {
+          "text": "woman speaks about cancer treatment life not death.",
+          "importance": 2,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": [
+        "U-shared"
+      ]
+    },
+    {
+      "id": "763:00033",
+      "video_id": "763",
+      "facts": [
+        {
+          "text": "swimmers race in lanes in pool.",
+          "importance": 3,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": []
+    },
+    {
+      "id": "891:00388",
+      "video_id": "891",
+      "facts": [
+        {
+          "text": "Exploring electric vehicle components and battery systems.",
+          "importance": 2,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": [
+        "V-flat",
+        "V-hierarchical",
+        "AV-no-coverage"
+      ]
+    },
+    {
+      "id": "808:00285",
+      "video_id": "808",
+      "facts": [
+        {
+          "text": "man on stage speaking to audience.",
+          "importance": 3,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": [
+        "V-flat",
+        "V-hierarchical",
+        "AV-no-coverage",
+        "A_cue-shared",
+        "AV_v2-shared"
+      ]
+    },
+    {
+      "id": "616:00198",
+      "video_id": "616",
+      "facts": [
+        {
+          "text": "people stand in church with statues.",
+          "importance": 2,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": [
+        "V-hierarchical",
+        "A_cue-shared",
+        "AV_v2-shared"
+      ]
+    },
+    {
+      "id": "891:00536",
+      "video_id": "891",
+      "facts": [
+        {
+          "text": "A car's headlights display digital light system.",
+          "importance": 2,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": [
+        "V-flat",
+        "V-hierarchical",
+        "AV-no-coverage",
+        "U-shared"
+      ]
+    },
+    {
+      "id": "864:00118",
+      "video_id": "864",
+      "facts": [
+        {
+          "text": "Text on screen: \"option A) a campsite option B) in the car\"",
+          "importance": 2,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": [
+        "V-flat",
+        "V-hierarchical",
+        "AV-no-coverage"
+      ]
+    },
+    {
+      "id": "891:00196",
+      "video_id": "891",
+      "facts": [
+        {
+          "text": "robots paint car in factory.",
+          "importance": 3,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": [
+        "U-shared"
+      ]
+    },
+    {
+      "id": "864:00037",
+      "video_id": "864",
+      "facts": [
+        {
+          "text": "map of united states with route marked.",
+          "importance": 3,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": [
+        "V-flat",
+        "V-hierarchical",
+        "AV-no-coverage",
+        "A_cue-shared",
+        "AV_v2-shared"
+      ]
+    },
+    {
+      "id": "763:00010",
+      "video_id": "763",
+      "facts": [
+        {
+          "text": "swimmers move forward in lanes.",
+          "importance": 3,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": [
+        "V-flat",
+        "AV-no-coverage",
+        "A_cue-shared",
+        "AV_v2-shared"
+      ]
+    },
+    {
+      "id": "891:00451",
+      "video_id": "891",
+      "facts": [
+        {
+          "text": "workers in factory with machines and cars.",
+          "importance": 2,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": []
+    },
+    {
+      "id": "891:00026",
+      "video_id": "891",
+      "facts": [
+        {
+          "text": "robots assemble cars on assembly line inside factory.",
+          "importance": 3,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": [
+        "U-shared"
+      ]
+    },
+    {
+      "id": "857:00463",
+      "video_id": "857",
+      "facts": [
+        {
+          "text": "green field trees cloudy sky grass animals",
+          "importance": 2,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": [
+        "A_cue-shared",
+        "AV_v2-shared"
+      ]
+    },
+    {
+      "id": "616:00309",
+      "video_id": "616",
+      "facts": [
+        {
+          "text": "yellow sauce on top of white food in pot.",
+          "importance": 2,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": []
+    },
+    {
+      "id": "891:00164",
+      "video_id": "891",
+      "facts": [
+        {
+          "text": "car on assembly line workers walk around it",
+          "importance": 3,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": [
+        "V-flat",
+        "V-hierarchical",
+        "AV-no-coverage",
+        "U-shared"
+      ]
+    },
+    {
+      "id": "891:00121",
+      "video_id": "891",
+      "facts": [
+        {
+          "text": "robots move parts in factory.",
+          "importance": 3,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": []
+    },
+    {
+      "id": "616:00619",
+      "video_id": "616",
+      "facts": [
+        {
+          "text": "mud being mixed with water then spread on wall",
+          "importance": 3,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": [
+        "V-flat",
+        "V-hierarchical",
+        "AV-no-coverage",
+        "U-shared"
+      ]
+    },
+    {
+      "id": "763:00013",
+      "video_id": "763",
+      "facts": [
+        {
+          "text": "swimmers race in lanes blue water yellow lines",
+          "importance": 3,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": [
+        "A_cue-shared",
+        "AV_v2-shared"
+      ]
+    },
+    {
+      "id": "763:00081",
+      "video_id": "763",
+      "facts": [
+        {
+          "text": "swimmers turn in pool water.",
+          "importance": 2,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": []
+    },
+    {
+      "id": "729:00442",
+      "video_id": "729",
+      "facts": [
+        {
+          "text": "Doctor in lab coat speaks about stopping cancer treatment life not death.",
+          "importance": 2,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": []
+    },
+    {
+      "id": "604:00278",
+      "video_id": "604",
+      "facts": [
+        {
+          "text": "text on screen describes laws freeing slaves in Moldavia and Wallachia.",
+          "importance": 2,
+          "coverage": "full"
+        }
+      ],
+      "selected_by": []
+    },
+    {
+      "id": "891:00199",
+      "video_id": "891",
+      "facts": [
+        {
+          "text": "robots work on car in factory worker walks by machines",
+          "importance": 2,
+          "coverage": "partial"
+        }
+      ],
+      "selected_by": [
+        "U-shared"
+      ]
+    }
+  ]
+}

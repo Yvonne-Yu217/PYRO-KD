@@ -4,9 +4,11 @@
     "docs/information-value-results/reframed-test-summary.json": "cdadf722eaa5e66c2d5d6fbdb2742d199f62cb4a74c23b408a28bef9afc4d074",
     "docs/information-value-results/ego-pilot-paired.json": "8fccd996518cec9dbe9e99bd18cac08054c0986037d249a3926f7a9efaf21ab8",
     "docs/information-value-results/ego-heldout-paired.json": "c86154bee0e80464b31ffaefd47353c46f408b741b13aca003816a8ab3819ce6",
-    "docs/information-value-results/audio-judge-controls.json": "13ca92b91303815d3b50156d57d9bedaae5dd81767176a5d37c4467d902e0d47"
+    "docs/information-value-results/video-mme-paired.json": "ceac593c6c89ea047f484ee2c14a1c6baab4245e5b0119bb70f2c379c8771de2",
+    "docs/information-value-results/video-mme-export-audit.json": "658b07469785b59a4440324aa96f941a528ec07967728a3c8e258bfadd709f9d",
+    "docs/information-value-results/video-mme-diagnostics-summary.json": "73da4c63cf9895f1bafc2c4a413faea742bfac4000b7dd21e72763971e9a5b81",
+    "docs/information-value-results/audio-judge-controls.json": "13ca92b91303815d3b50156d57d9bedaae5dd81767176a5d37c4467d902e0d47",
+    "docs/information-value-results/compute-accounting-phase1.json": "8f23120208e6e506a41f6e7ad5f5bf48a9b7e472a0a1645045d471169d8857ea"
   },
-  "pending": [
-    "Video-MME diagnostic"
-  ]
+  "pending": []
 }

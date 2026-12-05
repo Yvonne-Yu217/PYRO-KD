@@ -20,7 +20,7 @@ def read(name):
 
 
 def save(name,text):
-    (HERE/name).write_text(text+'\n')
+    (HERE/name).write_text(text.rstrip()+'\n')
 
 
 def probability(value, label='p'):
@@ -88,6 +88,29 @@ def main():
         text+='\n'+table(['Condition','Correct','Accuracy'],rows,'Descriptive Video-MME results: twelve video clusters, three questions each. Audio influences selection only; answering uses frames.')
         text+='\nVideo-clustered comparisons: '+ '; '.join(NAMES[r['a']]+' minus '+NAMES[r['b']]+f", {100*r['mean_diff']:.2f} percentage points, 95\\% interval [{100*r['ci_low']:.2f}, {100*r['ci_high']:.2f}], "+probability(r['holm_p'],r'p_{\mathrm{Holm}}') for r in long['contrasts'])+'.\n'
     save('qa-results.tex',text)
+    if long is not None:
+        audit=read('video-mme-export-audit.json')
+        diagnosis=read('video-mme-diagnostics-summary.json')
+        summary=audit['summary']
+        h,f,u=(summary[n] for n in ('AV-hierarchical','AV-flat','U-matched'))
+        assert all(summary[n]['total_removed_moments']==1055 for n in
+                   ('V-flat','V-hierarchical','AV-flat','AV-hierarchical'))
+        save('long-diagnosis.tex',
+             f'Video-MME extraction yields {diagnosis["valid"]:,} valid candidates and '
+             f'{diagnosis["candidates"]-diagnosis["valid"]} failures. Only '
+             f'{diagnosis["coverage"]["full"]+diagnosis["coverage"]["partial"]} candidates receive partial or full audio coverage. '
+             'Before export, mean AV/V set Jaccard is 0.994 for flat and 0.986 for hierarchical selection. '
+             'The audio term therefore changes few candidates. '
+             'Matched-budget export removes 1,055 of 2,314 selected moments from each new selector. '
+             f'Both hierarchical variants lose occupied minute bins on {h["videos_losing_minute_bins"]}/12 videos, '
+             f'and both flat variants on {f["videos_losing_minute_bins"]}/12. '
+             f'After export, uniform covers {u["mean_occupied_minute_bins"]:.2f} minute bins per video, '
+             f'versus {h["mean_occupied_minute_bins"]:.2f} for hierarchical and '
+             f'{f["mean_occupied_minute_bins"]:.2f} for flat. '
+             'Budget matching after selection thus weakens the intended temporal coverage; '
+             'these geometry checks do not use correctness labels.')
+    else:
+        save('long-diagnosis.tex','')
     controls_path=DATA/'audio-judge-controls.json'
     if controls_path.exists():
         controls=read(controls_path.name)
@@ -119,6 +142,17 @@ def main():
         cpu=accounting['cpu_allocation_hours']
         jobs=len(accounting['jobs'])
         save('compute-results.tex',f'The {jobs} receipt-verified added-experiment batch jobs allocated {gpu:.2f} GPU-hours and {cpu:.2f} CPU-hours, including development failures and cancelled jobs. These are Slurm allocation-time totals, not integrated GPU utilization or a billing invoice. Temporary command allocations and historical media/feature caching are excluded; recorded restart counts are retained, while accounting may omit earlier startup attempts. No paid API calls were made.')
+    elif (DATA/'compute-accounting-phase1.json').exists():
+        accounting=read('compute-accounting-phase1.json')
+        assert not accounting['active_jobs']
+        save('compute-results.tex',
+             f'The first evaluation comprises {len(accounting["jobs"])} receipt-verified batch jobs, '
+             f'allocating {accounting["gpu_allocation_hours"]:.2f} GPU-hours and '
+             f'{accounting["cpu_allocation_hours"]:.2f} CPU-hours, including failed and cancelled jobs. '
+             'These are Slurm resource-time totals rather than GPU utilization. '
+             'Temporary command allocations and historical cache preparation are excluded. '
+             'A separate development context probe is running and is not included in this subtotal. '
+             'No paid API calls were made.')
     else:
         save('compute-results.tex','Batch allocation accounting will be finalized after the remaining jobs become terminal. Recorded model-call times exclude loading and I/O.')
     (HERE/'table-provenance.json').write_text(json.dumps({'source_sha256':SOURCES,'pending':pending},indent=2)+'\n')
