@@ -1,0 +1,713 @@
+{
+  "manifest_sha256": "58436e94b3f47d8de083b733c240578aff38bb0eaa41ea397973260ac64a9fc8",
+  "rows": [
+    {
+      "case_id": "CxWby8RuUwU6:00004",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman looks at blonde woman who turns head to look at her.",
+      "words": 12,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00013",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman with red hair looks at blonde woman.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00009",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman lying down with arm raised mouth open eyes closed.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00011",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man with blood on body moves hand to chest.",
+      "words": 9,
+      "error": null,
+      "observation": null,
+      "support_judge": "unsupported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00029",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man looks surprised fire burns in room",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00001",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man stands in kitchen holding gun. man looks to side.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00006",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man walks down hallway woman stands outside building",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00018",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man walks into room turns to look back.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00002",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "woman leans over man with blood on shirt.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00008",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man points flashlight then gun in warehouse.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00024",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman turns head away man points gun at man in plaid shirt",
+      "words": 12,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00002",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man typing on laptop woman standing behind him.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00009",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman stands in room talks to man.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00029",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman looks to right then left mouth moves",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00008",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man looks up hand holds string with metal object attached",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00025",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "spaceship flying over town with lights on it.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00007",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "explosion car window broken men inside car",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00023",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "plane crashes into another plane.",
+      "words": 5,
+      "error": null,
+      "observation": null,
+      "support_judge": "unsupported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00011",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman holds napkin and juice bottle.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00033",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "car side mirror shows dust storm. man drives car. boy sits behind man. man talks.",
+      "words": 15,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00007",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "men walk with boy holding hands.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00023",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man in suit stands in office with woman behind him.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00009",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man in suit talking to someone.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00027",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "two men sit at table talking to man in foreground.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00004",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"woman with red hair\",\n  \"action\": \"looking downward\",\n  \"object\": \"none\",\n  \"before\": \"looking downward\",\n  \"after\": \"looking downward\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"woman with red hair looks downward\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00013",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"woman with red hair\",\n  \"action\": \"looking at woman with blonde hair\",\n  \"object\": \"woman with blonde hair\",\n  \"before\": \"woman with red hair looking at woman with blonde hair\",\n  \"after\": \"woman with red hair looking at woman with blonde hair\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"woman with red hair continues to look at woman with blonde hair\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00009",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"woman lying down\",\n  \"action\": \"none\",\n  \"object\": \"octopus tentacles\",\n  \"before\": \"woman lying still, eyes closed\",\n  \"after\": \"woman lying still, eyes open\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"woman lying down, eyes opening\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00011",
+      "variant": "grounded4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: kind must be action or state",
+      "raw_text": "```json\n{\n  \"kind\": \"action or state\",\n  \"actor\": \"woman with tentacles\",\n  \"action\": \"reaching out hand\",\n  \"object\": \"tentacle\",\n  \"before\": \"woman with tentacles reaching out hand\",\n  \"after\": \"woman with tentacles reaching out hand\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"woman with tentacles reaches out hand\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00029",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man with beard stands amidst flames",
+      "words": 6,
+      "error": null,
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"man with beard\",\n  \"action\": \"none\",\n  \"object\": \"fire\",\n  \"before\": \"man with beard, fire burning\",\n  \"after\": \"man with beard, fire burning\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"Man with beard stands amidst flames\"\n}\n```",
+      "observation": {
+        "kind": "state",
+        "actor": "man with beard",
+        "action": "none",
+        "object": "fire",
+        "before": "man with beard, fire burning",
+        "after": "man with beard, fire burning",
+        "evidence_frames": [
+          1,
+          4
+        ],
+        "caption": "Man with beard stands amidst flames"
+      },
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00001",
+      "variant": "grounded4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man stands in kitchen, hand on hip",
+      "words": 7,
+      "error": null,
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"man standing\",\n  \"action\": \"none\",\n  \"object\": \"kitchen\",\n  \"before\": \"man standing in kitchen, hand on hip\",\n  \"after\": \"man standing in kitchen, hand on hip\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"man stands in kitchen, hand on hip\"\n}\n```",
+      "observation": {
+        "kind": "state",
+        "actor": "man standing",
+        "action": "none",
+        "object": "kitchen",
+        "before": "man standing in kitchen, hand on hip",
+        "after": "man standing in kitchen, hand on hip",
+        "evidence_frames": [
+          1,
+          4
+        ],
+        "caption": "man stands in kitchen, hand on hip"
+      },
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00006",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"man in black shirt\",\n  \"action\": \"looking downward\",\n  \"object\": \"none\",\n  \"before\": \"man in black shirt looking downward\",\n  \"after\": \"man in black shirt looking downward\",\n  \"evidence_frames\": [1, 2],\n  \"caption\": \"Man in black shirt continues to look downward.\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00018",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"man in black suit\",\n  \"action\": \"standing in elevator\",\n  \"object\": \"elevator doors\",\n  \"before\": \"man stands still in elevator\",\n  \"after\": \"man stands still in elevator\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"man in black suit stands in elevator\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00002",
+      "variant": "grounded4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "Woman leans forward, hand near face, man lies injured.",
+      "words": 9,
+      "error": null,
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"woman\",\n  \"action\": \"none\",\n  \"object\": \"man\",\n  \"before\": \"woman leaning forward, hand near face, man lying on ground, bloodstains visible.\",\n  \"after\": \"woman leaning forward, hand near face, man lying on ground, bloodstains visible.\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"Woman leans forward, hand near face, man lies injured.\"\n}\n```",
+      "observation": {
+        "kind": "state",
+        "actor": "woman",
+        "action": "none",
+        "object": "man",
+        "before": "woman leaning forward, hand near face, man lying on ground, bloodstains visible.",
+        "after": "woman leaning forward, hand near face, man lying on ground, bloodstains visible.",
+        "evidence_frames": [
+          1,
+          4
+        ],
+        "caption": "Woman leans forward, hand near face, man lies injured."
+      },
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00008",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: kind must be action or state",
+      "raw_text": "```json\n{\n  \"kind\": \"action or state\",\n  \"actor\": \"man holding flashlight\",\n  \"action\": \"aiming flashlight\",\n  \"object\": \"flashlight\",\n  \"before\": \"man holding flashlight, looking around\",\n  \"after\": \"man aiming flashlight, looking ahead\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"man uses flashlight to search warehouse\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00024",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"woman\",\n  \"action\": \"looking down\",\n  \"object\": \"boxes\",\n  \"before\": \"woman looking down\",\n  \"after\": \"woman looking down\",\n  \"evidence_frames\": [1, 2],\n  \"caption\": \"woman looks down at boxes\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00002",
+      "variant": "grounded4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "Woman stands still, looks forward.",
+      "words": 5,
+      "error": null,
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"woman standing\",\n  \"action\": \"none\",\n  \"object\": \"woman standing\",\n  \"before\": \"woman stands still, looking forward.\",\n  \"after\": \"woman stands still, looking forward.\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"Woman stands still, looks forward.\"\n}\n```",
+      "observation": {
+        "kind": "state",
+        "actor": "woman standing",
+        "action": "none",
+        "object": "woman standing",
+        "before": "woman stands still, looking forward.",
+        "after": "woman stands still, looking forward.",
+        "evidence_frames": [
+          1,
+          4
+        ],
+        "caption": "Woman stands still, looks forward."
+      },
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00009",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman stands, looks at man",
+      "words": 5,
+      "error": null,
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"woman\",\n  \"action\": \"none\",\n  \"object\": \"none\",\n  \"before\": \"woman stands in room, looks at man\",\n  \"after\": \"woman stands in room, looks at man\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"woman stands, looks at man\"\n}\n```",
+      "observation": {
+        "kind": "state",
+        "actor": "woman",
+        "action": "none",
+        "object": "none",
+        "before": "woman stands in room, looks at man",
+        "after": "woman stands in room, looks at man",
+        "evidence_frames": [
+          1,
+          4
+        ],
+        "caption": "woman stands, looks at man"
+      },
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00029",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"woman\",\n  \"action\": \"none\",\n  \"object\": \"none\",\n  \"before\": \"woman looks straight ahead.\",\n  \"after\": \"woman looks slightly to her right.\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"woman shifts gaze from straight ahead to right.\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00008",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"person with curly hair\",\n  \"action\": \"looking upward\",\n  \"object\": \"unknown\",\n  \"before\": \"looking upward\",\n  \"after\": \"looking upward\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"person with curly hair looks upward\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00025",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"spacecraft\",\n  \"action\": \"hovering\",\n  \"object\": \"sky\",\n  \"before\": \"spacecraft emitting light beams\",\n  \"after\": \"spacecraft emitting light beams\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"spacecraft hovers with light beams\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00007",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: kind must be action or state",
+      "raw_text": "```json\n{\n  \"kind\": \"action or state\",\n  \"actor\": \"vehicle\",\n  \"action\": \"explodes\",\n  \"object\": \"explosion\",\n  \"before\": \"vehicle inside tunnel\",\n  \"after\": \"explosion in tunnel\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"Vehicle explodes in tunnel\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00023",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"pilot\",\n  \"action\": \"none\",\n  \"object\": \"plane\",\n  \"before\": \"plane's windshield intact, pilot wearing helmet and headset\",\n  \"after\": \"plane's windshield shattered, pilot still wearing helmet and headset\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"Plane's windshield shatters, pilot remains inside\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00011",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"woman\",\n  \"action\": \"holding cloth\",\n  \"object\": \"cloth\",\n  \"before\": \"standing, holding cloth, drinking juice\",\n  \"after\": \"standing, holding cloth, drinking juice\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"Woman stands, holds cloth, drinks juice.\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00033",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man drives car, child watches ahead",
+      "words": 6,
+      "error": null,
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"man driving\",\n  \"action\": \"none\",\n  \"object\": \"car interior\",\n  \"before\": \"man driving, child looking forward\",\n  \"after\": \"man driving, child looking forward\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"Man drives car, child watches ahead\"\n}\n```",
+      "observation": {
+        "kind": "state",
+        "actor": "man driving",
+        "action": "none",
+        "object": "car interior",
+        "before": "man driving, child looking forward",
+        "after": "man driving, child looking forward",
+        "evidence_frames": [
+          1,
+          4
+        ],
+        "caption": "Man drives car, child watches ahead"
+      },
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "q78W0DyIxH79:00007",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"man in gray suit\",\n  \"action\": \"holding hand\",\n  \"object\": \"child\",\n  \"before\": \"standing together\",\n  \"after\": \"standing together\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"men and child stand in hallway\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "q78W0DyIxH79:00023",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"man in suit\",\n  \"action\": \"standing in office\",\n  \"object\": \"desk\",\n  \"before\": \"standing near desk\",\n  \"after\": \"standing near desk\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"Man in suit stands near desk in office.\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00009",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man with gray hair continues to look to side",
+      "words": 9,
+      "error": null,
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"man with gray hair\",\n  \"action\": \"none\",\n  \"object\": \"fan\",\n  \"before\": \"man with gray hair looking to side\",\n  \"after\": \"man with gray hair looking to side\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"man with gray hair continues to look to side\"\n}\n```",
+      "observation": {
+        "kind": "state",
+        "actor": "man with gray hair",
+        "action": "none",
+        "object": "fan",
+        "before": "man with gray hair looking to side",
+        "after": "man with gray hair looking to side",
+        "evidence_frames": [
+          1,
+          4
+        ],
+        "caption": "man with gray hair continues to look to side"
+      },
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00027",
+      "variant": "grounded4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "schema: state requires no claimed change",
+      "raw_text": "```json\n{\n  \"kind\": \"state\",\n  \"actor\": \"man on right\",\n  \"action\": \"looking at man on left\",\n  \"object\": \"man on left\",\n  \"before\": \"man on right looking at man on left\",\n  \"after\": \"man on right looking at man on left\",\n  \"evidence_frames\": [1, 4],\n  \"caption\": \"Man on right continues to look at man on left.\"\n}\n```",
+      "observation": null,
+      "strict_error": "schema: Expecting value: line 1 column 1 (char 0)"
+    }
+  ]
+}

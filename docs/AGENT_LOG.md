@@ -2682,3 +2682,10 @@ GPU58796 started on an A100-SXM4-40GB with all frozen image/case bindings intact
 ### GA03: minimal output-contract ablation, before inference
 
 A100 58796 completed 0:0. Strict 24/24 failures; uniform JSON-fence analysis leaves 17/24 failures (14 state/action contradictions, 3 copied enum placeholders). Preserved every response. Added the prospective Stage 1b amendment to the existing native proposal tab before implementing minimal4. This removes categorical and before/after output fields, keeps the same 24 inputs/model/baseline and unchanged content gate, and requires separate new inference. No evaluation split or parameter sweep.
+
+
+### GA04: v1 review and v2 execution
+
+All 24 contact sheets were visually inspected again against frozen target facts. Compatible v1 has 0 gain / 14 loss / 2 unsupported / 16 generation-failure cases on the 20 systematic windows; separate regressions have 1 gain / 2 loss / 1 unsupported / 1 failure. Fewer unsupported outputs cannot establish improvement when most outputs fail. Eleven state outputs fill a non-none action, three have differing before/after text, and three copy the enum placeholder. All 21 non-placeholder categories are state. These are observed failures, not corrected semantic labels.
+
+The prospective minimal schema was written to the native proposal before implementation. Tests: 28 passed. Code a7ab7fa was pushed and fetched directly from GitHub into code-v2; images and frozen membership verified, manifest 7d69e31052da1d6a36da50aa8a572ba7c417efb8716808521f1fc4ba3b84ec56. The first prepare-only command used the host Python, which lacks tomllib; it failed before GPU submission. The existing project container completed preparation unchanged. A100 job 58814, tag burst-7ae4948ee34a43c1, was submitted once; initial state CONFIGURING, node b-19-122. Missing log files at this stage did not establish failed inference.

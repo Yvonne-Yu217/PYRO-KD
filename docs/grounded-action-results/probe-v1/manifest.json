@@ -1,0 +1,2469 @@
+{
+  "schema": "evidence-indexed-action-probe-v1",
+  "scope": "development only",
+  "git_sha": "91161e50f8d5aecba2a39989d3bfbe997a37c705",
+  "script_sha256": "baabf44494ecb94a30bd94052fd7cc1900fec57ecafb93de1a1ffeb0076fc76a",
+  "parent_manifest_sha256": "79d60e3b4a0163ab9da32dabf6f9da8f033331a5e6d14a65c599d95c2dd6eccf",
+  "parent_results_sha256": "8356bbb99ecdad5a875597db24879326a80740654f5189a9897ef24a7af2a9e9",
+  "config": {
+    "experiment": {
+      "seed": 0,
+      "allow_test": false,
+      "name": "reframed_dev_av_v2",
+      "task": "ad"
+    },
+    "selection": {
+      "tolerance_seconds": 2.0,
+      "duration_slack_seconds": 1.0,
+      "num_frames": 4,
+      "span_seconds": 2.0,
+      "bundle": {}
+    },
+    "generation": {
+      "max_new_tokens": 192,
+      "temperature": 0.0,
+      "word_limit_policy": "flag",
+      "timeline": true,
+      "timeline_window_seconds": 30.0,
+      "exemplars_path": "/scratch/yy5919/pyro-kd-derived/prompts/reframed-train-p1.json"
+    },
+    "evaluation": {
+      "resamples": 10000,
+      "tts_words_per_second": 2.5,
+      "tts_speed": 1.2,
+      "baseline": "U",
+      "text_metrics": [
+        "bertscore",
+        "sentence_cosine",
+        "clip_text"
+      ]
+    },
+    "matrix": {
+      "selectors": [
+        "U",
+        "V",
+        "A",
+        "AV",
+        "O"
+      ],
+      "priors": [
+        "P0",
+        "P1"
+      ],
+      "models": [
+        "qwen"
+      ],
+      "a_selector": "A_cue"
+    },
+    "ablations": {
+      "enabled": []
+    },
+    "dataset": {
+      "name": "reframed",
+      "root": "/scratch/yy5919/pyro-kd-derived/datasets/reframed",
+      "split": "validation",
+      "subset": "dev",
+      "splits_config": "configs/reframed_splits.json"
+    },
+    "paths": {
+      "cache_root": "/scratch/yy5919/pyro-kd-derived/cache/reframed-pr22-bridge",
+      "output_root": "/scratch/yy5919/pyro-resume-results/experiments"
+    },
+    "k_rule": {},
+    "models": {
+      "qwen": {
+        "backend": "hf_vlm",
+        "model": "/home/yy5919/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+        "batch_size": 1,
+        "max_side": 768,
+        "request_batch": 1,
+        "attn_impl": "sdpa"
+      }
+    },
+    "selectors": {
+      "A_cue": {
+        "base": "A_cue",
+        "options": {
+          "weights": {
+            "gf": 0.5,
+            "nse": 0.5,
+            "sc": 0.5
+          }
+        }
+      },
+      "AV": {
+        "base": "AV_v2"
+      }
+    },
+    "tuning": {
+      "headroom_min_words": 6,
+      "headroom_penalty": 0.05,
+      "grid": {
+        "weights.vn": [
+          0.25,
+          0.5
+        ],
+        "weights.nse": [
+          0.25,
+          0.5
+        ],
+        "weights.sc": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "weights.av_disagreement": [
+          0.0,
+          0.25
+        ],
+        "weights.gf": [
+          0.25,
+          0.5
+        ],
+        "mmr_temporal_lambda": [
+          0.2,
+          0.3
+        ]
+      }
+    },
+    "_source": "configs/experiments/reframed_dev_av_v2.toml"
+  },
+  "cases": [
+    {
+      "id": "CxWby8RuUwU6:00004",
+      "video_id": "CxWby8RuUwU6",
+      "event_time": 18.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000035.jpg",
+          "timestamp": 17.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000036.jpg",
+          "timestamp": 17.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000038.jpg",
+          "timestamp": 18.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000039.jpg",
+          "timestamp": 19.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 20,
+          "timestamp": 10.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000021.jpg"
+        },
+        {
+          "index": 30,
+          "timestamp": 15.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000031.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000035.jpg",
+          "timestamp": 17.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000036.jpg",
+          "timestamp": 17.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000038.jpg",
+          "timestamp": 18.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000039.jpg",
+          "timestamp": 19.0
+        },
+        {
+          "index": 42,
+          "timestamp": 21.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000043.jpg"
+        },
+        {
+          "index": 52,
+          "timestamp": 26.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000053.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "CxWby8RuUwU6:00004:visual-description",
+        "text": "woman looks at blonde woman who turns head to look at her.",
+        "raw": "woman looks at blonde woman who turns head to look at her.<|im_end|>",
+        "new_tokens": 14,
+        "cost_usd": 0.0,
+        "latency_s": 0.79,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000021.jpg": "e1bc32dd460bbe4e8fe077effcfdc5578157927ddb1aa44255e017f67438af0b",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000031.jpg": "71f303bbccfdd64130381abfb8e015339f947ebc1588da289222791389011632",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000035.jpg": "24adb1f689dc493cd918e7457e94f4c2ceb6fef74708a737e6d695515934c626",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000036.jpg": "9278f0fc47be2bd3da8702c8344570b624f455b2ccd91af71a75795d58b0237d",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000038.jpg": "e1359d8a7e875217429f4d6850a7daa501bc7068c39955f2808430fcbcf23d1d",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000039.jpg": "4ab524451b80599652694cd2b926db568d0e0ce15189333826b3496177e6f06c",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000043.jpg": "661357de0f3d0e403873d04c6b3faf0c72df2670295c67816adf70f2402d3c56",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000053.jpg": "300850095415414b62e788d22fe83de25c03b6e1540e019e245f15cb9e49f3f3"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=17.00s TARGET, 2=17.50s TARGET, 3=18.50s TARGET, 4=19.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "CxWby8RuUwU6:00013",
+      "video_id": "CxWby8RuUwU6",
+      "event_time": 54.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000107.jpg",
+          "timestamp": 53.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000108.jpg",
+          "timestamp": 53.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000110.jpg",
+          "timestamp": 54.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000111.jpg",
+          "timestamp": 55.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 92,
+          "timestamp": 46.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000093.jpg"
+        },
+        {
+          "index": 102,
+          "timestamp": 51.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000103.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000107.jpg",
+          "timestamp": 53.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000108.jpg",
+          "timestamp": 53.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000110.jpg",
+          "timestamp": 54.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000111.jpg",
+          "timestamp": 55.0
+        },
+        {
+          "index": 114,
+          "timestamp": 57.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000115.jpg"
+        },
+        {
+          "index": 124,
+          "timestamp": 62.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000125.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "CxWby8RuUwU6:00013:visual-description",
+        "text": "woman with red hair looks at blonde woman.",
+        "raw": "woman with red hair looks at blonde woman.<|im_end|>",
+        "new_tokens": 10,
+        "cost_usd": 0.0,
+        "latency_s": 0.675,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000093.jpg": "9ece0517433cc2b0d0899d1c5227088fb882ebbd01fb26b52c5ab05183a84ad6",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000103.jpg": "ab172aba8ed8c0ec672ef1d7eee4ca843c758308d596964b2efd59cea6451311",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000107.jpg": "41e5f0960b9d7a235381620e5d3d0290684ddb88f436a42e357cd680f7015af4",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000108.jpg": "25a06484e63f7ff9fdd397cd05ac1639318892ed25ce96d6a67775c320257a47",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000110.jpg": "f409151c0d34945ffcd47ad65cb74b856e20daa0db098640bed03c01df5d7ab2",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000111.jpg": "3bcfa66c5c625f247256b4672c2ff301d44b983704079264ae8ef7532c2a3310",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000115.jpg": "7af7572836fea3592b2eff612fec48a0b578f6d6d91dede2a8e7a1da43aa0249",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/CxWby8RuUwU6/frames/000125.jpg": "5873aa42d3fd7ae9096950a12bd35d3a2f92750598def302d50cdedb438423c5"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=53.00s TARGET, 2=53.50s TARGET, 3=54.50s TARGET, 4=55.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "HfOMXYYPG5nx:00009",
+      "video_id": "HfOMXYYPG5nx",
+      "event_time": 38.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000075.jpg",
+          "timestamp": 37.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000076.jpg",
+          "timestamp": 37.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000078.jpg",
+          "timestamp": 38.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000079.jpg",
+          "timestamp": 39.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 60,
+          "timestamp": 30.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000061.jpg"
+        },
+        {
+          "index": 70,
+          "timestamp": 35.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000071.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000075.jpg",
+          "timestamp": 37.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000076.jpg",
+          "timestamp": 37.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000078.jpg",
+          "timestamp": 38.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000079.jpg",
+          "timestamp": 39.0
+        },
+        {
+          "index": 82,
+          "timestamp": 41.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000083.jpg"
+        },
+        {
+          "index": 92,
+          "timestamp": 46.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000093.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "HfOMXYYPG5nx:00009:visual-description",
+        "text": "woman lying down with arm raised mouth open eyes closed.",
+        "raw": "woman lying down with arm raised mouth open eyes closed.<|im_end|>",
+        "new_tokens": 12,
+        "cost_usd": 0.0,
+        "latency_s": 0.748,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000061.jpg": "4fc07c081313f1448e76e4148d8545dd72d93babafd8a7c4678974a2f2c02a91",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000071.jpg": "143dff172a548bc4fefea2471cac4cd61b833baa49ca2c9ef0066f4f07e5100e",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000075.jpg": "6b9d1f4ddcf5f8a6aebdd2ac177356eac7dc02b4a38a9bc07f6fe697959d7899",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000076.jpg": "5420dd905bbde4cbc17bb4aa5f563e607299a5e9f734b44055f49eb826b94d21",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000078.jpg": "d3038804e0377b4616b564889d7ccc5172c61128a74515b71c233c589b633d20",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000079.jpg": "0cc849e72332e68e06ddc7b15fed25e27811ea411f0ff8724979e662e129a56e",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000083.jpg": "47b4e73748f644313e11151c68ba916429d069218bade6ea448978fec6a5a07a",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000093.jpg": "159b61b7539260a01449336552e80f864ab8504ccb4827eda8566927bd1003cf"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=37.00s TARGET, 2=37.50s TARGET, 3=38.50s TARGET, 4=39.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "HfOMXYYPG5nx:00011",
+      "video_id": "HfOMXYYPG5nx",
+      "event_time": 46.0,
+      "cohorts": [
+        "regression"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000091.jpg",
+          "timestamp": 45.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000092.jpg",
+          "timestamp": 45.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000094.jpg",
+          "timestamp": 46.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000095.jpg",
+          "timestamp": 47.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 76,
+          "timestamp": 38.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000077.jpg"
+        },
+        {
+          "index": 86,
+          "timestamp": 43.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000087.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000091.jpg",
+          "timestamp": 45.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000092.jpg",
+          "timestamp": 45.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000094.jpg",
+          "timestamp": 46.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000095.jpg",
+          "timestamp": 47.0
+        },
+        {
+          "index": 98,
+          "timestamp": 49.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000099.jpg"
+        },
+        {
+          "index": 108,
+          "timestamp": 54.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000109.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "HfOMXYYPG5nx:00011:visual-description",
+        "text": "man with blood on body moves hand to chest.",
+        "raw": "man with blood on body moves hand to chest.<|im_end|>",
+        "new_tokens": 11,
+        "cost_usd": 0.0,
+        "latency_s": 0.723,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000077.jpg": "d4e0bd38369a6eb5e5dfb492466915838095f670d55d16b5f46ffdf2a47e6982",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000087.jpg": "aafac4456d0f98cf09c77bc9b7e599a24596d86ae1a467e88a4ad39fd97e8bbe",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000091.jpg": "be1306e6a79563b7bbf6e7eae1b8617886e2549bf2731bb903ca6ce51bfe7691",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000092.jpg": "b9fda88f36d700a8f8d0b970957a74fea46ed75f2c4472f4764a3c314d1bbd70",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000094.jpg": "7ad8bf73075a4ce0a5fad292468dbe518dbcdde3531ba80b938e00bcb457417d",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000095.jpg": "fd2246b8d530a1c7d8890b8db2252feb5716ccb275466dbd2e54e325ecd91b24",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000099.jpg": "23fd5ee62bd58e16838d3f66301ebaa3e62d2c2c560d3a0459c05c86b8ccf094",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000109.jpg": "6ccd1dc35cd5487ce3498b6ebae9a1b41f0382c149ecb5cfbf3a029c439279ca"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=45.00s TARGET, 2=45.50s TARGET, 3=46.50s TARGET, 4=47.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "HfOMXYYPG5nx:00029",
+      "video_id": "HfOMXYYPG5nx",
+      "event_time": 118.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000235.jpg",
+          "timestamp": 117.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000236.jpg",
+          "timestamp": 117.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000238.jpg",
+          "timestamp": 118.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000239.jpg",
+          "timestamp": 119.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 220,
+          "timestamp": 110.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000221.jpg"
+        },
+        {
+          "index": 230,
+          "timestamp": 115.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000231.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000235.jpg",
+          "timestamp": 117.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000236.jpg",
+          "timestamp": 117.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000238.jpg",
+          "timestamp": 118.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000239.jpg",
+          "timestamp": 119.0
+        },
+        {
+          "index": 242,
+          "timestamp": 121.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000243.jpg"
+        },
+        {
+          "index": 252,
+          "timestamp": 126.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000253.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "HfOMXYYPG5nx:00029:visual-description",
+        "text": "man looks surprised fire burns in room",
+        "raw": "man looks surprised fire burns in room<|im_end|>",
+        "new_tokens": 8,
+        "cost_usd": 0.0,
+        "latency_s": 0.629,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000221.jpg": "d8c2dfa027d84735e029658a433a32cf6a4ba673152f02deca5413d60d95aa14",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000231.jpg": "bd6bbd3c7fd58cca9fd887db37baf6beb58d5074af0bffe3b5d250f203fa2031",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000235.jpg": "168654de5dc6a83477b5c7fbb0bb5fa80bd2362a801e6d1231bcb6c226fe53b9",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000236.jpg": "b26eaf31c331fce25ab929a1c5af76822614a8f9d34e9e4408b79f5e91e4fbfc",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000238.jpg": "b56feefc9c2fa59e18d8469d5d865b95facccdafec1fcdf0bfa0986cf8680f6b",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000239.jpg": "10ad7c8c556616c39966e25847cb41a8b1ab0fc42aecdeab8d4bb690b9041928",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000243.jpg": "3626a27646817b375c94ca930f93f4f53958d9ad4c9754f6ee889e233e16bd88",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/HfOMXYYPG5nx/frames/000253.jpg": "f56b88743dc1aceca9b7e340f3821705c4140b9bcbc9232bbb2b9f7694022bbc"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=117.00s TARGET, 2=117.50s TARGET, 3=118.50s TARGET, 4=119.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "KqNcAcZWNijZ:00001",
+      "video_id": "KqNcAcZWNijZ",
+      "event_time": 6.0,
+      "cohorts": [
+        "regression"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000011.jpg",
+          "timestamp": 5.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000012.jpg",
+          "timestamp": 5.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000014.jpg",
+          "timestamp": 6.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000015.jpg",
+          "timestamp": 7.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 0,
+          "timestamp": 0.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000001.jpg"
+        },
+        {
+          "index": 6,
+          "timestamp": 3.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000007.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000011.jpg",
+          "timestamp": 5.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000012.jpg",
+          "timestamp": 5.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000014.jpg",
+          "timestamp": 6.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000015.jpg",
+          "timestamp": 7.0
+        },
+        {
+          "index": 18,
+          "timestamp": 9.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000019.jpg"
+        },
+        {
+          "index": 28,
+          "timestamp": 14.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000029.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "KqNcAcZWNijZ:00001:visual-description",
+        "text": "man stands in kitchen holding gun. man looks to side.",
+        "raw": "man stands in kitchen holding gun. man looks to side.<|im_end|>",
+        "new_tokens": 13,
+        "cost_usd": 0.0,
+        "latency_s": 0.777,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000001.jpg": "261b6a33193b82c8836aa64b88bc7c5046112eae8c1aba9680414cf1d61926c4",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000007.jpg": "6591535e6f2066786567631fc6f8524f72d35e7f18f6ec79835f70d82f726740",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000011.jpg": "43315046a922c394999bc6d10e0a02721c66c99ed0fed52cde74cba1b0283b8f",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000012.jpg": "c61f3dff5341dfe65d14f35faa470c3476779c50cd7b33052fa2ce32fb709cd0",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000014.jpg": "5b23f9e78df477b6e88c0bb94fcf54a139b5b8a746be1978e8e3267a33e2f3d4",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000015.jpg": "64a3788e506387a035ca498a480774fa4446c6c26358229256148c55bde695e8",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000019.jpg": "6e971214aa48f380479b97fada5bb2b7729ff1f8c24d18d5dbbc3ef94163f116",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000029.jpg": "1de8dc68f26e6b5f1318124da30e913a1e06b69df2584e0283c3d9c86559058d"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=5.00s TARGET, 2=5.50s TARGET, 3=6.50s TARGET, 4=7.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "KqNcAcZWNijZ:00006",
+      "video_id": "KqNcAcZWNijZ",
+      "event_time": 26.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000051.jpg",
+          "timestamp": 25.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000052.jpg",
+          "timestamp": 25.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000054.jpg",
+          "timestamp": 26.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000055.jpg",
+          "timestamp": 27.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 36,
+          "timestamp": 18.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000037.jpg"
+        },
+        {
+          "index": 46,
+          "timestamp": 23.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000047.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000051.jpg",
+          "timestamp": 25.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000052.jpg",
+          "timestamp": 25.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000054.jpg",
+          "timestamp": 26.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000055.jpg",
+          "timestamp": 27.0
+        },
+        {
+          "index": 58,
+          "timestamp": 29.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000059.jpg"
+        },
+        {
+          "index": 68,
+          "timestamp": 34.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000069.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "KqNcAcZWNijZ:00006:visual-description",
+        "text": "man walks down hallway woman stands outside building",
+        "raw": "man walks down hallway woman stands outside building<|im_end|>",
+        "new_tokens": 9,
+        "cost_usd": 0.0,
+        "latency_s": 0.659,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000037.jpg": "8f1d2db13d8994a07b3aecb9752d470a2951b647a443dce7222cbc6253ef00b8",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000047.jpg": "904edbc0290ca398a5adb5054e6e67edb8d0865f440252f0c14ccc72c92c4e30",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000051.jpg": "14cf0f02e12c15ff5d40959d078eb4618a075a1490a87550f56ae55947c1a72d",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000052.jpg": "b554b7167bf4401f64e3db04d5a9304c93125f31da63970748dd355df36f02be",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000054.jpg": "a2734f98a425f3c039719b652fbaeaefd677d509f90b90560f189ad99849b191",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000055.jpg": "9cbc787b0e792c394e57965e8852e5fcf727a2214deef318cee906f59659b73a",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000059.jpg": "0fcbdc989b46f154fa3931495e038ff214de511cc3e7f91ae927bad42b3fa2d0",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000069.jpg": "e35cd9708c87e58e2112582b85b5b1363d2d0ddecbee80bf0949ebd1b00bb009"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=25.00s TARGET, 2=25.50s TARGET, 3=26.50s TARGET, 4=27.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "KqNcAcZWNijZ:00018",
+      "video_id": "KqNcAcZWNijZ",
+      "event_time": 74.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000147.jpg",
+          "timestamp": 73.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000148.jpg",
+          "timestamp": 73.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000150.jpg",
+          "timestamp": 74.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000151.jpg",
+          "timestamp": 75.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 132,
+          "timestamp": 66.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000133.jpg"
+        },
+        {
+          "index": 142,
+          "timestamp": 71.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000143.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000147.jpg",
+          "timestamp": 73.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000148.jpg",
+          "timestamp": 73.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000150.jpg",
+          "timestamp": 74.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000151.jpg",
+          "timestamp": 75.0
+        },
+        {
+          "index": 154,
+          "timestamp": 77.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000155.jpg"
+        },
+        {
+          "index": 164,
+          "timestamp": 82.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000165.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "KqNcAcZWNijZ:00018:visual-description",
+        "text": "man walks into room turns to look back.",
+        "raw": "man walks into room turns to look back.<|im_end|>",
+        "new_tokens": 10,
+        "cost_usd": 0.0,
+        "latency_s": 0.69,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000133.jpg": "bf35680768672c45326093f1aee6c5eefcac25f00b530c6727093a8d893a1a60",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000143.jpg": "4f61afab85ee42c0cc1f3f1eab9a394d80970f3da284be6f2c7639f610819d5b",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000147.jpg": "fdc8325776861728403a304aac2b29eb3ce6de52af2e3d83b4543a5800361d7a",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000148.jpg": "4f1049088ddaaf94582df4e98ffd5c230413a63c0acdcebce04ba253cf33f669",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000150.jpg": "06b89aed075ced0455a4b4d4c82d2d932b277651c1cefa26ddef9b857b1018b3",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000151.jpg": "12a238c86ce3c8e29c62729a2d2309660aa9b34069d3834a1b94665cf550fef2",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000155.jpg": "8f4ebaab87d1a8976a9764608aced991ee2c7d367f37c4cc9f57728e328090ce",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/KqNcAcZWNijZ/frames/000165.jpg": "9295ccd5c27b5f3418e3226f3f873af000f5422de2c38f53440c255dd3adfc84"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=73.00s TARGET, 2=73.50s TARGET, 3=74.50s TARGET, 4=75.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "QP7CsuF86J2V:00002",
+      "video_id": "QP7CsuF86J2V",
+      "event_time": 10.0,
+      "cohorts": [
+        "regression"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000019.jpg",
+          "timestamp": 9.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000020.jpg",
+          "timestamp": 9.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000022.jpg",
+          "timestamp": 10.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000023.jpg",
+          "timestamp": 11.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 4,
+          "timestamp": 2.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000005.jpg"
+        },
+        {
+          "index": 14,
+          "timestamp": 7.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000015.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000019.jpg",
+          "timestamp": 9.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000020.jpg",
+          "timestamp": 9.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000022.jpg",
+          "timestamp": 10.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000023.jpg",
+          "timestamp": 11.0
+        },
+        {
+          "index": 26,
+          "timestamp": 13.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000027.jpg"
+        },
+        {
+          "index": 36,
+          "timestamp": 18.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000037.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "QP7CsuF86J2V:00002:visual-description",
+        "text": "woman leans over man with blood on shirt.",
+        "raw": "woman leans over man with blood on shirt.<|im_end|>",
+        "new_tokens": 10,
+        "cost_usd": 0.0,
+        "latency_s": 0.679,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000005.jpg": "01900f28b438f571bf5eea39f1594425e6289c127daf20f5c99952524c58de52",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000015.jpg": "3b378783b8b4520e9073a6cd3ea3433e939e0d3ac929056b8285b0b9bf970aac",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000019.jpg": "3a21d7d607968ab63c9ebc5938afe837e3817c02d976a84503f1412537f7a4d0",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000020.jpg": "68606faf695a674814cd97c668e5eab4cf090fe2c9ce1254dca48139cf6ec9a1",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000022.jpg": "d5bbdd3f9b1ff981446580548ee48f786614584587be18f4515850ae3c9049c3",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000023.jpg": "88458ef5bd501763527077bc715ef5cc4979bacf95c90a1334ab8aff3ba31ac2",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000027.jpg": "9eb4a96c07c254ed19a90daf42986c073b1a0a5fe16b72806b14ca8d22ce3555",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000037.jpg": "56ce20c6821e2b801c5a91ff16fc71711cd129dc16539c5ce1113b013475c401"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=9.00s TARGET, 2=9.50s TARGET, 3=10.50s TARGET, 4=11.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "QP7CsuF86J2V:00008",
+      "video_id": "QP7CsuF86J2V",
+      "event_time": 34.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000067.jpg",
+          "timestamp": 33.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000068.jpg",
+          "timestamp": 33.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000070.jpg",
+          "timestamp": 34.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000071.jpg",
+          "timestamp": 35.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 52,
+          "timestamp": 26.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000053.jpg"
+        },
+        {
+          "index": 62,
+          "timestamp": 31.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000063.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000067.jpg",
+          "timestamp": 33.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000068.jpg",
+          "timestamp": 33.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000070.jpg",
+          "timestamp": 34.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000071.jpg",
+          "timestamp": 35.0
+        },
+        {
+          "index": 74,
+          "timestamp": 37.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000075.jpg"
+        },
+        {
+          "index": 84,
+          "timestamp": 42.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000085.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "QP7CsuF86J2V:00008:visual-description",
+        "text": "man points flashlight then gun in warehouse.",
+        "raw": "man points flashlight then gun in warehouse.<|im_end|>",
+        "new_tokens": 9,
+        "cost_usd": 0.0,
+        "latency_s": 0.659,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000053.jpg": "d35a254d087fac248ee2ab6760099398dcf6f2079a8560808f3e4a29b7a610d9",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000063.jpg": "73f7014029a9c8e3867fddac7dec5d49e7970ae22eaf99d57724beea6e08a53c",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000067.jpg": "717a5e413e482913826156677f4640b4dfa35c28bb62a5afc351b2459f49d03a",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000068.jpg": "bc8cae1ca86aaaecba6323e19763ebb60bde146ec55dd58214da2d61bd64c036",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000070.jpg": "1beff4729c13a807f7b36cead8caf7b48833ab7eacd5249c152b78640ce0125a",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000071.jpg": "2247a744f3f5ff28793bcf2c6d7d41b65353dddb4f860890fe4f0632b09943d6",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000075.jpg": "b15a4e512c9813da695377956c8d68192a38efdbc5e570234c0f44d497a0b94a",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000085.jpg": "d77e22f87ddfa56d444cfc3bc19903ff6ef5931768cdfbd7009a2a6c2e94dbd1"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=33.00s TARGET, 2=33.50s TARGET, 3=34.50s TARGET, 4=35.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "QP7CsuF86J2V:00024",
+      "video_id": "QP7CsuF86J2V",
+      "event_time": 98.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000195.jpg",
+          "timestamp": 97.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000196.jpg",
+          "timestamp": 97.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000198.jpg",
+          "timestamp": 98.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000199.jpg",
+          "timestamp": 99.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 180,
+          "timestamp": 90.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000181.jpg"
+        },
+        {
+          "index": 190,
+          "timestamp": 95.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000191.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000195.jpg",
+          "timestamp": 97.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000196.jpg",
+          "timestamp": 97.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000198.jpg",
+          "timestamp": 98.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000199.jpg",
+          "timestamp": 99.0
+        },
+        {
+          "index": 202,
+          "timestamp": 101.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000203.jpg"
+        },
+        {
+          "index": 212,
+          "timestamp": 106.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000213.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "QP7CsuF86J2V:00024:visual-description",
+        "text": "woman turns head away man points gun at man in plaid shirt",
+        "raw": "woman turns head away man points gun at man in plaid shirt<|im_end|>",
+        "new_tokens": 14,
+        "cost_usd": 0.0,
+        "latency_s": 0.787,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000181.jpg": "5cac05b010ee42552bb3cab9cad320c293f07b62149af89612fcbb382e96b2ec",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000191.jpg": "ce13788eb2768d0581d7d44aea7550a60ebd09cdc2914d40fadfc1417978d41c",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000195.jpg": "cc7756ddac7832c51dbeb730de87869c0ac88ea2a591e286593add2a48c65790",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000196.jpg": "9f087cc3315f7900f32339eeb604af48268259198e817c2bb2f408f121f97da3",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000198.jpg": "952dc56e4f7f9237b9b5487ab42e7160f485ba11c79d298061168b29b7d3dc03",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000199.jpg": "4cbee077060921b4628f040d006104ef541f775daca01201baf14b7a7485e33f",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000203.jpg": "f047b8117e72e2c9ace328547b992094000440d348def92baaa3639289759ac9",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/QP7CsuF86J2V/frames/000213.jpg": "f95ab68b9a4641cda6ac577f913b464f7d7cf1c3ef27aa50e1fc7ef34970a313"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=97.00s TARGET, 2=97.50s TARGET, 3=98.50s TARGET, 4=99.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "XW8ibMVLyUUG:00002",
+      "video_id": "XW8ibMVLyUUG",
+      "event_time": 10.0,
+      "cohorts": [
+        "regression"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000019.jpg",
+          "timestamp": 9.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000020.jpg",
+          "timestamp": 9.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000022.jpg",
+          "timestamp": 10.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000023.jpg",
+          "timestamp": 11.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 4,
+          "timestamp": 2.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000005.jpg"
+        },
+        {
+          "index": 14,
+          "timestamp": 7.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000015.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000019.jpg",
+          "timestamp": 9.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000020.jpg",
+          "timestamp": 9.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000022.jpg",
+          "timestamp": 10.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000023.jpg",
+          "timestamp": 11.0
+        },
+        {
+          "index": 26,
+          "timestamp": 13.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000027.jpg"
+        },
+        {
+          "index": 36,
+          "timestamp": 18.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000037.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "XW8ibMVLyUUG:00002:visual-description",
+        "text": "man typing on laptop woman standing behind him.",
+        "raw": "man typing on laptop woman standing behind him.<|im_end|>",
+        "new_tokens": 10,
+        "cost_usd": 0.0,
+        "latency_s": 0.597,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000005.jpg": "46c26aa012ebce31c2fbac423c73fa1af83f7fe6a21aed3123960e730fc94597",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000015.jpg": "c0bc68bc2623efbdb0f1240ea7b32f9baed945d56f665459228bbca009145a13",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000019.jpg": "706823bbecfba4b354627e16ca46ebbd4a3d59db4e9bd5eacb8d806ce9d6768a",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000020.jpg": "0a1a21295b012b4abfbbca5bc760b0a410a4b67624e73e8c64dd614554d96bc6",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000022.jpg": "89bafd51b481edfca18a99cbce41a44355ea0928f3a04611cd99e651771d5480",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000023.jpg": "9f27313564a7c856c9d127e0c26f70f44482bb45c39b52733e225857d0a931b7",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000027.jpg": "2ab0a92fb41d13a6e7a2635438a3bbb9297608f19985f84c5d8a3f2e54db37c2",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000037.jpg": "4240866cdbd73b32065c377b18a3bf649ac0edbc517f00f386897092f24c0e60"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=9.00s TARGET, 2=9.50s TARGET, 3=10.50s TARGET, 4=11.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "XW8ibMVLyUUG:00009",
+      "video_id": "XW8ibMVLyUUG",
+      "event_time": 38.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000075.jpg",
+          "timestamp": 37.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000076.jpg",
+          "timestamp": 37.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000078.jpg",
+          "timestamp": 38.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000079.jpg",
+          "timestamp": 39.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 60,
+          "timestamp": 30.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000061.jpg"
+        },
+        {
+          "index": 70,
+          "timestamp": 35.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000071.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000075.jpg",
+          "timestamp": 37.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000076.jpg",
+          "timestamp": 37.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000078.jpg",
+          "timestamp": 38.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000079.jpg",
+          "timestamp": 39.0
+        },
+        {
+          "index": 82,
+          "timestamp": 41.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000083.jpg"
+        },
+        {
+          "index": 92,
+          "timestamp": 46.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000093.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "XW8ibMVLyUUG:00009:visual-description",
+        "text": "woman stands in room talks to man.",
+        "raw": "woman stands in room talks to man.<|im_end|>",
+        "new_tokens": 9,
+        "cost_usd": 0.0,
+        "latency_s": 0.559,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000061.jpg": "64a67844ca9f718ae8cf6f3d42a61fcb4f685ed98290cd5a56e58f7bc3e33948",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000071.jpg": "48837a164b3b41af2f83e1b3a5fc51e32c44b046ad91febce666f643ce857ff7",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000075.jpg": "be28f2b4aa9bc08020e034b7fcc7cdea959beec143b137b7e30bd2cc9df50964",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000076.jpg": "b3a333f8fdaaa4e195e68b719ac976e88ff9ea6c63b0d77f8da77564060357d6",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000078.jpg": "ee565d2263ced34e9f2b37b9033830c5f362531d17759bf146521459a373df8b",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000079.jpg": "f77ba6e87d3a2ea3cff3dfbd51c7ecc88fcd2a5d0dcf1ab96c15b37074094b9f",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000083.jpg": "20d263139ae63c14a873f05e5701fd93503691f118f3bac95daf1f01552cc1df",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000093.jpg": "d56b2459e31676f96f76a410bf6aad5b05a495a5db07774ca983ee966c2e0943"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=37.00s TARGET, 2=37.50s TARGET, 3=38.50s TARGET, 4=39.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "XW8ibMVLyUUG:00029",
+      "video_id": "XW8ibMVLyUUG",
+      "event_time": 118.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000235.jpg",
+          "timestamp": 117.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000236.jpg",
+          "timestamp": 117.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000238.jpg",
+          "timestamp": 118.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000239.jpg",
+          "timestamp": 119.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 220,
+          "timestamp": 110.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000221.jpg"
+        },
+        {
+          "index": 230,
+          "timestamp": 115.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000231.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000235.jpg",
+          "timestamp": 117.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000236.jpg",
+          "timestamp": 117.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000238.jpg",
+          "timestamp": 118.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000239.jpg",
+          "timestamp": 119.0
+        },
+        {
+          "index": 242,
+          "timestamp": 121.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000243.jpg"
+        },
+        {
+          "index": 252,
+          "timestamp": 126.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000253.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "XW8ibMVLyUUG:00029:visual-description",
+        "text": "woman looks to right then left mouth moves",
+        "raw": "woman looks to right then left mouth moves<|im_end|>",
+        "new_tokens": 9,
+        "cost_usd": 0.0,
+        "latency_s": 0.583,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000221.jpg": "f9859a8c88083d656da1e9e728e78d6c4c2873db822692aecfd23f308a45e5aa",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000231.jpg": "d1d3ae5c5bcedb6bb1da309dd382673b0e86284d6186d2ef2926c3cacbdba1f7",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000235.jpg": "ec697831e66d02a9c3fb3d9aa4c4b5cc1ecf5e866c0fe48262f1d7fde489992f",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000236.jpg": "3a4b91ab9281e0430c1e2351b320f6494c8969071bb58512b9f54e44733b2b17",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000238.jpg": "8de2738639bdcdcbd27ca86e2ca6b7251805d0a0b24d5455a2632d3ef7654518",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000239.jpg": "4567c9fca2b73ff051fded1e200c161dd15ab5e4063f74a5a1775682db54f9b8",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000243.jpg": "717961ad8a6818f1e665248885c71f0635d85a13de506db7d96af283a70c2966",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/XW8ibMVLyUUG/frames/000253.jpg": "74fcf2900bc27f11f72719c5e70205a1018366928350d79f5deb16b6064e2e62"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=117.00s TARGET, 2=117.50s TARGET, 3=118.50s TARGET, 4=119.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "eFTqT0_Z632j:00008",
+      "video_id": "eFTqT0_Z632j",
+      "event_time": 34.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000067.jpg",
+          "timestamp": 33.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000068.jpg",
+          "timestamp": 33.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000070.jpg",
+          "timestamp": 34.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000071.jpg",
+          "timestamp": 35.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 52,
+          "timestamp": 26.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000053.jpg"
+        },
+        {
+          "index": 62,
+          "timestamp": 31.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000063.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000067.jpg",
+          "timestamp": 33.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000068.jpg",
+          "timestamp": 33.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000070.jpg",
+          "timestamp": 34.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000071.jpg",
+          "timestamp": 35.0
+        },
+        {
+          "index": 74,
+          "timestamp": 37.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000075.jpg"
+        },
+        {
+          "index": 84,
+          "timestamp": 42.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000085.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "eFTqT0_Z632j:00008:visual-description",
+        "text": "man looks up hand holds string with metal object attached",
+        "raw": "man looks up hand holds string with metal object attached<|im_end|>",
+        "new_tokens": 11,
+        "cost_usd": 0.0,
+        "latency_s": 0.722,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000053.jpg": "f341eff536f0cb2278bb1e364b950a642a04bf8a87fcf30f6bd74a5623902535",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000063.jpg": "b9ea21be720eeccda7882256417d9bcd2e32f638b4103f9c6a073140346b7f91",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000067.jpg": "a2c9e22e161a89dbc5422c3bb8eb3dda1fe02e7c7ec2d0adb505a2d771df4612",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000068.jpg": "234e3668596c7758deae780e4b21929f364cf2712ff6c7f56796155a7e124674",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000070.jpg": "b1d5887a214dfea2b11a51d66cf99f7ff202297915e310d680d3784f6e8a9972",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000071.jpg": "5ec8edc38ca724711ec76aac9e3b8a0266799217760a05a6e3d0c4479ccd9d97",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000075.jpg": "de80ac12b1528dc8bc9fe40d5af0825e67767714ba7f2bca2df68ae031abf123",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000085.jpg": "214fdc2393976a85b771002550a3ed95685ea9b05a3329564516c892ced3bb23"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=33.00s TARGET, 2=33.50s TARGET, 3=34.50s TARGET, 4=35.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "eFTqT0_Z632j:00025",
+      "video_id": "eFTqT0_Z632j",
+      "event_time": 102.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000203.jpg",
+          "timestamp": 101.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000204.jpg",
+          "timestamp": 101.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000206.jpg",
+          "timestamp": 102.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000207.jpg",
+          "timestamp": 103.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 188,
+          "timestamp": 94.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000189.jpg"
+        },
+        {
+          "index": 198,
+          "timestamp": 99.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000199.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000203.jpg",
+          "timestamp": 101.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000204.jpg",
+          "timestamp": 101.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000206.jpg",
+          "timestamp": 102.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000207.jpg",
+          "timestamp": 103.0
+        },
+        {
+          "index": 210,
+          "timestamp": 105.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000211.jpg"
+        },
+        {
+          "index": 220,
+          "timestamp": 110.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000221.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "eFTqT0_Z632j:00025:visual-description",
+        "text": "spaceship flying over town with lights on it.",
+        "raw": "spaceship flying over town with lights on it.<|im_end|>",
+        "new_tokens": 11,
+        "cost_usd": 0.0,
+        "latency_s": 0.712,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000189.jpg": "b7d7e5d9826be43404b72b85ee4e84bd014069c591279f677aa74637c4797d97",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000199.jpg": "b7ef5f01267b626e7af61347da2a22d946b3394aed63349a79827a2198515705",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000203.jpg": "b2d7f169e4283840d8cdf7aa41f45100e0876f17cbd98fc9138d588aa9f169db",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000204.jpg": "7fe4475ebed1a132f1f7a51edfe9e1b42bd233917274b05de901ec89ec87de23",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000206.jpg": "75444aa9a60b9d4b1815be39173b792b395b84607228e22114a6d37f826349e6",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000207.jpg": "97380059dd4ffff14beae1450649e535674074c89f7ce2499c47548d1dab1194",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000211.jpg": "1681f059f65e86422c3ec3664fc07549aeeac069d856334d62b5ab1f83fe7903",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/eFTqT0_Z632j/frames/000221.jpg": "fe4ed8dba77a1a25eb91f729ca6eac84244d7dfb9dda0191288eb21d79e9acb8"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=101.00s TARGET, 2=101.50s TARGET, 3=102.50s TARGET, 4=103.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "l5lLQICPOcnb:00007",
+      "video_id": "l5lLQICPOcnb",
+      "event_time": 30.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000059.jpg",
+          "timestamp": 29.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000060.jpg",
+          "timestamp": 29.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000062.jpg",
+          "timestamp": 30.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000063.jpg",
+          "timestamp": 31.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 44,
+          "timestamp": 22.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000045.jpg"
+        },
+        {
+          "index": 54,
+          "timestamp": 27.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000055.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000059.jpg",
+          "timestamp": 29.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000060.jpg",
+          "timestamp": 29.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000062.jpg",
+          "timestamp": 30.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000063.jpg",
+          "timestamp": 31.0
+        },
+        {
+          "index": 66,
+          "timestamp": 33.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000067.jpg"
+        },
+        {
+          "index": 76,
+          "timestamp": 38.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000077.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "l5lLQICPOcnb:00007:visual-description",
+        "text": "explosion car window broken men inside car",
+        "raw": "explosion car window broken men inside car<|im_end|>",
+        "new_tokens": 9,
+        "cost_usd": 0.0,
+        "latency_s": 0.659,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000045.jpg": "4bf7972a2ff9633810ffa3dddbd162354281a5bbe1b36a0fc431f8df940dabb2",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000055.jpg": "5d5f3f8669ae8779fdf589462a63e3d5e5f4271a743cf009a8b085abd40d1858",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000059.jpg": "114a0362b7a08e1c2af0a96322d750cc7c79170d36d3491be27de0b5fb6fdc45",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000060.jpg": "e5931af8aa83c953c289ebb7765fdae5bc5b19bd8c5edcf884137df1e534ed92",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000062.jpg": "79b4d83af3263cd49f8e0eb868f51a837c2c226771e1c111f0c8d3cb46e50b36",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000063.jpg": "3c0838d8b6f06d0f2d68366a649fbb4593dc476707eff194944584f6d4c9d411",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000067.jpg": "c320281b14160ddfb26da34d4cf26479ed8d7a3e1cd4b14a9b1e4b71650b7e9f",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000077.jpg": "868c9fade5434e56474ea68046f1a8c17bd0c42a242eaec63b063fa9d1ed4179"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=29.00s TARGET, 2=29.50s TARGET, 3=30.50s TARGET, 4=31.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "l5lLQICPOcnb:00023",
+      "video_id": "l5lLQICPOcnb",
+      "event_time": 94.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000187.jpg",
+          "timestamp": 93.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000188.jpg",
+          "timestamp": 93.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000190.jpg",
+          "timestamp": 94.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000191.jpg",
+          "timestamp": 95.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 172,
+          "timestamp": 86.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000173.jpg"
+        },
+        {
+          "index": 182,
+          "timestamp": 91.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000183.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000187.jpg",
+          "timestamp": 93.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000188.jpg",
+          "timestamp": 93.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000190.jpg",
+          "timestamp": 94.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000191.jpg",
+          "timestamp": 95.0
+        },
+        {
+          "index": 194,
+          "timestamp": 97.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000195.jpg"
+        },
+        {
+          "index": 204,
+          "timestamp": 102.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000205.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "l5lLQICPOcnb:00023:visual-description",
+        "text": "plane crashes into another plane.",
+        "raw": "plane crashes into another plane.<|im_end|>",
+        "new_tokens": 7,
+        "cost_usd": 0.0,
+        "latency_s": 0.591,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000173.jpg": "7d7c3b62bf90de2b25d58b4a71e1dc77d3a3794107983bcde59441ee286a5c1f",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000183.jpg": "acc5b6c97dc37a6a1152713014acddeaedb494535985ab7de6a794cb89c494e6",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000187.jpg": "575caf9f06d277f4d108e9c0a1db9164634edfc414e5b4763be9daea3c3a3d4c",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000188.jpg": "c87670056f292f55a4d1f43424176a39d7d41f6dd01951d6117744385e8863d1",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000190.jpg": "25fbd406bb066c3c040a7ed284ae8120add612b7a56bee74ec63349af3d27158",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000191.jpg": "92fd063e2646d413ab37a8835127b5e92e4e87577ea8c3820ac59caafa100689",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000195.jpg": "6f3b6ab22c20aa952723261453fd30327a594221f246d8135cd97a8534d4e3b3",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/l5lLQICPOcnb/frames/000205.jpg": "1b319e05a96a0893d775e97b4f108a38672e6de1f3fd437f367f3dae8d2919de"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=93.00s TARGET, 2=93.50s TARGET, 3=94.50s TARGET, 4=95.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "nhzM_vBuMrVq:00011",
+      "video_id": "nhzM_vBuMrVq",
+      "event_time": 46.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000091.jpg",
+          "timestamp": 45.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000092.jpg",
+          "timestamp": 45.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000094.jpg",
+          "timestamp": 46.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000095.jpg",
+          "timestamp": 47.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 76,
+          "timestamp": 38.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000077.jpg"
+        },
+        {
+          "index": 86,
+          "timestamp": 43.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000087.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000091.jpg",
+          "timestamp": 45.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000092.jpg",
+          "timestamp": 45.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000094.jpg",
+          "timestamp": 46.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000095.jpg",
+          "timestamp": 47.0
+        },
+        {
+          "index": 98,
+          "timestamp": 49.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000099.jpg"
+        },
+        {
+          "index": 108,
+          "timestamp": 54.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000109.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "nhzM_vBuMrVq:00011:visual-description",
+        "text": "woman holds napkin and juice bottle.",
+        "raw": "woman holds napkin and juice bottle.<|im_end|>",
+        "new_tokens": 9,
+        "cost_usd": 0.0,
+        "latency_s": 0.644,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000077.jpg": "9d8beb706675d44bfe8b832b79782a35c14bfaff65bf5806562a5168b69f67d7",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000087.jpg": "bd3cd685e32ad158fb9feccae49854044f2202a64a59a2bacb5de9401d1937c2",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000091.jpg": "63ecdb694b8d9c5d814c184730280c98405e87337bd14f8704bb7474680308f0",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000092.jpg": "a06ff4726894d6c3b88aa7cda5c71eaed661571bc9f21c4663232774214d114e",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000094.jpg": "dcb004e054e2e32f517311a7bde925d3936790f1815df20244b916270a766246",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000095.jpg": "fd2fc1201106cd4b7b96ffcd444694e1c7d07dcbb388c77e4beb3b2ce0f16c59",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000099.jpg": "5b851643d7e474fd1cf664ddaad2957b3d1e98aab4642be8867d9dff21a6c166",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000109.jpg": "9cfa21aea77bb006e15a5e1074e97e89eb4fa96fecbb0eda38b85e58464f9f39"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=45.00s TARGET, 2=45.50s TARGET, 3=46.50s TARGET, 4=47.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "nhzM_vBuMrVq:00033",
+      "video_id": "nhzM_vBuMrVq",
+      "event_time": 134.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000267.jpg",
+          "timestamp": 133.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000268.jpg",
+          "timestamp": 133.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000270.jpg",
+          "timestamp": 134.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000271.jpg",
+          "timestamp": 135.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 252,
+          "timestamp": 126.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000253.jpg"
+        },
+        {
+          "index": 262,
+          "timestamp": 131.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000263.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000267.jpg",
+          "timestamp": 133.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000268.jpg",
+          "timestamp": 133.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000270.jpg",
+          "timestamp": 134.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000271.jpg",
+          "timestamp": 135.0
+        },
+        {
+          "index": 274,
+          "timestamp": 137.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000275.jpg"
+        },
+        {
+          "index": 284,
+          "timestamp": 142.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000285.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "nhzM_vBuMrVq:00033:visual-description",
+        "text": "car side mirror shows dust storm. man drives car. boy sits behind man. man talks.",
+        "raw": "car side mirror shows dust storm. man drives car. boy sits behind man. man talks.<|im_end|>",
+        "new_tokens": 20,
+        "cost_usd": 0.0,
+        "latency_s": 0.961,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000253.jpg": "cbf18630d34265d1bb4e1a9bcd8de695827492d9a256c522fcb3f031e07d2c36",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000263.jpg": "4bddcf562b42ce8bae1687e71cb170c7de67b4ff1fac1b8dc228dadd04fbc5c8",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000267.jpg": "6b8882e279565154c3b14abbe36b474a6e35947340c2ad1a9de8b205f5022379",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000268.jpg": "f9546452908d53690c7bb07738f752dcb8493188fe5e24c1bfb6b673023b8ee6",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000270.jpg": "e9a51e0895ad2f64290bca39e8d93ea0ae590750eb670e05c4f49733f90f8fa9",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000271.jpg": "0786b4f2daf2a28f56baeb3a0171f918f64ce69394b07dd223da69d6bba659c0",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000275.jpg": "710797d23a7f95b8e3b7e41e700ea718fdc35574621da234591ce881a1620cb2",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/nhzM_vBuMrVq/frames/000285.jpg": "c42feba23675c1e2c657f8dc3b9ba0c3b314e2c08859c525d3038d42319624b3"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=133.00s TARGET, 2=133.50s TARGET, 3=134.50s TARGET, 4=135.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "q78W0DyIxH79:00007",
+      "video_id": "q78W0DyIxH79",
+      "event_time": 30.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000059.jpg",
+          "timestamp": 29.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000060.jpg",
+          "timestamp": 29.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000062.jpg",
+          "timestamp": 30.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000063.jpg",
+          "timestamp": 31.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 44,
+          "timestamp": 22.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000045.jpg"
+        },
+        {
+          "index": 54,
+          "timestamp": 27.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000055.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000059.jpg",
+          "timestamp": 29.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000060.jpg",
+          "timestamp": 29.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000062.jpg",
+          "timestamp": 30.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000063.jpg",
+          "timestamp": 31.0
+        },
+        {
+          "index": 66,
+          "timestamp": 33.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000067.jpg"
+        },
+        {
+          "index": 76,
+          "timestamp": 38.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000077.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "q78W0DyIxH79:00007:visual-description",
+        "text": "men walk with boy holding hands.",
+        "raw": "men walk with boy holding hands.<|im_end|>",
+        "new_tokens": 8,
+        "cost_usd": 0.0,
+        "latency_s": 0.626,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000045.jpg": "2303273361587ca0cd6e13467cc7e5456482dbe841b8fc0be4329d62d9f40420",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000055.jpg": "f5175308eda2068adfe7587f6b39a4fc8f07b2452ebad5cf405d7e58765c9e66",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000059.jpg": "8b55c3fd1ebfd154ed9433d1e5fd9cdc9ea1f12f2837dbf9a4d82f27ed423011",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000060.jpg": "4548dc6dc83fbcea901482893c505f812580fcf0a53e5f95c97bf489d866366f",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000062.jpg": "42e7068bd31a5c75ed66f767be981273b6dbec5fd2861615e91b4593844b2f8c",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000063.jpg": "33d6f4833d6a5c7d972a0639495b245d237626acd5fca077e5853a6bbda3770a",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000067.jpg": "777309de1126056ee0653dab12ed280b6ddfb58575c69ea5333e5319ecb9ed90",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000077.jpg": "4648766f7b94f7cb0d4afe7136fdb1b4eb1518573bde56b81de7bf88ad9c1e4b"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=29.00s TARGET, 2=29.50s TARGET, 3=30.50s TARGET, 4=31.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "q78W0DyIxH79:00023",
+      "video_id": "q78W0DyIxH79",
+      "event_time": 94.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000187.jpg",
+          "timestamp": 93.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000188.jpg",
+          "timestamp": 93.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000190.jpg",
+          "timestamp": 94.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000191.jpg",
+          "timestamp": 95.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 172,
+          "timestamp": 86.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000173.jpg"
+        },
+        {
+          "index": 182,
+          "timestamp": 91.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000183.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000187.jpg",
+          "timestamp": 93.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000188.jpg",
+          "timestamp": 93.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000190.jpg",
+          "timestamp": 94.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000191.jpg",
+          "timestamp": 95.0
+        },
+        {
+          "index": 194,
+          "timestamp": 97.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000195.jpg"
+        },
+        {
+          "index": 204,
+          "timestamp": 102.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000205.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "q78W0DyIxH79:00023:visual-description",
+        "text": "man in suit stands in office with woman behind him.",
+        "raw": "man in suit stands in office with woman behind him.<|im_end|>",
+        "new_tokens": 12,
+        "cost_usd": 0.0,
+        "latency_s": 0.736,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000173.jpg": "4d6eb32c3c06bcc1b9ef38efca25e6ad5ad6bcfa9e98eb9a4e5cfa821b21a602",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000183.jpg": "7c8e4b6cc5e031f313aa15531a059b6f40d682224ab8f15b0e3c803df20e981d",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000187.jpg": "e2288ae1398e352ef73da748211012bb8b73dbd1b7c5c55e7c57dd1355e8d198",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000188.jpg": "42aac73bedb620ac40dd5129988efdea91fe380d038a097d86212af697adeecb",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000190.jpg": "b716d84193eced46bceb78ef2f3f2a74f1b58346ed9da4c166fea384cc687c8f",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000191.jpg": "041e899100bf1c6904c6d8b3a39b45cc9d6ccebe9e358de73571835caa8eac9a",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000195.jpg": "b46dcee9b6663c6beb08ded542df4dd03e501cf8ebe43d345c5c0735494ac056",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/q78W0DyIxH79/frames/000205.jpg": "e608b3543c6707c52c66112df72501504fc47e91cbafc6bc3c8be63dab7d28ea"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=93.00s TARGET, 2=93.50s TARGET, 3=94.50s TARGET, 4=95.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "v2gCnXXTSp6W:00009",
+      "video_id": "v2gCnXXTSp6W",
+      "event_time": 38.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000075.jpg",
+          "timestamp": 37.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000076.jpg",
+          "timestamp": 37.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000078.jpg",
+          "timestamp": 38.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000079.jpg",
+          "timestamp": 39.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 60,
+          "timestamp": 30.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000061.jpg"
+        },
+        {
+          "index": 70,
+          "timestamp": 35.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000071.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000075.jpg",
+          "timestamp": 37.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000076.jpg",
+          "timestamp": 37.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000078.jpg",
+          "timestamp": 38.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000079.jpg",
+          "timestamp": 39.0
+        },
+        {
+          "index": 82,
+          "timestamp": 41.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000083.jpg"
+        },
+        {
+          "index": 92,
+          "timestamp": 46.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000093.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "v2gCnXXTSp6W:00009:visual-description",
+        "text": "man in suit talking to someone.",
+        "raw": "man in suit talking to someone.<|im_end|>",
+        "new_tokens": 8,
+        "cost_usd": 0.0,
+        "latency_s": 0.625,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000061.jpg": "d11c6b00123881a78d6ddc6667a16d2c9abb94903173878d9a13f1563bc501e9",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000071.jpg": "6e0675b6471a5d3faf4432c48a39b02523897f7a1d28b40d0f93755bc0ddceed",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000075.jpg": "be3e5c098576fc99d8894766c693098e8546f00d3b36cc2fcca7e487fa5323cb",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000076.jpg": "965ba3d1467fa8ecde41c8299e8bf5238462c6b99f76e4cc85d750a7afba954e",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000078.jpg": "d92fe3d8bb1ba391fc389c39f42be827de26fe979ba3eee976eca8ccf1ec3ca2",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000079.jpg": "ab63dd1f80fd47a00e48e7edf97d1f1192eeaa991365ae20ebb02e77460b0968",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000083.jpg": "5115a908df2c72be05d6ca88bd5cb88d5b555bd8c32d976ad1b822e7a434a656",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000093.jpg": "0f0523825117f95d0aa11b2969c8fc84b5d320d99a696d99677674f808a5605e"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=37.00s TARGET, 2=37.50s TARGET, 3=38.50s TARGET, 4=39.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    },
+    {
+      "id": "v2gCnXXTSp6W:00027",
+      "video_id": "v2gCnXXTSp6W",
+      "event_time": 110.0,
+      "cohorts": [
+        "systematic"
+      ],
+      "target_frames": [
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000219.jpg",
+          "timestamp": 109.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000220.jpg",
+          "timestamp": 109.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000222.jpg",
+          "timestamp": 110.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000223.jpg",
+          "timestamp": 111.0
+        }
+      ],
+      "context_frames": [
+        {
+          "index": 204,
+          "timestamp": 102.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000205.jpg"
+        },
+        {
+          "index": 214,
+          "timestamp": 107.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000215.jpg"
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000219.jpg",
+          "timestamp": 109.0
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000220.jpg",
+          "timestamp": 109.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000222.jpg",
+          "timestamp": 110.5
+        },
+        {
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000223.jpg",
+          "timestamp": 111.0
+        },
+        {
+          "index": 226,
+          "timestamp": 113.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000227.jpg"
+        },
+        {
+          "index": 236,
+          "timestamp": 118.0,
+          "path": "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000237.jpg"
+        }
+      ],
+      "baseline": {
+        "id": "v2gCnXXTSp6W:00027:visual-description",
+        "text": "two men sit at table talking to man in foreground.",
+        "raw": "two men sit at table talking to man in foreground.<|im_end|>",
+        "new_tokens": 12,
+        "cost_usd": 0.0,
+        "latency_s": 0.745,
+        "hit_token_limit": false
+      },
+      "image_sha256": {
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000205.jpg": "406150cf410fda789fa3051b186f8fafa1c90c4a2d88847cf9bb8d4a69c14e1b",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000215.jpg": "42df7572d5a9da6bb36f869a458e1e710110b8c709686be01cad569ea82fd8b3",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000219.jpg": "4671f0e9a2638fef342bcd429dacf47849950d3e1c225e3f4b8dc02c3b0f6d3b",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000220.jpg": "8a4d6434ea85d186ca1ae95d0fffa3d285707c6c9d0a035b95d4b93ac4b7c3ba",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000222.jpg": "f029bac85c90d5019536b4bcee0894f6dc7f440cb78ae9cbc3a8711c898895da",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000223.jpg": "14b9c9810adbfacf7bb1656740b0d6b060e16b8ea97648b34d06dc7503b9e2dd",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000227.jpg": "c2547fa87e01528ebe2e0feb06b9932aadb70d53094e7d2f7eda28abdc9e78a4",
+        "/scratch/yy5919/pyro-kd-derived/cache/reframed/v2gCnXXTSp6W/frames/000237.jpg": "8328bb9f601c20b06cd86a6eb403bb84a98ef366736d344de9bd24e22a4d7646"
+      },
+      "prompt": "These images are in chronological order. Frame positions: 1=109.00s TARGET, 2=109.50s TARGET, 3=110.50s TARGET, 4=111.00s TARGET.\nDescribe only the observable content of these four TARGET frames.\nThey are chronological samples from one two-second interval and may contain shot cuts.\nDo not interpret a cut to another person or scene as one subject changing state.\nAn action must have consistent subject/object evidence within the same visible event.\nFirst compare the visible subject/object state in the earliest and latest supporting\nframes. Distinguish actual changes from camera movement, occlusion and uncertainty.\nPrefer the main observable action or interaction. When no action is established,\ndescribe a useful visible state or spatial relation. Do not invent an action merely\nbecause an object could be used for it. Do not infer intentions, emotions, speech,\nidentities, offscreen causes, or events before/after these target images.\nUse actor and object descriptions only as specific as the images support.\nReturn one JSON object, no explanation, with exactly these fields:\n{\"kind\":\"action or state\",\"actor\":\"short visible subject\",\n \"action\":\"observable verb phrase, or none for a state\",\n \"object\":\"short visible object, or none\",\n \"before\":\"short visible state in the earliest cited frame\",\n \"after\":\"short visible state in the latest cited frame\",\n \"evidence_frames\":[1,4],\"caption\":\"one factual audio description\"}\nUse actual integer frame positions from 1 to 4. An action requires at least two\ndistinct frames showing its development; a state can cite one or more frames.\nIf change is unclear, choose state, action none, and equal before/after text.\nThe caption must express the same supported content, at most 15 space-separated\nwords. Each other text field has at most 12 words. Do not repeat the schema example.\n"
+    }
+  ],
+  "controls": [
+    {
+      "case_id": "CxWby8RuUwU6:00004",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman looks at blonde woman who turns head to look at her.",
+      "words": 12,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00013",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman with red hair looks at blonde woman.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00009",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman lying down with arm raised mouth open eyes closed.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00011",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man with blood on body moves hand to chest.",
+      "words": 9,
+      "error": null,
+      "observation": null,
+      "support_judge": "unsupported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00029",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man looks surprised fire burns in room",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00001",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man stands in kitchen holding gun. man looks to side.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00006",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man walks down hallway woman stands outside building",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00018",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man walks into room turns to look back.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00002",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "woman leans over man with blood on shirt.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00008",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man points flashlight then gun in warehouse.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00024",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman turns head away man points gun at man in plaid shirt",
+      "words": 12,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00002",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man typing on laptop woman standing behind him.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00009",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman stands in room talks to man.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00029",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman looks to right then left mouth moves",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00008",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man looks up hand holds string with metal object attached",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00025",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "spaceship flying over town with lights on it.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00007",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "explosion car window broken men inside car",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00023",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "plane crashes into another plane.",
+      "words": 5,
+      "error": null,
+      "observation": null,
+      "support_judge": "unsupported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00011",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman holds napkin and juice bottle.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00033",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "car side mirror shows dust storm. man drives car. boy sits behind man. man talks.",
+      "words": 15,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00007",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "men walk with boy holding hands.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00023",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man in suit stands in office with woman behind him.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00009",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man in suit talking to someone.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00027",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "two men sit at table talking to man in foreground.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    }
+  ],
+  "variants": [
+    "direct4",
+    "grounded4"
+  ],
+  "max_new_tokens": 256,
+  "grounding_warning": "Model evidence indices require independent visual review."
+}

@@ -1,0 +1,7 @@
+{
+  "cases": 24,
+  "new_rows": 24,
+  "generation_failures": 24,
+  "results_sha256": "23ea66e560804a7b5e7e6cceeb6e163dca94b304a319eb1eed9b8b4c4098b44f",
+  "status": "inference complete; visual review and development gate pending"
+}

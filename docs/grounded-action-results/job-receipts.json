@@ -16,5 +16,14 @@
     "partition": "c12m85-a100-1",
     "state": "submitted",
     "job_id": "58796"
+  },
+  {
+    "tag": "burst-7ae4948ee34a43c1",
+    "directory": "/scratch/yy5919/pyro-grounded-actions-20261205/jobs/probe-v2",
+    "script": "/scratch/yy5919/pyro-grounded-actions-20261205/jobs/probe-v2/grounded_minimal_probe.sbatch",
+    "account": "csci_ga_2271-2026fa",
+    "partition": "c12m85-a100-1",
+    "state": "submitted",
+    "job_id": "58814"
   }
 ]

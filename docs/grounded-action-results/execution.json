@@ -4,7 +4,7 @@
   "scratch_root": "/scratch/yy5919/pyro-grounded-actions-20261205",
   "command_session": "9d10e446-4149-488c-9149-55fe1a77bd20",
   "command_job_id": "58786",
-  "status": "GPU started; NVIDIA A100-SXM4-40GB confirmed; model loading",
+  "status": "v1 COMPLETED 0:0, failed development gate; v2 submitted",
   "proposal_tab": "t.c7fekhffur6w",
   "plan_sha256": "ee9ca7d378d486ab916f48278169f830fd7cc3f77b8815ba9713b08b32049a99",
   "cpu_prepare_job": "58791",
@@ -12,5 +12,13 @@
   "cpu_prepare_status": "COMPLETED 0:0",
   "manifest_sha256": "efac96fac2d8aa794f3566c6f2016f1b702f54f2ca73e080e2a2af3e1f0c234f",
   "gpu_job": "58796",
-  "gpu_tag": "burst-82771448277c4c22"
+  "gpu_tag": "burst-82771448277c4c22",
+  "gpu_status": "COMPLETED 0:0",
+  "v2": {
+    "job_id": "58814",
+    "tag": "burst-7ae4948ee34a43c1",
+    "source_git_sha": "a7ab7fa8be0297a146a159fa480c0cf74a16b385",
+    "manifest_sha256": "7d69e31052da1d6a36da50aa8a572ba7c417efb8716808521f1fc4ba3b84ec56",
+    "status": "submitted"
+  }
 }

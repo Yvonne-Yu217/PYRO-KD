@@ -1,0 +1,33 @@
+{
+  "source_git_sha": "91161e50f8d5aecba2a39989d3bfbe997a37c705",
+  "manifest_sha256": "efac96fac2d8aa794f3566c6f2016f1b702f54f2ca73e080e2a2af3e1f0c234f",
+  "results_sha256": "23ea66e560804a7b5e7e6cceeb6e163dca94b304a319eb1eed9b8b4c4098b44f",
+  "requests": {
+    "CxWby8RuUwU6:00004:grounded4": "57a9ee73e83669c4a7413dae4fbf0dfaaa36c1257946fda6f893e7b3bfcfe7c2",
+    "CxWby8RuUwU6:00013:grounded4": "62e720f8fb717792459fec21b8e012bfee53b6640c903e6b89aabe1767c84bc7",
+    "HfOMXYYPG5nx:00009:grounded4": "c40ee323c6c4a5d320dd7e7e3731f3c97c4f9e2e2d9273786af732044437ab56",
+    "HfOMXYYPG5nx:00011:grounded4": "3b4e38eb56ad0b9cb37c7c3237b2a6648710d8f1031dee3f1c7971c7fd3161b4",
+    "HfOMXYYPG5nx:00029:grounded4": "7d7de80ad1946504a37c6c6b03078b0f57902888fc793164eb325f832c509a39",
+    "KqNcAcZWNijZ:00001:grounded4": "88193e74e539fb2cd210492acad52034d87f8319ae16955483af8bf8e158bd5f",
+    "KqNcAcZWNijZ:00006:grounded4": "7ec39603c7953665d7fd84b69bcfe0aedf616da51e2db6798a98261f104b537a",
+    "KqNcAcZWNijZ:00018:grounded4": "e9e9291697d86d2116def1f4ab15a4880dcc9c67b8ad36ebe9a9305cb47363af",
+    "QP7CsuF86J2V:00002:grounded4": "04378c06e497eb3d1913639a466059b184d75537f823378c1d3314d44f062631",
+    "QP7CsuF86J2V:00008:grounded4": "ef4542f92dc64f398ed42a666e2d1d59597c17c7bc382553acba0f3a01e53ebd",
+    "QP7CsuF86J2V:00024:grounded4": "08dff0cd815e57523bcf74505823b14270973e5cb62d3de022cdfa63dbc24307",
+    "XW8ibMVLyUUG:00002:grounded4": "781aeaa18a7aa81b7208a2ee5510c5b1596d440fc0f7b3c135179fb0b26d340e",
+    "XW8ibMVLyUUG:00009:grounded4": "ef058b011f56f2dc50e25558e4f2d50da46eee0bde1a839124a300fb4f9b66a5",
+    "XW8ibMVLyUUG:00029:grounded4": "1e3f66640bd8163a06a06505aab4a5e2147ac866dba6c86a28108be14b386128",
+    "eFTqT0_Z632j:00008:grounded4": "f71fdcca102798de66727917ab171da9ee828c70d36477d8a71a9f60959ae231",
+    "eFTqT0_Z632j:00025:grounded4": "23857301885fa8f3698b07939624b092d35d18d71ad473603414ff18dd0b862d",
+    "l5lLQICPOcnb:00007:grounded4": "4ed212934150f867f69c0d87f0fd68fbf8b643b1b4feb9f2864b79ebf5ca7a30",
+    "l5lLQICPOcnb:00023:grounded4": "2f20b38619eba3386c6cd0f5fdd61677400ed83cc2df83edcadc7889a9748aad",
+    "nhzM_vBuMrVq:00011:grounded4": "24cd42e22607b8052abbc57af8e9f6f71df7f8942830cb0e5d7f4b5641d4d908",
+    "nhzM_vBuMrVq:00033:grounded4": "f2ec4baa7b86930faab7058261b3426019895c34f4582916556df5441b761f2c",
+    "q78W0DyIxH79:00007:grounded4": "3f076057422ec5027857b3aef3a29183180782675743a4ef20a8efcecd8f7586",
+    "q78W0DyIxH79:00023:grounded4": "bb68b1c5273444b33d989c2fbe12c0779d7d34f0f7e3b479375939b7f83ffc6d",
+    "v2gCnXXTSp6W:00009:grounded4": "b15cff4585d8128acecb2e92f7631d87f3eba70c4ee4bc75798cd6c042c14384",
+    "v2gCnXXTSp6W:00027:grounded4": "0764cf7cfee7fa50e5d225b3f14097bf8b5548a0ea188a4af8ba48ada8e5028a"
+  },
+  "all48rows_verified": true,
+  "all24requests_reparsed": true
+}
