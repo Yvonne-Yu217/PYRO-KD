@@ -53,9 +53,11 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56565 | c12m85-a100-1 | sr-frozen-v1 (+ b4de0c0, analysis script only; not in the output-code hash) | **test**: generate + evaluate-generation + report, `afterok:56564` | CANCELLED by uid 0 at 11:00:01 while pending, never started |
 | 2026-12-04 | 56575 | c12m85-a100-1 | b4de0c0 | **test**: generate + evaluate-generation + report (resubmit, no dependency) | COMPLETED (finished about 07:32 by the watcher's clock), all 11 runs. Redundancy metrics computed afterward on the login node from its outputs (same scripts as dev). |
 | 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | COMPLETED (24 min), all 11 runs. `sent_cos` unavailable: `all-mpnet-base-v2` was cached only at a pinned commit, not at `main`. The roberta-large pooler warnings come from BERTScore and are expected. |
-| 2026-12-05 | 58111 | interactive | - | command channel (4 h), after the user signed in to the portal again (the previous login expired) | running |
+| 2026-12-05 | 58111 | interactive | - | command channel (4 h), after the user signed in to the portal again (the previous login expired) | died (HTTP 500) after about 1.5 h |
 | 2026-12-05 | 58116 | c12m85-a100-1 | 09cd6f3 | `reframed_dev_av_v2_repro_p1`: selector-only + moments + generate + evaluate-generation + report, `PYRO_P1` = Yvonne's shared copy | first attempt: NODE_FAIL on b-19-2 after 10 min, before the batch log was written; Slurm requeued it (Restarts=1) |
-| 2026-12-05 | 58123 | n2c48m24 | 802c124 | dev-only rebuild with silero-vad 6.2.3 (`sr_prepare_dev_vad623.sbatch`) into `reframed-vad623` and `reframed-dev-bridge-vad623` | submitted |
+| 2026-12-05 | 58123 | n2c48m24 | 802c124 | dev-only rebuild with silero-vad 6.2.3 (`sr_prepare_dev_vad623.sbatch`) into `reframed-vad623` and `reframed-dev-bridge-vad623` | COMPLETED (24 min), PREP_DONE; overlay confirmed silero-vad 6.2.3, dev membership identical. Against Yvonne's caches: VAD IoU 0.991-1.0 on the 9 clips with speech (was 0.41-0.97), ASR word similarity 0.85-1.0 |
+| 2026-12-05 | 58146 | interactive | - | command channel (4 h); 58111 died with HTTP 500 | running |
+| 2026-12-05 | 58147 | c12m85-a100-1 | b38dd2f | AV_v2 repro P0 then P1 on `reframed-dev-bridge-vad623` (`--set experiment.name=reframed_dev_av_v2_repro_{p0,p1}_vad623`), all five stages each | submitted |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
@@ -118,8 +120,10 @@ limits come from VAD).
 What this means:
 - Comparisons inside my experiments, including the frozen test, use identical inputs for every selector and
   stay valid. Absolute numbers are on 6.3-VAD caches and are not directly comparable with the team's.
-- The frozen test is not rerun. A rebuild with silero-vad 6.2.3 would make the AV_v2 reproduction exact
-  (dev only); not done yet.
+- The frozen test is not rerun. Dev was rebuilt with silero-vad 6.2.3 (job 58123) for the AV_v2
+  reproduction: VAD now matches hers (IoU 0.991-1.0; the few-tenths-of-a-second residue comes from the WAV
+  decode). Whisper output still differs slightly (word similarity 0.85-1.0), so the reproduction is close
+  rather than byte-exact.
 - Team fix to propose: pin silero-vad (and the other audio packages) in `hpc/setup_env.sh` to the lockfile.
 
 ## Dev results, P0 (job 56435; one experiment, identical inputs for every selector)
