@@ -41,6 +41,6 @@ fi
 for SEL in U A; do
   in_env ro "python scripts/build_moments.py --dataset '$DATASET' --selector $SEL --videos '$WHICH'"
 done
-echo "[prepare] done. Next: bash hpc/submit.sh qwen --limit 4 --input data/moments/${DATASET}_U_${WHICH}.jsonl"
+echo "[prepare] done. Next: see docs/CAPTION_QA_PROTOCOL.md for the generation commands"
 if [ "$PREP_STATUS" -ne 0 ]; then exit "$PREP_STATUS"; fi
 exit "$AUDIO_STATUS"

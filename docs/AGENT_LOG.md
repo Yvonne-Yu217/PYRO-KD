@@ -2623,3 +2623,39 @@ Rechecked the primary Shot-by-Shot, CoherentAD and Netflix guide pages. The next
 Created owned command57808 (7bea6cf4-fb00-4153-8349-a5cc11f64944), verified course account and scratch access, and collected accounting for all37 registered batch jobs. Totals:9.9525 allocated GPU-hours and168.316667 CPU-hours; command allocations are excluded. Preserved the32-job accounting as compute-accounting-phase2.json. Verified receipt/raw sacct SHA256 and every terminal job, including failed57697. Released command57808 and verified completed in sessions. No experiment or owned command job remains active.
 
 A local read-only fact-cache diagnostic assumed video-named cache files, then found hashed filenames and stopped before mutation. Existing prepared/selection provenance supplies the actual mapping. An empty local patch was rejected without changing files; the subsequent scoped patch applied. Neither tooling error changed experiment inputs or outputs.
+
+## 2026-12-01 — repository cleanup, first pass
+
+Agent: Claude Code, at Prajanya's request, who chose the "safe group only" option
+after reviewing the candidate list. Removed PROJECT_STATUS.md (stale 23 Nov snapshot,
+replaced by docs/EXPERIMENT_STATUS.md), docs/readiness_report.md, docs/week1_spec.md,
+docs/verification/final-tests.txt (unlinked raw output), scripts/debug_processor.py,
+scripts/check_native_ad_processor.py, scripts/summarize_hpc_dev_pilot.py (no callers or
+tests) and the legacy launcher hpc/submit.sh with hpc/run_ad.sbatch (Qwen3-VL and Muse,
+not the pinned model). Fixed the links and examples in README.md, hpc/README.md,
+hpc/config.sh, hpc/prepare_data.sh, scripts/make_smoke_moments.py, src/datasets/adapters.py,
+docs/CAPTION_QA_PROTOCOL.md and DEVELOPMENT_LOG.md. Kept on purpose: DEVELOPMENT_LOG.md,
+docs/slides, docs/FROZEN_PREPARATION_COMMANDS.md, the freeze and derive scripts that may
+have produced frozen inputs, and historical mentions in this log and EXPERIMENT_STATUS.md.
+Verification: 948 passed, 6,018 subtests. Everything removed stays in git history.
+
+Correction (4 Dec): the first version of this entry claimed no live reference to a removed
+file remained. That was wrong: Kiran's review of PR 33 found README.md still pointing at
+hpc/submit.sh, because the agent's search filtered out whole lines containing
+submit_stage.sh. Also from that review: updated the launcher-era presets and log file
+names in hpc/README.md, marked its old findings as historical, and gave
+scripts/make_smoke_moments.py a complete command.
+
+## 2026-12-04 — report claims corrected after a results check
+
+Agent: Claude Code, at Prajanya's request. Compared docs/report with the committed
+result files: refresh_tables.py reproduced all five tables, the checked test numbers
+matched, and the P0/P1 length figures reproduced from the local, uncommitted dev
+outputs. Corrected claims in main.tex: the A_cue-versus-V lead mixes cues with gap
+snapping; U, V and O lost 105, 83 and 23 moments per prompt to a zero word budget;
+the comparison families were declared after selector results; removed the claim that
+placement feasibility matters as much as importance; redefined self-overlap as the
+exporter computes it; softened "did not change timing"; added the AV trigger/suppress
+numbers. Rebuilt main.pdf with tectonic (12 pages, no undefined references or overfull
+boxes; page 6 read). No new inference. Not verified: the long-video count range
+1,484 to 1,494 (no committed source found), references and dataset facts.

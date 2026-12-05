@@ -1,6 +1,6 @@
 # Shared settings for every HPC script, for NYU HPC Cloud Bursting (course cluster).
 # Course rule: coursework runs on Cloud Bursting, NOT on Torch.
-# Sourced by setup_env.sh, download_models.sh, prepare_data.sh, submit.sh and run_ad.sbatch.
+# Sourced by setup_env.sh, download_models.sh and prepare_data.sh.
 
 # Optional per-user settings (copied from hpc/env.example.sh; never committed).
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

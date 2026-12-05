@@ -45,6 +45,9 @@ note, P1 length diagnostic, human/rubric evaluation status, a "What we learned"
 section and review findings in the appendix). Table inputs are unchanged. It has
 been recompiled: `main.pdf` and `verification.json` were rebuilt on 1 December with tectonic (see the `note` field), not with the container `pdflatex`.
 
+**4 December revision:** claims were narrowed after checking the text against the
+result files (see the agent log). `main.pdf` was rebuilt with tectonic.
+
 **Architecture figure:** `architecture.tex` is the TikZ source of Figure 1 and is
 included by `main.tex`. It needs the `tikz` libraries `positioning`, `arrows.meta`,
 `fit` and `backgrounds`. Edit it if the pipeline changes. `AV_v2` is not drawn

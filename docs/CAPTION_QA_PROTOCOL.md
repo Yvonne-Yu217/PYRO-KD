@@ -214,7 +214,6 @@ Results: `comparisons.json` (differences, intervals, Holm p) and `summary.md`
 - `run_ad_vlm.py` and `run_qa_vlm.py` fingerprint every `.py` and `.json` file in `src/`,
   `scripts/` and `configs/`. Do not edit code or configs, or switch commits, until all
   jobs of a split finish; resume will refuse otherwise. Record run hashes after that.
-- `hpc/submit.sh qwen` uses Qwen3-VL-8B, not the pinned model. Use the commands above.
 
 ### Cost
 
