@@ -10,7 +10,11 @@
     "docs/information-value-results/audio-judge-controls.json": "13ca92b91303815d3b50156d57d9bedaae5dd81767176a5d37c4467d902e0d47",
     "docs/information-value-results/context-probe-review-summary.json": "523d7048fb8eb67626ba15f5393963188521e2d625fab4bac5a5d01604f286d0",
     "docs/information-value-results/target-order-review-summary.json": "b3f739427b571788bfc4ad33ed1d8e6e488f3aba9393e22f77c71a86b8c2aa3f",
+    "docs/information-value-results/budget-control-geometry.json": "594aa597c8f61a7b9bda4034f728d93d7073f61dab6248800950b5bc9fd988c0",
+    "docs/information-value-results/coverage-first-geometry.json": "58a8134c765984e59fdb73004e3b53b71506c37dcb3a2c215523c4f02cfa7bae",
     "docs/information-value-results/compute-accounting.json": "dd0900633c96ccf8811e1524ac86bb24c50e94c0623e07f32b121f4365550392"
   },
-  "pending": []
+  "pending": [
+    "coverage-first pilot gate and conditional long QA"
+  ]
 }

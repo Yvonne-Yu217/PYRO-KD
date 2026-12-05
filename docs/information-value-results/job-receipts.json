@@ -233,5 +233,28 @@
     "job_id": "57724",
     "phase": "coverage-first-allocation",
     "submitted_script_sha256": "a65112c7485d2a39f9d03ba40ffcf1f6b10534766ea46f34afe2c8d6687c8d80"
+  },
+  {
+    "tag": "burst-29d98a4992af419c",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/coverage-first-answer-v3",
+    "script": "/scratch/yy5919/pyro-information-value-20261203/jobs/coverage-first-answer-v3/information_fixed_budget_answer.sbatch",
+    "account": "csci_ga_2271-2026fa",
+    "partition": "c12m85-a100-1",
+    "state": "submitted",
+    "job_id": "57761",
+    "phase": "coverage-first-gated-inference",
+    "submitted_script_sha256": "fa7c53bc47f8a59effb62962001d0aaec818879502261c8c2f05718e56dea11a"
+  },
+  {
+    "tag": "burst-244d945869284566",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/coverage-first-score-v3",
+    "script": "/scratch/yy5919/pyro-information-value-20261203/jobs/coverage-first-score-v3/coverage-first-score-after57761.sbatch",
+    "account": "csci_ga_2271-2026fa",
+    "partition": "n2c48m24",
+    "state": "submitted",
+    "job_id": "57763",
+    "phase": "coverage-first-scoring",
+    "dependency": "afterany:57761",
+    "submitted_script_sha256": "ddaba2b1031fa5daf9f916ab011c9372816accaf83d57a5b73230dcde0acc1de"
   }
 ]

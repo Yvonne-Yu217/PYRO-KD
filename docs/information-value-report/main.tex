@@ -71,7 +71,7 @@ QA uses the selected event frames and bypasses AD playback constraints. EgoSchem
 
 For each video, we match the realized number of moments across compared conditions and recompute uniform sampling at that budget. Each moment contributes four frames over two seconds. Selection remains question-independent. EgoSchema uses a maximum frame side of 768 pixels; Video-MME uses 224 pixels, matching the existing benchmark protocol. Every frozen question stays in the accuracy denominator, including invalid or missing answers.
 
-When a selection exceeds the matched count, export retains its highest recorded marginal-utility events and restores chronological order. This post-selection matching can remove a hierarchical reservation; the QA comparison therefore evaluates the exported evidence, rather than a fresh hierarchical optimization at the reduced budget. The AD allocation comparison uses the original untrimmed selections.
+In the first evaluation, when a selection exceeds the matched count, export retains its highest recorded marginal-utility events and restores chronological order. This post-selection matching can remove a hierarchical reservation; the QA comparison therefore evaluates the exported evidence, rather than a fresh hierarchical optimization at the reduced budget. The AD allocation comparison uses the original untrimmed selections.
 
 \section{Data and experimental protocol}
 \begin{table}[t]
@@ -95,7 +95,7 @@ The same local Qwen2.5-VL-7B snapshot, \texttt{cc594898}, is used for extraction
 
 Code, launchers, freeze records and aggregate artifacts are available in the \href{https://github.com/Yvonne-Yu217/PYRO-KD/tree/research/ad-information-value-20261203}{experiment branch}. The runbook records immutable source revisions and raw-output locations.
 
-All method changes are made on development material. Historical test outcomes and the teammate design were already known, so the new evaluation is explicitly exploratory. Freeze records bind source revisions, prepared inputs, question membership and development checks before new evaluation inference. The generation probe was reviewed before the test freeze. QA candidates are prepared from explicit video IDs without opening answer-bearing dataset adapters; frozen label-free question files are attached only for answering, and answer files are opened by evaluation.
+Semantic and prompt decisions use development material. The later budget/allocation follow-up also inspects label-free geometry on the already evaluated long-video subset and uses the ten-question pilot before further answering. Historical test outcomes and the teammate design were already known, so these evaluations are exploratory. Freeze records bind source revisions, prepared inputs, question membership and development checks before new evaluation inference. The generation probe was reviewed before the test freeze. QA candidates are prepared from explicit video IDs without opening answer-bearing dataset adapters; frozen label-free question files are attached only for answering, and answer files are opened by evaluation.
 
 \subsection{Measurements and inference}
 The main temporal measure is final playable-caption placement F1 within two seconds of professional AD starts under P0. We separately report pre-generation placement and P1. For the three AD contrasts, we first average clip F1 within each movie, then compare equal-weight movie means. We use 10,000 paired bootstrap resamples with seed zero, paired Wilcoxon tests and Holm correction across AV-flat versus V-flat, AV-hierarchical versus AV-flat, and AV-flat versus AV\_v2-shared. The AV-without-coverage ablation is identical to V-flat and is not an extra hypothesis test.
@@ -146,6 +146,11 @@ EgoSchema extraction yields 22,034 valid candidates and sixteen failures: eleven
 
 \input{long-diagnosis.tex}
 \input{budget-results.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../information-value-results/budget-coverage.pdf}
+\caption{Label-free temporal coverage at unchanged per-video budgets. Both hierarchical methods have these counts. Fixing K alone loses coverage on video 604; the coverage-first revision improves six videos and preserves six.}
+\end{figure}
 
 \subsection{More context can describe the wrong moment}
 \input{context-results.tex}
@@ -161,7 +166,7 @@ One example now correctly keeps the woman seated rather than standing and walkin
 
 \subsection{Compute and execution}
 \input{compute-results.tex}
-The greedy implementation recomputes lexical similarity against all previously selected descriptions at each step, giving roughly $O(NK^2)$ comparisons for $N$ candidates and budget $K$. This adds CPU work without additional model calls. Incrementally caching each candidate's maximum redundancy is a possible implementation optimization; this evaluation retains the frozen implementation.
+The first evaluation recomputes lexical similarity against all previously selected descriptions, giving roughly $O(NK^2)$ comparisons for $N$ candidates and budget $K$. The budget follow-up caches each candidate's maximum redundancy, reducing this to $O(NK)$ updates at fixed fact count. Before changing allocation, it exactly reproduces all original pilot and long-video selections; synthetic tests also compare both implementations. Neither path requires additional model calls.
 
 \section{Interpretation and limitations}
 The development findings distinguish three mechanisms. First, joint interval bookkeeping prevents narration from covering other narration, even when a speech detector alone would accept both. Second, audio penalties are useful only if they identify concrete redundant information. A conservative judge can remove harmful penalties while collapsing AV to V. Third, choosing an apparently useful visual fact does not guarantee that the final generator expresses it accurately.
@@ -172,7 +177,7 @@ The fixed four-second grid can miss short actions. Four sparse frames can leave 
 
 The completed context and input-order probes show that these ways of adding nearby images do not reliably improve target information. A subsequent development experiment should test explicit shot boundaries and consistent character/object state before increasing the full evaluation budget. Sequence-aware selection in CoherentAD and the guide's story-relevance criterion motivate this direction~\cite{coherent,netflix}. It should also check whether the final writer expresses the selected fact: our generation probe shows that simply inserting a tentative description can preserve its error. Explicit shot-boundary and character-state mechanisms remain future hypotheses.
 
-For future matched-budget QA, determine the common per-video budget before running either allocation method. This preserves the intended temporal reservations within that budget, instead of deleting some reservations during export. The present frozen diagnostic retains its original export policy.
+The budget control demonstrates that setting common K before selection prevents export deletions but does not by itself guarantee temporal coverage. Its failed geometry gate motivates the separately frozen coverage-first allocation. The original evaluation, failed control and revised allocation remain distinct versions, so coverage and answer-quality changes can be assessed separately.
 
 The results support a concrete engineering recommendation: retain event and playback times separately, validate whole spoken intervals, and require evidence for audio redundancy. Establishing better AD for listeners additionally requires independent judgments of grounding, important information retained and sequence coherence. The preserved artifacts and failure cases make those judgments possible without replacing them with the selector's own scores.
 
@@ -199,7 +204,7 @@ This appendix follows the course's Agent Track requirements~\cite{course}.
 
 \textbf{Diagnosis and verification.} Scalar extraction was inspected on real GPU outputs, not only synthetic tests. A coverage-only migration preserved visual requests and controlled outputs; final TTS audits checked waveform hashes, durations and playback times. EgoSchema preparation was rewritten to use explicit video IDs, and regenerated pilot inputs were exactly equivalent apart from source metadata. Audio-bearing QA now retains audio evidence while bypassing AD playback constraints. A separate schema check distinguishes sound-class labels from answer labels without weakening the question/prompt guard. The first freeze checker compared raw TOML to normalized configuration and failed before writing a freeze; it was corrected to use the actual loader.
 
-\textbf{Follow-up research and failure analysis.} The agent inspected all 24 development contact sheets, recording target facts before reading new context outputs; baseline captions were already known. Neither extra context nor structured observation/compression passed the frozen twenty-case gate. Rereading Shot-by-Shot and VideoHallucer motivated an exact-image target-order control. Its 24 new outputs also failed that gate, despite improving over the unsuccessful chronological-context control. The review preserves every claim, omitted fact and supporting target-frame position, and is identified as agent review. The final report includes both unsuccessful revisions instead of selecting only repaired examples.
+\textbf{Follow-up research and failure analysis.} The agent inspected all 24 development contact sheets, recording target facts before reading new context outputs; baseline captions were already known. Neither extra context nor structured observation/compression passed the frozen twenty-case gate. Rereading Shot-by-Shot and VideoHallucer motivated an exact-image target-order control. Its 24 new outputs also failed that gate, despite improving over the unsuccessful chronological-context control. The review preserves every claim, omitted fact and supporting target-frame position, and is identified as agent review. Both unsuccessful revisions remain in the report. A subsequent budget-control audit initially failed because Python integer quota keys were compared with JSON string keys; serialization normalization restored exact reproduction. Its genuine geometry failure then motivated a separately frozen coverage-first hypothesis and a development-answer gate.
 
 \textbf{Infrastructure and result integrity.} Cloud-node startup failures caused Slurm to requeue the same job. Ended Jupyter command allocations were distinguished from expired authentication and from independently running batch jobs. The original long-video batch was cancelled by the system after all 6,951 candidate records were saved. A cache audit verified exact membership and input hashes before unchanged selection/export resumed on CPU and answering resumed on A100. Cancelled jobs remain in compute accounting. Source checkouts were never edited underneath live inference. Failed outputs and negative pilot results remain in the record, all frozen questions stay in denominators, and no paid API or fabricated human annotation was used. The chronological \texttt{docs/AGENT\_LOG.md}, execution status, launchers, freeze hashes and per-example artifacts provide the detailed evidence behind this appendix.
 

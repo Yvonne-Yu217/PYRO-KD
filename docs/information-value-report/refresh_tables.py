@@ -164,9 +164,14 @@ def main():
         budget_text+=('A separate coverage-first revision reserves one candidate per eligible minute bin when K permits; '
             'otherwise it spreads K reserved bins uniformly through temporal order. Remaining slots compete globally, with unchanged utility and novelty memory. '
             f'It covers {mean:.2f} minute bins per video on average, with zero export deletions. '
+            f'Coverage increases on {sum(d["new_bin_count"]>d["old_bin_count"] for d in ds)} of twelve videos and remains equal on the rest. '
             'Its input files, image hashes and geometry are frozen before answering.\n\n')
+    if (DATA/'coverage-first-geometry.json').exists() and not (DATA/'coverage-first-pilot-gate.json').exists():
+        pending.append('coverage-first pilot gate and conditional long QA')
+        budget_text+='The prespecified development-answer gate is pending.\n\n'
     if (DATA/'coverage-first-pilot-gate.json').exists():
         gate=read('coverage-first-pilot-gate.json')
+        if gate['passed'] and not (DATA/'coverage-first-comparison.json').exists():pending.append('coverage-first repeated long QA')
         budget_text+=(f'The ten-question development gate scores {gate["correct"]}/10, versus the original hierarchical 8/10. '
             +('It passes the prespecified requirement of ten valid answers and at least eight correct. '
               if gate['passed'] else 'It fails the prespecified requirement of ten valid answers and at least eight correct, so no long-video inference is run. ')

@@ -176,6 +176,10 @@ than the number of equal-duration bins, largest-remainder ties favor early bins.
 A separately frozen coverage-first revision reserves one per eligible bin when
 possible, otherwise spreading K reserved bins across the full temporal order,
 then spends remaining slots globally. Importance, novelty and audio penalties
-are unchanged. The new [pilot geometry](coverage-first-pilot-geometry.json)
-passes; changed evidence must next pass a ten-question GPU development gate
-before any repeated long-video QA. Results are not yet available for this revision.
+are unchanged. The new [long-video geometry](coverage-first-geometry.json) passes: mean coverage
+is 34.25 minute bins, with six videos improving and six unchanged. The
+[pilot geometry](coverage-first-pilot-geometry.json) also passes. A100 job 57761
+runs a ten-question development gate before any repeated long-video QA.
+Answering results are not yet available.
+
+![Per-video coverage at fixed budgets](budget-coverage.png)

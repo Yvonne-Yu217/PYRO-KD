@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "budget-control-geometry.json": "594aa597c8f61a7b9bda4034f728d93d7073f61dab6248800950b5bc9fd988c0",
+    "coverage-first-geometry.json": "58a8134c765984e59fdb73004e3b53b71506c37dcb3a2c215523c4f02cfa7bae"
+  },
+  "script_sha256": "dcf0d03bd82c6f681af24b747ab332067e8028114e687f7af06f955b698d6e51",
+  "videos": [
+    "604",
+    "616",
+    "710",
+    "729",
+    "753",
+    "763",
+    "802",
+    "808",
+    "857",
+    "864",
+    "891",
+    "898"
+  ],
+  "metric": "Occupied minute bins, label-free geometry; V and AV hierarchical have identical counts"
+}
