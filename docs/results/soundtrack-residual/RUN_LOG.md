@@ -96,6 +96,12 @@ References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-resu
 - The raw EgoSchema folder on Burst (`/scratch/yy5919/mtg-ad-transfer/Evaluation-datasets/egoschema/`) has
   `questions.json` and `subset_answers.json`. Her processed `cache/egoschema` was not shared, so caption QA
   (PR #30) still waits (decision: wait rather than rebuild, to keep identical pixels).
+- Checked 2026-12-05 for the caption-QA run: the frozen frame-QA inputs
+  (`/scratch/yy5919/pyro-kd-derived/moments/egoschema-*-v1.jsonl`) and frames
+  (`/scratch/yy5919/pyro-kd-derived/cache/egoschema`) are unreadable (`pyro-kd-derived` is mode 700). The
+  readable frame-QA predictions (`/scratch/yy5919/pyro-resume-results/egoschema-heldout/{U,V_local}.jsonl`)
+  and the information-value QA inputs (`/scratch/yy5919/pyro-information-value-20261203/*/qa-inputs`) all
+  point into that private cache, so neither the pilot nor the held-out caption QA can run yet.
 
 ## Cache comparison with Yvonne's share (2026-12-05): the VAD version explains the reproduction gap
 
