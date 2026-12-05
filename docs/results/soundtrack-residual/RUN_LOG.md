@@ -61,7 +61,8 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-05 | 58172 | interactive | - | command channel (4 h); 58146 died with HTTP 500 after about 1 h | running |
 | 2026-12-05 | 58180 | interactive | - | command channel (4 h); 58172 died with HTTP 503 | running |
 | 2026-12-05 | 58184 | n2c48m24 | 688734a | caption QA: rebuild EgoSchema media (500 clips, 2 fps, 768 px) + CLIP features + U/V_local frame-QA inputs from the raw videos (`qa_egoschema_prepare.sbatch`), code from main 714cbaa | FAILED 1:0 after 13 s: source hashes matched the frozen protocol, then the media step crashed because Python 3.14's default forkserver workers cannot re-import a script read from stdin. Fixed in a338b63 (fork workers). An earlier attempt with --mem=24G was rejected by sbatch (partition cap) |
-| 2026-12-05 | 58186 | n2c48m24 | a338b63 | caption QA: EgoSchema rebuild, resubmit of 58184 | submitted |
+| 2026-12-05 | 58186 | n2c48m24 | a338b63 | caption QA: EgoSchema rebuild, resubmit of 58184 | COMPLETED 0:0 in 1 h 18 min: media 500/500 complete (no audio, frame coverage OK), CLIP features on CPU (72 min), four input files (pilot 10 + held-out 490, U and V_local; sha256 in `qa/egoschema/reports/inputs.sha256`) |
+| 2026-12-05 | 58205 | c12m85-a100-1 | a338b63 | caption QA pilot (`qa_caption_run.sbatch`, SPLIT=pilot): frame QA on rebuilt pixels, captions P0, caption QA, question-only, scores; code from main 714cbaa | submitted |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
@@ -110,6 +111,11 @@ References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-resu
   the frames will not be byte-identical to the team's, frame QA is rerun on the rebuilt pixels and serves
   as the caption-QA frame baseline; the team's published frame-QA scores are compared only descriptively.
   Pilot first; the held-out run waits for the defaults to be frozen (protocol step 6).
+- Rebuild check (job 58186, 2026-12-05): my held-out frame selections match the team's frame-QA predictions
+  (`/scratch/yy5919/pyro-resume-results/egoschema-heldout/{U,V_local}.jsonl`): U `selected_times` identical on
+  490/490, V_local on 489/490. The one difference (83acbfe5-4c09-440c-ab8b-62479b2915df) swaps a single frame
+  (mine 53.5 s, team 89.0 s), most likely a near-tie from computing CLIP features on CPU. The selections are
+  effectively the team's, so only pixel-level differences (re-encoded frames) separate the two frame baselines.
 
 ## Cache comparison with Yvonne's share (2026-12-05): the VAD version explains the reproduction gap
 
