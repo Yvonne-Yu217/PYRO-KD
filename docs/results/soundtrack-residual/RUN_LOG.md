@@ -169,6 +169,7 @@ Reading:
   within 0.007; AV_v2 0.520 vs 0.480).
 - P1 vs the team: the team's P1 raises A_cue (0.481 -> 0.510) and AV_v2 (0.480 -> 0.500); mine lowers them
   (0.487 -> 0.413, 0.520 -> 0.434). Investigated below; it is one fragile clip, not a P1 effect.
+- Recommendation for the team: pin silero-vad (and the audio stack) in `hpc/setup_env.sh` to `uv.lock`.
 
 ### Why my P1 drops A_cue and AV_v2 (investigated 2026-12-05)
 
@@ -193,7 +194,6 @@ experiments/reframed_dev_av_v2/generations` (readable; its eval files are not).
   clips is fragile: a clip with few, tightly limited moments flips between 0.8 and 0 on a one-word
   difference in output length. Selector-only F1 (the primary metric in my plan) does not have this cliff.
   An exact P1 reproduction would need the team's torch/transformers versions; not attempted.
-- Recommendation for the team: pin silero-vad (and the audio stack) in `hpc/setup_env.sh` to `uv.lock`.
 
 ## Dev results, P0 (job 56435; one experiment, identical inputs for every selector)
 
