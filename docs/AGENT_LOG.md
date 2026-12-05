@@ -8,8 +8,10 @@ It must describe tooling and division of work, agent failures, and diagnosis and
 verification. The course gives the greatest weight to failures and verification.
 This file is the chronological evidence record. The final appendix should use
 the three sections below, selecting concrete cases with artifact and commit links.
-The December 3 experiment is ongoing. A draft appendix is assembled in
-`docs/information-value-report/main.tex`; full frozen evaluation is pending.
+The December 3 experiment has completed its frozen REFRAMED, EgoSchema and
+Video-MME evaluations. The added context probe is also complete; a same-image
+input-order control is running. The report appendix is assembled in
+`docs/information-value-report/main.tex`.
 
 ### 1. Tooling and division of work
 
@@ -44,7 +46,7 @@ are still pending. Agent visual inspection must not be reported as a human study
 | GPU allocation is an A100 | Job 55300 `nvidia-smi`: A100-SXM4-40GB, 40960 MiB; Slurm exit `0:0`, elapsed 4m08s | Actual GPU execution and four valid baseline captions. |
 | Four baseline captions fit when spoken | Pinned Piper rendering and measured 1.2x WAV evaluation: 20.895 seconds, zero VAD/Whisper collision and zero narration self-overlap | Measured timing for these four captions only. |
 | New scheduling/cache invariants hold in tests | 38 targeted local and HPC tests, including non-overlap, quota redistribution, cache identity, label-free QA preparation and matched-budget reporting | Software behavior plus real development diagnostics; these tests do not establish model quality. |
-| Final new-method result is ready | Smoke, development review and freeze are complete; test/QA jobs and artifact checks are still running | Do not declare improvement or completion before these gates pass. |
+| Frozen evaluation is verified | All 30 REFRAMED clips, 490 EgoSchema questions and 36 Video-MME questions are scored, with source hashes and paired comparisons | No established superiority over the teammate or uniform controls; development context/order probes are separate. |
 
 Incremental implementation commits include `c54e20b`, `ddc45dd`, `9a29ab9`,
 `d6ddd3b`, `ddfcb5c` and `a2d676d`. Exact jobs, commands and artifact locations
@@ -2510,3 +2512,17 @@ The native update and local mirror were verified before follow-up inference.
 Five ordering/probe tests passed, including unchanged image/timestamp sets
 and refusal of missing or duplicate evidence. No held-out rerun was requested
 or used to choose this control.
+
+
+### IV-29: same-image target-order control
+
+Reused command allocation57568 after successful authentication. Verified remote
+code-target-order-v1 at df18b101938f7b40e6335b3113ee01b483b0db42.
+CPU57598 completed0:0 in6seconds, binding24 cases to manifest SHA256
+778dd48a3ae993fec726c2a4d528190d150e9cefc455ffdcf54e7ac742545809.
+A10057599 was submitted with afterok57598 on c12m85-a100-1. Its receipt is
+retained immediately; pending/cloud startup does not count as inference.
+Review tooling now accepts an explicit variant set while enforcing the same
+direct4 baseline, exact row membership, source binding, target evidence and
+promotion gate. Seven targeted tests passed. Cached controls and prior target
+facts are reused unchanged. No held-out labels choose this input-order control.

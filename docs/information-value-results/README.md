@@ -127,7 +127,13 @@ and control audit 56020 completed successfully; their results lead this page.
 
 REFRAMED, full EgoSchema and the Video-MME diagnostic are complete. A separate
 [development context probe](../INFORMATION_CONTEXT_REVIEW.md) now tests visual
-evidence quality before further selector changes. Its results are pending.
+evidence quality before further selector changes. The completed
+[24-case review](context-probe-review.json) and
+[summary](context-probe-review-summary.json) retain every case. On the20
+systematic windows, direct8 has1 gain/11 losses, dense4 has3/8 and dense8
+has2/14 relative to direct4. Unsupported-assertion cases rise from6 to12,8
+and12, respectively. None passes the frozen development gate. The4 known
+regressions remain separate. A same-image input-order control is running.
 Independent human semantic judgments remain pending.
 The results here establish an operational failure mode; they do not establish
 that the new selector improves semantic quality.

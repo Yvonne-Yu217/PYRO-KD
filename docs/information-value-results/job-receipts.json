@@ -188,5 +188,17 @@
     "dependency": "afterok:57571:57570",
     "submitted_script_sha256": "d0232a809de67af7a28a501bb5675ceee2eabc29dd6e1b7641ac443e43d15a7e",
     "phase": "development-context-probe"
+  },
+  {
+    "job_id": "57598",
+    "tag": "burst-fc22f4fbde5448e6",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/target-order-prepare-v1",
+    "partition": "n2c48m24"
+  },
+  {
+    "job_id": "57599",
+    "tag": "burst-6166975208ef4fc1",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/target-order-probe-v1",
+    "partition": "c12m85-a100-1"
   }
 ]

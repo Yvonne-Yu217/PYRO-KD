@@ -71,3 +71,21 @@ def test_missing_or_changed_outputs_are_rejected():
     review['cases'][0]['reviews']['direct4']['text'] = 'edited after inference'
     with pytest.raises(ValueError, match='differs from inference'):
         summarize(m, r, review)
+
+
+def test_order_control_retains_baseline_gate_and_strict_membership():
+    m, r, review = fixture()
+    variants = ('direct4', 'direct8', 'target_last8')
+    r['rows'] = [x for x in r['rows'] if x['variant'] != 'dense8']
+    for row in r['rows']:
+        if row['variant'] == 'dense4': row['variant'] = 'target_last8'
+    for case in review['cases']:
+        case['reviews']['target_last8'] = case['reviews'].pop('dense4')
+        del case['reviews']['dense8']
+    for i in (0, 2, 4):
+        review['cases'][i]['reviews']['target_last8']['supported_fact_ids'] = ['action']
+    assert summarize(m,r,review,variants)['cohorts']['systematic']['comparisons']['target_last8']['passes_development_gate']
+    with pytest.raises(ValueError, match='result rows'):
+        summarize(m,r,review)
+    review['cases'][0]['reviews']['target_last8']['unsupported_assertions'] = ['Wrong time']
+    assert not summarize(m,r,review,variants)['cohorts']['systematic']['comparisons']['target_last8']['passes_development_gate']

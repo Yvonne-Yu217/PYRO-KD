@@ -52,8 +52,23 @@ gate. Known regression cases are also summarized separately and cannot alone
 qualify a method. Passing this gate supports a further controlled development
 test of the selector; it does not establish held-out improvement.
 
-On December 4 at approximately 22:44 UTC, deployment remained pending because
+Historical access interruption: on December 4 at approximately 22:44 UTC, deployment remained pending because
 Burst HTTPS connections timed out and the local NYU VPN services were reported
 disconnected. No phase-two batch job was submitted. The last observed first
 matrix progress was 233/252 Video-MME answers without errors at 21:59 UTC;
 completion must be checked after connectivity returns.
+
+
+The context experiment subsequently completed: CPU57571 and A10057578 both
+exited0:0. All24 contact sheets were hash-verified and visually inspected;
+96 output rows and209 request fingerprints were verified. None of direct8,
+dense4 or dense8 passes the20-case gate. See the canonical review and summary
+in `docs/information-value-results/context-probe-review*.json`.
+
+A same-image control uses inference source df18b10, context images first and
+target images last, with timestamps and roles explicit. Use the same commands
+with `--root outputs/information-value/target-order-v1` and
+`--variants direct4 direct8 target_last8`. Copy the unchanged prior target facts
+and reviews for direct4/direct8, then inspect every target_last8 output against
+the same evidence. Passing still requires the original direct4 comparison;
+improvement over direct8 alone diagnoses the ordering issue.

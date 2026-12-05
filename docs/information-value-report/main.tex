@@ -146,6 +146,16 @@ EgoSchema extraction yields 22,034 valid candidates and sixteen failures: eleven
 
 \input{long-diagnosis.tex}
 
+\subsection{More context can describe the wrong moment}
+\input{context-results.tex}
+After the first evaluation, we returned to the same ten development clips. Two windows nearest the 25\% and 75\% positions in each clip define twenty systematic cases; four known failure windows form a separate regression cohort. The manifest freezes all 24 cases and image hashes before inference. Four-frame descriptions are compared with eight-frame descriptions using four additional context images within eight seconds, and with a structured observation followed by compression at either frame count. The output budget remains fifteen words; structured observations allow sixty words. Audio, references and QA questions are absent.
+
+An agent inspected every eight-image contact sheet and recorded target facts before reading the new outputs. Existing baseline captions had already been inspected, so the review is not blinded. Each fact cites target-frame positions. A gain requires at least one additional supported target fact, while a loss removes at least one; mixed cases count in both. Before scoring, the development gate required more gains than losses, gains on at least three videos, and no increase in unsupported-assertion cases or generation failures relative to direct four-frame descriptions.
+
+None of the three variants passes (Table~\ref{tab:context}). The eight-frame variants frequently transfer a later context action into an earlier target interval: a seated woman is described as standing, a man walking away from a desk as pouring coffee, and birds striking a windshield as a later mountainside explosion. The dense four-frame variant helps some known regressions but loses supported facts on eight systematic cases and fails generation on three. These observations identify target grounding and compression as bottlenecks before selector ranking.
+
+Shot-by-Shot uses neighboring shots, explicit shot identifiers and target-focused sampling~\cite{shotbyshot}. Our fixed-window context probe tests a simpler adaptation, without its shot classifier or full film-grammar pipeline. VideoHallucer separately identifies temporal hallucinations~\cite{videohallucer}, motivating an input-order control: keep the exact eight images and timestamps, present context first and target images last, and retain explicit per-frame roles and timestamps. This control reuses direct-four and chronological-direct-eight outputs and the same development gate. Its result is reported separately when verified.
+
 \subsection{Compute and execution}
 \input{compute-results.tex}
 The greedy implementation recomputes lexical similarity against all previously selected descriptions at each step, giving roughly $O(NK^2)$ comparisons for $N$ candidates and budget $K$. This adds CPU work without additional model calls. Incrementally caching each candidate's maximum redundancy is a possible implementation optimization; this evaluation retains the frozen implementation.
@@ -157,19 +167,21 @@ Generic local visual importance also differs from question relevance. The full E
 
 The fixed four-second grid can miss short actions. Four sparse frames can leave motion ambiguous. Local importance lacks global narrative context, lexical novelty cannot reliably recognize semantic repetition, and ASR plus sound labels omit information available in the actual soundtrack. A fixed narration cap does not capture professional decisions to preserve meaningful music or silence. The 30 movie clips and twelve long videos limit generalization, and historical outcome exposure prevents a confirmatory claim.
 
-A subsequent development experiment should test scene-level context and consistent character/object state before increasing the full evaluation budget. Sequence-aware selection in CoherentAD and the guide's story-relevance criterion motivate this direction~\cite{coherent,netflix}. It should also check whether the final writer expresses the selected fact: our generation probe shows that simply inserting a tentative description can preserve its error. These changes are future hypotheses, not evaluated improvements in this study.
+The completed context probe shows that adding nearby images alone does not reliably improve target information. A subsequent development experiment should test explicit shot boundaries and consistent character/object state before increasing the full evaluation budget. Sequence-aware selection in CoherentAD and the guide's story-relevance criterion motivate this direction~\cite{coherent,netflix}. It should also check whether the final writer expresses the selected fact: our generation probe shows that simply inserting a tentative description can preserve its error. Explicit shot-boundary and character-state mechanisms remain future hypotheses.
 
 For future matched-budget QA, determine the common per-video budget before running either allocation method. This preserves the intended temporal reservations within that budget, instead of deleting some reservations during export. The present frozen diagnostic retains its original export policy.
 
 The results support a concrete engineering recommendation: retain event and playback times separately, validate whole spoken intervals, and require evidence for audio redundancy. Establishing better AD for listeners additionally requires independent judgments of grounding, important information retained and sequence coherence. The preserved artifacts and failure cases make those judgments possible without replacing them with the selector's own scores.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{netflix} Netflix. \emph{Audio Description Style Guide v2.5}. \href{https://partnerhelp.netflixstudios.com/hc/en-us/articles/215510667-Audio-Description-Style-Guide-v2-5}{Online style guide}.
 \bibitem{autoadzero} J. Xie et al. \emph{AutoAD-Zero: A Training-Free Framework for Zero-Shot Audio Description}. 2024. \url{https://arxiv.org/abs/2407.15850}.
 \bibitem{coherent} E. Khandelwal et al. \emph{More than a Moment: Towards Coherent Sequences of Audio Descriptions}. 2025. \url{https://arxiv.org/abs/2510.25440}.
 \bibitem{whatwhenhow} I. Sterner et al. \emph{What, When, and How: Audio Description as Constrained Global Optimization}. 2026. \url{https://arxiv.org/abs/2609.30121}.
 \bibitem{reframed} I. Sterner et al. \emph{REFRAMED: Towards Realistic Audio Description Generation for Movies}. 2026. \url{https://arxiv.org/abs/2608.09765}.
 \bibitem{mtg} S. Venugopalan et al. \emph{Mind The Gap (MTG-AD): Dataset and Fine-grained Evaluation for End-to-End Inline Audio Descriptions}. 2026. \url{https://arxiv.org/abs/2610.39955}.
+\bibitem{shotbyshot} J. Xie et al. \emph{Shot-by-Shot: Film-Grammar-Aware, Training-Free Audio Description Generation}. ICCV, 2025. \url{https://arxiv.org/abs/2504.01020}.
+\bibitem{videohallucer} Y. Wang et al. \emph{VideoHallucer: Evaluating Intrinsic and Extrinsic Hallucinations in Large Video-Language Models}. 2024. \url{https://arxiv.org/abs/2406.16338}.
 \bibitem{course} S. Xie. \emph{Computer Vision, Fall 2026: Project Requirements}. \href{https://www.sainingxie.com/cv-fall2026/project/}{Course project page}.
 \end{thebibliography}
 

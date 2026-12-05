@@ -17,16 +17,18 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def bound_rows(manifest, results):
-    expected = {(c['id'], v) for c in manifest['cases'] for v in VARIANTS}
+def bound_rows(manifest, results, variants=VARIANTS):
+    if not variants or variants[0] != "direct4" or len(set(variants)) != len(variants):
+        raise ValueError("variants require direct4 baseline and distinct alternatives")
+    expected = {(c['id'], v) for c in manifest['cases'] for v in variants}
     rows = {(r['case_id'], r['variant']): r for r in results['rows']}
     if len(rows) != len(results['rows']) or set(rows) != expected:
         raise ValueError('missing, extra or duplicate result rows')
     return rows
 
 
-def template(manifest, results, sheets):
-    rows = bound_rows(manifest, results)
+def template(manifest, results, sheets, variants=VARIANTS):
+    rows = bound_rows(manifest, results, variants)
     cases = []
     for case in manifest['cases']:
         cases.append({
@@ -39,7 +41,7 @@ def template(manifest, results, sheets):
                 'supported_fact_ids': None, 'unsupported_assertions': None,
                 'missed_visible_events': None, 'compression_losses': None,
                 'notes': None,
-            } for v in VARIANTS}})
+            } for v in variants}})
     return {
         'reviewer_type': 'agent_visual_review', 'reviewer': None,
         'instructions': (
@@ -49,13 +51,13 @@ def template(manifest, results, sheets):
             'For each variant record supported fact IDs, unsupported assertions, missed visible '
             'events, compression losses and notes. Use empty lists when none; null means unreviewed. '
             'A generation failure retains an empty supported-fact list. Same-model support labels '
-            'do not replace visual review. Mark complete only after reviewing all four variants.'),
+            'do not replace visual review. Mark complete only after reviewing every declared variant.'),
         'cases': cases,
     }
 
 
-def summarize(manifest, results, review):
-    rows = bound_rows(manifest, results)
+def summarize(manifest, results, review, variants=VARIANTS):
+    rows = bound_rows(manifest, results, variants)
     cases = {c['id']: c for c in manifest['cases']}
     reviewed = {c['case_id']: c for c in review['cases']}
     if len(reviewed) != len(review['cases']) or set(reviewed) != set(cases):
@@ -76,8 +78,8 @@ def summarize(manifest, results, review):
             if (not fact['id'] or not fact['description'].strip() or not fact['evidence_frames']
                     or not set(fact['evidence_frames']) <= positions):
                 raise ValueError('fact requires target-frame evidence: '+ident)
-        if set(entry['reviews']) != set(VARIANTS):
-            raise ValueError('all four variants must be reviewed: '+ident)
+        if set(entry['reviews']) != set(variants):
+            raise ValueError('all declared variants must be reviewed: '+ident)
         for v, r in entry['reviews'].items():
             result = rows[ident, v]
             if r['text'] != result['text'] or r['generation_error'] != result['error']:
@@ -94,7 +96,7 @@ def summarize(manifest, results, review):
     for cohort in ('systematic', 'regression'):
         selected = [c for c in cases.values() if cohort in c['cohorts']]
         comparisons = {}
-        for variant in VARIANTS[1:]:
+        for variant in variants[1:]:
             counts = Counter()
             gain_videos = set()
             details = []
@@ -137,6 +139,8 @@ def main():
     p.add_argument('--root', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--review', type=Path)
+    p.add_argument('--variants', nargs='+', default=VARIANTS,
+                   choices=(*VARIANTS, 'target_last8'))
     args = p.parse_args()
     manifest_path, results_path = args.root/'manifest.json', args.root/'results.json'
     manifest, results = read(manifest_path), read(results_path)
@@ -148,10 +152,10 @@ def main():
         review = read(args.review)
         if review['source_sha256'] != binding:
             raise ValueError('review/source mismatch')
-        report = summarize(manifest, results, review)
+        report = summarize(manifest, results, review, args.variants)
         report['review_sha256'] = sha(args.review)
     else:
-        report = template(manifest, results, read(args.root/'contact-sheets.json'))
+        report = template(manifest, results, read(args.root/'contact-sheets.json'), args.variants)
     report['source_sha256'] = binding
     report['review_script_sha256'] = sha(Path(__file__))
     with args.output.open('x') as f:
