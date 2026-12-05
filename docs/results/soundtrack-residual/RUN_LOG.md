@@ -63,6 +63,7 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-05 | 58184 | n2c48m24 | 688734a | caption QA: rebuild EgoSchema media (500 clips, 2 fps, 768 px) + CLIP features + U/V_local frame-QA inputs from the raw videos (`qa_egoschema_prepare.sbatch`), code from main 714cbaa | FAILED 1:0 after 13 s: source hashes matched the frozen protocol, then the media step crashed because Python 3.14's default forkserver workers cannot re-import a script read from stdin. Fixed in a338b63 (fork workers). An earlier attempt with --mem=24G was rejected by sbatch (partition cap) |
 | 2026-12-05 | 58186 | n2c48m24 | a338b63 | caption QA: EgoSchema rebuild, resubmit of 58184 | COMPLETED 0:0 in 1 h 18 min: media 500/500 complete (no audio, frame coverage OK), CLIP features on CPU (72 min), four input files (pilot 10 + held-out 490, U and V_local; sha256 in `qa/egoschema/reports/inputs.sha256`) |
 | 2026-12-05 | 58205 | c12m85-a100-1 | a338b63 | caption QA pilot (`qa_caption_run.sbatch`, SPLIT=pilot): frame QA on rebuilt pixels, captions P0, caption QA, question-only, scores; code from main 714cbaa | COMPLETED 0:0 in 11 min 37 s; QA_DONE; all answers valid. Results under the caption-QA section |
+| 2026-12-05 | 58210 | c12m85-a100-1 | 1226d01 | caption QA held-out (490 questions), SPLIT=heldout, OVER_BUDGET=truncate, --time=12:00:00; code from main 714cbaa | submitted |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
