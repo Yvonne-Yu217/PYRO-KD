@@ -1511,3 +1511,6 @@ User-performed credential import is requested; do not resubmit existing jobs.
 
 ## Common-budget correction in progress
 CPU 57697 (burst-1a0209cf8a61421d) failed on integer/string JSON quota-key comparison. Read-only real-data verification found identical selected evidence and reference outputs. Corrected serialization comparison; v2 uses a new immutable source/output identity. No Phase 3 GPU job submitted yet. Owned command allocation 57693 is active.
+
+## Coverage-first follow-up
+Budget-only CPU 57711 completed preparation. Its geometry gate fails on video 604 (hierarchical occupied minute bins 10 -> 9); no new inference for v2. Overall hierarchical mean bins 32.67 -> 33.00, flat evidence unchanged, zero export deletions. CPU 57724, tag burst-dc9a62de217345fe, prepares coverage-first v3 in a separate immutable b7ebbe5 worktree. Pilot geometry passes; only V-hierarchical evidence changes. Long geometry is still being prepared. GPU launcher remains unsubmitted until both geometries pass and are hash-frozen; it will gate any long inference on ten valid pilot answers with at least 8 correct.

@@ -222,5 +222,16 @@
     "job_id": "57711",
     "phase": "common-budget-before-selection",
     "submitted_script_sha256": "e34c4158d3485c9afa1cd5b657fd1b5fa3a2da186264ffc34828f972c49d3eca"
+  },
+  {
+    "tag": "burst-dc9a62de217345fe",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/fixed-budget-prepare-v3",
+    "script": "/scratch/yy5919/pyro-information-value-20261203/jobs/fixed-budget-prepare-v3/information_fixed_budget_prepare.sbatch",
+    "account": "csci_ga_2271-2026fa",
+    "partition": "n2c48m24",
+    "state": "submitted",
+    "job_id": "57724",
+    "phase": "coverage-first-allocation",
+    "submitted_script_sha256": "a65112c7485d2a39f9d03ba40ffcf1f6b10534766ea46f34afe2c8d6687c8d80"
   }
 ]

@@ -159,3 +159,23 @@ that the new selector improves semantic quality.
 Artifact SHA256 values and completed job identities are in
 [provenance.json](provenance.json). The original report and tables are preserved
 in `../report`; these added experiments have a separate identity.
+
+## Budget and coverage follow-up
+
+The [budget-only geometry control](budget-control-geometry.json) is complete.
+It reproduces the original selections, fixes common K before selection and
+exports every selected moment. All ten pilot videos retain identical evidence.
+On the twelve long videos, hierarchical mean occupied minute bins increase
+from 32.67 to 33.00, but video 604 drops from ten bins to nine. This fails the
+predeclared requirement that no video's hierarchical bin count decrease, so
+this control receives no new QA inference. Flat, uniform and audio controls
+retain byte-identical evidence and predictions.
+
+The failure exposes a second mechanism: when the half-budget reserve is smaller
+than the number of equal-duration bins, largest-remainder ties favor early bins.
+A separately frozen coverage-first revision reserves one per eligible bin when
+possible, otherwise spreading K reserved bins across the full temporal order,
+then spends remaining slots globally. Importance, novelty and audio penalties
+are unchanged. The new [pilot geometry](coverage-first-pilot-geometry.json)
+passes; changed evidence must next pass a ten-question GPU development gate
+before any repeated long-video QA. Results are not yet available for this revision.

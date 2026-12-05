@@ -148,6 +148,38 @@ def main():
             'Agent visual review of 20 systematic development windows. Gain and loss count windows with added or omitted supported target facts relative to direct four-frame descriptions; mixed windows count in both. Unsup. counts windows with at least one unsupported assertion. Four known regressions are reported separately.')
         content=content.replace(r'\end{table}',r'\label{tab:context}'+'\n'+r'\end{table}')
         save('context-results.tex',content)
+    budget_text=''
+    if (DATA/'budget-control-geometry.json').exists():
+        control=read('budget-control-geometry.json')
+        assert not control['geometry_gate'] and control['export_deletions']==0
+        budget_text=('\\subsection{Repairing budget allocation without changing utility}\n'
+            'A label-free follow-up freezes common K before selection. It exactly reproduces the original selections and preserves all ten pilot inputs. '
+            'Long-video hierarchical mean occupied minute bins rise from 32.67 to 33.00, but one video falls from ten bins to nine. '
+            'This fails the prespecified no-decrease gate, so the budget-only revision receives no new QA inference. '
+            'With scarce reservations, equal-share largest-remainder ties favor early bins.\n\n')
+    if (DATA/'coverage-first-geometry.json').exists():
+        geometry=read('coverage-first-geometry.json')
+        ds=[d for d in geometry['diagnostics'] if d['condition']=='V-hierarchical']
+        mean=sum(d['new_bin_count'] for d in ds)/len(ds)
+        budget_text+=('A separate coverage-first revision reserves one candidate per eligible minute bin when K permits; '
+            'otherwise it spreads K reserved bins uniformly through temporal order. Remaining slots compete globally, with unchanged utility and novelty memory. '
+            f'It covers {mean:.2f} minute bins per video on average, with zero export deletions. '
+            'Its input files, image hashes and geometry are frozen before answering.\n\n')
+    if (DATA/'coverage-first-pilot-gate.json').exists():
+        gate=read('coverage-first-pilot-gate.json')
+        budget_text+=(f'The ten-question development gate scores {gate["correct"]}/10, versus the original hierarchical 8/10. '
+            +('It passes the prespecified requirement of ten valid answers and at least eight correct. '
+              if gate['passed'] else 'It fails the prespecified requirement of ten valid answers and at least eight correct, so no long-video inference is run. ')
+            +'The ten-question gate is a development decision, not evidence of generalization.\n\n')
+    if (DATA/'coverage-first-comparison.json').exists():
+        comparison=read('coverage-first-comparison.json')
+        for row in comparison['contrasts']:
+            name=row['condition'];before=round(36*comparison['accuracy_before'][name]);after=round(36*comparison['accuracy_after'][name])
+            budget_text+=(f'{name} changes from {before}/36 to {after}/36; the video-clustered difference is '
+                f'{100*row["mean_diff"]:.2f} percentage points, 95\\% bootstrap interval '
+                f'[{100*row["ci_low"]:.2f}, {100*row["ci_high"]:.2f}], '+probability(row['holm_p'],r'p_{\mathrm{Holm}}')+'. ')
+        budget_text+='These two comparisons form a separate frozen family. The already exposed twelve-video subset is a descriptive repeated evaluation; both budget timing and quota policy differ from the original hierarchy.\n'
+    save('budget-results.tex',budget_text)
     accounting_path=DATA/'compute-accounting.json'
     if accounting_path.exists():
         accounting=read(accounting_path.name)

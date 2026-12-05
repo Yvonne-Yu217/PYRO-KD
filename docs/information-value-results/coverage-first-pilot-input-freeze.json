@@ -1,0 +1,29 @@
+{
+  "git_sha": "b7ebbe5862614b6fae9a3944770c23f15d6beb69",
+  "script_sha256": "902d1d3463dd61b766d2b49d1722a323f825b7fa1676e23f47fd8b8022072160",
+  "selector_sha256": "249c1b1114960772fb6a3c8ca636207703d3b6e67fe71931395d2f69e0e7923e",
+  "source": "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5",
+  "source_sha256": {
+    "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/prepared.json": "9b2293b5f5131898d321edc25b93cbfc931865c53fa2134a87cc4865b6e3c533",
+    "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/selection.json": "50870dcd41109b3f737647696e399daa304b8c4371c2b7a5acc19d0893cd063d",
+    "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-inputs/U-matched.jsonl": "ba8f0c3486ee995a148c36577b095895440c68d5d10a7fbe8d8bdaa6b3609f01",
+    "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-inputs/V-flat.jsonl": "7d6077408f3e0faff89615865ab8bc9a2749822f373f1bd45c3bc457f19b8fc3",
+    "/scratch/yy5919/pyro-information-value-20261203/ego-pilot-v5/qa-inputs/V-hierarchical.jsonl": "dbb6f8a480e9d706e8baae5bc84cb04774327ba806c11083b464667ab2546e4e"
+  },
+  "facts_digest": "7dc1b8d3e7948395a6b5e8447fdc62386273c32d7b78101ce09f8d3dc7a2c6a3",
+  "budgets": {
+    "07a9d3ee-6d81-4bb4-ba24-f8555f8b1929": 15,
+    "425f2fb4-a2a7-4925-94b5-25f6b0b85f78": 15,
+    "643d9ff3-8780-4c7f-84e2-290c16b8c3c1": 15,
+    "6d2092d3-8e9c-4097-841c-beec3c816410": 15,
+    "811deb7d-78a8-4aed-8a7e-cb340ce8670d": 15,
+    "86cb525a-d61c-46f1-9c5f-cc7284184900": 15,
+    "c4bdfb22-e10a-49a0-a8fe-60ec2b966b56": 15,
+    "df060e0b-bd32-4e38-939f-f15919b836ae": 15,
+    "e8b15979-31a5-4647-a61c-b1f5f079c74e": 15,
+    "fdfe8e9a-b21b-4156-9f56-52d223e4e3dd": 15
+  },
+  "reference_check": true,
+  "coverage_first": true,
+  "scope": "label-free geometry; K frozen from prior matched evidence before selection"
+}
