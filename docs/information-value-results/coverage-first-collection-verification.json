@@ -1,0 +1,6 @@
+{
+  "pilot_recomputed": true,
+  "pilot_correct": 7,
+  "pilot_reference_sha256": "9f1cff87792b72ba48d9faf629a1daff3ae9b20970b61abc12a7ef05329d2823",
+  "pilot_score_sha256": "23af658515eab2e71f8a32b52e881649a78b7752486d051a14383c40a189cb57"
+}

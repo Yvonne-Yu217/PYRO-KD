@@ -146,8 +146,8 @@ losses on the20 systematic cases. Better target presentation repairs some
 errors, but does not establish an improvement over the original4-frame input.
 No held-out rerun uses these unsuccessful variants.
 
-[Final batch accounting](compute-accounting.json) verifies32 terminal jobs:
-9.88 allocated GPU-hours and161.25 CPU-hours, retaining failures and restart
+[Current batch accounting](compute-accounting.json) verifies37 terminal jobs:
+9.95 allocated GPU-hours and168.32 CPU-hours, retaining failures and restart
 counts. Temporary command allocations and historical caching are excluded.
 All24 new captions and48 cached controls are preserved in
 [target-order-results.json](target-order-results.json); request fingerprints
@@ -178,8 +178,31 @@ possible, otherwise spreading K reserved bins across the full temporal order,
 then spends remaining slots globally. Importance, novelty and audio penalties
 are unchanged. The new [long-video geometry](coverage-first-geometry.json) passes: mean coverage
 is 34.25 minute bins, with six videos improving and six unchanged. The
-[pilot geometry](coverage-first-pilot-geometry.json) also passes. A100 job 57761
-runs a ten-question development gate before any repeated long-video QA.
-Answering results are not yet available.
+[pilot geometry](coverage-first-pilot-geometry.json) also passes.
+
+The completed [pilot gate](coverage-first-pilot-gate.json) fails: the revision
+scores **7/10**, versus the original hierarchy's **8/10**, with ten valid
+answers, no gains and one regression. A100 job 57761 completed 0:0 in249seconds;
+CPU57763 records the [deliberate long-inference skip](coverage-first-long-inference-skipped.json).
+No repeated long-video or490-question evaluation uses this failed revision.
+[Independent rescoring](coverage-first-collection-verification.json) and
+[all ten per-question rows](coverage-first-pilot-per-question.csv) preserve the result.
+
+The [case audit](coverage-first-pilot-audit.json) finds five changed input sets
+and one answer change. In the regression, a66-second window is replaced with
+a42-second window, while56/60 frames and all three minute bins stay unchanged.
+The answer changes from organizing kitchen items to cleaning the kitchen.
+Agent inspection of all eight changed frames shows object handling in both
+windows; neither establishes wiping or washing. This does not identify a unique
+lost decisive action. Every selected fact in this case has maximum importance3,
+so lexical novelty and reservation order drive the choice. Improved temporal
+coverage has not established improved action-information preservation.
+
+The next semantic hypothesis is grounded actor-action-object facts and supported
+state changes, with redundancy measured by conveyed information across the
+sequence. Audio-only selection estimates narration opportunities and unresolved
+audio cues; audiovisual selection discounts only facts already conveyed by the
+soundtrack. Representation, semantic redundancy and audio coverage require
+separate development ablations. No GPU experiment for this hypothesis is running.
 
 ![Per-video coverage at fixed budgets](budget-coverage.png)

@@ -1,0 +1,11 @@
+id,old_correct,new_correct,old_prediction,new_prediction,answer_index,frames_per_condition,removed_moments,added_moments,old_minute_bins,new_minute_bins
+07a9d3ee-6d81-4bb4-ba24-f8555f8b1929,False,False,2,2,0,60,[],[],3,3
+425f2fb4-a2a7-4925-94b5-25f6b0b85f78,True,True,4,4,4,60,[30.0],[126.0],3,3
+643d9ff3-8780-4c7f-84e2-290c16b8c3c1,True,False,0,1,0,60,[66.0],[42.0],3,3
+6d2092d3-8e9c-4097-841c-beec3c816410,True,True,0,0,0,60,"[34.0, 118.0]","[66.0, 174.0]",3,3
+811deb7d-78a8-4aed-8a7e-cb340ce8670d,True,True,3,3,3,60,[],[],3,3
+86cb525a-d61c-46f1-9c5f-cc7284184900,True,True,4,4,4,60,[90.0],[86.0],3,3
+c4bdfb22-e10a-49a0-a8fe-60ec2b966b56,True,True,1,1,1,60,[],[],3,3
+df060e0b-bd32-4e38-939f-f15919b836ae,False,False,1,1,0,60,[],[],3,3
+e8b15979-31a5-4647-a61c-b1f5f079c74e,True,True,1,1,1,60,"[10.0, 70.0, 82.0, 122.0]","[18.0, 94.0, 118.0, 126.0]",3,3
+fdfe8e9a-b21b-4156-9f56-52d223e4e3dd,True,True,2,2,2,60,[],[],3,3

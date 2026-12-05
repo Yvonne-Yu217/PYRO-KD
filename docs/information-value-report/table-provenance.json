@@ -12,9 +12,9 @@
     "docs/information-value-results/target-order-review-summary.json": "b3f739427b571788bfc4ad33ed1d8e6e488f3aba9393e22f77c71a86b8c2aa3f",
     "docs/information-value-results/budget-control-geometry.json": "594aa597c8f61a7b9bda4034f728d93d7073f61dab6248800950b5bc9fd988c0",
     "docs/information-value-results/coverage-first-geometry.json": "58a8134c765984e59fdb73004e3b53b71506c37dcb3a2c215523c4f02cfa7bae",
-    "docs/information-value-results/compute-accounting.json": "dd0900633c96ccf8811e1524ac86bb24c50e94c0623e07f32b121f4365550392"
+    "docs/information-value-results/coverage-first-pilot-gate.json": "d66f6688f6f070a900ccd95983c38f493ec9d72ad9dba1b7027ea10c73e4d86f",
+    "docs/information-value-results/coverage-first-pilot-audit.json": "04f1c8a37d3def82f66af553473a4cbc2004a38fb8f67d6ac1abf36d2caf076d",
+    "docs/information-value-results/compute-accounting.json": "943aaef860d197b588eeaec308f0b0fc5d69e0b7003237882a0dbdc66733b0fd"
   },
-  "pending": [
-    "coverage-first pilot gate and conditional long QA"
-  ]
+  "pending": []
 }

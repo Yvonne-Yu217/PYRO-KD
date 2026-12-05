@@ -1,0 +1,297 @@
+{
+  "scope": "Post-score development failure analysis; no held-out re-evaluation; visual observations are agent review",
+  "source_sha256": {
+    "reference-pilot-inputs.jsonl": "dbb6f8a480e9d706e8baae5bc84cb04774327ba806c11083b464667ab2546e4e",
+    "qa-inputs/V-hierarchical.jsonl": "86b9772713d8d359d5c92bd145f7b00a36375ff793d29851099dc07bbb483b8b",
+    "reference-pilot-evaluation.json": "9f1cff87792b72ba48d9faf629a1daff3ae9b20970b61abc12a7ef05329d2823",
+    "qa-evaluation/V-hierarchical.json": "23af658515eab2e71f8a32b52e881649a78b7752486d051a14383c40a189cb57",
+    "reference-selection.json": "50870dcd41109b3f737647696e399daa304b8c4371c2b7a5acc19d0893cd063d",
+    "selection.json": "ff73c4ca890ba0173b90829f4ad649a4695fe8eaee0cd41d9ff7e8bc6b6eed55",
+    "qa-predictions/V-hierarchical.jsonl": "8d59584b9fd2fc5a75d565ba1026c792c34444d42d4745ad61c4e1a9b319d3f4",
+    "regression-frames/manifest.json": "cd17f7b3ad5be2609b973b4af159b041d981d238a1557743366d90e97ccbff38"
+  },
+  "summary": {
+    "questions": 10,
+    "old_correct": 8,
+    "new_correct": 7,
+    "gains": 0,
+    "losses": 1,
+    "changed_evidence_videos": 5,
+    "valid": 10,
+    "frame_count_per_condition": 600
+  },
+  "rows": [
+    {
+      "id": "07a9d3ee-6d81-4bb4-ba24-f8555f8b1929",
+      "old_correct": false,
+      "new_correct": false,
+      "old_prediction": 2,
+      "new_prediction": 2,
+      "answer_index": 0,
+      "frames_per_condition": 60,
+      "removed_moments": [],
+      "added_moments": [],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    },
+    {
+      "id": "425f2fb4-a2a7-4925-94b5-25f6b0b85f78",
+      "old_correct": true,
+      "new_correct": true,
+      "old_prediction": 4,
+      "new_prediction": 4,
+      "answer_index": 4,
+      "frames_per_condition": 60,
+      "removed_moments": [
+        30.0
+      ],
+      "added_moments": [
+        126.0
+      ],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    },
+    {
+      "id": "643d9ff3-8780-4c7f-84e2-290c16b8c3c1",
+      "old_correct": true,
+      "new_correct": false,
+      "old_prediction": 0,
+      "new_prediction": 1,
+      "answer_index": 0,
+      "frames_per_condition": 60,
+      "removed_moments": [
+        66.0
+      ],
+      "added_moments": [
+        42.0
+      ],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    },
+    {
+      "id": "6d2092d3-8e9c-4097-841c-beec3c816410",
+      "old_correct": true,
+      "new_correct": true,
+      "old_prediction": 0,
+      "new_prediction": 0,
+      "answer_index": 0,
+      "frames_per_condition": 60,
+      "removed_moments": [
+        34.0,
+        118.0
+      ],
+      "added_moments": [
+        66.0,
+        174.0
+      ],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    },
+    {
+      "id": "811deb7d-78a8-4aed-8a7e-cb340ce8670d",
+      "old_correct": true,
+      "new_correct": true,
+      "old_prediction": 3,
+      "new_prediction": 3,
+      "answer_index": 3,
+      "frames_per_condition": 60,
+      "removed_moments": [],
+      "added_moments": [],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    },
+    {
+      "id": "86cb525a-d61c-46f1-9c5f-cc7284184900",
+      "old_correct": true,
+      "new_correct": true,
+      "old_prediction": 4,
+      "new_prediction": 4,
+      "answer_index": 4,
+      "frames_per_condition": 60,
+      "removed_moments": [
+        90.0
+      ],
+      "added_moments": [
+        86.0
+      ],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    },
+    {
+      "id": "c4bdfb22-e10a-49a0-a8fe-60ec2b966b56",
+      "old_correct": true,
+      "new_correct": true,
+      "old_prediction": 1,
+      "new_prediction": 1,
+      "answer_index": 1,
+      "frames_per_condition": 60,
+      "removed_moments": [],
+      "added_moments": [],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    },
+    {
+      "id": "df060e0b-bd32-4e38-939f-f15919b836ae",
+      "old_correct": false,
+      "new_correct": false,
+      "old_prediction": 1,
+      "new_prediction": 1,
+      "answer_index": 0,
+      "frames_per_condition": 60,
+      "removed_moments": [],
+      "added_moments": [],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    },
+    {
+      "id": "e8b15979-31a5-4647-a61c-b1f5f079c74e",
+      "old_correct": true,
+      "new_correct": true,
+      "old_prediction": 1,
+      "new_prediction": 1,
+      "answer_index": 1,
+      "frames_per_condition": 60,
+      "removed_moments": [
+        10.0,
+        70.0,
+        82.0,
+        122.0
+      ],
+      "added_moments": [
+        18.0,
+        94.0,
+        118.0,
+        126.0
+      ],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    },
+    {
+      "id": "fdfe8e9a-b21b-4156-9f56-52d223e4e3dd",
+      "old_correct": true,
+      "new_correct": true,
+      "old_prediction": 2,
+      "new_prediction": 2,
+      "answer_index": 2,
+      "frames_per_condition": 60,
+      "removed_moments": [],
+      "added_moments": [],
+      "old_minute_bins": 3,
+      "new_minute_bins": 3
+    }
+  ],
+  "regression": {
+    "id": "643d9ff3-8780-4c7f-84e2-290c16b8c3c1",
+    "question": "In this video, what do you consider to be the primary objective of the main character (c)? please include a summary of the crucial actions performed that support your conclusion.",
+    "options": [
+      "C's primary objective in this video is to organize the various items in the kitchen.",
+      "In this video, c's primary objective or main goal is to thoroughly clean and tidy up the kitchen area.",
+      "C's primary objective in this video is to cook a meal.",
+      "In this particular video, c's primary objective is essentially to amuse and entertain the guests thoroughly.",
+      "C's primary objective in this particular video is solely focused on attempting to take a peaceful nap."
+    ],
+    "old_reserved_quotas": {
+      "0": 3,
+      "1": 2,
+      "2": 2
+    },
+    "new_reserved_quotas": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+    },
+    "selected_fact_importance_values": [
+      3
+    ],
+    "swapped_facts": [
+      {
+        "event_time": 66.0,
+        "facts": [
+          {
+            "text": "person puts container on box person moves box",
+            "importance": 3,
+            "coverage": "unknown"
+          }
+        ],
+        "marginal_utility": 0.7777777777777778
+      },
+      {
+        "event_time": 42.0,
+        "facts": [
+          {
+            "text": "person moves box with cups inside it",
+            "importance": 3,
+            "coverage": "unknown"
+          }
+        ],
+        "marginal_utility": 0.7777777777777778
+      }
+    ],
+    "frame_manifest": [
+      {
+        "path": "/scratch/yy5919/pyro-kd-derived/cache/egoschema/643d9ff3-8780-4c7f-84e2-290c16b8c3c1/frames/000083.jpg",
+        "name": "000083.jpg",
+        "change": "added",
+        "time": 41.0,
+        "sha256": "0cf5990c862f824a3c0d73ed3872ab02bd429055856582ad36211344a78eadbb"
+      },
+      {
+        "path": "/scratch/yy5919/pyro-kd-derived/cache/egoschema/643d9ff3-8780-4c7f-84e2-290c16b8c3c1/frames/000084.jpg",
+        "name": "000084.jpg",
+        "change": "added",
+        "time": 41.5,
+        "sha256": "8a00c7aa5462fecaae46559f69bda5d3cf1f366b60224eb9d1be92680a9b5514"
+      },
+      {
+        "path": "/scratch/yy5919/pyro-kd-derived/cache/egoschema/643d9ff3-8780-4c7f-84e2-290c16b8c3c1/frames/000086.jpg",
+        "name": "000086.jpg",
+        "change": "added",
+        "time": 42.5,
+        "sha256": "9d94e2e7445c6f46eb29bbc2c1ec02193c4b0b87e975cb424ecfbe597214809a"
+      },
+      {
+        "path": "/scratch/yy5919/pyro-kd-derived/cache/egoschema/643d9ff3-8780-4c7f-84e2-290c16b8c3c1/frames/000087.jpg",
+        "name": "000087.jpg",
+        "change": "added",
+        "time": 43.0,
+        "sha256": "2a2ba2ef8f8f3cddfd9b730abda516d2973cc7de3357257ccf661b0ffdf54ca8"
+      },
+      {
+        "path": "/scratch/yy5919/pyro-kd-derived/cache/egoschema/643d9ff3-8780-4c7f-84e2-290c16b8c3c1/frames/000131.jpg",
+        "name": "000131.jpg",
+        "change": "removed",
+        "time": 65.0,
+        "sha256": "039cda37391f2210a985334191a666cc8d037d38e97776989e3044f9233d7c5c"
+      },
+      {
+        "path": "/scratch/yy5919/pyro-kd-derived/cache/egoschema/643d9ff3-8780-4c7f-84e2-290c16b8c3c1/frames/000132.jpg",
+        "name": "000132.jpg",
+        "change": "removed",
+        "time": 65.5,
+        "sha256": "ec05c6dba5416f7662b612af10aabdc42ab80ca9dae011dccdf59e8e6f908315"
+      },
+      {
+        "path": "/scratch/yy5919/pyro-kd-derived/cache/egoschema/643d9ff3-8780-4c7f-84e2-290c16b8c3c1/frames/000134.jpg",
+        "name": "000134.jpg",
+        "change": "removed",
+        "time": 66.5,
+        "sha256": "b972e5ce9400dc567009ec539fe8ad9c91ff2d81bea5cbe980d8a07f1c2c9bb8"
+      },
+      {
+        "path": "/scratch/yy5919/pyro-kd-derived/cache/egoschema/643d9ff3-8780-4c7f-84e2-290c16b8c3c1/frames/000135.jpg",
+        "name": "000135.jpg",
+        "change": "removed",
+        "time": 67.0,
+        "sha256": "002efca6d8d34a4ae91543084565eb21245b4fc0364a5b0936c21b39b2116951"
+      }
+    ],
+    "observations": [
+      "Added frames at 41.0, 41.5, 42.5 and 43.0 seconds show hands handling a cardboard box containing cups or mugs on a kitchen worktop.",
+      "Removed frames at 65.0, 65.5, 66.5 and 67.0 seconds show hands handling objects beside or within a box containing kitchen utensils and containers.",
+      "Both frame groups contain evidence of handling or organizing items. Neither inspected group establishes wiping or washing.",
+      "The old and new sets both occupy all three minute bins. The quota change replaces one four-frame window while keeping the other 56 frames.",
+      "Every selected fact in this case has importance 3. Lexical novelty and reservation order, rather than distinct importance levels, drive selection differences."
+    ],
+    "interpretation": "This single regression demonstrates answer sensitivity to evidence substitution. It does not establish that the removed window uniquely proves the video objective or that the replacement is intrinsically worse. Temporal bin coverage does not validate action-level information preservation."
+  }
+}

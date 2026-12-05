@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "expected": 10,
+  "correct": 7,
+  "status_counts": {
+    "valid": 10,
+    "invalid_answer": 0,
+    "generation_error": 0,
+    "missing": 0
+  },
+  "threshold_correct": 8,
+  "score_sha256": "23af658515eab2e71f8a32b52e881649a78b7752486d051a14383c40a189cb57"
+}

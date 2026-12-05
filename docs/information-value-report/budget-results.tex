@@ -3,4 +3,6 @@ A label-free follow-up freezes common K before selection. It exactly reproduces 
 
 A separate coverage-first revision reserves one candidate per eligible minute bin when K permits; otherwise it spreads K reserved bins uniformly through temporal order. Remaining slots compete globally, with unchanged utility and novelty memory. It covers 34.25 minute bins per video on average, with zero export deletions. Coverage increases on 6 of twelve videos and remains equal on the rest. Its input files, image hashes and geometry are frozen before answering.
 
-The prespecified development-answer gate is pending.
+The ten-question development gate scores 7/10, versus the original hierarchical 8/10. It fails the prespecified requirement of ten valid answers and at least eight correct, so no long-video inference is run. The ten-question gate is a development decision, not evidence of generalization.
+
+The case audit finds five changed input sets, zero answer gains and one regression. In the regression, replacing the 66-second window with the 42-second window retains 56 of 60 frames and all three minute bins. The answer changes from organizing kitchen items to cleaning the kitchen. Agent inspection of all eight changed frames shows object handling in both windows, without establishing wiping or washing. Every selected fact in this case has maximum importance 3, so lexical novelty and reservation order drive the choice. This demonstrates answer sensitivity to substitution; it does not isolate a uniquely decisive lost action.

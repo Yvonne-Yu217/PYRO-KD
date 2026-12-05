@@ -176,6 +176,15 @@ def main():
             +('It passes the prespecified requirement of ten valid answers and at least eight correct. '
               if gate['passed'] else 'It fails the prespecified requirement of ten valid answers and at least eight correct, so no long-video inference is run. ')
             +'The ten-question gate is a development decision, not evidence of generalization.\n\n')
+    if (DATA/'coverage-first-pilot-audit.json').exists():
+        audit=read('coverage-first-pilot-audit.json')
+        assert audit['summary']['gains']==0 and audit['summary']['losses']==1
+        budget_text+=('The case audit finds five changed input sets, zero answer gains and one regression. '
+            'In the regression, replacing the 66-second window with the 42-second window retains 56 of 60 frames and all three minute bins. '
+            'The answer changes from organizing kitchen items to cleaning the kitchen. '
+            'Agent inspection of all eight changed frames shows object handling in both windows, without establishing wiping or washing. '
+            'Every selected fact in this case has maximum importance 3, so lexical novelty and reservation order drive the choice. '
+            'This demonstrates answer sensitivity to substitution; it does not isolate a uniquely decisive lost action.\n\n')
     if (DATA/'coverage-first-comparison.json').exists():
         comparison=read('coverage-first-comparison.json')
         for row in comparison['contrasts']:

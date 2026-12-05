@@ -1,19 +1,25 @@
 {
-  "pdf_sha256": "6c6c82acd0b43067aa44e972d958cd2f1d27c385518b3680d19aa75634c2ee70",
-  "main_tex_sha256": "b6513738f19a0d9e61d98d7f65282ca236d43c60c9b7d6ce04164fcfed27eb24",
+  "pdf_sha256": "b5a7f8246300e1ace4ef3128c5d8459b14596e0a80de53cce119ee556c7e0cbc",
+  "main_tex_sha256": "1c3258c290d55f4065656a456d2691867171212df8961551771c527e95e7656e",
   "pages": 9,
-  "visual_review": "All nine final rendered pages inspected; no clipped text, overlapping elements or unresolved references. New coverage figure is readable.",
-  "table_provenance_sha256": "7d85f26f919015dbfeb87cb0147a1bc6212c7f60e56f6f74e63cd0063600bb74",
-  "scope": "Verified report checkpoint; coverage-first answer gate and conditional long QA remain pending.",
-  "completed_accounting_jobs": 32,
+  "visual_review": "All nine final rendered pages inspected; no clipped text, overlapping elements or unresolved references. Coverage figure, failed pilot, case audit and Agent Log are readable.",
+  "table_provenance_sha256": "345cdd99917a8b106c8369a807b024293c98b958df1755c875da0f4f39b59d77",
+  "verified_table_sources": 15,
+  "scope": "Completed coverage-first development follow-up; failed gate retained, long inference deliberately skipped. Semantic redesign remains a future hypothesis. Independent human quality judgments remain pending.",
+  "completed_accounting_jobs": 37,
+  "gpu_allocation_hours": 9.9525,
+  "cpu_allocation_hours": 168.31666666666663,
   "preparation_jobs": {
     "57697": "FAILED 1:0; serialized quota comparison",
     "57711": "COMPLETED 0:0; geometry gate failed",
     "57724": "COMPLETED 0:0; coverage-first geometry passed"
   },
-  "pending_batch_jobs": [
-    "57761",
-    "57763"
-  ],
-  "command_cleanup": "57790 cancellation requested and OOD verified completed; prior 57693 also completed. No active owned command allocation."
+  "answer_jobs": {
+    "57761": "COMPLETED 0:0; pilot 7/10; gate failed",
+    "57763": "COMPLETED 0:0; long inference skip recorded"
+  },
+  "pending_batch_jobs": [],
+  "command_cleanup": "Owned 57808 stopped; sessions and queue verify completed. No active experiment or owned command allocation.",
+  "pilot_score_recomputed": true,
+  "proposal_readback": "Own experiment tab updated; all four other tab bodies unchanged."
 }
