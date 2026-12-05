@@ -73,7 +73,8 @@ def available_slot(event, seconds, gaps, occupied, duration, max_delay=3.0, max_
 
 
 def select(candidates, *, k, duration, gaps=None, mode="flat", audio_penalty=True,
-           time_fraction=0.2, bin_seconds=60.0, qa=False, base_scores=False):
+           time_fraction=0.2, bin_seconds=60.0, qa=False, base_scores=False,
+           cache_novelty=False):
     """Greedy marginal utility, optionally with a half-budget temporal reserve.
 
     Hierarchical reserve uses largest remainder duration shares. Infeasible
@@ -90,12 +91,34 @@ def select(candidates, *, k, duration, gaps=None, mode="flat", audio_penalty=Tru
     selected, occupied, used, decisions = [], [], set(), []
     budget = duration * time_fraction
     eligible = [c for c in candidates if not c.get("error") and 0 <= c["event_time"] <= duration]
+    # Equivalent maximum-over-selected memory; retain the reference path for audits.
+    fact_tokens = {c['id']: [tokens(f['text']) for f in c.get('facts', [])]
+                   for c in eligible} if cache_novelty and not base_scores else {}
+    redundancy = {ident: [0.0] * len(fs) for ident, fs in fact_tokens.items()}
+
+    def cached_score(c):
+        terms = []
+        for f, duplicate in zip(c.get('facts', []), redundancy[c['id']]):
+            coverage = COVERAGE[f.get('coverage', 'unknown')] if audio_penalty else 0
+            terms.append(f['importance'] / 3 * (1 - coverage) * (1 - duplicate))
+        return sum(terms) / len(terms) if terms else 0.0
+
+    def remember(chosen):
+        for ident, fs in fact_tokens.items():
+            if ident in used:
+                continue
+            for i, x in enumerate(fs):
+                for y in fact_tokens[chosen['id']]:
+                    score = len(x & y) / len(x | y) if x and y else 0.0
+                    redundancy[ident][i] = max(redundancy[ident][i], score)
+
     def pick(bin_id=None):
         choices = []
         for c in eligible:
             if c["id"] in used or (bin_id is not None and int(c["event_time"] // bin_seconds) != bin_id):
                 continue
-            score = float(c["base_score"]) if base_scores else utility(c, selected, audio_penalty)
+            score = (float(c["base_score"]) if base_scores else cached_score(c)
+                     if cache_novelty else utility(c, selected, audio_penalty))
             if not math.isfinite(score) or score <= 1e-8:
                 continue
             seconds = float(c.get("tts_duration_seconds", c.get("estimated_seconds", 5.0)))
@@ -113,6 +136,8 @@ def select(candidates, *, k, duration, gaps=None, mode="flat", audio_penalty=Tru
         selected.append({**c, "time": start, "marginal_utility": -neg,
                          "scheduled_seconds": seconds, "delay_seconds": start - c["event_time"]})
         used.add(c["id"])
+        if cache_novelty and not base_scores:
+            remember(c)
         if not qa:
             occupied.append((start, start + seconds))
         return True

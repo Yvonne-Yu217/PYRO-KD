@@ -2568,3 +2568,28 @@ overfull boxes; every page was rendered and visually inspected. It includes
 all three frozen evaluations, both development follow-ups, measured resource
 accounting, references and the Agent Log appendix. Team contribution names and
 independent human quality judgments were not invented.
+
+### IV-30: continue from diagnosed selector failures
+
+The user requested continued research and experiments after the report checkpoint.
+Reread Netflix AD guidance, Shot-by-Shot and CoherentAD. The immediate controlled
+revision fixes K before selection, addressing the observed deletion of1,055
+selected moments per long-video method. Shot-aware representations and sequence
+scoring remain separate hypotheses so the budget experiment has one method change.
+The proposal's own tab records the geometry gate and two descriptive paired
+hierarchical comparisons before new code or inference; readback verified it.
+
+Added optional incremental novelty caching without changing the utility formula,
+tie rule, quotas or scheduler. Tests compare complete outputs against the original
+implementation across QA/AD, flat/hierarchical, audio penalties, ties, failures
+and multiple facts. All13 relevant tests passed. Real pilot preparation must
+also match both implementations, and all long original selections must be
+reproduced exactly before fixed-K selection. Export keeps all selected events;
+any shortfall fails instead of deleting other conditions' choices. Unchanged
+QA inputs and their original predictions are copied byte-for-byte; only changed
+conditions can receive new inference. Correctness labels do not enter geometry.
+
+Required reconnect succeeded with no active command allocation. Created owned
+CPU-only command57693 (a44b51ed-085a-4bbd-873d-b780f525f027) for submission,
+monitoring and collection. A GPU will be requested only after CPU inputs and
+the label-free geometry gate pass. Previous32-job results remain preserved.

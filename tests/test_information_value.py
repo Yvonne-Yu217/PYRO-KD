@@ -76,3 +76,23 @@ class InformationValueTests(unittest.TestCase):
 
 
 if __name__=='__main__': unittest.main()
+
+
+def test_incremental_novelty_is_exact_for_ties_multiple_facts_and_scheduling():
+    import random
+    rng = random.Random(7)
+    texts = ['a woman opens door', 'a woman closes door', 'rain falls',
+             'man carries a blue bag', 'the bag falls', 'a the', 'rain rain falls']
+    for trial in range(12):
+        cs = [candidate(i, rng.uniform(0, 180), rng.choice(texts),
+                        rng.choice([1,2,3]), rng.choice(['none','partial','full','unknown']))
+              for i in range(24)]
+        for c in cs[::3]:
+            c['facts'].append({'text':rng.choice(texts),'importance':2,'coverage':'unknown'})
+        cs[3]['error']='explicit_failure'
+        for mode in ('flat','hierarchical'):
+            for qa in (False,True):
+                for penalty in (False,True):
+                    kwargs=dict(k=12,duration=180,gaps=[(0,30),(40,180)],mode=mode,
+                                qa=qa,audio_penalty=penalty)
+                    assert select(cs,**kwargs)==select(cs,**kwargs,cache_novelty=True)
