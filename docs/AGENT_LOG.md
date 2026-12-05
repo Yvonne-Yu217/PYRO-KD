@@ -2593,3 +2593,6 @@ Required reconnect succeeded with no active command allocation. Created owned
 CPU-only command57693 (a44b51ed-085a-4bbd-873d-b780f525f027) for submission,
 monitoring and collection. A GPU will be requested only after CPU inputs and
 the label-free geometry gate pass. Previous32-job results remain preserved.
+
+### IV31: Serialized quota audit correction
+CPU preparation job 57697 failed before GPU inference: the reproduction audit compared Python integer quota keys against JSON string keys. A read-only real-data diagnostic verified exact cached/reference equality and exact equality with the old stored result after JSON normalization. Normalize only the stored-result comparison; do not change selector scores, order, quotas or source candidates. Preserve the failed v1 directory and launch a separate v2 preparation. Added the predeclared two-contrast fixed-budget report with a test that retains failures and rejects changed question membership.

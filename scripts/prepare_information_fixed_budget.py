@@ -83,7 +83,7 @@ def run(source,output,cache,reference_check=False):
                 kw=dict(duration=v['duration'],gaps=v['gaps'],mode=mode,audio_penalty=penalty,qa=True)
                 reproduced=select(cs,k=v['k'],cache_novelty=True,**kw)
                 baseline=old[ident,name]
-                if reproduced!={key:baseline[key] for key in reproduced}:raise ValueError('old selection mismatch '+ident+' '+name)
+                if json.loads(json.dumps(reproduced))!={key:baseline[key] for key in reproduced}:raise ValueError('old selection mismatch '+ident+' '+name)
                 if reference_check and reproduced!=select(cs,k=v['k'],**kw):raise ValueError('reference implementation differs')
                 chosen=select(cs,k=k,cache_novelty=True,**kw)
                 if chosen['realized_k']!=k:raise ValueError('fixed-budget shortfall '+ident+' '+name)

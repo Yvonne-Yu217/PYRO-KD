@@ -1508,3 +1508,6 @@ At11:46UTC, queue and sessions both returned confirmed OOD authentication expiry
 Last successful queue observation at11:45:32UTC:long56138 running34minutes,
 controls56185 pending. Command56576 was already stopped and verified complete.
 User-performed credential import is requested; do not resubmit existing jobs.
+
+## Common-budget correction in progress
+CPU 57697 (burst-1a0209cf8a61421d) failed on integer/string JSON quota-key comparison. Read-only real-data verification found identical selected evidence and reference outputs. Corrected serialization comparison; v2 uses a new immutable source/output identity. No Phase 3 GPU job submitted yet. Owned command allocation 57693 is active.

@@ -7,9 +7,9 @@
 #SBATCH --error=batch-%j.err
 set -euo pipefail
 IV_BASE=/scratch/yy5919/pyro-information-value-20261203
-cd "$IV_BASE/code-fixed-budget-v1"
-test "$(git rev-parse HEAD)" = "$(cat "$IV_BASE/fixed-budget-v1-source.sha")"
+cd "$IV_BASE/code-fixed-budget-v2"
+test "$(git rev-parse HEAD)" = "$(cat "$IV_BASE/fixed-budget-v2-source.sha")"
 export PYTHONUNBUFFERED=1
 source hpc/config.sh
-in_env ro "python scripts/prepare_information_fixed_budget.py --source $IV_BASE/ego-pilot-v5 --output $IV_BASE/fixed-budget-ego-pilot-v1 --cache-dir /scratch/yy5919/pyro-kd-derived/cache/egoschema --reference-check"
-in_env ro "python scripts/prepare_information_fixed_budget.py --source $IV_BASE/long-qa-v7 --output $IV_BASE/fixed-budget-long-v1 --cache-dir /scratch/yy5919/pyro-kd-derived/cache/video-mme-pr22-bridge-v1"
+in_env ro "python scripts/prepare_information_fixed_budget.py --source $IV_BASE/ego-pilot-v5 --output $IV_BASE/fixed-budget-ego-pilot-v2 --cache-dir /scratch/yy5919/pyro-kd-derived/cache/egoschema --reference-check"
+in_env ro "python scripts/prepare_information_fixed_budget.py --source $IV_BASE/long-qa-v7 --output $IV_BASE/fixed-budget-long-v2 --cache-dir /scratch/yy5919/pyro-kd-derived/cache/video-mme-pr22-bridge-v1"

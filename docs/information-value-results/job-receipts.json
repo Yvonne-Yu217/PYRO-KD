@@ -200,5 +200,16 @@
     "tag": "burst-6166975208ef4fc1",
     "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/target-order-probe-v1",
     "partition": "c12m85-a100-1"
+  },
+  {
+    "tag": "burst-1a0209cf8a61421d",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/fixed-budget-prepare-v1",
+    "script": "/scratch/yy5919/pyro-information-value-20261203/jobs/fixed-budget-prepare-v1/information_fixed_budget_prepare.sbatch",
+    "account": "csci_ga_2271-2026fa",
+    "partition": "n2c48m24",
+    "state": "submitted",
+    "job_id": "57697",
+    "phase": "common-budget-before-selection",
+    "submitted_script_sha256": "bbd1120f0994a83bd8ead8a992b74bf42d64b5d010d8a5d180616249df47a502"
   }
 ]
