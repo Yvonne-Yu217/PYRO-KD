@@ -140,7 +140,7 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--review', type=Path)
     p.add_argument('--variants', nargs='+', default=VARIANTS,
-                   choices=(*VARIANTS, 'target_last8'))
+                   choices=(*VARIANTS, 'target_last8', 'grounded4'))
     args = p.parse_args()
     manifest_path, results_path = args.root/'manifest.json', args.root/'results.json'
     manifest, results = read(manifest_path), read(results_path)

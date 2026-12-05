@@ -2659,3 +2659,15 @@ exporter computes it; softened "did not change timing"; added the AV trigger/sup
 numbers. Rebuilt main.pdf with tectonic (12 pages, no undefined references or overfull
 boxes; page 6 read). No new inference. Not verified: the long-video count range
 1,484 to 1,494 (no committed source found), references and dataset facts.
+
+### GA01: new grounded-action proposal and branch before inference
+
+User requested another evidence-driven research/code/A100 cycle. Read native Revision1.5 and retained MTG development checks, REFRAMED10dev/30evaluation clips, Ego10pilot/490evaluation and Video-MME12videos/36questions. Read Netflix guidance, Shot-by-Shot, CoherentAD and Kaushal et al.'s summarization objectives. Course project page confirms Agent Track verification, incremental commits,4-9 research pages and an Agent Log appendix. Browser search could not open the course page; a direct HTTPS read succeeded and the relevant requirements were inspected.
+
+Created the native Grounded Action Selection Plan tab t.c7fekhffur6w before creating branch research/ad-grounded-actions-20261205 or new experiment code. Verified the new content and unchanged bodies of all five prior tabs. The first experiment uses the identical24development cases and4target frames, with evidence-indexed action/state output; the existing20systematic-case visual gate controls expansion. Semantic novelty/coverage is conditional Stage2, not a claimed completed selector experiment. No held-out tuning, paid API or new data membership.
+
+Fetched latest main714cbaa and merged it with the completed prior experiment42d0112 in an isolated worktree. A docs/AGENT_LOG.md append conflict was resolved by retaining both complete histories. Main's changes are cleanup/report corrections, with no changed selector scoring. The current teammate baseline therefore retains its recorded algorithm provenance.
+
+HPC reconnect through the existing skill/CLI returned explicit OOD authentication expiry. Started user-performed auth-web import and continued independent preparation. No allocation or GPU submission was made while access was unavailable. New CPU and A100 launchers use a separate scratch root and immutable source check. Parser tests retain schema/word/token-limit failures; evidence indices are explicitly not independent grounding labels. The review helper reuses exact frozen target facts and baseline judgments, and rejects altered provenance.
+
+Verification:18 relevant tests passed; shell syntax and diff checks passed. A local synthetic replacement-output rehearsal seeded all24actual frozen review cases with unchanged target facts and baseline judgments; it produced no model result.
