@@ -15,7 +15,9 @@ from src.experiments.io import write_json
 
 VARIANT = 'grounded4'
 PROMPT = '''Describe only the observable content of these four TARGET frames.
-They are consecutive samples from one two-second interval, not four separate events.
+They are chronological samples from one two-second interval and may contain shot cuts.
+Do not interpret a cut to another person or scene as one subject changing state.
+An action must have consistent subject/object evidence within the same visible event.
 First compare the visible subject/object state in the earliest and latest supporting
 frames. Distinguish actual changes from camera movement, occlusion and uncertainty.
 Prefer the main observable action or interaction. When no action is established,
