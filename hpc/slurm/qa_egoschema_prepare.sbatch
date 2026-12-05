@@ -49,7 +49,7 @@ PY"
 
 step "media: 2 fps, 768 px, silent check (pilot + held-out, 12 workers)"
 in_env ro "python - <<'PY'
-import json, sys
+import json, multiprocessing, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 sys.path.insert(0, '.')
@@ -70,7 +70,8 @@ def one(ident):
                 'source_sha256': sha(src), 'manifest_sha256': sha(cache / ident / 'manifest.json')}
     except Exception as exc:
         return {'video_id': ident, 'complete': False, 'error': repr(exc)}
-with ProcessPoolExecutor(12) as pool:
+# Python 3.14 defaults to forkserver, which cannot re-import a script read from stdin (job 58184).
+with ProcessPoolExecutor(12, mp_context=multiprocessing.get_context('fork')) as pool:
     results = list(pool.map(one, ids))
 bad = [r for r in results if not r['complete']]
 json.dump({'complete': not bad, 'n': len(results), 'failed': bad, 'results': results},
