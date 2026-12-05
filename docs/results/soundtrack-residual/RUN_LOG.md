@@ -54,10 +54,11 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56575 | c12m85-a100-1 | b4de0c0 | **test**: generate + evaluate-generation + report (resubmit, no dependency) | COMPLETED (finished about 07:32 by the watcher's clock), all 11 runs. Redundancy metrics computed afterward on the login node from its outputs (same scripts as dev). |
 | 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | COMPLETED (24 min), all 11 runs. `sent_cos` unavailable: `all-mpnet-base-v2` was cached only at a pinned commit, not at `main`. The roberta-large pooler warnings come from BERTScore and are expected. |
 | 2026-12-05 | 58111 | interactive | - | command channel (4 h), after the user signed in to the portal again (the previous login expired) | died (HTTP 500) after about 1.5 h |
-| 2026-12-05 | 58116 | c12m85-a100-1 | 09cd6f3 | `reframed_dev_av_v2_repro_p1`: selector-only + moments + generate + evaluate-generation + report, `PYRO_P1` = Yvonne's shared copy | first attempt: NODE_FAIL on b-19-2 after 10 min, before the batch log was written; Slurm requeued it (Restarts=1) |
+| 2026-12-05 | 58116 | c12m85-a100-1 | 09cd6f3 | `reframed_dev_av_v2_repro_p1`: selector-only + moments + generate + evaluate-generation + report, `PYRO_P1` = Yvonne's shared copy | COMPLETED 0:0 (13 min) on the 8th start: NODE_FAIL on b-19-2 after 10 min, then six system requeues 7-10 min into each run (ending at 07:50, 08:00, ..., 08:40). Each restart reran from scratch; outputs are from the final run |
 | 2026-12-05 | 58123 | n2c48m24 | 802c124 | dev-only rebuild with silero-vad 6.2.3 (`sr_prepare_dev_vad623.sbatch`) into `reframed-vad623` and `reframed-dev-bridge-vad623` | COMPLETED (24 min), PREP_DONE; overlay confirmed silero-vad 6.2.3, dev membership identical. Against Yvonne's caches: VAD IoU 0.991-1.0 on the 9 clips with speech (was 0.41-0.97), ASR word similarity 0.85-1.0 |
-| 2026-12-05 | 58146 | interactive | - | command channel (4 h); 58111 died with HTTP 500 | running |
-| 2026-12-05 | 58147 | c12m85-a100-1 | b38dd2f | AV_v2 repro P0 then P1 on `reframed-dev-bridge-vad623` (`--set experiment.name=reframed_dev_av_v2_repro_{p0,p1}_vad623`), all five stages each | submitted |
+| 2026-12-05 | 58146 | interactive | - | command channel (4 h); 58111 died with HTTP 500 | died (HTTP 500) after about 1 h |
+| 2026-12-05 | 58147 | c12m85-a100-1 | b38dd2f | AV_v2 repro P0 then P1 on `reframed-dev-bridge-vad623` (`--set experiment.name=reframed_dev_av_v2_repro_{p0,p1}_vad623`), all five stages each | COMPLETED 0:0 (28 min), both experiments |
+| 2026-12-05 | 58172 | interactive | - | command channel (4 h); 58146 died with HTTP 500 after about 1 h | running |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
@@ -125,6 +126,50 @@ What this means:
   decode). Whisper output still differs slightly (word similarity 0.85-1.0), so the reproduction is close
   rather than byte-exact.
 - Team fix to propose: pin silero-vad (and the other audio packages) in `hpc/setup_env.sh` to the lockfile.
+
+## AV_v2 reproduction, P0 and P1, on VAD-matched caches (2026-12-05, jobs 58116 and 58147)
+
+Four experiments, same code and configs. "6.3" = my original rebuild (`reframed-dev-bridge`); "6.2.3" = the
+dev rebuild with the lockfile's Silero VAD (`reframed-dev-bridge-vad623`, job 58123). P1 exemplars come from
+Yvonne's shared copy. Team selection references as in the reproduction check above; team generated F1 from
+`docs/results/reframed-dev-full-matrix.md` on main (rev 1.5 matrix; its AV row is the rev 1.5 AV, not AV_v2).
+
+Selector-only macro F1 (+/-2 s; identical for P0 and P1, since selection does not use the prior):
+
+| selector | team | 6.3 | 6.2.3 | picks identical to team (videos), 6.3 -> 6.2.3 |
+|---|---|---|---|---|
+| U | 0.340 | 0.340 | 0.340 | 10/10 -> 10/10 |
+| V | 0.330 | 0.323 | 0.323 | 2/10 -> 2/10 |
+| A_cue | 0.514 | 0.488 | 0.505 | 0/10 -> 5/10 (95 picks, as the team; was 91) |
+| AV_v2 | not readable | 0.483 | 0.518 | - |
+| O | 0.932 | 0.932 | 0.932 | 10/10 |
+
+Generated macro F1 (Qwen2.5-VL-7B, P0 / P1):
+
+| selector | team rev 1.5 matrix | 6.3 | 6.2.3 |
+|---|---|---|---|
+| U | 0.223 / 0.213 | 0.186 / 0.199 | 0.216 / 0.219 |
+| V | 0.291 / 0.278 | 0.270 / 0.260 | 0.276 / 0.287 |
+| A_cue | 0.477 / 0.510 | 0.439 / 0.414 | 0.487 / 0.413 |
+| AV_v2 | (0.480 P0, earlier team run) / - | 0.455 / 0.425 | 0.520 / 0.434 |
+| O | 0.626 / 0.631 | 0.590 / 0.548 | 0.622 / 0.631 |
+
+Reading:
+- Matching the VAD version closes most of the gap. A_cue selection goes from 0.488 to 0.505 (team 0.514) and
+  half the clips now get exactly the team's picks; generated F1 for U and O is within 0.007 of the team's,
+  where it was 0.03-0.04 below.
+- The rest is not VAD: V does not use VAD and still matches on only 2/10 clips (frames are re-encoded and
+  never byte-identical; CLIP features follow), and Whisper output differs slightly (word similarity
+  0.85-1.0), which moves speech cues and A_cue/AV_v2 on the other 5 clips.
+- AV_v2 on VAD-matched caches: 0.518 selector F1 and 0.520 generated F1 (P0), above A_cue (0.505 / 0.487)
+  on the same inputs. On 6.3 caches it was 0.483 / 0.455. The AV_v2 numbers in my soundtrack-residual dev
+  and test results are on 6.3 caches, like every other selector there.
+- P1 vs P0: on my setup P1 lowers generated F1 for A_cue (0.487 -> 0.413) and AV_v2 (0.520 -> 0.434) and
+  leaves U, V and O about the same or higher. The team's rev 1.5 matrix had A_cue improving with P1
+  (0.477 -> 0.510). Selection is identical between P0 and P1, so this is a generation difference (newer
+  torch/transformers, `max_new_tokens` 192), with 10 clips and wide CIs (P1 AV_v2 [0.317, 0.534]).
+  Not investigated further.
+- Recommendation for the team: pin silero-vad (and the audio stack) in `hpc/setup_env.sh` to `uv.lock`.
 
 ## Dev results, P0 (job 56435; one experiment, identical inputs for every selector)
 
