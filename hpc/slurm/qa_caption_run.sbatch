@@ -42,7 +42,7 @@ sha256sum "$O"/*-frames.jsonl
 
 step "frame QA on the rebuilt pixels (baseline)"
 for C in U V_local; do
-  in_env ro "python scripts/run_qa_vlm.py --model $MODEL --input $O/$C-frames.jsonl --output $O/frame-$C.jsonl --max-side 768 --max-new-tokens 16"
+  in_env ro "python scripts/run_qa_vlm.py --model $MODEL --input $O/$C-frames.jsonl --output $O/frame-$C.jsonl --max-side 768 --max-new-tokens 16" || echo "frame QA $C exit $?"
 done
 
 step "1. caption moments"
@@ -68,7 +68,9 @@ done
 
 step "5. answers"
 for N in U-captions V_local-captions question-only; do
-  in_env ro "python scripts/run_qa_vlm.py --model $MODEL --input $O/$N-qa.jsonl --output $O/$N-answers.jsonl --max-new-tokens 16"
+  # run_qa_vlm.py exits 1 if any answer is not a single letter (e.g. cut off at 16 tokens, job 58210). Such rows
+  # are settled, not retried, and the evaluator counts them incorrect, so log the exit and continue.
+  in_env ro "python scripts/run_qa_vlm.py --model $MODEL --input $O/$N-qa.jsonl --output $O/$N-answers.jsonl --max-new-tokens 16" || echo "answers $N exit $?"
 done
 
 step "7. score (reads labels)"
