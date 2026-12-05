@@ -2677,3 +2677,8 @@ Before any new preparation or inference, review of the frozen case inventory ide
 ### GA02: serialization failure, unchanged-output compatibility analysis
 
 GPU58796 started on an A100-SXM4-40GB with all frozen image/case bindings intact. The first two responses had no backend error and contained valid JSON in a whole-response Markdown json fence; the strict parser rejected them. Reported the failure immediately and recorded a proposal amendment before derived scoring. All strict rows remain unchanged. Added an explicit default-off compatibility mode accepting only an enclosing JSON fence, with all schema, evidence and word constraints unchanged; malformed content, prefix commentary and backend errors still fail. A separate CPU-only derivation checks raw request fingerprints and old parsing, records both failure counts and hashes, and makes zero model calls. Live source91161e5 is untouched.19relevant tests pass.
+
+
+### GA03: minimal output-contract ablation, before inference
+
+A100 58796 completed 0:0. Strict 24/24 failures; uniform JSON-fence analysis leaves 17/24 failures (14 state/action contradictions, 3 copied enum placeholders). Preserved every response. Added the prospective Stage 1b amendment to the existing native proposal tab before implementing minimal4. This removes categorical and before/after output fields, keeps the same 24 inputs/model/baseline and unchanged content gate, and requires separate new inference. No evaluation split or parameter sweep.

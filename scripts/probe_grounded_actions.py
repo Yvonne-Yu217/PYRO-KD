@@ -85,7 +85,8 @@ def parse_result(result, allow_json_fence=False):
     return row
 
 
-def prepare(parent, output):
+def prepare(parent, output, *, prompt=PROMPT, variant=VARIANT,
+            schema='evidence-indexed-action-probe-v1', entry_script=None):
     if sha(parent/'manifest.json') != PARENT_SHA:
         raise ValueError('different parent case freeze')
     m, r = read(parent/'manifest.json'), read(parent/'results.json')
@@ -106,13 +107,13 @@ def prepare(parent, output):
         for f in frames:
             if sha(Path(f['path'])) != c['image_sha256'][f['path']]:
                 raise ValueError('target image changed')
-        cases.append({**c, 'prompt': frame_instruction(c, False)+PROMPT})
-    manifest = {'schema': 'evidence-indexed-action-probe-v1', 'scope': 'development only',
+        cases.append({**c, 'prompt': frame_instruction(c, False)+prompt})
+    manifest = {'schema': schema, 'scope': 'development only',
                 'git_sha': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-                'script_sha256': sha(Path(__file__)), 'parent_manifest_sha256': PARENT_SHA,
+                'script_sha256': sha(Path(entry_script or __file__)), 'parent_manifest_sha256': PARENT_SHA,
                 'parent_results_sha256': sha(parent/'results.json'), 'config': m['config'],
                 'cases': cases, 'controls': [x for x in r['rows'] if x['variant'] == 'direct4'],
-                'variants': ['direct4', VARIANT], 'max_new_tokens': 256,
+                'variants': ['direct4', variant], 'max_new_tokens': 256,
                 'grounding_warning': 'Model evidence indices require independent visual review.'}
     output.mkdir(parents=True, exist_ok=True)
     path = output/'manifest.json'
@@ -126,23 +127,23 @@ def prepare(parent, output):
     return manifest
 
 
-def run(manifest, output):
+def run(manifest, output, *, parser=parse_result, variant=VARIANT):
     backend = get_backend(manifest['config'])
     rows = list(manifest['controls'])
     for case in manifest['cases']:
-        ident = case['id']+':'+VARIANT
+        ident = case['id']+':'+variant
         result = request(backend, output, ident, case['prompt'],
                          [f['path'] for f in case['target_frames']],
                          max_tokens=manifest['max_new_tokens'])
-        row = {'case_id': case['id'], 'variant': VARIANT, 'cohorts': case['cohorts'],
-               **parse_result(result)}
+        row = {'case_id': case['id'], 'variant': variant, 'cohorts': case['cohorts'],
+               **parser(result)}
         rows.append(row)
         write_json(output/'rows'/(digest(ident)+'.json'), row)
         print(json.dumps({'case': case['id'], 'error': row['error']}), flush=True)
     write_json(output/'results.json', {'manifest_sha256': sha(output/'manifest.json'), 'rows': rows})
     write_json(output/'completion.json', {
         'cases': len(manifest['cases']), 'new_rows': len(rows)-len(manifest['controls']),
-        'generation_failures': sum(bool(r['error']) for r in rows if r['variant'] == VARIANT),
+        'generation_failures': sum(bool(r['error']) for r in rows if r['variant'] == variant),
         'results_sha256': sha(output/'results.json'),
         'status': 'inference complete; visual review and development gate pending'})
 

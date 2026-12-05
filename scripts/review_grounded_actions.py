@@ -11,8 +11,8 @@ from scripts.review_information_context import read, sha, template, summarize
 VARIANTS = ('direct4', 'grounded4')
 
 
-def seeded_template(manifest, results, sheets, previous):
-    result = template(manifest, results, sheets, VARIANTS)
+def seeded_template(manifest, results, sheets, previous, variants=VARIANTS):
+    result = template(manifest, results, sheets, variants)
     prior = {c['case_id']: c for c in previous['cases']}
     if len(prior) != len(previous['cases']) or set(prior) != {c['id'] for c in manifest['cases']}:
         raise ValueError('different prior review membership')
@@ -38,6 +38,7 @@ def main():
     p.add_argument('--previous-review', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--review', type=Path)
+    p.add_argument('--variant', choices=['grounded4', 'minimal4'], default='grounded4')
     args = p.parse_args()
     m, r = read(args.root/'manifest.json'), read(args.root/'results.json')
     binding = {'manifest_sha256': sha(args.root/'manifest.json'),
@@ -46,7 +47,8 @@ def main():
     if r['manifest_sha256'] != binding['manifest_sha256']:
         raise ValueError('result/manifest mismatch')
     previous = read(args.previous_review)
-    seeded = seeded_template(m, r, read(args.root/'contact-sheets.json'), previous)
+    variants = ('direct4', args.variant)
+    seeded = seeded_template(m, r, read(args.root/'contact-sheets.json'), previous, variants)
     if args.review:
         review = read(args.review)
         if (review['source_sha256'] != binding or
@@ -58,7 +60,7 @@ def main():
             if (c['visible_target_facts'] != ref['visible_target_facts'] or
                     c['reviews']['direct4'] != ref['reviews']['direct4']):
                 raise ValueError('frozen target facts or baseline review changed')
-        result = summarize(m, r, review, VARIANTS)
+        result = summarize(m, r, review, variants)
         result['review_sha256'] = sha(args.review)
     else:
         result = seeded
