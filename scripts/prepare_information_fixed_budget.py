@@ -42,7 +42,7 @@ def evidence_equal(a,b):
     return all(a[k]==b[k] for k in ('frames','frame_times','selected_times','k_realized')) and build_qa_prompt(a)==build_qa_prompt(b)
 
 
-def run(source,output,cache,reference_check=False):
+def run(source,output,cache,reference_check=False,coverage_first=False):
     data=read(source/'prepared.json')
     if not data['qa']:raise ValueError('QA only; AD feasibility must not be bypassed')
     variants=[('V-flat',False,'flat'),('V-hierarchical',False,'hierarchical')]
@@ -64,6 +64,7 @@ def run(source,output,cache,reference_check=False):
             'script_sha256':sha(Path(__file__)),'selector_sha256':sha(Path('src/selection/information_value.py')),
             'source':str(source),'source_sha256':{str(p):sha(p) for p in paths},
             'facts_digest':digest(fact_hashes),'budgets':budgets,'reference_check':reference_check,
+            'coverage_first':coverage_first,
             'scope':'label-free geometry; K frozen from prior matched evidence before selection'}
     output.mkdir(parents=True,exist_ok=True)
     if (output/'input-freeze.json').exists():
@@ -85,7 +86,7 @@ def run(source,output,cache,reference_check=False):
                 baseline=old[ident,name]
                 if json.loads(json.dumps(reproduced))!={key:baseline[key] for key in reproduced}:raise ValueError('old selection mismatch '+ident+' '+name)
                 if reference_check and reproduced!=select(cs,k=v['k'],**kw):raise ValueError('reference implementation differs')
-                chosen=select(cs,k=k,cache_novelty=True,**kw)
+                chosen=select(cs,k=k,cache_novelty=True,coverage_first=coverage_first,**kw)
                 if chosen['realized_k']!=k:raise ValueError('fixed-budget shortfall '+ident+' '+name)
                 prior=next(q for q in inputs[name] if q['video_id']==ident)
                 prior_bins=bins(prior['selected_times']);now_times=[c['event_time'] for c in chosen['selected']];now_bins=bins(now_times)
@@ -111,7 +112,7 @@ def run(source,output,cache,reference_check=False):
             frames=[f for t in times for f in frame_window(media,t,4,2.)]
             row={**q,'frames':[f.path for f in frames],'frame_times':[f.timestamp for f in frames],'selected_times':times}
             if not evidence_equal(q,row):
-                row['protocol_status']='exploratory; common K fixed before selection; no export trimming'
+                row['protocol_status']='exploratory; common K fixed before selection; no export trimming'+('; coverage-first hierarchy' if coverage_first else '')
                 row['source_sha256']={**q['source_sha256'],str(output/'selection.json'):selected_sha,
                                       str(source/'qa-inputs'/(name+'.jsonl')):sha(source/'qa-inputs'/(name+'.jsonl'))}
             build_qa_prompt(row);exported.append(row)
@@ -130,6 +131,7 @@ def run(source,output,cache,reference_check=False):
     gate=all(d['new_bin_count']>=d['old_bin_count'] for d in diagnostics if d['condition'].endswith('hierarchical'))
     summary={'video_count':len(data['videos']),'changed_conditions':changed,'reused_conditions':reused,
              'exact_k':True,'export_deletions':0,'geometry_gate':gate,'diagnostics':diagnostics,
+             'coverage_first':coverage_first,
              'input_freeze_sha256':sha(output/'input-freeze.json'),'selection_sha256':selected_sha,
              'qa_input_sha256':export_hashes,'image_hashes_sha256':sha(output/'image-hashes.json'),
              'model':'cc594898','max_side':224 if uses_audio(data) else 768,'temperature':0,'max_new_tokens':16}
@@ -141,6 +143,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--cache-dir',type=Path,required=True);p.add_argument('--reference-check',action='store_true')
-    a=p.parse_args();run(a.source,a.output,a.cache_dir,a.reference_check)
+    p.add_argument('--coverage-first',action='store_true')
+    a=p.parse_args();run(a.source,a.output,a.cache_dir,a.reference_check,a.coverage_first)
 
 if __name__=='__main__':main()

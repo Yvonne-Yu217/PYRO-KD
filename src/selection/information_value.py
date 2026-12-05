@@ -74,7 +74,7 @@ def available_slot(event, seconds, gaps, occupied, duration, max_delay=3.0, max_
 
 def select(candidates, *, k, duration, gaps=None, mode="flat", audio_penalty=True,
            time_fraction=0.2, bin_seconds=60.0, qa=False, base_scores=False,
-           cache_novelty=False):
+           cache_novelty=False, coverage_first=False):
     """Greedy marginal utility, optionally with a half-budget temporal reserve.
 
     Hierarchical reserve uses largest remainder duration shares. Infeasible
@@ -145,12 +145,19 @@ def select(candidates, *, k, duration, gaps=None, mode="flat", audio_penalty=Tru
     if mode == "hierarchical" and k:
         bins = sorted({int(c["event_time"] // bin_seconds) for c in eligible if c["event_time"] < duration})
         lengths = {b: min(bin_seconds, duration - b * bin_seconds) for b in bins}
-        reserve = k // 2
-        total = sum(lengths.values())
-        shares = {b: reserve * lengths[b] / total for b in bins} if total else {}
-        quotas = {b: math.floor(v) for b, v in shares.items()}
-        for b in sorted(bins, key=lambda b: (-(shares[b] - quotas[b]), b))[:reserve - sum(quotas.values())]:
-            quotas[b] += 1
+        if coverage_first:
+            # Spread scarce reservations over the full sequence, never a prefix.
+            reserve = min(k, len(bins))
+            indices = {math.floor((j + 0.5) * len(bins) / reserve)
+                       for j in range(reserve)}
+            quotas = {b: int(i in indices) for i, b in enumerate(bins)}
+        else:
+            reserve = k // 2
+            total = sum(lengths.values())
+            shares = {b: reserve * lengths[b] / total for b in bins} if total else {}
+            quotas = {b: math.floor(v) for b, v in shares.items()}
+            for b in sorted(bins, key=lambda b: (-(shares[b] - quotas[b]), b))[:reserve - sum(quotas.values())]:
+                quotas[b] += 1
         # Round-robin avoids consuming all scheduling capacity in the first bin.
         for r in range(max(quotas.values(), default=0)):
             for b in bins:

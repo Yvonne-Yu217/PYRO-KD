@@ -96,3 +96,15 @@ def test_incremental_novelty_is_exact_for_ties_multiple_facts_and_scheduling():
                     kwargs=dict(k=12,duration=180,gaps=[(0,30),(40,180)],mode=mode,
                                 qa=qa,audio_penalty=penalty)
                     assert select(cs,**kwargs)==select(cs,**kwargs,cache_novelty=True)
+
+
+def test_coverage_first_spreads_a_scarce_budget_and_leaves_flat_unchanged():
+    cs=[{'id':f'c{i:03d}','event_time':60*i+1,'facts':[{'text':f'unique action {chr(97+i//26)}{chr(97+i%26)}','importance':3}]} for i in range(100)]
+    kw=dict(k=10,duration=6000,qa=True,audio_penalty=False)
+    h=select(cs,mode='hierarchical',coverage_first=True,**kw)
+    assert h['realized_k']==10
+    assert [int(c['event_time']//60) for c in h['selected']]==list(range(5,100,10))
+    assert select(cs,mode='flat',coverage_first=True,**kw)==select(cs,mode='flat',**kw)
+    assert select(cs,mode='hierarchical',coverage_first=True,cache_novelty=True,**kw)==h
+    all_bins=select(cs,k=110,duration=6000,qa=True,mode='hierarchical',coverage_first=True)
+    assert len({int(c['event_time']//60) for c in all_bins['selected']})==100
