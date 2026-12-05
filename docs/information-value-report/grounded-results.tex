@@ -1,0 +1,55 @@
+\subsection{Evidence indices do not establish accurate actions}
+\input{grounded-table.tex}
+The next prospective experiment retains the same twenty systematic development
+windows and four separate regressions. Motivated by structured observations in
+CoherentAD and shot-aware reasoning in Shot-by-Shot, we ask for a caption,
+supporting frame positions, an action-or-state category and short before/after
+observations. The four images, Qwen snapshot, resolution and fifteen-word caption
+limit are unchanged. Supporting positions are model claims that require visual
+review, not independent labels.
+
+All 24 responses are enclosed in Markdown JSON fences, which the original
+strict parser rejects. After preserving these outputs, a declared CPU-only
+compatibility analysis accepts only the enclosing fence and applies the original
+content constraints without repair or another model call. Seventeen responses
+still fail: eleven static-state records contain a non-none action, three contain
+unequal before/after strings, and three copy the category placeholder. The
+category is state in all 21 other outputs. This indicates an output-contract
+failure in addition to the visual-content problem; it does not show that the
+source videos lack actions.
+
+Compatible v1 has zero gain cases, fourteen loss cases and sixteen failures on
+the twenty systematic windows. Its two unsupported-assertion cases are fewer
+than the baseline's six because most captions are rejected; this is not evidence
+of improved grounding. The separate regressions have one gain, two losses, one
+unsupported-assertion case and one failure. One accepted regression output
+describes a hand on a hip while omitting the visible pistol. A systematic output
+merges a bearded man and a later shot of a burning creature into a man standing
+amidst flames. These results fail the frozen development gate.
+
+Before another inference run, we register a minimal-schema ablation that emits
+only a caption and supporting frame indices. It removes the categorical and
+string-equality contract while retaining action and shot-continuity instructions.
+The same 24 cases receive one request each; the content gate and baseline remain
+unchanged. The two inference sources are immutable \texttt{91161e5} and
+\texttt{a7ab7fa}, respectively, and all original failures remain available in the
+\href{https://github.com/Yvonne-Yu217/PYRO-KD/tree/research/ad-grounded-actions-20261205/docs/grounded-action-results}{follow-up result directory}.
+
+All 24 minimal-schema outputs again violate the requested serialization, using
+two labeled lines instead of JSON. A second declared CPU-only diagnostic accepts
+exactly these fields without changing claims, indices or word limits. Twenty-two
+outputs pass; two still exceed fifteen words. On the twenty systematic cases,
+minimal v2 has four gains and twelve losses, including three mixed cases, six
+unsupported-assertion cases and one generation failure. Gains span four videos.
+The separate regressions have one gain, one loss, zero unsupported cases and one
+failure. Thus both representations fail the same content gate
+(Table~\ref{tab:grounded}).
+
+The minimal prompt retains a figure engulfed in flames and adds a raised hand in
+another scene, but frequently trades away other supported facts. It describes
+bird impacts as snow on the cockpit window, reverses a vehicle emerging from a
+tunnel into entering it, and confuses a juice bottle with a glass. Simplifying
+serialization improves usable-output counts without establishing better visual
+information. We retain direct4; the proposed semantic-coverage selector with a
+new extractor is not run, and no new full evaluation is claimed for these
+failed representations.

@@ -4,7 +4,7 @@
   "scratch_root": "/scratch/yy5919/pyro-grounded-actions-20261205",
   "command_session": "9d10e446-4149-488c-9149-55fe1a77bd20",
   "command_job_id": "58786",
-  "status": "v1 COMPLETED 0:0, failed development gate; v2 submitted",
+  "status": "Both GPU probes completed 0:0; both representations fail the unchanged development gate; Stage 2 not run",
   "proposal_tab": "t.c7fekhffur6w",
   "plan_sha256": "ee9ca7d378d486ab916f48278169f830fd7cc3f77b8815ba9713b08b32049a99",
   "cpu_prepare_job": "58791",
@@ -19,6 +19,15 @@
     "tag": "burst-7ae4948ee34a43c1",
     "source_git_sha": "a7ab7fa8be0297a146a159fa480c0cf74a16b385",
     "manifest_sha256": "7d69e31052da1d6a36da50aa8a572ba7c417efb8716808521f1fc4ba3b84ec56",
-    "status": "submitted"
-  }
+    "status": "COMPLETED 0:0",
+    "node": "b-19-93",
+    "restarts": 1,
+    "raw_results_sha256": "caebdad72b984f15152bebb23d5775bd82b08d308f4f3adf76da2e631c63c51d",
+    "compatible_results_sha256": "7a0858f97e67258ccaa3479d5e785be8c62088b7ea9f8de8942ef03162ac9c73",
+    "strict_failures": 24,
+    "compatible_failures": 2
+  },
+  "stage2_status": "Not run because Stage 1 development gates failed",
+  "command_cleanup": "OOD sessions and queue verify owned 58786 completed; terminal API ended, accounting retrieved via OOD Files; no replacement allocation",
+  "final_plan_sha256": "ad851c41638c5b868badd3300a05ed73d190a52a7502e974add069a3b335be9e"
 }

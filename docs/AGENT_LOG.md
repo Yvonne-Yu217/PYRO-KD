@@ -2697,3 +2697,12 @@ The first v2 cloud node b-19-122 remained POWERING_UP/NOT_RESPONDING and produce
 ### GA05: v2 labeled-output diagnostic
 
 A100 58814 completed 0:0 on b-19-93 after one startup requeue. All 24 outputs use two labeled lines instead of JSON, so strict parsing fails 24/24. Preserved raw outputs. Before content scoring, the native proposal declares a uniform CPU-only two-field parser with unchanged index and 15-word constraints. No shortening, semantic edits or new model calls. Tests: 29 passed.
+
+
+### GA06: completed review and closeout
+
+Minimal v2 compatible parsing yields 22/24 valid captions and two word-limit failures. All 24 frozen contact sheets were checked; baseline judgments and target facts are unchanged. Systematic cohort: 4 gains, 12 losses (3 mixed), gains on four videos, 6 unsupported cases and 1 failure. Regression cohort: 1 gain, 1 loss, 0 unsupported cases, 1 failure. The unchanged gate fails. Retain direct4; semantic-coverage selection and a new full matrix are not run. Both strict and derived outputs, full reviews and source hashes are preserved.
+
+CPU 58791 and GPUs 58796/58814 all completed 0:0. Receipt-bound accounting gives 0.1230556 GPU-hours and 1.51 CPU-hours across these three jobs. Combined with the previous 37, totals are 40 batch jobs, 10.0755556 GPU-hours and 169.8266667 CPU-hours. Current Slurm records may omit earlier startup/requeue intervals. The temporary command endpoint ended during the final download; OOD sessions/queue confirm 58786 completed. Authentication remained valid, and the observed OOD Files endpoint retrieved both accounting artifacts successfully. No new allocation or duplicate job was launched.
+
+Final verification: both complete review summaries reproduce exactly from the archived artifacts, all eight new table source hashes match, and all ten final PDF pages were rendered and inspected. The research body ends before references on page 9; the Agent Log occupies page 10. Native proposal readback verifies the new tab and preserves all five other tab bodies; an unrelated temporary image URL was refreshed by Google. Current verification is docs/grounded-action-results/report-verification.json.

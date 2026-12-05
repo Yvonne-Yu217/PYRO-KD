@@ -2,8 +2,8 @@
 
 This English LaTeX report develops the December 3 added experiment separately
 from the historical report in `docs/report`. It includes the course Agent Log
-appendix, completed development evidence, exact data roles and explicitly
-pending frozen evaluations. Authorship details are deferred at the user's request;
+appendix, completed development evidence, exact data roles and completed exploratory
+REFRAMED, EgoSchema and Video-MME evaluations. Authorship details are deferred at the user's request;
 the report focuses on results and reproducible evidence.
 
 Regenerate tables from the canonical aggregate artifacts, then compile:
@@ -27,3 +27,13 @@ evaluations; Video-MME remains explicitly pending. Every page was rendered and v
 readable checkpoint is `output/pdf/information-value-report-checkpoint.pdf`.
 After the remaining results arrive, refresh the tables and abstract, rebuild
 the final PDF, and inspect every page again.
+
+
+The December 5 follow-up adds an evidence-indexed action probe and a prospective
+minimal-schema ablation on the same development windows. Source artifacts live
+in `docs/grounded-action-results`; run `python3 scripts/report_grounded_actions.py`
+from the repository root after both complete reviews exist. This separately
+binds their table to exact inference and review hashes. It does not overwrite
+the original evaluation tables or expand failed development methods to test sets.
+
+The current December 5 report is ten pages: research text ends on page 9, references occupy the remainder of page 9, and the Agent Log is page 10. All ten rendered pages were visually inspected. Current PDF/source hashes and completed execution checks are in `docs/grounded-action-results/report-verification.json`. The two new caption representations fail their unchanged development gates, so neither is expanded into a new full selector matrix.

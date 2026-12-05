@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "docs/grounded-action-results/probe-v1-json-compatible/results.json": "45a0dc5a150a524a6739aadebaffa40420fb7731d44de18996930ef222a12216",
+    "docs/grounded-action-results/probe-v1-review-summary.json": "f9837084978308d692ab1d1fc6d93fb6dd7849bbfabd83826cf1edef3e27de2e",
+    "docs/grounded-action-results/probe-v1-json-compatible/manifest.json": "58436e94b3f47d8de083b733c240578aff38bb0eaa41ea397973260ac64a9fc8",
+    "docs/grounded-action-results/probe-v1-review.json": "4b0cea5aa66a12ad609872c6d42fc10237b39a0dee782c6544fe59b173dec0e1",
+    "docs/grounded-action-results/probe-v2-compatible/results.json": "7a0858f97e67258ccaa3479d5e785be8c62088b7ea9f8de8942ef03162ac9c73",
+    "docs/grounded-action-results/probe-v2-review-summary.json": "76b4c90080af220284850232e669f250b090ca75fa1926e0296c2b028de98c84",
+    "docs/grounded-action-results/probe-v2-compatible/manifest.json": "bc85908bbf7f7e579d2ad26761ea2c2f3fd33ae8ce10ec02d068220e88a4bff1",
+    "docs/grounded-action-results/probe-v2-review.json": "260c678ac9215474164866548bd6cb00fe78618c2469173fd0f541c18c0414fc"
+  },
+  "report_script_sha256": "4cce179ad084a567c49f837061f3b07e11ef6ec9fc03e78951cae170ca575315",
+  "reviewer_type": "agent_visual_review",
+  "scope": "20 systematic development cases; four regressions separate",
+  "missing_output_policy": "Generation failures stay in denominators; unsupported-case counts do not credit silence as quality."
+}

@@ -1549,3 +1549,10 @@ Login restored and command58786/9d10e446-4149-488c-9149-55fe1a77bd20 verified on
 - v2 minimal schema a7ab7fa: native proposal amendment precedes code. Same inputs/model/baseline/gate. A100 58814, burst-7ae4948ee34a43c1, submitted once under c12m85-a100-1. Current state CONFIGURING; preserve this receipt and check status before continuation.
 - Source /scratch/yy5919/pyro-grounded-actions-20261205/code-v2; output probe-v2; directory jobs/probe-v2. No full selector-matrix expansion authorized by a passing gate yet.
 - Reuse owned command allocation 58786 / 9d10e446-4149-488c-9149-55fe1a77bd20 while active; release at closeout.
+
+
+## Grounded-action final state, 2026-12-05
+
+Both A100 probes completed 0:0, all 48 new requests were downloaded and rebound to immutable sources and image hashes. Strict parsers reject 24/24 in each run. Uniform compatibility analyses yield 7/24 and 22/24 valid outputs. Systematic gates fail: v1 0 gains/14 losses/16 failures; v2 4 gains/12 losses/1 failure. No Stage 2 expansion; preserve direct4 and the earlier completed full evaluations. See docs/grounded-action-results/README.md for all denominators, separate regressions, exact raw outputs and reproduction commands.
+
+The three new batch jobs are terminal. Owned command allocation 58786 is completed in OOD sessions and queue. Its API ended during accounting download; the same valid OOD login retrieved the artifacts through Files. No pending experiment jobs or new command allocation remain.

@@ -1,0 +1,3 @@
+method,valid_of_24,gains_of_20,losses_of_20,unsupported_of_20,failures_of_20,passes_gate
+"Structured v1, compatible",7,0,14,2,16,False
+Minimal v2,22,4,12,6,1,False

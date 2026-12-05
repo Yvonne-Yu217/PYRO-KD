@@ -1,0 +1,29 @@
+{
+  "pdf_sha256": "845530f8ff645850a1a4ef876917402c4d519251d1a58e432594c0104d6b1fd6",
+  "main_tex_sha256": "05fe6d0e0729e379ee92ab294ec57942bd89732854005cc7109d4f49f77b3494",
+  "pages": 10,
+  "research_body": "Pages 1-9, ending before references on page 9; Agent Log is page 10",
+  "visual_review": "All ten final rendered pages inspected; no clipped text, overlaps, unresolved references or broken tables. New Table 7 and complete Agent Log are legible.",
+  "table_provenance_sha256": "500002f88ef092827836dede56871a71681ebb2d0282fa1fe6eb74ed96a5d87b",
+  "review_summaries_reproduced_exactly": true,
+  "new_tests": "29 passed",
+  "scope": "Two failed development representation probes; earlier full selector evaluations retained; conditional semantic-coverage selection not run",
+  "new_batch_jobs": [
+    "58791",
+    "58796",
+    "58814"
+  ],
+  "new_jobs_terminal": "All COMPLETED 0:0",
+  "combined_accounting": {
+    "batch_jobs": 40,
+    "gpu_allocation_hours": 10.075555555555557,
+    "cpu_allocation_hours": 169.82666666666663,
+    "earlier_accounting_sha256": "943aaef860d197b588eeaec308f0b0fc5d69e0b7003237882a0dbdc66733b0fd",
+    "followup_accounting_sha256": "a0be084c4966105b0327d3786a5c3e3dd8d0c92398fea0c8ec80b1b9d7fc9dcb",
+    "scope": "Explicit added-experiment batch receipts only; command allocations and historical cache preparation excluded",
+    "requeue_limit": "sacct current allocation records may omit earlier startup/requeue attempts; restart counts are retained"
+  },
+  "command_cleanup": "Owned 58786 completed in OOD sessions and queue; final accounting retrieved through authenticated OOD Files after terminal endpoint ended. No new or active experiment allocation.",
+  "proposal_readback": "Own Grounded Action Selection Plan tab updated; all five other tab bodies unchanged. Only an unrelated expiring image content URL refreshed.",
+  "proposal_url": "https://docs.google.com/document/d/1dYGXJJ-MJxmJtZV02U4IrkQVXLPTdev9soelen7Ltyw/edit?tab=t.c7fekhffur6w"
+}

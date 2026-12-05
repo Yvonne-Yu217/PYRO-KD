@@ -1,0 +1,219 @@
+{
+  "reviewer_type": "agent_visual_review",
+  "reviewer": "Codex agent, 2026-12-05; all 24 frozen contact sheets inspected; baseline and target facts unchanged",
+  "scope": "Development visual review; regression cohort reported separately",
+  "gate_definition": "A gain case retains at least one additional supported target fact; a loss case drops at least one. Mixed cases count in both. Require more gain than loss cases, gains on at least three videos, and no increase in unsupported-assertion cases or generation failures. Passing supports a further development test.",
+  "cohorts": {
+    "systematic": {
+      "case_count": 20,
+      "comparisons": {
+        "minimal4": {
+          "gain_cases": 4,
+          "loss_cases": 12,
+          "mixed_cases": 3,
+          "baseline_unsupported_cases": 6,
+          "baseline_failures": 0,
+          "variant_unsupported_cases": 6,
+          "variant_failures": 1,
+          "gain_video_ids": [
+            "CxWby8RuUwU6",
+            "HfOMXYYPG5nx",
+            "QP7CsuF86J2V",
+            "eFTqT0_Z632j"
+          ],
+          "cases": [
+            {
+              "case_id": "CxWby8RuUwU6:00004",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "blonde_turn",
+                "redhead_gaze"
+              ]
+            },
+            {
+              "case_id": "CxWby8RuUwU6:00013",
+              "gained_fact_ids": [
+                "smile"
+              ],
+              "lost_fact_ids": [
+                "redhead_gaze"
+              ]
+            },
+            {
+              "case_id": "HfOMXYYPG5nx:00009",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "arched_body"
+              ]
+            },
+            {
+              "case_id": "HfOMXYYPG5nx:00029",
+              "gained_fact_ids": [
+                "flames_creature"
+              ],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "KqNcAcZWNijZ:00006",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "hallway"
+              ]
+            },
+            {
+              "case_id": "KqNcAcZWNijZ:00018",
+              "gained_fact_ids": [],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "QP7CsuF86J2V:00008",
+              "gained_fact_ids": [],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "QP7CsuF86J2V:00024",
+              "gained_fact_ids": [
+                "hand_raised"
+              ],
+              "lost_fact_ids": [
+                "duck",
+                "gun_head"
+              ]
+            },
+            {
+              "case_id": "XW8ibMVLyUUG:00009",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "standing_seated"
+              ]
+            },
+            {
+              "case_id": "XW8ibMVLyUUG:00029",
+              "gained_fact_ids": [],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "eFTqT0_Z632j:00008",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "chain"
+              ]
+            },
+            {
+              "case_id": "eFTqT0_Z632j:00025",
+              "gained_fact_ids": [
+                "light_beams"
+              ],
+              "lost_fact_ids": [
+                "craft_town"
+              ]
+            },
+            {
+              "case_id": "l5lLQICPOcnb:00007",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "men_car"
+              ]
+            },
+            {
+              "case_id": "l5lLQICPOcnb:00023",
+              "gained_fact_ids": [],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "nhzM_vBuMrVq:00011",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "woman_bottle"
+              ]
+            },
+            {
+              "case_id": "nhzM_vBuMrVq:00033",
+              "gained_fact_ids": [],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "q78W0DyIxH79:00007",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "walking_hand"
+              ]
+            },
+            {
+              "case_id": "q78W0DyIxH79:00023",
+              "gained_fact_ids": [],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "v2gCnXXTSp6W:00009",
+              "gained_fact_ids": [],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "v2gCnXXTSp6W:00027",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "face_other",
+                "two_men"
+              ]
+            }
+          ],
+          "passes_development_gate": false
+        }
+      }
+    },
+    "regression": {
+      "case_count": 4,
+      "comparisons": {
+        "minimal4": {
+          "gain_cases": 1,
+          "loss_cases": 1,
+          "mixed_cases": 0,
+          "baseline_unsupported_cases": 2,
+          "baseline_failures": 0,
+          "variant_unsupported_cases": 0,
+          "variant_failures": 1,
+          "gain_video_ids": [
+            "HfOMXYYPG5nx"
+          ],
+          "cases": [
+            {
+              "case_id": "HfOMXYYPG5nx:00011",
+              "gained_fact_ids": [
+                "appendages"
+              ],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "KqNcAcZWNijZ:00001",
+              "gained_fact_ids": [],
+              "lost_fact_ids": []
+            },
+            {
+              "case_id": "QP7CsuF86J2V:00002",
+              "gained_fact_ids": [],
+              "lost_fact_ids": [
+                "injured_arm",
+                "woman_beside"
+              ]
+            },
+            {
+              "case_id": "XW8ibMVLyUUG:00002",
+              "gained_fact_ids": [],
+              "lost_fact_ids": []
+            }
+          ],
+          "passes_development_gate": null
+        }
+      }
+    }
+  },
+  "review_sha256": "260c678ac9215474164866548bd6cb00fe78618c2469173fd0f541c18c0414fc",
+  "source_sha256": {
+    "manifest_sha256": "bc85908bbf7f7e579d2ad26761ea2c2f3fd33ae8ce10ec02d068220e88a4bff1",
+    "results_sha256": "7a0858f97e67258ccaa3479d5e785be8c62088b7ea9f8de8942ef03162ac9c73",
+    "contact_sheets_sha256": "86ef17c6cc2f5a7407749700b3dac1ff2f0ef536e07b6dcdb5b83fd597e7e223"
+  },
+  "previous_review_sha256": "a6bca19f9ce9f0296bde089a55e3d12e5fad50caab1727ba8a9d1aec4cc85d1d",
+  "review_script_sha256": "7b73055822f02a12a7632c1cf191c0e2819e0553fe179b3e44bb6066d8ed5516"
+}

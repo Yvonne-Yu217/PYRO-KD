@@ -1,0 +1,9 @@
+{
+  "source_results_sha256": "caebdad72b984f15152bebb23d5775bd82b08d308f4f3adf76da2e631c63c51d",
+  "derived_results_sha256": "7a0858f97e67258ccaa3479d5e785be8c62088b7ea9f8de8942ef03162ac9c73",
+  "new_model_calls": 0,
+  "strict_failures": 24,
+  "compatible_failures": 2,
+  "cases": 24,
+  "gate_status": "requires visual review"
+}

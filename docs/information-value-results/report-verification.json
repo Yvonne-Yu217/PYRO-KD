@@ -21,5 +21,7 @@
   "pending_batch_jobs": [],
   "command_cleanup": "Owned 57808 stopped; sessions and queue verify completed. No active experiment or owned command allocation.",
   "pilot_score_recomputed": true,
-  "proposal_readback": "Own experiment tab updated; all four other tab bodies unchanged."
+  "proposal_readback": "Own experiment tab updated; all four other tab bodies unchanged.",
+  "record_status": "Historical verification of the December 4 nine-page PDF; retained for provenance",
+  "current_verification": "docs/grounded-action-results/report-verification.json"
 }

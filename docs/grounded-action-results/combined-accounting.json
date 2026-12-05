@@ -1,0 +1,9 @@
+{
+  "batch_jobs": 40,
+  "gpu_allocation_hours": 10.075555555555557,
+  "cpu_allocation_hours": 169.82666666666663,
+  "earlier_accounting_sha256": "943aaef860d197b588eeaec308f0b0fc5d69e0b7003237882a0dbdc66733b0fd",
+  "followup_accounting_sha256": "a0be084c4966105b0327d3786a5c3e3dd8d0c92398fea0c8ec80b1b9d7fc9dcb",
+  "scope": "Explicit added-experiment batch receipts only; command allocations and historical cache preparation excluded",
+  "requeue_limit": "sacct current allocation records may omit earlier startup/requeue attempts; restart counts are retained"
+}
