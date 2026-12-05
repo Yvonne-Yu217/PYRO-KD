@@ -167,11 +167,32 @@ Reading:
   and test results are on 6.3 caches, like every other selector there.
 - P0 reproduces: on VAD-matched caches every P0 generated F1 is within 0.04 of the team's (U, A_cue, O
   within 0.007; AV_v2 0.520 vs 0.480).
-- P1 does not reproduce for the audio selectors: the team's P1 raises A_cue (0.481 -> 0.510) and AV_v2
-  (0.480 -> 0.500); mine lowers them (0.487 -> 0.413, 0.520 -> 0.434), on both cache versions, while U, V
-  and O P1 match the team within 0.005. Selection is identical between P0 and P1 and the exemplar file is
-  hash-identical, so the difference is in generation (newer torch/transformers here). 10 clips, wide CIs
-  (P1 AV_v2 [0.317, 0.534]). Open; not investigated yet.
+- P1 vs the team: the team's P1 raises A_cue (0.481 -> 0.510) and AV_v2 (0.480 -> 0.500); mine lowers them
+  (0.487 -> 0.413, 0.520 -> 0.434). Investigated below; it is one fragile clip, not a P1 effect.
+
+### Why my P1 drops A_cue and AV_v2 (investigated 2026-12-05)
+
+Per-clip generated F1 recomputed from both sides' generation files with the repo's `ground_truth` and
+`temporal_precision_recall_f1` (`$SR_ROOT/reports/p1_pervideo.py`; it reproduces all eight reported macro
+values). The team's generations are in `/scratch/yy5919/pyro-information-value-20261203/baseline-results/
+experiments/reframed_dev_av_v2/generations` (readable; its eval files are not).
+
+- One clip carries the drop. `CxWby8RuUwU6` has 2 moments with word limits 7 and 4. Under my P1 both
+  descriptions overrun by 1-2 words ("Two women hug, one leans head on shoulder." = 8 words; "woman hugs
+  another woman near car." = 6) and are rejected under `word_limit_policy = "flag"`, so the clip's F1 goes
+  0.8 -> 0.0, which alone is -0.08 macro F1. The team's P1 outputs fit exactly (7 and 4 words). Both
+  selectors pick the same two moments there, so both drop.
+- Without that clip, P1 - P0 is about zero on my side (A_cue 0.453 -> 0.459, AV_v2 0.489 -> 0.482) and
+  +0.02 to +0.03 on the team's (0.446 -> 0.478, 0.444 -> 0.467), mostly from `v2gCnXXTSp6W` (6 moments,
+  3 valid for the team vs 2 for me under P1).
+- Inputs: the two prompts for that clip differ by a single ASR word in the audio timeline ("butt." vs
+  "spot.", Whisper). Across all 95 A_cue P1 moments, 51 prompts are byte-identical to the team's, and only
+  8 of those 51 outputs are identical. So most of the divergence is generation itself (torch 2.15 /
+  transformers 5.26 here vs 2.14.1 / 5.22.2), not inputs; the same was seen for P0 (5 of 19).
+- Conclusion: the P1 gap is not evidence that P1 hurts audio selectors. It shows that generated F1 on 10
+  clips is fragile: a clip with few, tightly limited moments flips between 0.8 and 0 on a one-word
+  difference in output length. Selector-only F1 (the primary metric in my plan) does not have this cliff.
+  An exact P1 reproduction would need the team's torch/transformers versions; not attempted.
 - Recommendation for the team: pin silero-vad (and the audio stack) in `hpc/setup_env.sh` to `uv.lock`.
 
 ## Dev results, P0 (job 56435; one experiment, identical inputs for every selector)
