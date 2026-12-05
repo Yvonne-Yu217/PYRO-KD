@@ -1,0 +1,20 @@
+[
+  {
+    "tag": "burst-edb239d5ab4e4a19",
+    "directory": "/scratch/yy5919/pyro-grounded-actions-20261205/jobs/prepare-v1",
+    "script": "/scratch/yy5919/pyro-grounded-actions-20261205/jobs/prepare-v1/grounded_action_prepare.sbatch",
+    "account": "csci_ga_2271-2026fa",
+    "partition": "n2c48m24",
+    "state": "submitted",
+    "job_id": "58791"
+  },
+  {
+    "tag": "burst-82771448277c4c22",
+    "directory": "/scratch/yy5919/pyro-grounded-actions-20261205/jobs/probe-v1",
+    "script": "/scratch/yy5919/pyro-grounded-actions-20261205/jobs/probe-v1/grounded_action_probe.sbatch",
+    "account": "csci_ga_2271-2026fa",
+    "partition": "c12m85-a100-1",
+    "state": "submitted",
+    "job_id": "58796"
+  }
+]

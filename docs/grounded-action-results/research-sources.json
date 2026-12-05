@@ -1,0 +1,32 @@
+{
+  "access_date": "2026-12-05",
+  "sources": [
+    {
+      "title": "Netflix Audio Description Style Guide v2.5",
+      "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215510667-Audio-Description-Style-Guide-v2-5",
+      "design_implication": "Prioritize observable relevant actions, avoid information already conveyed by audio, and protect the soundtrack."
+    },
+    {
+      "title": "Shot-by-Shot: Film-Grammar-Aware Training-Free Audio Description Generation",
+      "url": "https://arxiv.org/abs/2504.01020",
+      "design_implication": "Distinguish target evidence and shot changes; the four-frame evidence-index probe is an adaptation, not a full replication."
+    },
+    {
+      "title": "More than a Moment: Towards Coherent Sequences of Audio Descriptions",
+      "url": "https://arxiv.org/abs/2510.25440",
+      "design_implication": "Separate visual representation from sequence scoring; preserve action information and assess repetition."
+    },
+    {
+      "title": "Demystifying Multi-Faceted Video Summarization",
+      "url": "https://arxiv.org/abs/1901.01153",
+      "design_implication": "Separate novelty/diversity from representativeness and coverage in the conditional selector ablation."
+    },
+    {
+      "title": "NYU Computer Vision Fall2026 Project Requirements",
+      "url": "https://www.sainingxie.com/cv-fall2026/project/",
+      "design_implication": "Agent Track requires verification and failure analysis, incremental history, LaTeX report and Agent Log appendix."
+    }
+  ],
+  "proposal_tab": "t.c7fekhffur6w",
+  "stage1_source_git_sha": "91161e50f8d5aecba2a39989d3bfbe997a37c705"
+}

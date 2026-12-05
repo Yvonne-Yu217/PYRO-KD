@@ -40,7 +40,7 @@ words. Each other text field has at most 12 words. Do not repeat the schema exam
 '''
 
 
-def parse_result(result):
+def parse_result(result, allow_json_fence=False):
     """Keep malformed, failed and over-limit requests in the result denominator."""
     raw = result.get('text', '')
     row = {'text': '', 'words': 0, 'error': result.get('error'),
@@ -48,7 +48,13 @@ def parse_result(result):
     if row['error']:
         return row
     try:
-        value = json.loads(raw.strip())
+        serialized = raw.strip()
+        if allow_json_fence:
+            for opening in ('```json\n', '```\n'):
+                if serialized.startswith(opening) and serialized.endswith('\n```'):
+                    serialized = serialized[len(opening):-4]
+                    break
+        value = json.loads(serialized)
         fields = {'kind', 'actor', 'action', 'object', 'before', 'after',
                   'evidence_frames', 'caption'}
         if not isinstance(value, dict) or set(value) != fields:

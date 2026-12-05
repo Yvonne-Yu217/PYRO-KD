@@ -33,6 +33,18 @@ def test_state_requires_no_claimed_change():
 def test_failures_and_word_limits_are_not_repaired():
     value = action(); value['caption'] = ' '.join(['word']*16)
     assert parse_result({'text': json.dumps(value)})['error']
+
+
+def test_fence_compatibility_is_explicit_and_does_not_repair_content():
+    plain = json.dumps(action()); fenced = '```json\n'+plain+'\n```'
+    assert parse_result({'text': fenced})['error']
+    compatible = parse_result({'text': fenced}, allow_json_fence=True)
+    assert compatible['error'] is None and compatible['raw_text'] == fenced
+    assert compatible['text'] == action()['caption']
+    assert parse_result({'text': 'Here is JSON:\n'+fenced}, allow_json_fence=True)['error']
+    value = action(); value['evidence_frames'] = [1,5]
+    assert parse_result({'text': '```json\n'+json.dumps(value)+'\n```'}, allow_json_fence=True)['error']
+    assert parse_result({'text': fenced, 'error': 'hit_token_limit'}, allow_json_fence=True)['error']
     assert parse_result({'text': '{bad json'})['error']
     r = parse_result({'text': json.dumps(action()), 'error': 'hit_token_limit'})
     assert r['error'] == 'hit_token_limit' and not r['text']
