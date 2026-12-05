@@ -54,7 +54,8 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56575 | c12m85-a100-1 | b4de0c0 | **test**: generate + evaluate-generation + report (resubmit, no dependency) | COMPLETED (finished about 07:32 by the watcher's clock), all 11 runs. Redundancy metrics computed afterward on the login node from its outputs (same scripts as dev). |
 | 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | COMPLETED (24 min), all 11 runs. `sent_cos` unavailable: `all-mpnet-base-v2` was cached only at a pinned commit, not at `main`. The roberta-large pooler warnings come from BERTScore and are expected. |
 | 2026-12-05 | 58111 | interactive | - | command channel (4 h), after the user signed in to the portal again (the previous login expired) | running |
-| 2026-12-05 | 58116 | c12m85-a100-1 | 09cd6f3 | `reframed_dev_av_v2_repro_p1`: selector-only + moments + generate + evaluate-generation + report, `PYRO_P1` = Yvonne's shared copy | submitted; started configuring at once |
+| 2026-12-05 | 58116 | c12m85-a100-1 | 09cd6f3 | `reframed_dev_av_v2_repro_p1`: selector-only + moments + generate + evaluate-generation + report, `PYRO_P1` = Yvonne's shared copy | first attempt: NODE_FAIL on b-19-2 after 10 min, before the batch log was written; Slurm requeued it (Restarts=1) |
+| 2026-12-05 | 58123 | n2c48m24 | 802c124 | dev-only rebuild with silero-vad 6.2.3 (`sr_prepare_dev_vad623.sbatch`) into `reframed-vad623` and `reframed-dev-bridge-vad623` | submitted |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
