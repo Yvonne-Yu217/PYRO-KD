@@ -29,3 +29,15 @@ def test_limits_backend_errors_and_extra_fields_are_not_repaired():
     assert parse_result(response(kind='action'))['error']
     r = parse_result({**response(), 'error': 'hit_token_limit'})
     assert r['error'] == 'hit_token_limit' and not r['text']
+
+
+def test_uniform_labeled_field_diagnostic_preserves_content_and_constraints():
+    from scripts.normalize_grounded_minimal import parse_labeled
+    raw = 'caption: "A person carries a cup."\n\nevidence_frames: [1, 4]'
+    r = parse_labeled({'text':raw})
+    assert not r['error'] and r['text'] == 'A person carries a cup.' and r['raw_text'] == raw
+    for bad in [raw+'\nextra: true', 'Explanation\n'+raw, raw.replace('[1, 4]', '[4, 1]'),
+                raw.replace('[1, 4]', '[true]'), raw.replace('A person carries a cup.', ' '.join(['word']*16))]:
+        r = parse_labeled({'text':bad})
+        assert r['error'] and not r['text'] and r['raw_text'] == bad
+    assert parse_labeled({'text':raw,'error':'hit_token_limit'})['error']=='hit_token_limit'

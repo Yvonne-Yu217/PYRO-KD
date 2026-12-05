@@ -2689,3 +2689,11 @@ A100 58796 completed 0:0. Strict 24/24 failures; uniform JSON-fence analysis lea
 All 24 contact sheets were visually inspected again against frozen target facts. Compatible v1 has 0 gain / 14 loss / 2 unsupported / 16 generation-failure cases on the 20 systematic windows; separate regressions have 1 gain / 2 loss / 1 unsupported / 1 failure. Fewer unsupported outputs cannot establish improvement when most outputs fail. Eleven state outputs fill a non-none action, three have differing before/after text, and three copy the enum placeholder. All 21 non-placeholder categories are state. These are observed failures, not corrected semantic labels.
 
 The prospective minimal schema was written to the native proposal before implementation. Tests: 28 passed. Code a7ab7fa was pushed and fetched directly from GitHub into code-v2; images and frozen membership verified, manifest 7d69e31052da1d6a36da50aa8a572ba7c417efb8716808521f1fc4ba3b84ec56. The first prepare-only command used the host Python, which lacks tomllib; it failed before GPU submission. The existing project container completed preparation unchanged. A100 job 58814, tag burst-7ae4948ee34a43c1, was submitted once; initial state CONFIGURING, node b-19-122. Missing log files at this stage did not establish failed inference.
+
+
+The first v2 cloud node b-19-122 remained POWERING_UP/NOT_RESPONDING and produced no inference log. Slurm automatically returned the same job 58814 to PENDING (BeginTime) after its startup attempt. No manual duplicate submission, source change or input retry was performed. Startup/requeue counts will remain in the allocation accounting.
+
+
+### GA05: v2 labeled-output diagnostic
+
+A100 58814 completed 0:0 on b-19-93 after one startup requeue. All 24 outputs use two labeled lines instead of JSON, so strict parsing fails 24/24. Preserved raw outputs. Before content scoring, the native proposal declares a uniform CPU-only two-field parser with unchanged index and 15-word constraints. No shortening, semantic edits or new model calls. Tests: 29 passed.
