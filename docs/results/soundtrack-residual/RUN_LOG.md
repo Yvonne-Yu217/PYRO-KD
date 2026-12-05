@@ -131,8 +131,7 @@ What this means:
 
 Four experiments, same code and configs. "6.3" = my original rebuild (`reframed-dev-bridge`); "6.2.3" = the
 dev rebuild with the lockfile's Silero VAD (`reframed-dev-bridge-vad623`, job 58123). P1 exemplars come from
-Yvonne's shared copy. Team selection references as in the reproduction check above; team generated F1 from
-`docs/results/reframed-dev-full-matrix.md` on main (rev 1.5 matrix; its AV row is the rev 1.5 AV, not AV_v2).
+Yvonne's shared copy. Team selection references as in the reproduction check above.
 
 Selector-only macro F1 (+/-2 s; identical for P0 and P1, since selection does not use the prior):
 
@@ -144,14 +143,16 @@ Selector-only macro F1 (+/-2 s; identical for P0 and P1, since selection does no
 | AV_v2 | not readable | 0.483 | 0.518 | - |
 | O | 0.932 | 0.932 | 0.932 | 10/10 |
 
-Generated macro F1 (Qwen2.5-VL-7B, P0 / P1):
+Generated macro F1 (Qwen2.5-VL-7B, P0 / P1). Team reference: the latest-main baseline (main 3840197, jobs
+55320/55393) in `docs/information-value-results/baseline-results.md` on `research/ad-information-value-20261203`,
+whose AV rows are AV_v2:
 
-| selector | team rev 1.5 matrix | 6.3 | 6.2.3 |
+| selector | team baseline | 6.3 | 6.2.3 |
 |---|---|---|---|
-| U | 0.223 / 0.213 | 0.186 / 0.199 | 0.216 / 0.219 |
-| V | 0.291 / 0.278 | 0.270 / 0.260 | 0.276 / 0.287 |
-| A_cue | 0.477 / 0.510 | 0.439 / 0.414 | 0.487 / 0.413 |
-| AV_v2 | (0.480 P0, earlier team run) / - | 0.455 / 0.425 | 0.520 / 0.434 |
+| U | 0.223 / 0.219 | 0.186 / 0.199 | 0.216 / 0.219 |
+| V | 0.291 / 0.292 | 0.270 / 0.260 | 0.276 / 0.287 |
+| A_cue | 0.481 / 0.510 | 0.439 / 0.414 | 0.487 / 0.413 |
+| AV_v2 | 0.480 / 0.500 | 0.455 / 0.425 | 0.520 / 0.434 |
 | O | 0.626 / 0.631 | 0.590 / 0.548 | 0.622 / 0.631 |
 
 Reading:
@@ -164,11 +165,13 @@ Reading:
 - AV_v2 on VAD-matched caches: 0.518 selector F1 and 0.520 generated F1 (P0), above A_cue (0.505 / 0.487)
   on the same inputs. On 6.3 caches it was 0.483 / 0.455. The AV_v2 numbers in my soundtrack-residual dev
   and test results are on 6.3 caches, like every other selector there.
-- P1 vs P0: on my setup P1 lowers generated F1 for A_cue (0.487 -> 0.413) and AV_v2 (0.520 -> 0.434) and
-  leaves U, V and O about the same or higher. The team's rev 1.5 matrix had A_cue improving with P1
-  (0.477 -> 0.510). Selection is identical between P0 and P1, so this is a generation difference (newer
-  torch/transformers, `max_new_tokens` 192), with 10 clips and wide CIs (P1 AV_v2 [0.317, 0.534]).
-  Not investigated further.
+- P0 reproduces: on VAD-matched caches every P0 generated F1 is within 0.04 of the team's (U, A_cue, O
+  within 0.007; AV_v2 0.520 vs 0.480).
+- P1 does not reproduce for the audio selectors: the team's P1 raises A_cue (0.481 -> 0.510) and AV_v2
+  (0.480 -> 0.500); mine lowers them (0.487 -> 0.413, 0.520 -> 0.434), on both cache versions, while U, V
+  and O P1 match the team within 0.005. Selection is identical between P0 and P1 and the exemplar file is
+  hash-identical, so the difference is in generation (newer torch/transformers here). 10 clips, wide CIs
+  (P1 AV_v2 [0.317, 0.534]). Open; not investigated yet.
 - Recommendation for the team: pin silero-vad (and the audio stack) in `hpc/setup_env.sh` to `uv.lock`.
 
 ## Dev results, P0 (job 56435; one experiment, identical inputs for every selector)
