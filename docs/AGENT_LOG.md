@@ -2433,3 +2433,25 @@ operational definition was written before second-probe inference. Eighteen
 combined tests passed, including checks against omitted failures, context-only
 evidence, incomplete review and changed outputs. These are agent review tools,
 not independent human quality labels.
+
+### IV-27: scoring recovery and second-probe deployment
+
+After the user imported a renewed login, Burst authenticated successfully.
+Owned command allocation57568 passed doctor on the correct course account.
+All252 Video-MME answers were present with zero generation errors, but57157
+had failed1:0 after38m31s because the final evaluator used the base environment
+without pyarrow. Its dependent collector57207 was cancelled before allocation.
+The old command57347 had also been system-cancelled;57295's manual cancellation
+was confirmed separately. No completed inference is resubmitted.
+
+CPU recovery57570 uses the existing isolated pyro-data-env (pyarrow26.0.1),
+the original frozen evaluator and report code, and the exact previously
+submitted collection script. It records hashes for all seven prediction files
+before scoring and verifies that scoring leaves them unchanged. It requests
+four CPUs and16GB for20minutes. The new launcher is committed at9e43f7e.
+
+The73b19e7 probe bundle was verified locally and remotely, then fetched into
+an isolated detached worktree under scratch. CPU preparation57571 freezes the
+development cases, cached baseline requests and image hashes, and prepares
+contact sheets before any probe GPU inference. Its receipt and the scoring
+recovery receipt are retained alongside the original failed/cancelled jobs.

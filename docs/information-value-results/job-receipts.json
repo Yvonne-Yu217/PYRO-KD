@@ -164,5 +164,20 @@
     "partition": "n2c48m24",
     "dependency": "afterok:57157",
     "submitted_script_sha256": "2e3634c6095bc909cedb44b0fbc6ce76426cfab95db660c1bc0bfd83106986bb"
+  },
+  {
+    "job_id": "57570",
+    "tag": "burst-3749de15cedf4904",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/long-score-recover-v1",
+    "partition": "n2c48m24",
+    "submitted_script_sha256": "4b7a18e7db9f54e1f259d70affbdfe5cd71e678ba4f08a47ef6590f172655940"
+  },
+  {
+    "job_id": "57571",
+    "tag": "burst-a5b0b0040ff64a36",
+    "directory": "/scratch/yy5919/pyro-information-value-20261203/jobs/context-prepare-v1",
+    "partition": "n2c48m24",
+    "submitted_script_sha256": "f589c197b1b8d4cba1f2fe68cd998a858e0aa2181057a5fcb4c28d33a4174219",
+    "phase": "development-context-probe"
   }
 ]
