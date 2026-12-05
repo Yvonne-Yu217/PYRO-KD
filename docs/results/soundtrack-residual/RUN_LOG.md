@@ -59,6 +59,8 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-05 | 58146 | interactive | - | command channel (4 h); 58111 died with HTTP 500 | died (HTTP 500) after about 1 h |
 | 2026-12-05 | 58147 | c12m85-a100-1 | b38dd2f | AV_v2 repro P0 then P1 on `reframed-dev-bridge-vad623` (`--set experiment.name=reframed_dev_av_v2_repro_{p0,p1}_vad623`), all five stages each | COMPLETED 0:0 (28 min), both experiments |
 | 2026-12-05 | 58172 | interactive | - | command channel (4 h); 58146 died with HTTP 500 after about 1 h | running |
+| 2026-12-05 | 58180 | interactive | - | command channel (4 h); 58172 died with HTTP 503 | running |
+| 2026-12-05 | 58184 | n2c48m24 | 688734a | caption QA: rebuild EgoSchema media (500 clips, 2 fps, 768 px) + CLIP features + U/V_local frame-QA inputs from the raw videos (`qa_egoschema_prepare.sbatch`), code from main 714cbaa | submitted (a first attempt with --mem=24G was rejected by sbatch: above the partition cap) |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
@@ -102,6 +104,11 @@ References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-resu
   readable frame-QA predictions (`/scratch/yy5919/pyro-resume-results/egoschema-heldout/{U,V_local}.jsonl`)
   and the information-value QA inputs (`/scratch/yy5919/pyro-information-value-20261203/*/qa-inputs`) all
   point into that private cache, so neither the pilot nor the held-out caption QA can run yet.
+- Decision (user, 2026-12-05): rebuild EgoSchema from the raw videos instead of waiting. `questions.json`
+  and `subset_answers.json` on Burst match the frozen protocol hashes (92c61d06..., a38d0aef...). Because
+  the frames will not be byte-identical to the team's, frame QA is rerun on the rebuilt pixels and serves
+  as the caption-QA frame baseline; the team's published frame-QA scores are compared only descriptively.
+  Pilot first; the held-out run waits for the defaults to be frozen (protocol step 6).
 
 ## Cache comparison with Yvonne's share (2026-12-05): the VAD version explains the reproduction gap
 
