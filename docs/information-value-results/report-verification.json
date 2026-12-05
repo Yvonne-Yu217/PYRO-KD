@@ -1,9 +1,19 @@
 {
-  "pdf_sha256": "c3e4c1ee75c0dbe88807192686781dd492c532629fde8937fa03d0919a629b2f",
-  "main_tex_sha256": "3413f3bd5e31102aeea3d129fe8884c7b42543b3754bd655837fb39345d5352e",
+  "pdf_sha256": "6c6c82acd0b43067aa44e972d958cd2f1d27c385518b3680d19aa75634c2ee70",
+  "main_tex_sha256": "b6513738f19a0d9e61d98d7f65282ca236d43c60c9b7d6ce04164fcfed27eb24",
   "pages": 9,
-  "visual_review": "Every rendered page inspected by the agent; no clipped text, overlapping elements or unresolved references.",
-  "table_provenance_sha256": "71c1879a1aa0ae8969047ca246ce62266cbf3e3c627f7e7c7f947e3cc86efe4d",
-  "batch_jobs_terminal": 32,
-  "command_cleanup": "57619 cancellation requested and OOD verified terminal; prior57568 system-cancelled"
+  "visual_review": "All nine final rendered pages inspected; no clipped text, overlapping elements or unresolved references. New coverage figure is readable.",
+  "table_provenance_sha256": "7d85f26f919015dbfeb87cb0147a1bc6212c7f60e56f6f74e63cd0063600bb74",
+  "scope": "Verified report checkpoint; coverage-first answer gate and conditional long QA remain pending.",
+  "completed_accounting_jobs": 32,
+  "preparation_jobs": {
+    "57697": "FAILED 1:0; serialized quota comparison",
+    "57711": "COMPLETED 0:0; geometry gate failed",
+    "57724": "COMPLETED 0:0; coverage-first geometry passed"
+  },
+  "pending_batch_jobs": [
+    "57761",
+    "57763"
+  ],
+  "command_cleanup": "57790 cancellation requested and OOD verified completed; prior 57693 also completed. No active owned command allocation."
 }

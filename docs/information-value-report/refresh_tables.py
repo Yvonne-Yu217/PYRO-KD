@@ -192,7 +192,7 @@ def main():
         gpu=accounting['gpu_allocation_hours']
         cpu=accounting['cpu_allocation_hours']
         jobs=len(accounting['jobs'])
-        save('compute-results.tex',f'The {jobs} receipt-verified added-experiment batch jobs allocated {gpu:.2f} GPU-hours and {cpu:.2f} CPU-hours, including development failures and cancelled jobs. These are Slurm allocation-time totals, not integrated GPU utilization or a billing invoice. Temporary command allocations and historical media/feature caching are excluded; recorded restart counts are retained, while accounting may omit earlier startup attempts. No paid API calls were made.')
+        save('compute-results.tex',('Completed accounting through the context/order probes: ' if pending else '')+f'The {jobs} receipt-verified added-experiment batch jobs allocated {gpu:.2f} GPU-hours and {cpu:.2f} CPU-hours, including development failures and cancelled jobs. These are Slurm allocation-time totals, not integrated GPU utilization or a billing invoice. Temporary command allocations and historical media/feature caching are excluded; recorded restart counts are retained, while accounting may omit earlier startup attempts. No paid API calls were made.'+(' Budget-follow-up jobs are still pending final accounting; their usage is not included in these totals.' if pending else ''))
     elif (DATA/'compute-accounting-phase1.json').exists():
         accounting=read('compute-accounting-phase1.json')
         assert not accounting['active_jobs']
