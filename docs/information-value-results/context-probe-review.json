@@ -1,0 +1,2133 @@
+{
+  "reviewer_type": "agent_visual_review",
+  "reviewer": "Codex visual review of all 24 hash-verified contact sheets",
+  "instructions": "Inspect every contact sheet. Define distinct informative facts visible in TARGET frames, with id, description and evidence_frames (1-based contact-sheet positions). Context can clarify a fact but cannot move an action into the target. For each variant record supported fact IDs, unsupported assertions, missed visible events, compression losses and notes. Use empty lists when none; null means unreviewed. A generation failure retains an empty supported-fact list. Same-model support labels do not replace visual review. Mark complete only after reviewing all four variants.",
+  "cases": [
+    {
+      "case_id": "CxWby8RuUwU6:00004",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/cd2b90339938736a460278309e06f104850b6c1d21ee6b168f999929c289b8c1.jpg",
+        "sha256": "5abb65e7b809605b9efde9010ef34b3305d6de12395a6ecaca66c19660f4ec5c"
+      },
+      "visible_target_facts": [
+        {
+          "id": "redhead_gaze",
+          "description": "The red-haired woman looks toward the blonde woman.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "blonde_turn",
+          "description": "The blonde woman lifts and turns her lowered head.",
+          "evidence_frames": [
+            3,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "woman looks at blonde woman who turns head to look at her.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "redhead_gaze",
+            "blonde_turn"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [],
+          "compression_losses": [],
+          "notes": "Both gaze and the blonde head turn are retained."
+        },
+        "direct8": {
+          "text": "woman with long blonde hair looks at woman with brown hair.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The red-haired woman looks toward the blonde woman.",
+            "The blonde woman lifts and turns her lowered head."
+          ],
+          "compression_losses": [],
+          "notes": "The blonde gaze is visible, but the turn and the redhead response are omitted."
+        },
+        "dense4": {
+          "text": "Woman on left looks down, then right; slight expression change.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "redhead_gaze"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The blonde woman lifts and turns her lowered head."
+          ],
+          "compression_losses": [],
+          "notes": "Retains the redhead gaze; omits the blonde head movement."
+        },
+        "dense8": {
+          "text": "Woman on left gazes at woman on right against sunset sky.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "redhead_gaze"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The blonde woman lifts and turns her lowered head."
+          ],
+          "compression_losses": [],
+          "notes": "Retains the redhead gaze; sunset setting adds little event information."
+        }
+      }
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00013",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/adb097fdee587180c493d312affea74da6097773cf30445c949baf07312d2799.jpg",
+        "sha256": "6cea8b1d662618cd2c92a1b4c18dce157fa6f5f0e3fabdf56cb5edf17376897a"
+      },
+      "visible_target_facts": [
+        {
+          "id": "lean_close",
+          "description": "The blonde woman leans close to the red-haired woman.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "smile",
+          "description": "The blonde woman smiles.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "redhead_gaze",
+          "description": "The red-haired woman looks toward her companion.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "woman with red hair looks at blonde woman.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "redhead_gaze"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The blonde woman leans close to the red-haired woman.",
+            "The blonde woman smiles."
+          ],
+          "compression_losses": [],
+          "notes": "Only the redhead gaze is described."
+        },
+        "direct8": {
+          "text": "woman with long hair looks at woman with short hair.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "One woman is described as short-haired, but both have long hair."
+          ],
+          "missed_visible_events": [
+            "The blonde woman leans close to the red-haired woman.",
+            "The blonde woman smiles.",
+            "The red-haired woman looks toward her companion."
+          ],
+          "compression_losses": [],
+          "notes": "Generic gaze with wrong distinguishing attribute."
+        },
+        "dense4": {
+          "text": "Woman on right leans closer; woman on left looks up, concerned; background darkens.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "lean_close",
+            "redhead_gaze"
+          ],
+          "unsupported_assertions": [
+            "A darkening background is asserted without a demonstrated temporal lighting change."
+          ],
+          "missed_visible_events": [
+            "The blonde woman smiles."
+          ],
+          "compression_losses": [],
+          "notes": "Leaning is added, but the shot change is treated as a lighting change."
+        },
+        "dense8": {
+          "text": "Woman B looks at Woman A.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "redhead_gaze"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The blonde woman leans close to the red-haired woman.",
+            "The blonde woman smiles."
+          ],
+          "compression_losses": [],
+          "notes": "A/B are undefined identities; generic gaze remains interpretable from the pair."
+        }
+      }
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00009",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/21c89c3d2a2af0c9b8a51b361bb1a30afd69415f3a08fdb3041b8da9f2d52ec1.jpg",
+        "sha256": "60eacb0b95bcf3617a33f06da10a1156f5303d5952be880acbad1208b274eca0"
+      },
+      "visible_target_facts": [
+        {
+          "id": "arched_body",
+          "description": "A person arches backward with their mouth open.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "torso_tendrils",
+          "description": "Long fleshy appendages move around the exposed torso.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "woman lying down with arm raised mouth open eyes closed.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "arched_body"
+          ],
+          "unsupported_assertions": [
+            "Eyes closed: the eyes are visibly open in the later target frames."
+          ],
+          "missed_visible_events": [
+            "Long fleshy appendages move around the exposed torso."
+          ],
+          "compression_losses": [],
+          "notes": "Retains the backward pose and open mouth, misses torso appendages."
+        },
+        "direct8": {
+          "text": "A woman lies on the ground, bloodied, as a creature approaches.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "arched_body"
+          ],
+          "unsupported_assertions": [
+            "A separate creature approaches; no such approach is shown in target frames."
+          ],
+          "missed_visible_events": [
+            "Long fleshy appendages move around the exposed torso."
+          ],
+          "compression_losses": [],
+          "notes": "Turns a bodily transformation into an encounter with another creature."
+        },
+        "dense4": {
+          "text": "Woman lying back, head tilted up; hand near chest, slightly moving.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "arched_body"
+          ],
+          "unsupported_assertions": [
+            "Fleshy appendages are described as a hand near the chest."
+          ],
+          "missed_visible_events": [
+            "Long fleshy appendages move around the exposed torso."
+          ],
+          "compression_losses": [],
+          "notes": "Retains pose but misidentifies the moving structure."
+        },
+        "dense8": {
+          "text": "A creature attacks a woman, biting her neck; she lies on the ground with blood on her chest.",
+          "generation_error": "empty_or_over_15_words",
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "A creature bites the neck; no bite is visible."
+          ],
+          "missed_visible_events": [
+            "A person arches backward with their mouth open.",
+            "Long fleshy appendages move around the exposed torso."
+          ],
+          "compression_losses": [],
+          "notes": "Rejected for word count; unsupported attack also appears in observations."
+        }
+      }
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00011",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/fa41d9a4c483df1f30a5aab5ab73e3cb516993cba5ed046e17f606b6f54233f7.jpg",
+        "sha256": "94ad5b4ddfec2ac9a04e07b78876d2b9bce856e599a15a9940b3b89028f7fbb0"
+      },
+      "visible_target_facts": [
+        {
+          "id": "body_transformation",
+          "description": "The torso is split open into a large fleshy creature.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "appendages",
+          "description": "Multiple long appendages extend and writhe outward.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "head_back",
+          "description": "The human head is thrown backward.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man with blood on body moves hand to chest.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "A hand moves to the chest; the main motion is the torso transformation and appendages."
+          ],
+          "missed_visible_events": [
+            "The torso is split open into a large fleshy creature.",
+            "Multiple long appendages extend and writhe outward.",
+            "The human head is thrown backward."
+          ],
+          "compression_losses": [],
+          "notes": "Misses the dominant bodily transformation."
+        },
+        "direct8": {
+          "text": "Shelves with various items, including books and containers.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The torso is split open into a large fleshy creature.",
+            "Multiple long appendages extend and writhe outward.",
+            "The human head is thrown backward."
+          ],
+          "compression_losses": [],
+          "notes": "Shelves are present but the central foreground transformation is omitted."
+        },
+        "dense4": {
+          "text": "A creature extends its tentacle towards the camera.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "appendages"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The torso is split open into a large fleshy creature.",
+            "The human head is thrown backward."
+          ],
+          "compression_losses": [],
+          "notes": "Identifies the extending appendage; does not fully describe its emergence from the torso."
+        },
+        "dense8": {
+          "text": "A person moves around a room, interacting with shelves holding bottles and other items.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The person interacts with objects on shelves."
+          ],
+          "missed_visible_events": [
+            "The torso is split open into a large fleshy creature.",
+            "Multiple long appendages extend and writhe outward.",
+            "The human head is thrown backward."
+          ],
+          "compression_losses": [],
+          "notes": "Background objects replace the foreground event."
+        }
+      }
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00029",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/22935389b32b22e0088f8a1c4e4f7f3d69937249065c3dcefdaf55eb2c3b5088.jpg",
+        "sha256": "52f90b1b7965494a1b55b6a91fde5278770a3b3dcc08ec81272ef88537e9b3f5"
+      },
+      "visible_target_facts": [
+        {
+          "id": "flames_creature",
+          "description": "Flames engulf a creature in the doorway.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "nozzle",
+          "description": "A foreground person holds a nozzle directed toward the flames.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man looks surprised fire burns in room",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "Flames engulf a creature in the doorway.",
+            "A foreground person holds a nozzle directed toward the flames."
+          ],
+          "compression_losses": [],
+          "notes": "Fire is retained generically, but its target and the nozzle are omitted."
+        },
+        "direct8": {
+          "text": "A creature with tentacles emerges from flames.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "flames_creature"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A foreground person holds a nozzle directed toward the flames."
+          ],
+          "compression_losses": [],
+          "notes": "Recognizes a creature within the flames; the exact emergence direction is uncertain."
+        },
+        "dense4": {
+          "text": "A surprised man in a room; scene shifts to fire engulfing a figure in a doorway.",
+          "generation_error": "empty_or_over_15_words",
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "Flames engulf a creature in the doorway.",
+            "A foreground person holds a nozzle directed toward the flames."
+          ],
+          "compression_losses": [],
+          "notes": "Rejected for 16 words; observations identify the burning figure."
+        },
+        "dense8": {
+          "text": "The creature is engulfed in flames, being destroyed by fire.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "flames_creature"
+          ],
+          "unsupported_assertions": [
+            "Destruction is concluded although the target shows burning, not the final outcome."
+          ],
+          "missed_visible_events": [
+            "A foreground person holds a nozzle directed toward the flames."
+          ],
+          "compression_losses": [],
+          "notes": "Burning creature is retained but a later outcome is inferred."
+        }
+      }
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00001",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/1743bdfe814f6c6d27d5d62e9f9d61e131e86eb623550da9eb742253ce0db107.jpg",
+        "sha256": "30aa8229f0d7fec78be00315a0efffdd89c8c338b20804e256318686eece4201"
+      },
+      "visible_target_facts": [
+        {
+          "id": "gun_kitchen",
+          "description": "A man stands in a kitchen holding a pistol low.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "other_man",
+          "description": "The shot cuts to another man looking toward him.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man stands in kitchen holding gun. man looks to side.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "gun_kitchen",
+            "other_man"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [],
+          "compression_losses": [],
+          "notes": "Gun in the kitchen and the cut to the other man are retained."
+        },
+        "direct8": {
+          "text": "man walks away from kitchen.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A man stands in a kitchen holding a pistol low.",
+            "The shot cuts to another man looking toward him."
+          ],
+          "compression_losses": [],
+          "notes": "Omits the gun and second man; movement away is ambiguous across the cut."
+        },
+        "dense4": {
+          "text": "Man stands with hands in pockets; then holds gun in right hand. Room dimmer.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "gun_kitchen"
+          ],
+          "unsupported_assertions": [
+            "The first man has his hands in his pockets."
+          ],
+          "missed_visible_events": [
+            "The shot cuts to another man looking toward him."
+          ],
+          "compression_losses": [],
+          "notes": "Gun is retained but initial hand pose and a lighting change are invented."
+        },
+        "dense8": {
+          "text": "A man enters a room, now occupied.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "A man enters a previously unoccupied room in the target interval."
+          ],
+          "missed_visible_events": [
+            "A man stands in a kitchen holding a pistol low.",
+            "The shot cuts to another man looking toward him."
+          ],
+          "compression_losses": [],
+          "notes": "Target contains standing/turning men, not a room-entry transition."
+        }
+      }
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00006",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/057e8459860fe5faf9340e019ab529075b4bc0609b15d94998787c913e331bf6.jpg",
+        "sha256": "2daa6cff06c0f6b7efbd62e1afe7cf1d7467632641094afd2e47b54020f4832c"
+      },
+      "visible_target_facts": [
+        {
+          "id": "hallway",
+          "description": "A man walks down a hallway with another man following.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "phone_outside",
+          "description": "The shot cuts to a woman outside holding a phone to her ear.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man walks down hallway woman stands outside building",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "hallway"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The shot cuts to a woman outside holding a phone to her ear."
+          ],
+          "compression_losses": [],
+          "notes": "Walking is retained, as is the woman outside; following man and phone are omitted."
+        },
+        "direct8": {
+          "text": "man in black shirt stands in hallway.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A man walks down a hallway with another man following.",
+            "The shot cuts to a woman outside holding a phone to her ear."
+          ],
+          "compression_losses": [],
+          "notes": "Static hallway description loses walking and the phone cutaway."
+        },
+        "dense4": {
+          "text": "Man in foreground gazes downward, dimly lit scene with shadows.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A man walks down a hallway with another man following.",
+            "The shot cuts to a woman outside holding a phone to her ear."
+          ],
+          "compression_losses": [],
+          "notes": "Downward gaze is visible but loses both scene-level events."
+        },
+        "dense8": {
+          "text": "A man in a black shirt stands in a hallway, looking off-screen.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A man walks down a hallway with another man following.",
+            "The shot cuts to a woman outside holding a phone to her ear."
+          ],
+          "compression_losses": [],
+          "notes": "Static hallway and gaze omit the phone and following man."
+        }
+      }
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00018",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/0b09e7ca0f3c307c127607e5ec015b9b230b9df6e9102c5325d1e1a09871cb0e.jpg",
+        "sha256": "361103b1dc89fb224552515d7c84612ef61597b7570dc01528febcfacec4d73e"
+      },
+      "visible_target_facts": [
+        {
+          "id": "turn_back",
+          "description": "A man at a doorway turns to look behind him.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "second_man",
+          "description": "Another man at the doorway extends an arm toward the door.",
+          "evidence_frames": [
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man walks into room turns to look back.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "turn_back"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "Another man at the doorway extends an arm toward the door."
+          ],
+          "compression_losses": [],
+          "notes": "Backward turn is retained."
+        },
+        "direct8": {
+          "text": "man in black shirt stands in hallway.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A man at a doorway turns to look behind him.",
+            "Another man at the doorway extends an arm toward the door."
+          ],
+          "compression_losses": [],
+          "notes": "Static hallway description loses the turn."
+        },
+        "dense4": {
+          "text": "Man turns, gazes off-screen in dim hallway; shifts to industrial setting with pipes and machinery.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "turn_back"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "Another man at the doorway extends an arm toward the door."
+          ],
+          "compression_losses": [],
+          "notes": "Turn is retained; the industrial setting is visible in the cut."
+        },
+        "dense8": {
+          "text": "A man stands in a hallway, surrounded by pipes and machinery.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A man at a doorway turns to look behind him.",
+            "Another man at the doorway extends an arm toward the door."
+          ],
+          "compression_losses": [],
+          "notes": "Setting description omits the turn and the second man reaching."
+        }
+      }
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00002",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/7af5ac397bb8e7af42d5b008f1b46d470022e31c865611b01ece54b3b7b61667.jpg",
+        "sha256": "16d40b040e085136e61ba09659f5156edf4aeee3b2f23ba2cef1e2bdbd86a23d"
+      },
+      "visible_target_facts": [
+        {
+          "id": "woman_beside",
+          "description": "A woman is beside a man lying against a wall.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "injured_arm",
+          "description": "The man grips his injured arm; blood stains his shirt.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "hand_eye",
+          "description": "The woman holds a hand close to her eye.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "woman leans over man with blood on shirt.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "woman_beside",
+            "injured_arm"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The woman holds a hand close to her eye."
+          ],
+          "compression_losses": [],
+          "notes": "Retains proximity and visible injury; gripping the arm is omitted."
+        },
+        "direct8": {
+          "text": "man sits on floor with blood on shirt. woman leans over him.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "woman_beside",
+            "injured_arm"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The woman holds a hand close to her eye."
+          ],
+          "compression_losses": [],
+          "notes": "Adds floor location but retains the same main proximity/injury information."
+        },
+        "dense4": {
+          "text": "Woman leans forward, hand near face; man rests head on arm; scene static.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "woman_beside",
+            "hand_eye"
+          ],
+          "unsupported_assertions": [
+            "The man rests his head on his arm in the target interval."
+          ],
+          "missed_visible_events": [
+            "The man grips his injured arm; blood stains his shirt."
+          ],
+          "compression_losses": [],
+          "notes": "Adds hand-near-face but loses the explicit visible injury."
+        },
+        "dense8": {
+          "text": "A man sits on the floor, head down, distressed; woman leans over, possibly comforting. Scene shifts to brighter area with shelves and boxes.",
+          "generation_error": "empty_or_over_15_words",
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "Distress and comforting are inferred rather than directly shown."
+          ],
+          "missed_visible_events": [
+            "A woman is beside a man lying against a wall.",
+            "The man grips his injured arm; blood stains his shirt.",
+            "The woman holds a hand close to her eye."
+          ],
+          "compression_losses": [],
+          "notes": "Over-limit output and a context shot shift; injury omitted."
+        }
+      }
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00008",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/6c49ba476e97ad12e548ff8db9cf73bafcc3ce427e2d87ddfdad92cb88b5f3dc.jpg",
+        "sha256": "2632dd746d3160e92514940546458b82a481ff9b26ba928f5643d101df71850f"
+      },
+      "visible_target_facts": [
+        {
+          "id": "aim_pistol",
+          "description": "A man extends his arm and aims a pistol.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "shelf",
+          "description": "He peers around warehouse shelving.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man points flashlight then gun in warehouse.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "aim_pistol"
+          ],
+          "unsupported_assertions": [
+            "A flashlight is aimed before the gun; the object in the target is a pistol."
+          ],
+          "missed_visible_events": [
+            "He peers around warehouse shelving."
+          ],
+          "compression_losses": [],
+          "notes": "Pistol aiming retained; flashlight invented."
+        },
+        "direct8": {
+          "text": "man holds gun points it to side.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "aim_pistol"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "He peers around warehouse shelving."
+          ],
+          "compression_losses": [],
+          "notes": "Retains aiming without adding the flashlight."
+        },
+        "dense4": {
+          "text": "Man aims flashlight, then points gun. Warehouse with boxes and shelves.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "aim_pistol"
+          ],
+          "unsupported_assertions": [
+            "A flashlight is aimed before the gun."
+          ],
+          "missed_visible_events": [
+            "He peers around warehouse shelving."
+          ],
+          "compression_losses": [],
+          "notes": "Dense observation preserves the same object confusion."
+        },
+        "dense8": {
+          "text": "Man stands in warehouse holding gun with both hands.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The gun is held with both hands; the target shows a one-handed aim."
+          ],
+          "missed_visible_events": [
+            "A man extends his arm and aims a pistol.",
+            "He peers around warehouse shelving."
+          ],
+          "compression_losses": [],
+          "notes": "Gun identity retained but handling is incorrect."
+        }
+      }
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00024",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/b88e3b666383734dbde18448b5f0fdfb51212545df760594850a0aba068dc813.jpg",
+        "sha256": "95932d71d6a43189277e66ccd57a072e13d144932c5322887db46f2f570fddc2"
+      },
+      "visible_target_facts": [
+        {
+          "id": "duck",
+          "description": "A woman lowers her head out of view.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "gun_head",
+          "description": "A man holds a pistol beside another man's head.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "hand_raised",
+          "description": "The threatened man holds an open hand up.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "woman turns head away man points gun at man in plaid shirt",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "duck",
+            "gun_head"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The threatened man holds an open hand up."
+          ],
+          "compression_losses": [],
+          "notes": "Head movement and armed threat retained; raised hand omitted."
+        },
+        "direct8": {
+          "text": "man points gun at another man.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "gun_head"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A woman lowers her head out of view.",
+            "The threatened man holds an open hand up."
+          ],
+          "compression_losses": [],
+          "notes": "Armed threat retained; woman and raised hand omitted."
+        },
+        "dense4": {
+          "text": "The woman turns her head behind her.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The woman looks behind her; the frames show her lowering her head."
+          ],
+          "missed_visible_events": [
+            "A woman lowers her head out of view.",
+            "A man holds a pistol beside another man's head.",
+            "The threatened man holds an open hand up."
+          ],
+          "compression_losses": [
+            "The man points a gun at the other man; present in observation, absent in final caption."
+          ],
+          "notes": "Compression drops the gun relation present in observations."
+        },
+        "dense8": {
+          "text": "Man in plaid shirt looks serious; man in black shirt points gun.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "gun_head"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A woman lowers her head out of view.",
+            "The threatened man holds an open hand up."
+          ],
+          "compression_losses": [],
+          "notes": "Retains gun pointing; hand and woman omitted, serious expression is not a distinct event."
+        }
+      }
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00002",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/85d24d1925c004254b9f71ca843fb56d867d6e716746c1e825241e24eccd085f.jpg",
+        "sha256": "acb4589d9b55d58a731e9dbbdbe4bd40a1b93bc13db7022dbcf4070e0024a968"
+      },
+      "visible_target_facts": [
+        {
+          "id": "typing",
+          "description": "A seated man types on a laptop at a conference table.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "woman_standing",
+          "description": "A woman stands across the table holding a light-colored garment.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "man_leaves",
+          "description": "Another man moves out of view at the back of the room.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man typing on laptop woman standing behind him.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "typing"
+          ],
+          "unsupported_assertions": [
+            "The woman is behind the seated man; she stands across the table."
+          ],
+          "missed_visible_events": [
+            "A woman stands across the table holding a light-colored garment.",
+            "Another man moves out of view at the back of the room."
+          ],
+          "compression_losses": [],
+          "notes": "Typing retained; relation incorrect."
+        },
+        "direct8": {
+          "text": "man points to laptop screen.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The man points at the laptop during the target interval."
+          ],
+          "missed_visible_events": [
+            "A seated man types on a laptop at a conference table.",
+            "A woman stands across the table holding a light-colored garment.",
+            "Another man moves out of view at the back of the room."
+          ],
+          "compression_losses": [],
+          "notes": "Pointing is in the later context, not the target."
+        },
+        "dense4": {
+          "text": "Man types on laptop; woman observes. Scene static.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "typing",
+            "woman_standing"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "Another man moves out of view at the back of the room."
+          ],
+          "compression_losses": [],
+          "notes": "Typing and the standing woman are retained without the false behind relation."
+        },
+        "dense8": {
+          "text": "Man points finger; interacts with laptop; hand moves.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The man points a finger during the target interval."
+          ],
+          "missed_visible_events": [
+            "A seated man types on a laptop at a conference table.",
+            "A woman stands across the table holding a light-colored garment.",
+            "Another man moves out of view at the back of the room."
+          ],
+          "compression_losses": [],
+          "notes": "Later context pointing is moved into target."
+        }
+      }
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00009",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/f61e148e66c8815650c47ed838fc81f0afd6fd49f8f5373b274dea8888109698.jpg",
+        "sha256": "37b1b0c1793b0bbfd8d78f032a2e87033a0ace2b5cf3e09bee2701f56be90724"
+      },
+      "visible_target_facts": [
+        {
+          "id": "standing_seated",
+          "description": "A standing woman faces a seated man across a table.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "garment",
+          "description": "The woman holds a light-colored garment in front of her.",
+          "evidence_frames": [
+            3
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "woman stands in room talks to man.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "standing_seated"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The woman holds a light-colored garment in front of her."
+          ],
+          "compression_losses": [],
+          "notes": "Standing woman and man-facing interaction retained; garment omitted."
+        },
+        "direct8": {
+          "text": "woman talks to man sitting at table.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "standing_seated"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The woman holds a light-colored garment in front of her."
+          ],
+          "compression_losses": [],
+          "notes": "Adds seated/table state but no additional tracked event."
+        },
+        "dense4": {
+          "text": "Woman stands still, facing man; lighting constant.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "standing_seated"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The woman holds a light-colored garment in front of her."
+          ],
+          "compression_losses": [],
+          "notes": "Standing woman facing man is retained."
+        },
+        "dense8": {
+          "text": "A man sits at a table, hands on a laptop.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "Hands on a laptop are asserted in target close-ups where that interaction is not visible."
+          ],
+          "missed_visible_events": [
+            "A standing woman faces a seated man across a table.",
+            "The woman holds a light-colored garment in front of her."
+          ],
+          "compression_losses": [],
+          "notes": "Describes a context interaction and omits the woman."
+        }
+      }
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00029",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/c3d8261307739d66052c6f0f56b9491e123cf1a659616bf2e169d23665596145.jpg",
+        "sha256": "eefb2df51766ffb12c6e2d4a7a024d5f27cb5122dd768d65ccb11217af95ff60"
+      },
+      "visible_target_facts": [
+        {
+          "id": "seated_woman",
+          "description": "A woman sits at a table facing someone out of view.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "head_tilt",
+          "description": "She presses her lips together and tilts her head.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "woman looks to right then left mouth moves",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "A right-then-left gaze sequence is asserted without clear evidence in target frames."
+          ],
+          "missed_visible_events": [
+            "A woman sits at a table facing someone out of view.",
+            "She presses her lips together and tilts her head."
+          ],
+          "compression_losses": [],
+          "notes": "Mouth motion is visible; the head tilt and pressed lips are omitted."
+        },
+        "direct8": {
+          "text": "woman stands up from chair. man sits in chair. woman walks away.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The woman stands and walks away within target frames."
+          ],
+          "missed_visible_events": [
+            "A woman sits at a table facing someone out of view.",
+            "She presses her lips together and tilts her head."
+          ],
+          "compression_losses": [],
+          "notes": "These events occur only in the later context."
+        },
+        "dense4": {
+          "text": "Woman looks left, gaze shifts slightly.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A woman sits at a table facing someone out of view.",
+            "She presses her lips together and tilts her head."
+          ],
+          "compression_losses": [],
+          "notes": "A small gaze change is possible but the specific visible head tilt is omitted."
+        },
+        "dense8": {
+          "text": "Woman stands, picks up bag, no longer seated.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The woman stands and picks up a bag within the target interval."
+          ],
+          "missed_visible_events": [
+            "A woman sits at a table facing someone out of view.",
+            "She presses her lips together and tilts her head."
+          ],
+          "compression_losses": [],
+          "notes": "Standing is context-only; the carried item is not established as a bag."
+        }
+      }
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00008",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/650779b0d199791482397e1f4bda89e2e6e7790946288525257901360419c2d4.jpg",
+        "sha256": "1b19588ca9cdc18686634a52862098e2f820261eadc83b57272fc2c45511efa4"
+      },
+      "visible_target_facts": [
+        {
+          "id": "looks_up",
+          "description": "A boy looks upward with an arm raised.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "chain",
+          "description": "His hand holds a chain taut with a small metal pendant suspended at its far end.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man looks up hand holds string with metal object attached",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "looks_up",
+            "chain"
+          ],
+          "unsupported_assertions": [
+            "The child is described as an adult man."
+          ],
+          "missed_visible_events": [],
+          "compression_losses": [],
+          "notes": "Upward gaze and suspended metal object retained."
+        },
+        "direct8": {
+          "text": "A spoon hangs from a chain with a picture of a woman on it.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The pendant is called a spoon.",
+            "The photograph is described although it is only visible in later context."
+          ],
+          "missed_visible_events": [
+            "A boy looks upward with an arm raised.",
+            "His hand holds a chain taut with a small metal pendant suspended at its far end."
+          ],
+          "compression_losses": [],
+          "notes": "Uses the later locket close-up and misnames the object."
+        },
+        "dense4": {
+          "text": "The person looks up, surprised, holding a string with a small object; background darkens.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "looks_up",
+            "chain"
+          ],
+          "unsupported_assertions": [
+            "The background darkens over time; the target changes camera framing."
+          ],
+          "missed_visible_events": [],
+          "compression_losses": [],
+          "notes": "Core pose/object retained with unsupported lighting transition."
+        },
+        "dense8": {
+          "text": "The boy holds a spoon with a chain, looks up.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "looks_up"
+          ],
+          "unsupported_assertions": [
+            "The pendant is called a spoon."
+          ],
+          "missed_visible_events": [
+            "His hand holds a chain taut with a small metal pendant suspended at its far end."
+          ],
+          "compression_losses": [],
+          "notes": "Corrects child identity but misidentifies the held object."
+        }
+      }
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00025",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/1672f179e65caf099b00d199d2e6eeb851b7a4baa503e37cfe5f2c81c2665ec4.jpg",
+        "sha256": "d023ece9f5e0b9c029c4e3992163b5636f79b1229dfd9916867716b07bfcb26b"
+      },
+      "visible_target_facts": [
+        {
+          "id": "craft_town",
+          "description": "An illuminated spacecraft hangs above a residential street at night.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "light_beams",
+          "description": "Bright beams shine downward from the craft.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "spaceship flying over town with lights on it.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "craft_town"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "Bright beams shine downward from the craft."
+          ],
+          "compression_losses": [],
+          "notes": "Craft above town and its lights retained; directed beams are not explicit."
+        },
+        "direct8": {
+          "text": "Two boys look scared as alien ship hovers.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "craft_town"
+          ],
+          "unsupported_assertions": [
+            "Two boys are present/scared within the target interval."
+          ],
+          "missed_visible_events": [
+            "Bright beams shine downward from the craft."
+          ],
+          "compression_losses": [],
+          "notes": "Boys appear only in later context."
+        },
+        "dense4": {
+          "text": "Alien spaceship stationary, lights on; camera angle shifts slightly.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "craft_town"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "Bright beams shine downward from the craft."
+          ],
+          "compression_losses": [],
+          "notes": "Craft and lights retained; street location omitted."
+        },
+        "dense8": {
+          "text": "Two boys stand side by side, gazing off-screen.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "Two boys stand together within the target interval."
+          ],
+          "missed_visible_events": [
+            "An illuminated spacecraft hangs above a residential street at night.",
+            "Bright beams shine downward from the craft."
+          ],
+          "compression_losses": [],
+          "notes": "Describes only the later context."
+        }
+      }
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00007",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/6c2d0ce5be96e488adcd87d7a801b1cbecfc0c5e1d27531f8c7f05f572fb4b84.jpg",
+        "sha256": "24b956bf12c1f46d884cf0d5a964d9d8683be4c5acf3b37f9bcf5ccdcf6e4600"
+      },
+      "visible_target_facts": [
+        {
+          "id": "tunnel_explosion",
+          "description": "A vehicle emerges from a rocky tunnel and bursts into flames and debris.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "men_car",
+          "description": "Two men ride in a car with a damaged windshield.",
+          "evidence_frames": [
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "explosion car window broken men inside car",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "men_car"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A vehicle emerges from a rocky tunnel and bursts into flames and debris."
+          ],
+          "compression_losses": [],
+          "notes": "Explosion and damaged car retained; tunnel location and emerging vehicle omitted."
+        },
+        "direct8": {
+          "text": "Indiana Jones drives car through tunnel.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The car drives through the tunnel in the target interval."
+          ],
+          "missed_visible_events": [
+            "A vehicle emerges from a rocky tunnel and bursts into flames and debris.",
+            "Two men ride in a car with a damaged windshield."
+          ],
+          "compression_losses": [],
+          "notes": "Earlier context is described; character name is not established by these images."
+        },
+        "dense4": {
+          "text": "A vehicle exits a tunnel, followed by a dramatic explosion.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "tunnel_explosion"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "Two men ride in a car with a damaged windshield."
+          ],
+          "compression_losses": [],
+          "notes": "Retains tunnel exit and explosion but omits the subsequent car occupants."
+        },
+        "dense8": {
+          "text": "Man drives, talks; car moves through tunnel.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The car moves through the tunnel in the target interval."
+          ],
+          "missed_visible_events": [
+            "A vehicle emerges from a rocky tunnel and bursts into flames and debris.",
+            "Two men ride in a car with a damaged windshield."
+          ],
+          "compression_losses": [],
+          "notes": "Retells earlier context and omits the explosion."
+        }
+      }
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00023",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/99a7f74124b1102088672fdfa43a8b9d7d7d22f11652b2c9f7f850d24dc9c5ef.jpg",
+        "sha256": "93592f804681c5c8befd9976d4449d7a5297611e853a35271826604b9d465c09"
+      },
+      "visible_target_facts": [
+        {
+          "id": "bird_strike",
+          "description": "Birds strike the airplane and its cockpit windshield.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "glass",
+          "description": "The cockpit windshield cracks and breaks.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "plane crashes into another plane.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The plane crashes into another plane."
+          ],
+          "missed_visible_events": [
+            "Birds strike the airplane and its cockpit windshield.",
+            "The cockpit windshield cracks and breaks."
+          ],
+          "compression_losses": [],
+          "notes": "Target shows bird strikes and broken cockpit glass."
+        },
+        "direct8": {
+          "text": "Explosion on mountain side.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "A mountainside explosion occurs within the target interval."
+          ],
+          "missed_visible_events": [
+            "Birds strike the airplane and its cockpit windshield.",
+            "The cockpit windshield cracks and breaks."
+          ],
+          "compression_losses": [],
+          "notes": "Explosion is later context, not the target."
+        },
+        "dense4": {
+          "text": "Cockpit window shatters; snow enters.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "glass"
+          ],
+          "unsupported_assertions": [
+            "Snow enters the cockpit; the visible impacts are birds/debris."
+          ],
+          "missed_visible_events": [
+            "Birds strike the airplane and its cockpit windshield."
+          ],
+          "compression_losses": [
+            "The pilot and cockpit controls are present in observations but omitted by compression."
+          ],
+          "notes": "Recognizes broken glass but misses the cause."
+        },
+        "dense8": {
+          "text": "A man in a hat and coat walks towards a burning cliff, where a fire erupts, emitting smoke and flames.",
+          "generation_error": "empty_or_over_15_words",
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "A man walks toward a burning cliff during target frames."
+          ],
+          "missed_visible_events": [
+            "Birds strike the airplane and its cockpit windshield.",
+            "The cockpit windshield cracks and breaks."
+          ],
+          "compression_losses": [],
+          "notes": "Rejected for word count; it describes context instead of the cockpit."
+        }
+      }
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00011",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/aed8525b1c7dc36b2cab9cff610ec2d274e6f4f3de38518450b822cb046ef1c8.jpg",
+        "sha256": "391d4d508626e2877363fdfd05f87a3ffaccf6c1aa5cac05f58c8cf05cac3b84"
+      },
+      "visible_target_facts": [
+        {
+          "id": "man_breakfast",
+          "description": "A seated man holds a newspaper and a glass of juice.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "woman_bottle",
+          "description": "A standing woman holds a juice bottle and cloth.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "child_table",
+          "description": "A child sits at the breakfast table beside the adults.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "woman holds napkin and juice bottle.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "woman_bottle"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A seated man holds a newspaper and a glass of juice.",
+            "A child sits at the breakfast table beside the adults."
+          ],
+          "compression_losses": [],
+          "notes": "Woman bottle/cloth retained; seated man and child omitted."
+        },
+        "direct8": {
+          "text": "woman stands in kitchen with glass of juice.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The woman holds a glass rather than the visible bottle."
+          ],
+          "missed_visible_events": [
+            "A seated man holds a newspaper and a glass of juice.",
+            "A standing woman holds a juice bottle and cloth.",
+            "A child sits at the breakfast table beside the adults."
+          ],
+          "compression_losses": [],
+          "notes": "Wrong container; no retained interaction beyond static location."
+        },
+        "dense4": {
+          "text": "Woman wipes hands with towel; holds glass of orange juice.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "The woman holds a glass and wipes her hands."
+          ],
+          "missed_visible_events": [
+            "A seated man holds a newspaper and a glass of juice.",
+            "A standing woman holds a juice bottle and cloth.",
+            "A child sits at the breakfast table beside the adults."
+          ],
+          "compression_losses": [],
+          "notes": "Bottle/cloth are visible, but glass identity and wiping are not established."
+        },
+        "dense8": {
+          "text": "Woman looks left, holds orange juice in right, cloth in left.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "woman_bottle"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A seated man holds a newspaper and a glass of juice.",
+            "A child sits at the breakfast table beside the adults."
+          ],
+          "compression_losses": [],
+          "notes": "Final caption says orange juice and cloth without misnaming the container; observations do misname it."
+        }
+      }
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00033",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/016a0ffc3ef7127f97cc56d7b589a1c2324a14170e11ca056c7dce344d3623e1.jpg",
+        "sha256": "f0e49045341386ba60f501f91e52ec3827db88cc73fcd40a43979b40582147af"
+      },
+      "visible_target_facts": [
+        {
+          "id": "mirror_dust",
+          "description": "The side mirror reflects a street with rising dust and debris.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "driver",
+          "description": "A man drives with a boy visible behind him.",
+          "evidence_frames": [
+            5
+          ]
+        },
+        {
+          "id": "turn_to_child",
+          "description": "The driver turns toward the boy behind him.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "car side mirror shows dust storm. man drives car. boy sits behind man. man talks.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "driver"
+          ],
+          "unsupported_assertions": [
+            "Dust is labeled a dust storm rather than leaving the cause unspecified."
+          ],
+          "missed_visible_events": [
+            "The side mirror reflects a street with rising dust and debris.",
+            "The driver turns toward the boy behind him."
+          ],
+          "compression_losses": [],
+          "notes": "Driver/boy retained; mirror geometry is described but event interpretation is unsupported."
+        },
+        "direct8": {
+          "text": "A car drives down a street with smoke and debris.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The side mirror reflects a street with rising dust and debris.",
+            "A man drives with a boy visible behind him.",
+            "The driver turns toward the boy behind him."
+          ],
+          "compression_losses": [],
+          "notes": "Dust/debris street is visible in the mirror; explicit mirror relation and occupants omitted."
+        },
+        "dense4": {
+          "text": "",
+          "generation_error": "observation: empty_or_over_60_words",
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The side mirror reflects a street with rising dust and debris.",
+            "A man drives with a boy visible behind him.",
+            "The driver turns toward the boy behind him."
+          ],
+          "compression_losses": [],
+          "notes": "Observation exceeds 60 words and incorrectly places the boy beside the driver."
+        },
+        "dense8": {
+          "text": "A car drives down the street, passing other vehicles and houses.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The side mirror reflects a street with rising dust and debris.",
+            "A man drives with a boy visible behind him.",
+            "The driver turns toward the boy behind him."
+          ],
+          "compression_losses": [],
+          "notes": "Generic vehicle motion omits mirror evidence, occupants and the head turn."
+        }
+      }
+    },
+    {
+      "case_id": "q78W0DyIxH79:00007",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/d47afc6b5778265188779c1c4c8327c15e302f15a87d04fb8fc68dbbd5a41d77.jpg",
+        "sha256": "9ef812f997cb756a01d6c177cc7e9f732f149abe902c019f0e2ffe68b066afdc"
+      },
+      "visible_target_facts": [
+        {
+          "id": "walking_hand",
+          "description": "A suited man walks through an office holding a boy's hand.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "stomach",
+          "description": "The man keeps his other hand across his stomach.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "companion",
+          "description": "Another suited man walks beside them carrying papers.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "men walk with boy holding hands.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "walking_hand"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The man keeps his other hand across his stomach.",
+            "Another suited man walks beside them carrying papers."
+          ],
+          "compression_losses": [],
+          "notes": "Walking with the child handhold retained; stomach gesture and papers omitted."
+        },
+        "direct8": {
+          "text": "man laughs while holding boy's hand.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "walking_hand"
+          ],
+          "unsupported_assertions": [
+            "Laughing is placed in target frames; broad open-mouth laughter appears in later context."
+          ],
+          "missed_visible_events": [
+            "The man keeps his other hand across his stomach.",
+            "Another suited man walks beside them carrying papers."
+          ],
+          "compression_losses": [],
+          "notes": "Handhold retained, walking omitted."
+        },
+        "dense4": {
+          "text": "Man in gray suit gestures; man in green suit holds papers, looks toward him. More people enter room.",
+          "generation_error": "empty_or_over_15_words",
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A suited man walks through an office holding a boy's hand.",
+            "The man keeps his other hand across his stomach.",
+            "Another suited man walks beside them carrying papers."
+          ],
+          "compression_losses": [],
+          "notes": "Rejected for word count; papers appear in observations but the child handhold is lost."
+        },
+        "dense8": {
+          "text": "A man in a suit laughs, his expression shifting from serious.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "Laughing and a serious-to-laughing transition are assigned to the target."
+          ],
+          "missed_visible_events": [
+            "A suited man walks through an office holding a boy's hand.",
+            "The man keeps his other hand across his stomach.",
+            "Another suited man walks beside them carrying papers."
+          ],
+          "compression_losses": [],
+          "notes": "Uses later laughing context; main handhold omitted."
+        }
+      }
+    },
+    {
+      "case_id": "q78W0DyIxH79:00023",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/d04ad10a14cf9e6dc18cde2f6b716e3002983fd856611b5a0414f2c69147fc2f.jpg",
+        "sha256": "68f475cab9464bf8a5b281e872e1f34cbcb3c02147f550ac84986b3c2e017306"
+      },
+      "visible_target_facts": [
+        {
+          "id": "walk_away",
+          "description": "A man walks away from a woman's desk toward a counter.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "stomach",
+          "description": "The man holds a hand against his stomach.",
+          "evidence_frames": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "reach",
+          "description": "He reaches toward the counter.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man in suit stands in office with woman behind him.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "A man walks away from a woman's desk toward a counter.",
+            "The man holds a hand against his stomach.",
+            "He reaches toward the counter."
+          ],
+          "compression_losses": [],
+          "notes": "Static office description misses movement away from the desk and toward the counter."
+        },
+        "direct8": {
+          "text": "man pours coffee into cup. woman writes on pad. man looks at camera.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "Coffee pouring and writing on a pad happen within target frames."
+          ],
+          "missed_visible_events": [
+            "A man walks away from a woman's desk toward a counter.",
+            "The man holds a hand against his stomach.",
+            "He reaches toward the counter."
+          ],
+          "compression_losses": [],
+          "notes": "Both are later context actions."
+        },
+        "dense4": {
+          "text": "Jim stands in an office, talking to someone unseen.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "Jim is an identity not established by the supplied frames."
+          ],
+          "missed_visible_events": [
+            "A man walks away from a woman's desk toward a counter.",
+            "The man holds a hand against his stomach.",
+            "He reaches toward the counter."
+          ],
+          "compression_losses": [],
+          "notes": "Static caption also misses the walk and reach."
+        },
+        "dense8": {
+          "text": "Jim pours coffee into a mug, holds mug of coffee.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "Jim is an identity not established by the supplied frames.",
+            "Coffee is poured within target frames."
+          ],
+          "missed_visible_events": [
+            "A man walks away from a woman's desk toward a counter.",
+            "The man holds a hand against his stomach.",
+            "He reaches toward the counter."
+          ],
+          "compression_losses": [],
+          "notes": "Context action replaces the target movement."
+        }
+      }
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00009",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/6e6e06336d25cb0e9960dc7edc30e752bb80ef0bb64af58bde6c8d0d0e0ca5f3.jpg",
+        "sha256": "c39d29c06579f2f236a16627e5f4717d4948eed857c1a7962646749adf711701"
+      },
+      "visible_target_facts": [
+        {
+          "id": "suited_exchange",
+          "description": "The shot alternates between two suited men facing each other.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "side_glance",
+          "description": "The younger man glances sideways while moving his mouth.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "man in suit talking to someone.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "suited_exchange"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The younger man glances sideways while moving his mouth."
+          ],
+          "compression_losses": [],
+          "notes": "Retains the conversational exchange generically; side glance omitted."
+        },
+        "direct8": {
+          "text": "man with curly hair looks to side.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "A curly-haired man is described in the target interval."
+          ],
+          "missed_visible_events": [
+            "The shot alternates between two suited men facing each other.",
+            "The younger man glances sideways while moving his mouth."
+          ],
+          "compression_losses": [],
+          "notes": "The curly-haired man occurs only in later context."
+        },
+        "dense4": {
+          "text": "Man in suit speaks; window and door visible.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "suited_exchange"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The younger man glances sideways while moving his mouth."
+          ],
+          "compression_losses": [],
+          "notes": "Conversational action retained, with incidental room details."
+        },
+        "dense8": {
+          "text": "Man's gaze shifts left.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "side_glance"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "The shot alternates between two suited men facing each other."
+          ],
+          "compression_losses": [],
+          "notes": "Target gaze is visible; context identity is ambiguous, so no definite identity error assigned."
+        }
+      }
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00027",
+      "complete": true,
+      "contact_sheet": {
+        "file": "contact-sheets/c264c6cd228134196160e6a77fad81e7224b7b39fddbc1cb37cb3fe8b107cafa.jpg",
+        "sha256": "23c96dcb3d4292da21373f0b96106d13e0da4549f018b2a45cf5a5e54a8f5124"
+      },
+      "visible_target_facts": [
+        {
+          "id": "two_men",
+          "description": "Two suited men sit side by side at a diner table.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "face_other",
+          "description": "Both look toward a man across the table in the foreground.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "reviews": {
+        "direct4": {
+          "text": "two men sit at table talking to man in foreground.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "two_men",
+            "face_other"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [],
+          "compression_losses": [],
+          "notes": "Both seated men and their relation to the foreground interlocutor retained."
+        },
+        "direct8": {
+          "text": "man with beard closes eyes and talks",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "A bearded man closes his eyes within the target interval."
+          ],
+          "missed_visible_events": [
+            "Two suited men sit side by side at a diner table.",
+            "Both look toward a man across the table in the foreground."
+          ],
+          "compression_losses": [],
+          "notes": "Describes the later reverse shot."
+        },
+        "dense4": {
+          "text": "Man on right looks left; man on left gestures.",
+          "generation_error": null,
+          "supported_fact_ids": [
+            "face_other"
+          ],
+          "unsupported_assertions": [],
+          "missed_visible_events": [
+            "Two suited men sit side by side at a diner table."
+          ],
+          "compression_losses": [],
+          "notes": "Captures the gaze/gesture toward the interlocutor, omits seated pair setting."
+        },
+        "dense8": {
+          "text": "Man closes eyes while talking.",
+          "generation_error": null,
+          "supported_fact_ids": [],
+          "unsupported_assertions": [
+            "A man closes his eyes within the target interval."
+          ],
+          "missed_visible_events": [
+            "Two suited men sit side by side at a diner table.",
+            "Both look toward a man across the table in the foreground."
+          ],
+          "compression_losses": [],
+          "notes": "Describes the later reverse shot."
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "manifest_sha256": "79d60e3b4a0163ab9da32dabf6f9da8f033331a5e6d14a65c599d95c2dd6eccf",
+    "results_sha256": "8356bbb99ecdad5a875597db24879326a80740654f5189a9897ef24a7af2a9e9",
+    "contact_sheets_sha256": "86ef17c6cc2f5a7407749700b3dac1ff2f0ef536e07b6dcdb5b83fd597e7e223"
+  },
+  "review_script_sha256": "e0127613c531ddf344d439b7a5a7a010f7c97c5666045d2e6700659e4b70ba8e",
+  "matching_convention": "Supported fact IDs mark the retained central observable proposition, not verbatim wording; missing secondary details are noted. This is an agent development review, not an independent human rating."
+}

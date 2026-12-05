@@ -2485,3 +2485,28 @@ afterok57571:57570; its actual GPU is an A100-SXM4-40GB. The first-evaluation
 report now includes all three completed datasets and the28-job subtotal;
 all eight PDF pages were rendered and visually checked. Phase-two results
 remain separate and pending.
+
+### IV-28: context probe findings and input-order control
+
+A10057578 completed0:0 in6m08s. All96 rows and209 request fingerprints were
+downloaded and verified. Every24-case contact sheet was inspected. The
+20 systematic cases give gain/loss counts1/11 for direct8,3/8 for dense4 and
+2/14 for dense8 against direct4. Unsupported-assertion case counts are6,12,8,12
+for direct4,direct8,dense4,dense8 respectively; failures are0,0,3,2. No variant
+passes the frozen development gate. The4 known regressions remain separate.
+The detailed review retains supporting frame numbers, omissions, incorrect
+assertions and compression losses; it is explicitly agent visual review.
+
+Extended-context outputs frequently describe the final context shot: standing
+up, pouring coffee, and a later mountainside explosion are moved into earlier
+target intervals. Primary-source rereading of Shot-by-Shot confirms explicit
+shot membership/target addressing; VideoHallucer distinguishes temporal from
+object/relation hallucinations. The proposal now freezes a further input-order
+control on exactly the same24 cases and8 images: context first, target last,
+chronological within each group, with explicit per-frame times/roles. Existing
+direct4/direct8 controls are reused. The same gate against direct4 applies;
+merely repairing the unsuccessful direct8 variant does not justify adoption.
+The native update and local mirror were verified before follow-up inference.
+Five ordering/probe tests passed, including unchanged image/timestamp sets
+and refusal of missing or duplicate evidence. No held-out rerun was requested
+or used to choose this control.

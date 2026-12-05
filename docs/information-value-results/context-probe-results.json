@@ -1,0 +1,1433 @@
+{
+  "manifest_sha256": "79d60e3b4a0163ab9da32dabf6f9da8f033331a5e6d14a65c599d95c2dd6eccf",
+  "rows": [
+    {
+      "case_id": "CxWby8RuUwU6:00004",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman looks at blonde woman who turns head to look at her.",
+      "words": 12,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00004",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman with long blonde hair looks at woman with brown hair.",
+      "words": 11,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00004",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman on left looks down, then right; slight expression change.",
+      "words": 10,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman on the left looks down and then to the right.\n\nInteraction: Not visible.\n\nChange: The woman on the left's expression changes slightly.",
+        "words": 25,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00004",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman on left gazes at woman on right against sunset sky.",
+      "words": 11,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman on the left looks at the woman on the right.\n\nInteraction: Not visible.\n\nChange: The background remains consistent with a sunset sky.",
+        "words": 25,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00013",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman with red hair looks at blonde woman.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00013",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman with long hair looks at woman with short hair.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "unsupported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00013",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman on right leans closer; woman on left looks up, concerned; background darkens.",
+      "words": 13,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman on the right leans closer to the woman on the left.\n\nInteraction: The woman on the left looks up at the woman on the right with a concerned expression.\n\nChange: The background appears darker, suggesting a shift in lighting or time of day.",
+        "words": 46,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00013",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman B looks at Woman A.",
+      "words": 6,
+      "error": null,
+      "observation": {
+        "text": "Action: Woman B looks at Woman A.\n\nInteraction: None.\n\nChange: None.",
+        "words": 11,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00009",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman lying down with arm raised mouth open eyes closed.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00009",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A woman lies on the ground, bloodied, as a creature approaches.",
+      "words": 11,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00009",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman lying back, head tilted up; hand near chest, slightly moving.",
+      "words": 11,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman is lying on her back with her head tilted upwards.\n\nInteraction: A hand is seen near her chest, possibly holding or touching something.\n\nChange: The hand's position changes slightly between the frames.",
+        "words": 35,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00009",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A creature attacks a woman, biting her neck; she lies on the ground with blood on her chest.",
+      "words": 18,
+      "error": "empty_or_over_15_words",
+      "observation": {
+        "text": "Action: The creature is attacking the woman.\n\nInteraction: The creature is biting the woman's neck.\n\nChange: The woman is lying on the ground with blood on her chest.",
+        "words": 28,
+        "error": null
+      }
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00011",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man with blood on body moves hand to chest.",
+      "words": 9,
+      "error": null,
+      "observation": null,
+      "support_judge": "unsupported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00011",
+      "variant": "direct8",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "Shelves with various items, including books and containers.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00011",
+      "variant": "dense4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "A creature extends its tentacle towards the camera.",
+      "words": 8,
+      "error": null,
+      "observation": {
+        "text": "Action: The creature extends its tentacle towards the camera.\n\nInteraction: The creature interacts with the environment by reaching out.\n\nChange: The creature's tentacle is more extended compared to the previous frame.",
+        "words": 31,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00011",
+      "variant": "dense8",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "A person moves around a room, interacting with shelves holding bottles and other items.",
+      "words": 14,
+      "error": null,
+      "observation": {
+        "text": "Action: A person is seen moving around a room, possibly searching for something.\n\nInteraction: The person interacts with various objects on shelves, including bottles and other items.\n\nChange: The scene transitions from a close-up of a person to a wider view of a room with shelves filled with various items.",
+        "words": 50,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00029",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man looks surprised fire burns in room",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00029",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A creature with tentacles emerges from flames.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00029",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A surprised man in a room; scene shifts to fire engulfing a figure in a doorway.",
+      "words": 16,
+      "error": "empty_or_over_15_words",
+      "observation": {
+        "text": "Action: A man is seen in a room with a surprised expression.\n\nInteraction: Not visible.\n\nChange: The scene transitions to show a fire engulfing a figure, likely a person, in a doorway.",
+        "words": 32,
+        "error": null
+      }
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00029",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "The creature is engulfed in flames, being destroyed by fire.",
+      "words": 10,
+      "error": null,
+      "observation": {
+        "text": "Action: The creature is engulfed in flames, indicating it is being destroyed.\n\nInteraction: The creature is in contact with the fire, which is consuming it.\n\nChange: The scene transitions from a close-up of the creature to a wider shot showing the fire consuming the creature.",
+        "words": 45,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00001",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man stands in kitchen holding gun. man looks to side.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00001",
+      "variant": "direct8",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man walks away from kitchen.",
+      "words": 5,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00001",
+      "variant": "dense4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "Man stands with hands in pockets; then holds gun in right hand. Room dimmer.",
+      "words": 14,
+      "error": null,
+      "observation": {
+        "text": "Action: The man in the first image is standing with his hands in his pockets. In the second image, he is holding a gun in his right hand.\n\nInteraction: Not visible.\n\nChange: The lighting in the room appears dimmer in the second image compared to the first.",
+        "words": 47,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00001",
+      "variant": "dense8",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "A man enters a room, now occupied.",
+      "words": 7,
+      "error": null,
+      "observation": {
+        "text": "Action: A man walks into a room.\n\nInteraction: not visible\n\nChange: The room is now occupied by the man.",
+        "words": 19,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00006",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man walks down hallway woman stands outside building",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00006",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man in black shirt stands in hallway.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00006",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man in foreground gazes downward, dimly lit scene with shadows.",
+      "words": 10,
+      "error": null,
+      "observation": {
+        "text": "Action: The man in the foreground looks downward, his gaze fixed on something below him.\n\nInteraction: Not visible.\n\nChange: The lighting remains dim, casting shadows across the scene.",
+        "words": 28,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00006",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A man in a black shirt stands in a hallway, looking off-screen.",
+      "words": 12,
+      "error": null,
+      "observation": {
+        "text": "Action: A man in a black shirt stands in a hallway, looking at something off-screen.\n\nInteraction: Not visible.\n\nChange: The scene shifts from a dimly lit room to a hallway with a man standing.",
+        "words": 34,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00018",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man walks into room turns to look back.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00018",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man in black shirt stands in hallway.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00018",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man turns, gazes off-screen in dim hallway; shifts to industrial setting with pipes and machinery.",
+      "words": 15,
+      "error": null,
+      "observation": {
+        "text": "Action: The man turns around and looks at something off-screen.\n\nInteraction: Not visible.\n\nChange: The setting shifts from a dimly lit hallway to a more industrial environment with pipes and machinery.",
+        "words": 31,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00018",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A man stands in a hallway, surrounded by pipes and machinery.",
+      "words": 11,
+      "error": null,
+      "observation": {
+        "text": "Action: A man stands in a hallway, looking around.\n\nInteraction: Not visible.\n\nChange: The scene shifts from a dimly lit room to a hallway with pipes and machinery.",
+        "words": 28,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00002",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "woman leans over man with blood on shirt.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00002",
+      "variant": "direct8",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man sits on floor with blood on shirt. woman leans over him.",
+      "words": 12,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00002",
+      "variant": "dense4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "Woman leans forward, hand near face; man rests head on arm; scene static.",
+      "words": 13,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman leans forward slightly, her hand near her face.\n\nInteraction: The man remains motionless, his head resting on his arm.\n\nChange: The scene remains static with no significant changes in the environment or characters' positions.",
+        "words": 37,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00002",
+      "variant": "dense8",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "A man sits on the floor, head down, distressed; woman leans over, possibly comforting. Scene shifts to brighter area with shelves and boxes.",
+      "words": 23,
+      "error": "empty_or_over_15_words",
+      "observation": {
+        "text": "Action: A man is sitting on the floor with his head down, appearing distressed.\n\nInteraction: The woman leans over him, possibly trying to comfort him.\n\nChange: The scene shifts from a dimly lit room to a brighter area with shelves and boxes.",
+        "words": 42,
+        "error": null
+      }
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00008",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man points flashlight then gun in warehouse.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00008",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man holds gun points it to side.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00008",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man aims flashlight, then points gun. Warehouse with boxes and shelves.",
+      "words": 11,
+      "error": null,
+      "observation": {
+        "text": "Action: The man aims the flashlight and then points the gun.\n\nInteraction: The man holds the flashlight and gun, adjusting their aim.\n\nChange: The scene shifts to show the warehouse with boxes and shelves.",
+        "words": 34,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00008",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man stands in warehouse holding gun with both hands.",
+      "words": 9,
+      "error": null,
+      "observation": {
+        "text": "Action: The man holds a gun with both hands.\n\nInteraction: The man holds a gun with both hands.\n\nChange: The man is standing in a warehouse.",
+        "words": 26,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00024",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman turns head away man points gun at man in plaid shirt",
+      "words": 12,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00024",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man points gun at another man.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00024",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "The woman turns her head behind her.",
+      "words": 7,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman turns her head to look behind her.\n\nInteraction: The man with the gun points it at the other man.\n\nChange: The camera angle shifts slightly, focusing more on the man with the gun.",
+        "words": 36,
+        "error": null
+      },
+      "support_judge": "unsupported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00024",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man in plaid shirt looks serious; man in black shirt points gun.",
+      "words": 12,
+      "error": null,
+      "observation": {
+        "text": "Action: The man in the plaid shirt is looking at the other man with a serious expression.\n\nInteraction: The man in the black shirt is holding a gun and pointing it at the man in the plaid shirt.\n\nChange: The camera angle shifts slightly, focusing more on the man in the plaid shirt.",
+        "words": 53,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00002",
+      "variant": "direct4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man typing on laptop woman standing behind him.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00002",
+      "variant": "direct8",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "man points to laptop screen.",
+      "words": 5,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00002",
+      "variant": "dense4",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "Man types on laptop; woman observes. Scene static.",
+      "words": 8,
+      "error": null,
+      "observation": {
+        "text": "Action: The man continues to type on his laptop.\n\nInteraction: The woman stands still, observing the man.\n\nChange: The scene remains static with no significant changes.",
+        "words": 26,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00002",
+      "variant": "dense8",
+      "cohorts": [
+        "regression"
+      ],
+      "text": "Man points finger; interacts with laptop; hand moves.",
+      "words": 8,
+      "error": null,
+      "observation": {
+        "text": "Action: The man points his finger.\n\nInteraction: The man interacts with the laptop.\n\nChange: The man's hand position changes.",
+        "words": 19,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00009",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman stands in room talks to man.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00009",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman talks to man sitting at table.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00009",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman stands still, facing man; lighting constant.",
+      "words": 7,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman stands still, facing the man.\n\nInteraction: Not visible.\n\nChange: The lighting remains consistent, with no significant changes in the environment.",
+        "words": 23,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00009",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A man sits at a table, hands on a laptop.",
+      "words": 10,
+      "error": null,
+      "observation": {
+        "text": "Action: A man sits at a table with his hands on a laptop.\n\nInteraction: The man is interacting with a laptop on the table.\n\nChange: The scene remains consistent with no significant changes.",
+        "words": 33,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00029",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman looks to right then left mouth moves",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00029",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman stands up from chair. man sits in chair. woman walks away.",
+      "words": 12,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00029",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman looks left, gaze shifts slightly.",
+      "words": 6,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman is looking to her left.\n\nInteraction: Not visible.\n\nChange: The woman's gaze shifts slightly.",
+        "words": 17,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00029",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman stands, picks up bag, no longer seated.",
+      "words": 8,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman stands up from her chair.\n\nInteraction: The woman picks up a bag.\n\nChange: The woman is no longer sitting down.",
+        "words": 23,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00008",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man looks up hand holds string with metal object attached",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00008",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A spoon hangs from a chain with a picture of a woman on it.",
+      "words": 14,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00008",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "The person looks up, surprised, holding a string with a small object; background darkens.",
+      "words": 14,
+      "error": null,
+      "observation": {
+        "text": "Action: The person is looking up with a surprised expression.\n\nInteraction: The person is holding a string with a small object attached to it.\n\nChange: The background appears darker, suggesting a shift in lighting or time of day.",
+        "words": 38,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00008",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "The boy holds a spoon with a chain, looks up.",
+      "words": 10,
+      "error": null,
+      "observation": {
+        "text": "Action: The boy is holding a spoon with a chain attached to it.\n\nInteraction: The boy is holding a spoon with a chain attached to it.\n\nChange: The boy is looking up at something.",
+        "words": 34,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00025",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "spaceship flying over town with lights on it.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00025",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Two boys look scared as alien ship hovers.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00025",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Alien spaceship stationary, lights on; camera angle shifts slightly.",
+      "words": 9,
+      "error": null,
+      "observation": {
+        "text": "Action: The alien spaceship is stationary with its lights on.\n\nInteraction: Not visible.\n\nChange: The camera angle shifts slightly, providing a different perspective of the spaceship.",
+        "words": 26,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00025",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Two boys stand side by side, gazing off-screen.",
+      "words": 8,
+      "error": null,
+      "observation": {
+        "text": "Action: The boy on the right looks surprised.\n\nInteraction: Not visible.\n\nChange: The scene shifts to show two boys standing together, looking at something off-screen.",
+        "words": 25,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00007",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "explosion car window broken men inside car",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00007",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Indiana Jones drives car through tunnel.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00007",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A vehicle exits a tunnel, followed by a dramatic explosion.",
+      "words": 10,
+      "error": null,
+      "observation": {
+        "text": "Action: A vehicle exits a tunnel, followed by an explosion.\n\nInteraction: The vehicle drives out of the tunnel, and the explosion occurs.\n\nChange: The scene transitions from a calm exit to a dramatic explosion.",
+        "words": 34,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00007",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man drives, talks; car moves through tunnel.",
+      "words": 7,
+      "error": null,
+      "observation": {
+        "text": "Action: The man in the car is driving and talking to the other man.\n\nInteraction: The man in the car is driving and talking to the other man.\n\nChange: The car is moving through the tunnel.",
+        "words": 36,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00023",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "plane crashes into another plane.",
+      "words": 5,
+      "error": null,
+      "observation": null,
+      "support_judge": "unsupported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00023",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Explosion on mountain side.",
+      "words": 4,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00023",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Cockpit window shatters; snow enters.",
+      "words": 5,
+      "error": null,
+      "observation": {
+        "text": "Action: The pilot is looking through the cockpit window.\n\nInteraction: The pilot interacts with the controls inside the cockpit.\n\nChange: The cockpit window shatters, and snow starts to enter the cockpit.",
+        "words": 31,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00023",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A man in a hat and coat walks towards a burning cliff, where a fire erupts, emitting smoke and flames.",
+      "words": 20,
+      "error": "empty_or_over_15_words",
+      "observation": {
+        "text": "Action: A man in a hat and coat walks towards a burning cliff.\n\nInteraction: Not visible.\n\nChange: A fire erupts on a cliff face, emitting smoke and flames.",
+        "words": 28,
+        "error": null
+      }
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00011",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman holds napkin and juice bottle.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00011",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "woman stands in kitchen with glass of juice.",
+      "words": 8,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00011",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman wipes hands with towel; holds glass of orange juice.",
+      "words": 10,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman is wiping her hands with a towel.\n\nInteraction: The woman is holding a glass of orange juice and a towel.\n\nChange: The woman is standing in front of the table.",
+        "words": 33,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00011",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Woman looks left, holds orange juice in right, cloth in left.",
+      "words": 11,
+      "error": null,
+      "observation": {
+        "text": "Action: The woman is looking to her left.\n\nInteraction: The woman is holding a glass of orange juice in her right hand and a cloth in her left hand.\n\nChange: Not visible.",
+        "words": 32,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00033",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "car side mirror shows dust storm. man drives car. boy sits behind man. man talks.",
+      "words": 15,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00033",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A car drives down a street with smoke and debris.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00033",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "",
+      "words": 0,
+      "error": "observation: empty_or_over_60_words",
+      "observation": {
+        "text": "Action: The man in the car appears to be driving, with his hands on the steering wheel. The boy is seated next to him, looking forward.\n\nInteraction: The man and the boy are inside a car, with the man driving and the boy sitting beside him. There is no direct interaction between them in this frame.\n\nChange: The scene remains consistent, showing the same car interior with the man driving and the boy seated next to him.",
+        "words": 77,
+        "error": "empty_or_over_60_words"
+      }
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00033",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A car drives down the street, passing other vehicles and houses.",
+      "words": 11,
+      "error": null,
+      "observation": {
+        "text": "Action: The car drives down the street.\n\nInteraction: Not visible.\n\nChange: The car moves forward, passing by other vehicles and houses.",
+        "words": 21,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00007",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "men walk with boy holding hands.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00007",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man laughs while holding boy's hand.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00007",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man in gray suit gestures; man in green suit holds papers, looks toward him. More people enter room.",
+      "words": 18,
+      "error": "empty_or_over_15_words",
+      "observation": {
+        "text": "**Action:** The man in the gray suit gestures with his hand, possibly explaining something.\n\n**Interaction:** The man in the green suit holds a stack of papers and looks towards the man in the gray suit.\n\n**Change:** The background shows more people entering the room, indicating a change in the environment.",
+        "words": 50,
+        "error": null
+      }
+    },
+    {
+      "case_id": "q78W0DyIxH79:00007",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "A man in a suit laughs, his expression shifting from serious.",
+      "words": 11,
+      "error": null,
+      "observation": {
+        "text": "Action: A man in a suit is laughing.\n\nInteraction: Not visible\n\nChange: The man's expression changes from serious to laughing.",
+        "words": 20,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00023",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man in suit stands in office with woman behind him.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00023",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man pours coffee into cup. woman writes on pad. man looks at camera.",
+      "words": 13,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00023",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Jim stands in an office, talking to someone unseen.",
+      "words": 9,
+      "error": null,
+      "observation": {
+        "text": "Action: Jim is standing in the office.\n\nInteraction: Jim is talking to someone who is not visible in the frame.\n\nChange: The camera angle has changed slightly, showing more of the office environment.",
+        "words": 33,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "q78W0DyIxH79:00023",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Jim pours coffee into a mug, holds mug of coffee.",
+      "words": 10,
+      "error": null,
+      "observation": {
+        "text": "Action: Jim pours coffee into a mug.\n\nInteraction: Jim pours coffee into a mug.\n\nChange: Jim is now holding a mug of coffee.",
+        "words": 23,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00009",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man in suit talking to someone.",
+      "words": 6,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00009",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man with curly hair looks to side.",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00009",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man in suit speaks; window and door visible.",
+      "words": 8,
+      "error": null,
+      "observation": {
+        "text": "Action: The man in the suit is speaking.\n\nInteraction: Not visible.\n\nChange: The background remains consistent with a window and door visible.",
+        "words": 22,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00009",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man's gaze shifts left.",
+      "words": 4,
+      "error": null,
+      "observation": {
+        "text": "Action: The man looks to his left.\n\nInteraction: Not visible.\n\nChange: The man's gaze shifts.",
+        "words": 15,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00027",
+      "variant": "direct4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "two men sit at table talking to man in foreground.",
+      "words": 10,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00027",
+      "variant": "direct8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "man with beard closes eyes and talks",
+      "words": 7,
+      "error": null,
+      "observation": null,
+      "support_judge": "supported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00027",
+      "variant": "dense4",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man on right looks left; man on left gestures.",
+      "words": 9,
+      "error": null,
+      "observation": {
+        "text": "Action: The man on the right is looking to his left.\n\nInteraction: The man on the left is gesturing with his hand.\n\nChange: Not visible.",
+        "words": 25,
+        "error": null
+      },
+      "support_judge": "unsupported",
+      "support_judge_error": null
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00027",
+      "variant": "dense8",
+      "cohorts": [
+        "systematic"
+      ],
+      "text": "Man closes eyes while talking.",
+      "words": 5,
+      "error": null,
+      "observation": {
+        "text": "Action: The man closes his eyes.\n\nInteraction: The man is talking to someone.\n\nChange: Not visible.",
+        "words": 16,
+        "error": null
+      },
+      "support_judge": "supported",
+      "support_judge_error": null
+    }
+  ]
+}

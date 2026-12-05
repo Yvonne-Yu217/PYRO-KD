@@ -1,0 +1,625 @@
+{
+  "reviewer_type": "agent_visual_review",
+  "stage": "Target facts recorded before inspecting new variant outputs; baseline captions had been read.",
+  "manifest_sha256": "79d60e3b4a0163ab9da32dabf6f9da8f033331a5e6d14a65c599d95c2dd6eccf",
+  "cases": [
+    {
+      "case_id": "CxWby8RuUwU6:00004",
+      "visible_target_facts": [
+        {
+          "id": "redhead_gaze",
+          "description": "The red-haired woman looks toward the blonde woman.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "blonde_turn",
+          "description": "The blonde woman lifts and turns her lowered head.",
+          "evidence_frames": [
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CxWby8RuUwU6:00013",
+      "visible_target_facts": [
+        {
+          "id": "lean_close",
+          "description": "The blonde woman leans close to the red-haired woman.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "smile",
+          "description": "The blonde woman smiles.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "redhead_gaze",
+          "description": "The red-haired woman looks toward her companion.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00009",
+      "visible_target_facts": [
+        {
+          "id": "arched_body",
+          "description": "A person arches backward with their mouth open.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "torso_tendrils",
+          "description": "Long fleshy appendages move around the exposed torso.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00011",
+      "visible_target_facts": [
+        {
+          "id": "body_transformation",
+          "description": "The torso is split open into a large fleshy creature.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "appendages",
+          "description": "Multiple long appendages extend and writhe outward.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "head_back",
+          "description": "The human head is thrown backward.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "HfOMXYYPG5nx:00029",
+      "visible_target_facts": [
+        {
+          "id": "flames_creature",
+          "description": "Flames engulf a creature in the doorway.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "nozzle",
+          "description": "A foreground person holds a nozzle directed toward the flames.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00001",
+      "visible_target_facts": [
+        {
+          "id": "gun_kitchen",
+          "description": "A man stands in a kitchen holding a pistol low.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "other_man",
+          "description": "The shot cuts to another man looking toward him.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00006",
+      "visible_target_facts": [
+        {
+          "id": "hallway",
+          "description": "A man walks down a hallway with another man following.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "phone_outside",
+          "description": "The shot cuts to a woman outside holding a phone to her ear.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "KqNcAcZWNijZ:00018",
+      "visible_target_facts": [
+        {
+          "id": "turn_back",
+          "description": "A man at a doorway turns to look behind him.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "second_man",
+          "description": "Another man at the doorway extends an arm toward the door.",
+          "evidence_frames": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00002",
+      "visible_target_facts": [
+        {
+          "id": "woman_beside",
+          "description": "A woman is beside a man lying against a wall.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "injured_arm",
+          "description": "The man grips his injured arm; blood stains his shirt.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "hand_eye",
+          "description": "The woman holds a hand close to her eye.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00008",
+      "visible_target_facts": [
+        {
+          "id": "aim_pistol",
+          "description": "A man extends his arm and aims a pistol.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "shelf",
+          "description": "He peers around warehouse shelving.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "QP7CsuF86J2V:00024",
+      "visible_target_facts": [
+        {
+          "id": "duck",
+          "description": "A woman lowers her head out of view.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "gun_head",
+          "description": "A man holds a pistol beside another man's head.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "hand_raised",
+          "description": "The threatened man holds an open hand up.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00002",
+      "visible_target_facts": [
+        {
+          "id": "typing",
+          "description": "A seated man types on a laptop at a conference table.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "woman_standing",
+          "description": "A woman stands across the table holding a light-colored garment.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "man_leaves",
+          "description": "Another man moves out of view at the back of the room.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00009",
+      "visible_target_facts": [
+        {
+          "id": "standing_seated",
+          "description": "A standing woman faces a seated man across a table.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "garment",
+          "description": "The woman holds a light-colored garment in front of her.",
+          "evidence_frames": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "XW8ibMVLyUUG:00029",
+      "visible_target_facts": [
+        {
+          "id": "seated_woman",
+          "description": "A woman sits at a table facing someone out of view.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "head_tilt",
+          "description": "She presses her lips together and tilts her head.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00008",
+      "visible_target_facts": [
+        {
+          "id": "looks_up",
+          "description": "A boy looks upward with an arm raised.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "chain",
+          "description": "His hand holds a chain taut with a small metal pendant suspended at its far end.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "eFTqT0_Z632j:00025",
+      "visible_target_facts": [
+        {
+          "id": "craft_town",
+          "description": "An illuminated spacecraft hangs above a residential street at night.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "light_beams",
+          "description": "Bright beams shine downward from the craft.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00007",
+      "visible_target_facts": [
+        {
+          "id": "tunnel_explosion",
+          "description": "A vehicle emerges from a rocky tunnel and bursts into flames and debris.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "men_car",
+          "description": "Two men ride in a car with a damaged windshield.",
+          "evidence_frames": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "l5lLQICPOcnb:00023",
+      "visible_target_facts": [
+        {
+          "id": "bird_strike",
+          "description": "Birds strike the airplane and its cockpit windshield.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "glass",
+          "description": "The cockpit windshield cracks and breaks.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00011",
+      "visible_target_facts": [
+        {
+          "id": "man_breakfast",
+          "description": "A seated man holds a newspaper and a glass of juice.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "woman_bottle",
+          "description": "A standing woman holds a juice bottle and cloth.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "child_table",
+          "description": "A child sits at the breakfast table beside the adults.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "nhzM_vBuMrVq:00033",
+      "visible_target_facts": [
+        {
+          "id": "mirror_dust",
+          "description": "The side mirror reflects a street with rising dust and debris.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "driver",
+          "description": "A man drives with a boy visible behind him.",
+          "evidence_frames": [
+            5
+          ]
+        },
+        {
+          "id": "turn_to_child",
+          "description": "The driver turns toward the boy behind him.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "q78W0DyIxH79:00007",
+      "visible_target_facts": [
+        {
+          "id": "walking_hand",
+          "description": "A suited man walks through an office holding a boy's hand.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "stomach",
+          "description": "The man keeps his other hand across his stomach.",
+          "evidence_frames": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "companion",
+          "description": "Another suited man walks beside them carrying papers.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "q78W0DyIxH79:00023",
+      "visible_target_facts": [
+        {
+          "id": "walk_away",
+          "description": "A man walks away from a woman's desk toward a counter.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "stomach",
+          "description": "The man holds a hand against his stomach.",
+          "evidence_frames": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "reach",
+          "description": "He reaches toward the counter.",
+          "evidence_frames": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00009",
+      "visible_target_facts": [
+        {
+          "id": "suited_exchange",
+          "description": "The shot alternates between two suited men facing each other.",
+          "evidence_frames": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "side_glance",
+          "description": "The younger man glances sideways while moving his mouth.",
+          "evidence_frames": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "v2gCnXXTSp6W:00027",
+      "visible_target_facts": [
+        {
+          "id": "two_men",
+          "description": "Two suited men sit side by side at a diner table.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "face_other",
+          "description": "Both look toward a man across the table in the foreground.",
+          "evidence_frames": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  ]
+}
