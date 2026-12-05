@@ -62,7 +62,7 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-05 | 58180 | interactive | - | command channel (4 h); 58172 died with HTTP 503 | running |
 | 2026-12-05 | 58184 | n2c48m24 | 688734a | caption QA: rebuild EgoSchema media (500 clips, 2 fps, 768 px) + CLIP features + U/V_local frame-QA inputs from the raw videos (`qa_egoschema_prepare.sbatch`), code from main 714cbaa | FAILED 1:0 after 13 s: source hashes matched the frozen protocol, then the media step crashed because Python 3.14's default forkserver workers cannot re-import a script read from stdin. Fixed in a338b63 (fork workers). An earlier attempt with --mem=24G was rejected by sbatch (partition cap) |
 | 2026-12-05 | 58186 | n2c48m24 | a338b63 | caption QA: EgoSchema rebuild, resubmit of 58184 | COMPLETED 0:0 in 1 h 18 min: media 500/500 complete (no audio, frame coverage OK), CLIP features on CPU (72 min), four input files (pilot 10 + held-out 490, U and V_local; sha256 in `qa/egoschema/reports/inputs.sha256`) |
-| 2026-12-05 | 58205 | c12m85-a100-1 | a338b63 | caption QA pilot (`qa_caption_run.sbatch`, SPLIT=pilot): frame QA on rebuilt pixels, captions P0, caption QA, question-only, scores; code from main 714cbaa | submitted |
+| 2026-12-05 | 58205 | c12m85-a100-1 | a338b63 | caption QA pilot (`qa_caption_run.sbatch`, SPLIT=pilot): frame QA on rebuilt pixels, captions P0, caption QA, question-only, scores; code from main 714cbaa | COMPLETED 0:0 in 11 min 37 s; QA_DONE; all answers valid. Results under the caption-QA section |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
@@ -116,6 +116,26 @@ References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-resu
   490/490, V_local on 489/490. The one difference (83acbfe5-4c09-440c-ab8b-62479b2915df) swaps a single frame
   (mine 53.5 s, team 89.0 s), most likely a near-tie from computing CLIP features on CPU. The selections are
   effectively the team's, so only pixel-level differences (re-encoded frames) separate the two frame baselines.
+
+### Caption-QA pilot (job 58205, 10 questions, protocol steps 1-5 and 7)
+
+| Condition | Correct / 10 | Valid answers |
+|---|---|---|
+| Frame QA, U (15 frames) | 10 | 10 |
+| Frame QA, V_local | 9 | 10 |
+| Captions from U frames | 10 | 10 |
+| Captions from V_local frames | 9 | 10 |
+| Question only | 4 | 10 |
+
+- Pipeline check, not a result: 10 questions are too few to separate the conditions, and frame QA is at the
+  ceiling. What the pilot shows is that every step runs end to end on the rebuild.
+- Captions: 150 per condition (15 per question), word limit 15 (no-audio budget), mean 7.3 (U) and 7.5
+  (V_local) words, 0 over budget, 0 empty, 0 dropped. About 100-120 caption words per question. Examples:
+  "man picks up cinder blocks from ground.", "man walks on dirt ground with bricks and bucket."
+- Both text-only processor checks pass (10/10 questions, full coverage). Caption-QA inputs bind to the
+  frame-QA predictions on the same pixels (sha256 recorded in the `*-captions-qa.jsonl.report.json` files).
+- Open choice before held-out (protocol step 6): over-budget captions dropped (default) or truncated. No
+  pilot caption was over budget, so the pilot gives no evidence either way.
 
 ## Cache comparison with Yvonne's share (2026-12-05): the VAD version explains the reproduction gap
 
