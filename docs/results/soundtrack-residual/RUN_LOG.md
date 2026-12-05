@@ -53,6 +53,8 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-04 | 56565 | c12m85-a100-1 | sr-frozen-v1 (+ b4de0c0, analysis script only; not in the output-code hash) | **test**: generate + evaluate-generation + report, `afterok:56564` | CANCELLED by uid 0 at 11:00:01 while pending, never started |
 | 2026-12-04 | 56575 | c12m85-a100-1 | b4de0c0 | **test**: generate + evaluate-generation + report (resubmit, no dependency) | COMPLETED (finished about 07:32 by the watcher's clock), all 11 runs. Redundancy metrics computed afterward on the login node from its outputs (same scripts as dev). |
 | 2026-12-04 | 56435 | c12m85-a100-1 | 4a141a4 | soundtrack-residual: generate + evaluate-generation + report (resubmit of 56404) | COMPLETED (24 min), all 11 runs. `sent_cos` unavailable: `all-mpnet-base-v2` was cached only at a pinned commit, not at `main`. The roberta-large pooler warnings come from BERTScore and are expected. |
+| 2026-12-05 | 58111 | interactive | - | command channel (4 h), after the user signed in to the portal again (the previous login expired) | running |
+| 2026-12-05 | 58116 | c12m85-a100-1 | 09cd6f3 | `reframed_dev_av_v2_repro_p1`: selector-only + moments + generate + evaluate-generation + report, `PYRO_P1` = Yvonne's shared copy | submitted; started configuring at once |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
@@ -75,19 +77,49 @@ References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-resu
   usable speech gaps; small time shifts (0.55 vs 0.65 s) point to VAD differences as well.
 - Recorded team versions: torch 2.14.1+cu126, transformers 5.22.2. Mine: torch 2.15.0+cu132,
   transformers 5.26.0. Silero VAD, faster-whisper and ctranslate2 versions are not recorded in readable
-  team files, and the source audio was re-encoded by a fresh ffmpeg download. The responsible component is
-  not identified.
+  team files, and the source audio was re-encoded by a fresh ffmpeg download. Resolved 2026-12-05: the
+  cause is the Silero VAD version (6.3 here vs 6.2.3 in the lockfile); see "Cache comparison with Yvonne's
+  share" below.
 - Consequence: comparisons inside my experiments use identical inputs and are fair. Absolute numbers are not
   directly comparable with the team's; A_cue is 0.026 F1 lower on my caches.
 
-## Waiting on Yvonne (read access requested, 2026-12-04)
+## Waiting on Yvonne (read access requested 2026-12-04; mostly resolved 2026-12-05)
 
-- `prompts/reframed-train-p1.json` in `/scratch/yy5919/pyro-kd-derived`: needed for the AV_v2 P1 reproduction
-  (a separate experiment, since the exemplar hash is part of the experiment identity).
-- REFRAMED derived caches: would let the reproduction run on identical inputs (see the reproduction check).
-- `cache/egoschema` frames and the EgoSchema label file: needed to run caption QA (PR #30) for the first time
-  on real data. Decision: wait for access rather than rebuild EgoSchema, so the caption and frame-QA runs
-  keep identical pixels, which the protocol checks.
+- Yvonne shared `/scratch/yy5919/pyro-repro-share-20261204` (read-only to all Burst users): the P1 prompt
+  `prompts/reframed-train-p1.json` (sha256 a51d9076...4faf) and her REFRAMED dev bridge cache
+  `cache/reframed-pr22-bridge` (10 clips). All 2,765 entries pass its `SHA256SUMS`. Her README asks that
+  the copy be used for comparison only; inference stays on my rebuilt caches.
+- The raw EgoSchema folder on Burst (`/scratch/yy5919/mtg-ad-transfer/Evaluation-datasets/egoschema/`) has
+  `questions.json` and `subset_answers.json`. Her processed `cache/egoschema` was not shared, so caption QA
+  (PR #30) still waits (decision: wait rather than rebuild, to keep identical pixels).
+
+## Cache comparison with Yvonne's share (2026-12-05): the VAD version explains the reproduction gap
+
+Per clip, her `reframed-pr22-bridge` vs my `reframed-dev-bridge` (script `$SR_ROOT/reports/cmp_caches.py`,
+output `$SR_ROOT/reports/cache-compare-yvonne.json`):
+- Audio: same length on all 10 clips, never byte-identical, waveform correlation 0.9986-0.99996.
+- Frames: same count and size (768x432), never byte-identical, mean pixel difference 0.3-1.2 of 255.
+- AST tagger: same model and labels; mean posterior difference 0.0001-0.0002, top-1 agreement 97.5-100%.
+- VAD (same settings, threshold 0.5): speech IoU 0.41-0.97 (1.0 on the speech-free clip). The big gaps are
+  whole extra segments in my rebuild, not shifted edges: KqNcAcZWNijZ 8.8 s vs 21.2 s of speech,
+  QP7CsuF86J2V 15.0 vs 25.4 s, nhzM_vBuMrVq 49.6 vs 55.0 s. ASR (VAD-gated) and speech cues follow.
+
+Isolation (`$SR_ROOT/reports/vad_swap.py`): rerunning VAD on *her* WAVs
+- with my env (silero-vad 6.3, torch 2.15) reproduces *my* segments (IoU 0.98-1.0 vs mine, 0.40-0.97 vs hers);
+- with silero-vad 6.2.3 (installed with --no-deps into `$SR_ROOT/tmp/silero623`, same torch 2.15) reproduces
+  *her* segments exactly on 10/10 clips (`vad-swap-yvonne-silero623.json`).
+
+So the decode differences do not matter for VAD; the Silero VAD version does. `uv.lock` pins silero-vad
+6.2.3, but `hpc/setup_env.sh` runs an unpinned `pip install --upgrade ... silero-vad`, which installed 6.3.
+This explains the V and A_cue selection gaps in the reproduction check above (gap-based features and word
+limits come from VAD).
+
+What this means:
+- Comparisons inside my experiments, including the frozen test, use identical inputs for every selector and
+  stay valid. Absolute numbers are on 6.3-VAD caches and are not directly comparable with the team's.
+- The frozen test is not rerun. A rebuild with silero-vad 6.2.3 would make the AV_v2 reproduction exact
+  (dev only); not done yet.
+- Team fix to propose: pin silero-vad (and the other audio packages) in `hpc/setup_env.sh` to the lockfile.
 
 ## Dev results, P0 (job 56435; one experiment, identical inputs for every selector)
 
