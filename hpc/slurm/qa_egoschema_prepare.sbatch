@@ -9,7 +9,7 @@
 #   sbatch --account=csci_ga_2271-2026fa --partition=n2c48m24 hpc/slurm/qa_egoschema_prepare.sbatch
 #SBATCH --job-name=qa-ego-prep
 #SBATCH --cpus-per-task=16
-#SBATCH --mem=24G
+#SBATCH --mem=20G
 #SBATCH --time=08:00:00
 #SBATCH --output=logs/qa-ego-prep-%j.out
 set -euo pipefail
