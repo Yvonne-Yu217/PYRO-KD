@@ -1,0 +1,47 @@
+{
+  "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+  "jobs": [
+    {
+      "job_id": 59496,
+      "session_id": "f1fe07f7-0692-47d7-9713-3756a012773f",
+      "role": "owned CPU submission channel",
+      "account": "csci_ga_2271-2026fa",
+      "submitted_utc": "2026-12-06T04:30:00.177346+00:00",
+      "state_at_receipt": "queued",
+      "state_verified": "RUNNING"
+    },
+    {
+      "job_id": 59505,
+      "tag": "burst-4f59303d65fc4766",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/prepare-dev-v1",
+      "role": "CPU development input/model preparation",
+      "partition": "n2c48m24",
+      "account": "csci_ga_2271-2026fa",
+      "state_at_receipt": "submitted",
+      "state_verified": "FAILED",
+      "exit_code": "1:0",
+      "source_sha": "4123b7d4d6b57d953d0f9357b4b05ac545721518",
+      "failure": "Detector event label rejected as QA answer before candidate preparation"
+    },
+    {
+      "job_id": 59515,
+      "tag": "burst-cd66c57f9aff4da2",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/prepare-dev-v2",
+      "role": "CPU development preparation after narrow detector-label schema fix",
+      "partition": "n2c48m24",
+      "account": "csci_ga_2271-2026fa",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+    },
+    {
+      "job_id": 59527,
+      "tag": "burst-380792cdc5cf49ff",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/reproduce-original",
+      "role": "CPU reproduction of the original twelve cached-table commands",
+      "partition": "n2c48m24",
+      "account": "csci_ga_2271-2026fa",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 # Full proposal coverage and continuation
 
-Status: implementation prepared and locally tested; **no new HPC job submitted**.
-The existing Burst CLI returns an expired-login redirect. The latest import
-listener has not yet confirmed a successful import. Existing results below are
-archived results, not new results from this branch.
+Status: HPC access restored; original 175-artifact audit passes. CPU preparation
+59505 failed before inference on a detector-label/QA-label schema collision.
+The narrow fix is source `ece342881b042b609c1677fc7c37193b950a355f`;
+CPU retry 59515 is submitted. No new benchmark scores exist yet.
 
 The user requested the whole proposal suite on December 5. The live
 [Revision 1.5](https://docs.google.com/document/d/1dYGXJJ-MJxmJtZV02U4IrkQVXLPTdev9soelen7Ltyw/edit?tab=t.ickd261ntenp)
@@ -19,14 +19,14 @@ is retained for the coverage audit.
 | Requirement | Evidence/status | Remaining work |
 |---|---|---|
 | MTG-AD development pipeline | Ten videos preprocessed; recorded GPU smoke | Development only; proposal does not request a new full MTG test benchmark |
-| REFRAMED Qwen core, U/V/A_cue/AV/O × P0/P1 | Ten cells, 30 clips, 3,398 attempts; 3,108 valid, 290 failures | Revalidate original completion inventory on HPC; retain exact runs |
+| REFRAMED Qwen core, U/V/A_cue/AV/O × P0/P1 | Ten cells, 30 clips, 3,398 attempts; 3,108 valid, 290 failures | 175 original artifact hashes revalidated on HPC; retain exact runs |
 | Second API model, same core grid | Ten cells deferred, API cap $0 | Requires an explicit spending cap and available provider credentials |
 | Eight ablation families | 31 selector configurations; context/no-context/Omni and long allocation results archived | Revalidate evidence; preserve input-budget differences |
 | Development weight selection | Five-fold CV of global signed NSE, SC, GF; superclass component ablations | Full five-weight/per-superclass learned CV was not run; current live text permits hand-set superclass weights |
 | EgoSchema frame QA | U/V_local/V_memory × 490, 1,470 predictions | Complete archived results |
 | Video-MME frame QA | Ten conditions × 36 questions, 360 predictions | Complete archived results; some original frame budgets differ |
 | Rendered speech collision/gap use | Actual Piper 1.2× renders and audits archived | Complete for original local cells |
-| Reference temporal and text metrics, paired statistics | Completed tables and 175-artifact completion inventory | Original remote hashes still need the current access check |
+| Reference temporal and text metrics, paired statistics | Completed tables and 175-artifact completion inventory | All 175 original remote hashes match |
 | Five-axis calibrated LLM rubric | Deferred | Judge/calibration inputs and API budget are not supplied |
 | Human event-detector validation | No real labels supplied | About ten labeled movie-audio clips and detector precision/recall |
 | Blinded peer comparisons | No real ratings supplied | Sixty real comparisons (proposal cut list permits thirty) |
@@ -44,9 +44,9 @@ in older repo audits and is not restored as a current missing experiment.
 |---|---|
 | Original information-value selectors | REFRAMED 30 clips with P0/P1; EgoSchema 490; Video-MME 36, all complete in [archived results](../information-value-results/README.md) |
 | Context, target-order and grounded-action probes | Complete development probes, including failed gates; [grounded results](../grounded-action-results/README.md) |
-| Semantic selection on unchanged direct4 facts | Newly implemented; GPU work pending access |
+| Semantic selection on unchanged direct4 facts | Implemented; development preparation retry 59515 submitted |
 | Soundtrack-residual teammate branch | Read `rishabh/soundtrack-residual` at `a44bf0d`; independent rebuilt-cache results, not interchangeable with our cache |
-| Caption-only QA teammate work | Held-out job 58210 recorded in that branch; live state not yet accessible; do not duplicate it |
+| Caption-only QA teammate work | 58210 failed; continuation 58276 completed; output read permission missing, so scores remain unverified |
 
 New frozen comparison: lexical novelty, semantic novelty, semantic coverage,
 each crossed with V/AV and flat/original half-budget hierarchy. All use the same
@@ -84,8 +84,8 @@ Development checks validate execution, not a favorable ranking.
 
 After successful `burst sessions`, inspect the queue and reuse or launch one
 authorized CPU command channel. Fetch this branch into a new immutable worktree
-at `/scratch/yy5919/pyro-full-matrix-20261205/code-v1`, and write its full source
-SHA to `v1-source.sha` before submitting. All three scripts assert that SHA.
+at `/scratch/yy5919/pyro-full-matrix-20261205/code-v2`, and write its full source
+SHA to `v2-source.sha` before submitting. All three scripts assert that SHA.
 Do not modify an existing inference worktree.
 
 Run the default development pair first. `FM_DATASETS` selects later datasets:
@@ -95,7 +95,7 @@ of development accuracy. Submit GPU scripts with explicit
 `--partition c12m85-a100-1`; the Burst CLI otherwise overrides the script with
 its CPU partition. Register job IDs/tags before monitoring or resubmission.
 
-The current source has passed 41 focused unit/integration and regression tests, including a
+The current source has passed 44 focused unit/integration and regression tests, including a
 synthetic full visual matrix and resume verification. Python compilation and
 Slurm shell syntax pass. No GPU smoke or new benchmark score exists yet.
 

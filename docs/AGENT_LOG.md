@@ -2761,3 +2761,12 @@ import. The first listener expired; a new one was opened and the user was
 asked for the page's success/error text without credentials. No new CPU/GPU
 allocation was created. HPC smoke, full inference, remote inventory recheck
 and new result reporting remain pending access.
+
+
+### FM04: successful reconnect, audit and real-input preparation failure
+
+Verified the user's new import with sessions. Existing59384 was a different-course command allocation, so created owned59496 on the CV account and verified with doctor. The freshly fetched immutable source was first4123b7d, adding a tested TTS resume fix: complete rendered stages are hash-checked/reused, incomplete directories preserved separately. All175 original result artifact hashes match on HPC.
+
+CPU59505 failed before inference: generic QA label rejection also matched legitimate detector event.label fields in AD inputs. No answer labels were found in the diagnosed paths. Added an exact-path audio-event exception, retaining strict rejection elsewhere, with a regression test. Committed/pushed ece3428 and created a separate immutable code-v2/results-v2 identity. All five real source schemas and fixed QA budgets pass. CPU59515 submitted once; receipt recorded. No test-time tuning or scored-output exclusion.
+
+Local44tests pass. HPC lacks pytest, so used unittest for the same25 focused cases, all passed before the schema correction; existing runtime versions remain torch2.14.1/transformers5.22.2. Teammate caption-QA accounting shows58210failed and58276completed; direct output reads are denied. No permissions were changed and no duplicate job was launched.

@@ -1587,3 +1587,14 @@ the immutable `pyro-full-matrix-20261205/code-v1` worktree, record its source
 SHA, CPU-prepare `reframed-dev ego-pilot`, run/inspect the real A100 development
 matrix, then all three full evaluation datasets. Register receipts immediately.
 Inspect teammate caption-QA job 58210 before any related work; do not duplicate it.
+
+
+## Full-matrix HPC restart, 2026-12-06 UTC
+
+Authentication verified. Own command allocation 59496 / f1fe07f7-0692-47d7-9713-3756a012773f uses csci_ga_2271-2026fa. Existing session 59384 belongs to another course; it and its jobs are untouched. All five old source roots exist. Rehashed all 175 original completion artifacts: zero missing/mismatched.
+
+CPU 59505 (burst-4f59303d65fc4766) failed 1:0 before candidate preparation because detector events contain a legitimate `label` field. Pinned encoder download succeeded. Preserved code-v1/results-v1. Source ece342881b042b609c1677fc7c37193b950a355f permits only videos[*].candidates[*].audio_evidence.events[*].label; other QA-answer-like keys remain rejected. All five real input schemas and QA budget memberships now pass. Local focused/regression tests: 44 passed. Previous source: 25 focused unittest tests passed inside the HPC container (pytest absent); runtime Python3.12.16, torch2.14.1+cu126, transformers5.22.2, numpy2.5.4.
+
+CPU retry 59515, burst-cd66c57f9aff4da2, directory jobs/prepare-dev-v2, is submitted. Use immutable code-v2/results-v2 and v2-source.sha. Full receipts: docs/full-matrix-results/job-receipts.json. No GPU job submitted yet.
+
+Teammate caption-QA 58210 failed; follow-up 58276 completed0:0. Account-based sacct lookup confirms it (username-only lookup could not resolve rj3089 on the command node). Scratch output permission is denied, so no caption-QA score or full coverage claim is made. Do not rerun or modify the teammate's outputs.
