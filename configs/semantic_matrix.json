@@ -1,0 +1,26 @@
+{
+  "protocol": "full-matrix exploratory continuation, December 5, 2026",
+  "source_base": "/scratch/yy5919/pyro-information-value-20261203",
+  "model": "/home/yy5919/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "datasets": {
+    "reframed-dev": {"source": "dev-v5", "videos": 10, "kind": "ad", "config": "configs/experiments/reframed_dev_av_v2.toml"},
+    "ego-pilot": {"source": "ego-pilot-v5", "videos": 10, "questions": 10, "kind": "qa", "split": "pilot", "max_side": 768},
+    "reframed-test": {"source": "test-v5", "videos": 30, "kind": "ad", "config": "configs/experiments/information_value_reframed_test.toml"},
+    "ego-heldout": {"source": "ego-heldout-v6", "videos": 490, "questions": 490, "kind": "qa", "split": "heldout", "max_side": 768},
+    "video-mme": {"source": "long-qa-v7", "videos": 12, "questions": 36, "kind": "qa", "split": "long", "max_side": 224}
+  },
+  "ad_and_long_contrasts": [
+    ["AV-coverage-hierarchical", "AV_v2-shared"],
+    ["AV-coverage-hierarchical", "AV-coverage-flat"],
+    ["AV-coverage-hierarchical", "V-coverage-hierarchical"]
+  ],
+  "ego_contrasts": [
+    ["V-coverage-flat", "U-matched"],
+    ["V-coverage-hierarchical", "U-matched"],
+    ["V-coverage-hierarchical", "V-coverage-flat"]
+  ],
+  "resamples": 10000,
+  "seed": 0,
+  "api_spend_cap_usd": 0,
+  "expansion_gate": "implementation and input validity only; do not filter methods by development scores"
+}

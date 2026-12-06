@@ -1556,3 +1556,34 @@ Login restored and command58786/9d10e446-4149-488c-9149-55fe1a77bd20 verified on
 Both A100 probes completed 0:0, all 48 new requests were downloaded and rebound to immutable sources and image hashes. Strict parsers reject 24/24 in each run. Uniform compatibility analyses yield 7/24 and 22/24 valid outputs. Systematic gates fail: v1 0 gains/14 losses/16 failures; v2 4 gains/12 losses/1 failure. No Stage 2 expansion; preserve direct4 and the earlier completed full evaluations. See docs/grounded-action-results/README.md for all denominators, separate regressions, exact raw outputs and reproduction commands.
 
 The three new batch jobs are terminal. Owned command allocation 58786 is completed in OOD sessions and queue. Its API ended during accounting download; the same valid OOD login retrieved the artifacts through Files. No pending experiment jobs or new command allocation remain.
+
+## Full-matrix continuation requested 2026-12-05
+
+The user explicitly requested every proposal test. This supersedes stopping at
+the failed representation gates for the new selector comparison: retain those
+failed probes, use unchanged direct4 facts, and evaluate the complete semantic
+matrix without selecting methods by development scores. The native proposal
+amendment was written before implementation and read back exactly.
+
+Branch: `research/ad-full-matrix-20261205`, based on `d8f2ae5`; fetched main
+remains `714cbaa`. See `docs/full-matrix-results/README.md` for the original
+requirements coverage and exact new matrix. The live Revision 1.5 no longer
+requires the older Cue2Narrate baseline. API cap remains zero; human labels and
+ratings remain absent. Do not call the full proposal complete.
+
+Prepared: three objectives crossed with V/AV and flat/hierarchical; frozen
+cached inputs, MiniLM revision, full REFRAMED P0/P1, EgoSchema and Video-MME
+drivers, exact-control reuse checks and paired reporting. Focused/regression tests: 41
+passed. Synthetic input/export/resume checks do not constitute GPU evidence.
+
+Access blocker: existing `./burst sessions` and `queue` return an expired-login
+redirect. User import acknowledgments have not produced a successful CLI
+authentication; the saved login timestamp remained 2026-12-05 21:42:56 UTC.
+The first local listener expired; a replacement is open. No new allocation or
+GPU job has been submitted. Do not reuse completed command allocation 58786.
+
+Next: verify import via `sessions`, inspect queue and existing outputs, create
+the immutable `pyro-full-matrix-20261205/code-v1` worktree, record its source
+SHA, CPU-prepare `reframed-dev ego-pilot`, run/inspect the real A100 development
+matrix, then all three full evaluation datasets. Register receipts immediately.
+Inspect teammate caption-QA job 58210 before any related work; do not duplicate it.

@@ -2706,3 +2706,58 @@ Minimal v2 compatible parsing yields 22/24 valid captions and two word-limit fai
 CPU 58791 and GPUs 58796/58814 all completed 0:0. Receipt-bound accounting gives 0.1230556 GPU-hours and 1.51 CPU-hours across these three jobs. Combined with the previous 37, totals are 40 batch jobs, 10.0755556 GPU-hours and 169.8266667 CPU-hours. Current Slurm records may omit earlier startup/requeue intervals. The temporary command endpoint ended during the final download; OOD sessions/queue confirm 58786 completed. Authentication remained valid, and the observed OOD Files endpoint retrieved both accounting artifacts successfully. No new allocation or duplicate job was launched.
 
 Final verification: both complete review summaries reproduce exactly from the archived artifacts, all eight new table source hashes match, and all ten final PDF pages were rendered and inspected. The research body ends before references on page 9; the Agent Log occupies page 10. Native proposal readback verifies the new tab and preserves all five other tab bodies; an unrelated temporary image URL was refreshed by Google. Current verification is docs/grounded-action-results/report-verification.json.
+
+### FM01: full proposal coverage request and source audit
+
+The user requested the whole proposal suite. Fetched all remote branches;
+main remains 714cbaa. Read live Revision 1.5, our two plans and the teammate
+soundtrack-residual plan; inspected the latest soundtrack/caption-QA branches.
+The teammate log records held-out caption-QA job 58210 and rebuilt media/VAD
+inputs. No teammate output was overwritten and no duplicate job was submitted.
+Archived original completion is true for the local scope and false for the
+whole proposal. The live proposal removed the old Cue2Narrate comparison;
+the new coverage record distinguishes that from an actually missing test.
+
+Before coding, appended a prospective full-matrix amendment to the existing
+Grounded Action Selection Plan tab and verified its exact text on readback.
+Failed extractor gates remain intact. Existing direct4 descriptions feed the
+complete lexical novelty, semantic novelty and semantic coverage comparison.
+The user request supersedes the previous score-based expansion stop. All
+evaluation splits and negative outcomes remain visible. API cap stays $0.
+
+### FM02: implementation and local verification
+
+Created research/ad-full-matrix-20261205 from d8f2ae5. Added a semantic-objective
+hook to the shared scheduler without changing its default lexical behavior.
+Added pinned mean-pooled MiniLM embeddings, immutable fact/input bindings,
+complete matrix export without post-selection trimming, reusable request/control
+checks, staged A100/TTS/QA drivers and complete-membership paired reports.
+Model-card and summarization-objective sources were checked online; no model
+inference or new benchmark score was produced locally.
+
+Verification found a real resume bug: hierarchical integer quota keys become
+strings in JSON, so direct Python-dict comparison rejected unchanged artifacts.
+The bound-write guard now compares JSON-canonical values. A separate synthetic
+fixture initially supplied two answer options, violating the existing four/five
+option QA contract; fixed the fixture. Twenty-three focused tests now pass,
+including full visual matrix export, common K, no padding, speech feasibility,
+semantic memory, changed-input rejection and paired-family completeness.
+Python compilation and bash syntax checks pass. Local python lacks pytest;
+the repository's unittest-based tests run with python3 -m unittest.
+
+Expanded regression checks encountered an additional pytest-based budget test.
+Created a local excluded .venv-semantic-tests environment, installed pinned
+pytest 8.4.2 and reused existing local NumPy. All 41 targeted pytest tests pass,
+including unchanged fixed-budget, request-cache, pipeline, export and TTS-source
+tests. No global Python environment or project dependency lockfile was changed.
+
+### FM03: access failure, no submitted jobs
+
+Used the existing developing Burst skill/CLI, not a new credential store.
+`sessions` and `queue` confirmed expired-login redirects. Started the authorized
+loopback import flow and continued independent local preparation. Two user
+acknowledgments did not update saved authentication or produce a successful
+import. The first listener expired; a new one was opened and the user was
+asked for the page's success/error text without credentials. No new CPU/GPU
+allocation was created. HPC smoke, full inference, remote inventory recheck
+and new result reporting remain pending access.

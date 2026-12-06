@@ -1,0 +1,110 @@
+# Full proposal coverage and continuation
+
+Status: implementation prepared and locally tested; **no new HPC job submitted**.
+The existing Burst CLI returns an expired-login redirect. The latest import
+listener has not yet confirmed a successful import. Existing results below are
+archived results, not new results from this branch.
+
+The user requested the whole proposal suite on December 5. The live
+[Revision 1.5](https://docs.google.com/document/d/1dYGXJJ-MJxmJtZV02U4IrkQVXLPTdev9soelen7Ltyw/edit?tab=t.ickd261ntenp)
+and all experiment tabs were checked against freshly fetched branches. Main is
+`714cbaa`; the previous completed follow-up is `d8f2ae5`. The
+[English continuation plan](../FULL_MATRIX_CONTINUATION.txt) was appended to
+the Grounded Action Selection Plan tab before this implementation. A
+[plain-text copy of the live Revision 1.5](proposal-revision-1.5-20261205.txt)
+is retained for the coverage audit.
+
+## Original Revision 1.5
+
+| Requirement | Evidence/status | Remaining work |
+|---|---|---|
+| MTG-AD development pipeline | Ten videos preprocessed; recorded GPU smoke | Development only; proposal does not request a new full MTG test benchmark |
+| REFRAMED Qwen core, U/V/A_cue/AV/O × P0/P1 | Ten cells, 30 clips, 3,398 attempts; 3,108 valid, 290 failures | Revalidate original completion inventory on HPC; retain exact runs |
+| Second API model, same core grid | Ten cells deferred, API cap $0 | Requires an explicit spending cap and available provider credentials |
+| Eight ablation families | 31 selector configurations; context/no-context/Omni and long allocation results archived | Revalidate evidence; preserve input-budget differences |
+| Development weight selection | Five-fold CV of global signed NSE, SC, GF; superclass component ablations | Full five-weight/per-superclass learned CV was not run; current live text permits hand-set superclass weights |
+| EgoSchema frame QA | U/V_local/V_memory × 490, 1,470 predictions | Complete archived results |
+| Video-MME frame QA | Ten conditions × 36 questions, 360 predictions | Complete archived results; some original frame budgets differ |
+| Rendered speech collision/gap use | Actual Piper 1.2× renders and audits archived | Complete for original local cells |
+| Reference temporal and text metrics, paired statistics | Completed tables and 175-artifact completion inventory | Original remote hashes still need the current access check |
+| Five-axis calibrated LLM rubric | Deferred | Judge/calibration inputs and API budget are not supplied |
+| Human event-detector validation | No real labels supplied | About ten labeled movie-audio clips and detector precision/recall |
+| Blinded peer comparisons | No real ratings supplied | Sixty real comparisons (proposal cut list permits thirty) |
+| Report, figures, slides and Agent Log | Existing artifacts | Refresh after the new complete matrix; human attribution remains team-owned |
+
+The archived completion file explicitly says `all_proposal_complete: false`.
+See [original delivery](../REVISION15_DELIVERY.md) and
+[completion inventory](../verification/revision15-completion.json).
+The live proposal now specifies within-REFRAMED baselines; Cue2Narrate appears
+in older repo audits and is not restored as a current missing experiment.
+
+## Added experiments
+
+| Experiment | Complete evidence or pending matrix |
+|---|---|
+| Original information-value selectors | REFRAMED 30 clips with P0/P1; EgoSchema 490; Video-MME 36, all complete in [archived results](../information-value-results/README.md) |
+| Context, target-order and grounded-action probes | Complete development probes, including failed gates; [grounded results](../grounded-action-results/README.md) |
+| Semantic selection on unchanged direct4 facts | Newly implemented; GPU work pending access |
+| Soundtrack-residual teammate branch | Read `rishabh/soundtrack-residual` at `a44bf0d`; independent rebuilt-cache results, not interchangeable with our cache |
+| Caption-only QA teammate work | Held-out job 58210 recorded in that branch; live state not yet accessible; do not duplicate it |
+
+New frozen comparison: lexical novelty, semantic novelty, semantic coverage,
+each crossed with V/AV and flat/original half-budget hierarchy. All use the same
+cached facts and candidate grid. Semantic coverage is facility location over
+normalized sentence embeddings, not a new fact extractor. The structured and
+minimal-schema extractor failures remain failures.
+
+| Dataset | Full new matrix | Expected evaluation rows |
+|---|---|---:|
+| REFRAMED development | 12 methods + 3 shared controls, P0/P1, 10 clips | 300 clip-condition-prior rows |
+| EgoSchema pilot | 6 visual methods + U, 10 questions | 70 answers, including reused U |
+| REFRAMED test | 12 methods + 3 shared controls, P0/P1, 30 clips | 900 clip-condition-prior rows |
+| EgoSchema heldout | 6 visual methods + U, 490 questions | 3,430 answers, including reused U |
+| Video-MME | 12 methods + U/A_cue/AV_v2, 36 questions | 540 answers, including reused controls |
+
+These are expected coverage counts, not completed outputs or model-call counts.
+Identical final-caption requests are reused only after fingerprint validation;
+QA control input/prediction/provenance/image hashes are checked before reuse.
+QA K is fixed from previous matched inputs before selection. No export trimming
+is allowed. Shortfalls are reported; no low-utility padding or question removal.
+Development checks validate execution, not a favorable ranking.
+
+## Implementation and execution
+
+- `configs/semantic_matrix.json`: exact sources, dataset sizes, frozen Qwen,
+  primary contrast families and zero API cap.
+- `src/selection/semantic_information.py`: nonnegative cosine novelty and
+  facility-location marginal gain; same shared scheduler as lexical control.
+- `scripts/run_semantic_matrix.py`: immutable source/fact bindings, pinned
+  MiniLM embeddings, complete selection matrix and QA export.
+- `scripts/run_semantic_suite.py`: prepare, GPU inference, TTS and evaluation.
+- `scripts/report_semantic_matrix.py`: complete membership, score bindings,
+  cluster-bootstrap intervals and Holm-adjusted planned comparisons.
+- `hpc/semantic_matrix_{prepare,gpu,evaluate}.sbatch`: bounded scratch jobs.
+
+After successful `burst sessions`, inspect the queue and reuse or launch one
+authorized CPU command channel. Fetch this branch into a new immutable worktree
+at `/scratch/yy5919/pyro-full-matrix-20261205/code-v1`, and write its full source
+SHA to `v1-source.sha` before submitting. All three scripts assert that SHA.
+Do not modify an existing inference worktree.
+
+Run the default development pair first. `FM_DATASETS` selects later datasets:
+`reframed-test`, `ego-heldout`, and `video-mme`. Prepare on CPU, inspect actual
+development GPU outputs, then run all declared evaluation conditions regardless
+of development accuracy. Submit GPU scripts with explicit
+`--partition c12m85-a100-1`; the Burst CLI otherwise overrides the script with
+its CPU partition. Register job IDs/tags before monitoring or resubmission.
+
+The current source has passed 41 focused unit/integration and regression tests, including a
+synthetic full visual matrix and resume verification. Python compilation and
+Slurm shell syntax pass. No GPU smoke or new benchmark score exists yet.
+
+```bash
+.venv-semantic-tests/bin/python -m pytest -q tests/test_semantic_information.py tests/test_semantic_matrix.py tests/test_semantic_report.py tests/test_information_value.py tests/test_information_fixed_budget.py tests/test_information_coverage.py tests/test_information_requests.py tests/test_information_pipeline.py tests/test_information_qa_export.py tests/test_information_tts_sources.py tests/test_information_reporting.py
+```
+
+Research basis: [Kaushal et al., video summarization objectives](https://arxiv.org/abs/1901.01153)
+distinguishes representation/coverage from novelty and importance;
+[MiniLM model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+specifies mean pooling and 384-dimensional normalized embeddings. The encoder
+revision is pinned to `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` before inference.

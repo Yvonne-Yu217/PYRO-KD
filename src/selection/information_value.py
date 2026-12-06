@@ -74,7 +74,7 @@ def available_slot(event, seconds, gaps, occupied, duration, max_delay=3.0, max_
 
 def select(candidates, *, k, duration, gaps=None, mode="flat", audio_penalty=True,
            time_fraction=0.2, bin_seconds=60.0, qa=False, base_scores=False,
-           cache_novelty=False, coverage_first=False):
+           cache_novelty=False, coverage_first=False, objective=None):
     """Greedy marginal utility, optionally with a half-budget temporal reserve.
 
     Hierarchical reserve uses largest remainder duration shares. Infeasible
@@ -88,6 +88,8 @@ def select(candidates, *, k, duration, gaps=None, mode="flat", audio_penalty=Tru
         raise ValueError("time_fraction outside (0,1]")
     if len({c["id"] for c in candidates}) != len(candidates):
         raise ValueError("duplicate candidate IDs")
+    if objective is not None and (base_scores or cache_novelty):
+        raise ValueError("custom objective cannot be combined with another score")
     selected, occupied, used, decisions = [], [], set(), []
     budget = duration * time_fraction
     eligible = [c for c in candidates if not c.get("error") and 0 <= c["event_time"] <= duration]
@@ -117,7 +119,8 @@ def select(candidates, *, k, duration, gaps=None, mode="flat", audio_penalty=Tru
         for c in eligible:
             if c["id"] in used or (bin_id is not None and int(c["event_time"] // bin_seconds) != bin_id):
                 continue
-            score = (float(c["base_score"]) if base_scores else cached_score(c)
+            score = (objective.score(c) if objective is not None else
+                     float(c["base_score"]) if base_scores else cached_score(c)
                      if cache_novelty else utility(c, selected, audio_penalty))
             if not math.isfinite(score) or score <= 1e-8:
                 continue
@@ -136,6 +139,8 @@ def select(candidates, *, k, duration, gaps=None, mode="flat", audio_penalty=Tru
         selected.append({**c, "time": start, "marginal_utility": -neg,
                          "scheduled_seconds": seconds, "delay_seconds": start - c["event_time"]})
         used.add(c["id"])
+        if objective is not None:
+            objective.remember(c)
         if cache_novelty and not base_scores:
             remember(c)
         if not qa:
