@@ -1642,3 +1642,9 @@ proposal and course report/PDF, render-check every final page, and push. The
 existing PDF predates this full semantic matrix and must not be presented as
 its completed report. API budget remains $0, human labels/ratings remain absent,
 and teammate caption-QA 58276 outputs remain unreadable.
+
+Latest verified startup: all three full GPUs are RUNNING with A100-SXM4-40GB
+logs. 59554 on b-19-77 completed full REF selection and entered P0 generation;
+59555 on b-19-108 emitted all 490 embedding-stage records; 59556 on b-19-112
+is selecting the long-video inputs. Their CPU evaluators remain queued.
+Current queue-checkpoint.json records the observed nodes and time.

@@ -116,8 +116,10 @@
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "OOD queued with assigned cloud node",
-      "reason": "Starting node after successful development dependency"
+      "state_verified": "RUNNING",
+      "node": "b-19-77",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "memory_mib": 40960
     },
     {
       "job_id": 59555,
@@ -129,8 +131,10 @@
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "OOD queued with assigned cloud node",
-      "reason": "Starting node after successful development dependency"
+      "state_verified": "RUNNING",
+      "node": "b-19-108",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "memory_mib": 40960
     },
     {
       "job_id": 59556,
@@ -142,8 +146,10 @@
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "OOD queued with assigned cloud node",
-      "reason": "Starting node after successful development dependency"
+      "state_verified": "RUNNING",
+      "node": "b-19-112",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "memory_mib": 40960
     },
     {
       "job_id": 59557,

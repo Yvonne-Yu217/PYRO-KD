@@ -2847,3 +2847,8 @@ endpoint for bounded downloads without allocating another command node. Batch
 execution continues independently. Condensed obsolete proposal access updates
 into current execution, development evidence and remaining work; retained the
 prospective matrix/protocol above them and the detailed failure history here.
+
+Verified actual batch logs for all three full GPU jobs: A100-SXM4-40GB on
+b-19-77, b-19-108 and b-19-112. REF selection is complete and P0 generation
+has started; Ego embeddings cover all 490 videos; long-video selection is
+underway. OOD queue agrees that all three are running. Full scores are pending.

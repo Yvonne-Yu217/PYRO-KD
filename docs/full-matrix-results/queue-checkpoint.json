@@ -1,0 +1,74 @@
+{
+  "checked_utc": "2026-12-06T05:27:16.990549+00:00",
+  "jobs": [
+    {
+      "pbsid": "59554",
+      "status": "running",
+      "account": "csci_ga_2271-2026fa",
+      "queue": "c12m85-a100-1",
+      "nodes": [
+        "b-19-77"
+      ],
+      "walltime_used": 169
+    },
+    {
+      "pbsid": "59555",
+      "status": "running",
+      "account": "csci_ga_2271-2026fa",
+      "queue": "c12m85-a100-1",
+      "nodes": [
+        "b-19-108"
+      ],
+      "walltime_used": 169
+    },
+    {
+      "pbsid": "59556",
+      "status": "running",
+      "account": "csci_ga_2271-2026fa",
+      "queue": "c12m85-a100-1",
+      "nodes": [
+        "b-19-112"
+      ],
+      "walltime_used": 169
+    },
+    {
+      "pbsid": "59541",
+      "status": "completed",
+      "account": "csci_ga_2271-2026fa",
+      "queue": "n2c48m24",
+      "nodes": [
+        "b-10-198"
+      ],
+      "walltime_used": 425
+    },
+    {
+      "pbsid": "59560",
+      "status": "queued",
+      "account": "csci_ga_2271-2026fa",
+      "queue": "n2c48m24",
+      "nodes": [],
+      "walltime_used": 0
+    },
+    {
+      "pbsid": "59558",
+      "status": "queued",
+      "account": "csci_ga_2271-2026fa",
+      "queue": "n2c48m24",
+      "nodes": [],
+      "walltime_used": 0
+    },
+    {
+      "pbsid": "59557",
+      "status": "queued",
+      "account": "csci_ga_2271-2026fa",
+      "queue": "n2c48m24",
+      "nodes": [],
+      "walltime_used": 0
+    }
+  ],
+  "gpu_log_verified": {
+    "59554": "A100-SXM4-40GB; full selections complete; P0 generation",
+    "59555": "A100-SXM4-40GB; all 490 embedding logs present",
+    "59556": "A100-SXM4-40GB; full selection stage"
+  }
+}

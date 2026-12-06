@@ -7,8 +7,8 @@ CPU retry 59515 completed successfully. All five dataset preparations are comple
 A100 development job 59529 completed 0:0 on an A100-SXM4 40GB after
 two automatic Slurm requeues. EgoSchema pilot evaluation is complete.
 Development AD synthesis/evaluation 59541 is complete. Full GPU jobs have
-passed their dependency gate and are starting cloud nodes.
-The full test jobs and dependent evaluations are queued as shown below.
+passed their dependency gate and are running on verified A100-SXM4 40GB nodes.
+The full GPU jobs are running; their dependent CPU evaluations are queued below.
 Original-table reproduction 59537 completed all 12 commands. All 51 output
 hashes pass, and all 10 CSVs match the archived reproduction byte for byte. Both development datasets are now scored; full-test scores remain pending.
 
