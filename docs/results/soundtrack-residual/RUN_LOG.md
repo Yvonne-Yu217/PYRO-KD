@@ -64,6 +64,7 @@ AV_v2 reproduction gap in description quality must be read with this in mind. Th
 | 2026-12-05 | 58186 | n2c48m24 | a338b63 | caption QA: EgoSchema rebuild, resubmit of 58184 | COMPLETED 0:0 in 1 h 18 min: media 500/500 complete (no audio, frame coverage OK), CLIP features on CPU (72 min), four input files (pilot 10 + held-out 490, U and V_local; sha256 in `qa/egoschema/reports/inputs.sha256`) |
 | 2026-12-05 | 58205 | c12m85-a100-1 | a338b63 | caption QA pilot (`qa_caption_run.sbatch`, SPLIT=pilot): frame QA on rebuilt pixels, captions P0, caption QA, question-only, scores; code from main 714cbaa | COMPLETED 0:0 in 11 min 37 s; QA_DONE; all answers valid. Results under the caption-QA section |
 | 2026-12-05 | 58210 | c12m85-a100-1 | 1226d01 | caption QA held-out (490 questions), SPLIT=heldout, OVER_BUDGET=truncate, --time=12:00:00; code from main 714cbaa | FAILED 1:0 after 3 h 29 min, in step 5. Frame QA (1 h 13 min), captions (2 h 14 min, 7,350 per selector; caption errors U 2, V_local 6, i.e. over budget or cut off at 128 tokens), QA inputs (490/490, 0 skipped) and processor checks were done. In U-captions answers, question faa2a5e7 got "None of the provided options match the sequence of events described in the video. The", cut off at 16 tokens. That row is settled and counts incorrect under the protocol, but run_qa_vlm.py exits 1 on any failed row, and set -e stopped the job. The script now logs that exit and continues |
+| 2026-12-05 | 58276 | c12m85-a100-1 | a44bf0d | caption QA held-out, resume of 58210 (answers and scores only; earlier steps skipped as complete) | COMPLETED 0:0 in 9 min 25 s; QA_DONE. `answers V_local-captions exit 1` and `score ... exit 1` are the expected exits for rows without a valid letter (counted incorrect). Results under the caption-QA section |
 
 ## Reproduction check: selection on rebuilt caches (dev, P0, selector-only, +/-2 s)
 
@@ -144,6 +145,40 @@ References: team runs on the bridged caches in `/scratch/yy5919/pyro-resume-resu
   (`configs/egoschema_caption_qa_plan.json`, comparisons config) were not marked frozen, because that is team
   code; the freeze is recorded here and in each `*-captions-qa.jsonl.report.json` (`over_budget`). The pilot ran
   with drop, which gives identical inputs because no pilot caption was over budget.
+
+### Caption-QA held-out result (jobs 58210 + 58276, 490 questions, exploratory extension)
+
+Run from main 714cbaa (clean worktree) on the rebuilt EgoSchema cache, over-budget captions truncated.
+Step 8 ran with my frame-QA run on the same pixels as the U frame baseline (the team's published U is not
+bound to these pixels).
+
+| Condition | Correct / 490 | Accuracy | Video-mean 95% CI | Not a valid letter | Team's published |
+|---|---|---|---|---|---|
+| Frame QA, U | 319 | 0.651 | | 0 | 319, 0.651 |
+| Frame QA, V_local | 310 | 0.633 | | 0 | 311, 0.635 |
+| Captions from U frames | 295 | 0.602 | [0.559, 0.647] | 1 (cut off) | |
+| Captions from V_local frames | 294 | 0.600 | [0.555, 0.643] | 3 (1 invalid, 2 cut off) | |
+| Question only | 146 | 0.298 | [0.257, 0.339] | 0 | |
+
+Predeclared comparisons (`configs/egoschema_caption_qa_comparisons.json`; by video, 10,000 bootstrap resamples,
+seed 0, permutation Wilcoxon, Holm over 3):
+
+| Comparison | Difference | 95% CI | p | Holm p |
+|---|---|---|---|---|
+| U captions minus U frames | -0.049 | [-0.094, -0.004] | 0.040 | 0.081 |
+| U captions minus question only | +0.304 | [+0.251, +0.355] | 0.0002 | 0.0006 |
+| V_local captions minus U captions | -0.002 | [-0.033, +0.031] | 0.997 | 0.997 |
+
+- The 15 captions per video (about 110 words) carry most of what the frames give: question-only is at 0.30
+  (chance is 0.20), captions at 0.60, frames at 0.65. Captions are 4.9 points below frames; the pointwise
+  interval excludes 0 but the Holm-adjusted p does not pass 0.05, so this is not a significant loss.
+- Selecting frames with V_local instead of uniformly makes no difference to caption QA (-0.2 points).
+- Rebuild check: my frame QA on rebuilt pixels reproduces the team's published U exactly (319/490) and
+  V_local within one question (310 vs 311), consistent with the 489/490 identical V_local selections.
+- Captions: U 7,348 used + 1 truncated + 1 dropped (cut off at 128 tokens) of 7,350; V_local 7,344 + 3 + 3.
+  No question was skipped. Truncation affected 4 of 14,700 captions, so drop vs truncate cannot matter here.
+- Outputs: `/scratch/rj3089/pyro-sr/qa/egoschema/heldout/` (`summary.md`, `comparisons.json`, `paired.jsonl`,
+  evaluation JSONs).
 
 ## Cache comparison with Yvonne's share (2026-12-05): the VAD version explains the reproduction gap
 
