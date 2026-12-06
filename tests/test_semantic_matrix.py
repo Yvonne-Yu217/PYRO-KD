@@ -5,10 +5,21 @@ import unittest
 import numpy as np
 
 from scripts.run_semantic_matrix import (prepare, matrix_select, export_qa, verify,
-                                        digest, sha, REVISION)
+                                        digest, sha, REVISION, validate_source_labels)
 
 
 class SemanticMatrixTests(unittest.TestCase):
+    def test_audio_tag_labels_are_not_qa_answers(self):
+        event = {'time': 2, 'label': 'Door'}
+        data = {'videos': [{'candidates': [{'audio_evidence': {'events': [event]}}]}]}
+        validate_source_labels(data)
+        self.assertEqual(event['label'], 'Door')
+        event['answer'] = 'A'
+        with self.assertRaises(ValueError): validate_source_labels(data)
+        del event['answer']
+        data['videos'][0]['label'] = 'A'
+        with self.assertRaises(ValueError): validate_source_labels(data)
+
     def fixture(self, base):
         source = base / 'source'
         (source / 'facts').mkdir(parents=True)

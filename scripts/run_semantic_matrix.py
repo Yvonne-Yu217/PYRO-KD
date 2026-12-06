@@ -17,7 +17,7 @@ import numpy as np
 from scripts.run_information_value import digest, read, uses_audio
 from scripts.prepare_information_fixed_budget import fixed_budgets, rows
 from src.experiments.io import write_json
-from src.generation.qa import reject_labels
+from src.generation.qa import reject_labels, FORBIDDEN
 from src.generation.qa import build_qa_prompt
 from src.selection.information_value import select
 from src.selection.semantic_information import SemanticObjective
@@ -55,12 +55,31 @@ def source_facts(source, data):
     return result, bindings
 
 
+def validate_source_labels(data):
+    """Permit detector event.label only; QA answers remain prohibited everywhere."""
+    def visit(value, path=()):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                event_path = (len(path) == 7 and path[0] == 'videos' and
+                              type(path[1]) is int and path[2] == 'candidates' and
+                              type(path[3]) is int and path[4:6] == ('audio_evidence', 'events') and
+                              type(path[6]) is int)
+                if key in FORBIDDEN:
+                    if not (event_path and key == 'label' and isinstance(child, str) and child.strip()):
+                        raise ValueError('answer-like field outside a detector event: ' +
+                                         '/'.join(map(str, path + (key,))))
+                visit(child, path + (key,))
+        elif isinstance(value, list):
+            for i, child in enumerate(value): visit(child, path + (i,))
+    visit(data)
+
+
 def prepare(source, root):
     source, root = source.resolve(), root.resolve()
     if source == root:
         raise ValueError('source must be preserved')
     data = read(source / 'prepared.json')
-    reject_labels(data)
+    validate_source_labels(data)
     if len({v['video_id'] for v in data['videos']}) != len(data['videos']):
         raise ValueError('duplicate videos')
     _, bindings = source_facts(source, data)
