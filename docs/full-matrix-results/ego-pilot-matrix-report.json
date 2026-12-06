@@ -1,0 +1,162 @@
+{
+  "dataset": "ego-pilot",
+  "status": "complete matrix evaluated",
+  "scope": "exploratory repeated evaluation; all declared conditions retained",
+  "conditions": [
+    "V-lexical-flat",
+    "V-lexical-hierarchical",
+    "V-novelty-flat",
+    "V-novelty-hierarchical",
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "U-matched"
+  ],
+  "expected_videos": 10,
+  "human_ratings": "not supplied",
+  "summary": {
+    "V-lexical-flat": {
+      "correct": 7,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-lexical-hierarchical": {
+      "correct": 8,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-novelty-flat": {
+      "correct": 7,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-novelty-hierarchical": {
+      "correct": 7,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-coverage-flat": {
+      "correct": 8,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-coverage-hierarchical": {
+      "correct": 9,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "U-matched": {
+      "correct": 10,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    }
+  },
+  "shortfalls": [],
+  "paired_contrasts": [
+    {
+      "a": "V-coverage-flat",
+      "b": "U-matched",
+      "clusters": 10,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 10,
+      "mean_diff": -0.2,
+      "ci_low": -0.5,
+      "ci_high": 0.0,
+      "only_a": 0,
+      "only_b": 2,
+      "p_value": 0.5,
+      "holm_p": 1.0
+    },
+    {
+      "a": "V-coverage-hierarchical",
+      "b": "U-matched",
+      "clusters": 10,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 10,
+      "mean_diff": -0.1,
+      "ci_low": -0.3,
+      "ci_high": 0.0,
+      "only_a": 0,
+      "only_b": 1,
+      "p_value": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "a": "V-coverage-hierarchical",
+      "b": "V-coverage-flat",
+      "clusters": 10,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 10,
+      "mean_diff": 0.1,
+      "ci_low": 0.0,
+      "ci_high": 0.3,
+      "only_a": 1,
+      "only_b": 0,
+      "p_value": 1.0,
+      "holm_p": 1.0
+    }
+  ],
+  "source_sha256": {
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/input-freeze.json": "429bd721b18edd737e74a95fabe0546e109995251e8e62de79734b7a4714e833",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/selection.json": "5d9373957b7c53e3195fe335ce6e2f30db0877e63c4689da70e3f3f760b91976",
+    "/scratch/yy5919/pyro-full-matrix-20261205/code-v2/configs/semantic_matrix.json": "f2e1bca87280b8872df4eeaba96cf937a81c605e7f2d8c5b73cf36f5d4f6fa9d",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-inputs/V-lexical-flat.jsonl": "221869f045a00cc46ab22eb821020b16180ed3efdc797fd57f16ae191be83474",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-predictions/V-lexical-flat.jsonl": "029ea2bd44f280e5a69226485e9fd60db59c16832e30851571970c9b87c3f9c0",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-evaluation/V-lexical-flat.json": "974e4a740c6d082f93c6e297ebbf0c3871f52d6524c28f1cb0f5eed0d42bac31",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-inputs/V-lexical-hierarchical.jsonl": "2d852f2cb5dfa69df03621915db81288c60fc140317c6f5d14f82adc47b3e4d8",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-predictions/V-lexical-hierarchical.jsonl": "608ce81ba602a117bad2181a1d7c802b5e48942c0beb0c9cac02fd0c29d966e6",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-evaluation/V-lexical-hierarchical.json": "f6fd8a1e1551e01d5a03e6f6325920a6c212054c258913d9026b31a4986f9967",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-inputs/V-novelty-flat.jsonl": "901f023d60741b29b4ee668101cca5faf29497450bb9de5edf5a47961b6cfda2",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-predictions/V-novelty-flat.jsonl": "2ef3d5c44c9a8a47074826b188f56671d12f0351f0577d7ef70a8c7f0c8db865",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-evaluation/V-novelty-flat.json": "99c91f35fd33e17dde1d7d375a50d3f8c229759db6cf83dd22cabb114239abd3",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-inputs/V-novelty-hierarchical.jsonl": "cbe5d59b7a8cc73a3fc75e996131aac50b713b2114acb7fa203b3735b972f14a",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-predictions/V-novelty-hierarchical.jsonl": "7847d1ca3bdff377d15f2b93b025544161e722f1e193e517573cbbc3cd9d1e2f",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-evaluation/V-novelty-hierarchical.json": "4b6b748e6267ca0307bba037d9eaee67ed50c877c51e2d92acc0c5006b758c5c",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-inputs/V-coverage-flat.jsonl": "9d33d259481bf396ad88ffd76889c9765e2dfb415c23fb0ae5a058183efe5227",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-predictions/V-coverage-flat.jsonl": "136627edfdb626dff0966da7939a0d2720fffbe1130b64c2f91c5104c08a12ac",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-evaluation/V-coverage-flat.json": "da3f5fa4181b0d634d4ed870e4d6c2cf0cc3e2698d45bfab81bf52590181b863",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-inputs/V-coverage-hierarchical.jsonl": "5c21264c39a5fdcfc88ccd961644ac3c9ef8410ef309b8f57b76d7094e37efff",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-predictions/V-coverage-hierarchical.jsonl": "bd89d47b5960fd61c485afdfaed2d68fa49a1b19f6c5a0c00ca37b1d6213c199",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-evaluation/V-coverage-hierarchical.json": "0c8c94d46898e61505b226942682c38f7411629ec4a77bd78e948700a4eb45ba",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-inputs/U-matched.jsonl": "ba8f0c3486ee995a148c36577b095895440c68d5d10a7fbe8d8bdaa6b3609f01",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-predictions/U-matched.jsonl": "d130bdaccc5f9a5a57e98a949d60ecb439cfe127393d0d04a8d85a866cd3efea",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/qa-evaluation/U-matched.json": "ec69eb31158f653e3ddc0cb2280ec4850f01192aebf1530556b2ba87a39380e7"
+  }
+}

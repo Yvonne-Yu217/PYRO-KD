@@ -2822,3 +2822,10 @@ selection. Each semantic objective changes selections but V/AV remains equal
 for all ten development videos. Both AD priors have938generated rows; P0 has
 no errors, P1 has14. Two zero-selection clips remain in planned evaluation.
 Pilot QA proceeds; no primary score is claimed from selection diagnostics.
+
+GPU59529 completed0:0. While CPU59541 synthesized REFRAMED speech, evaluated
+the disjoint completed ego-pilot root through the same pinned suite on the
+owned CPU channel. The queued evaluator will hash-check and reuse these files.
+All70answers valid: lexical7/8, semantic novelty7/7, coverage8/9, uniform10
+(correct/10, flat/hierarchical). All planned Holm p-values are1.0. Full methods
+remain frozen; the pilot changes no expansion decision or comparison family.

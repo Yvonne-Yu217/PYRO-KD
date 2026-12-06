@@ -1,0 +1,8 @@
+condition,correct,expected,accuracy,invalid_or_missing
+V-lexical-flat,7,10,0.7,0
+V-lexical-hierarchical,8,10,0.8,0
+V-novelty-flat,7,10,0.7,0
+V-novelty-hierarchical,7,10,0.7,0
+V-coverage-flat,8,10,0.8,0
+V-coverage-hierarchical,9,10,0.9,0
+U-matched,10,10,1.0,0

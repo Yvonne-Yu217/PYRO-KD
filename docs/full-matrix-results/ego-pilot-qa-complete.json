@@ -1,0 +1,51 @@
+{
+  "U-matched": {
+    "questions": 10,
+    "errors": 0,
+    "superseded_attempts": 0,
+    "prediction_sha256": "d130bdaccc5f9a5a57e98a949d60ecb439cfe127393d0d04a8d85a866cd3efea",
+    "reused": true
+  },
+  "V-coverage-flat": {
+    "questions": 10,
+    "errors": 0,
+    "superseded_attempts": 0,
+    "prediction_sha256": "136627edfdb626dff0966da7939a0d2720fffbe1130b64c2f91c5104c08a12ac",
+    "reused": false
+  },
+  "V-coverage-hierarchical": {
+    "questions": 10,
+    "errors": 0,
+    "superseded_attempts": 0,
+    "prediction_sha256": "bd89d47b5960fd61c485afdfaed2d68fa49a1b19f6c5a0c00ca37b1d6213c199",
+    "reused": false
+  },
+  "V-lexical-flat": {
+    "questions": 10,
+    "errors": 0,
+    "superseded_attempts": 0,
+    "prediction_sha256": "029ea2bd44f280e5a69226485e9fd60db59c16832e30851571970c9b87c3f9c0",
+    "reused": false
+  },
+  "V-lexical-hierarchical": {
+    "questions": 10,
+    "errors": 0,
+    "superseded_attempts": 0,
+    "prediction_sha256": "608ce81ba602a117bad2181a1d7c802b5e48942c0beb0c9cac02fd0c29d966e6",
+    "reused": false
+  },
+  "V-novelty-flat": {
+    "questions": 10,
+    "errors": 0,
+    "superseded_attempts": 0,
+    "prediction_sha256": "2ef3d5c44c9a8a47074826b188f56671d12f0351f0577d7ef70a8c7f0c8db865",
+    "reused": false
+  },
+  "V-novelty-hierarchical": {
+    "questions": 10,
+    "errors": 0,
+    "superseded_attempts": 0,
+    "prediction_sha256": "7847d1ca3bdff377d15f2b93b025544161e722f1e193e517573cbbc3cd9d1e2f",
+    "reused": false
+  }
+}

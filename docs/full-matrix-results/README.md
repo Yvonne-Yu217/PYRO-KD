@@ -4,9 +4,9 @@ Status: HPC access restored; original 175-artifact audit passes. CPU preparation
 59505 failed before inference on a detector-label/QA-label schema collision.
 The narrow fix is source `ece342881b042b609c1677fc7c37193b950a355f`;
 CPU retry 59515 completed successfully. All five dataset preparations are complete.
-A100 development job 59529 is running on b-19-106 with an A100-SXM4 40GB
-after two automatic Slurm requeues. Development feature/selection generation
-and both AD priors are complete; EgoSchema pilot answering is underway.
+A100 development job 59529 completed 0:0 on an A100-SXM4 40GB after
+two automatic Slurm requeues. EgoSchema pilot evaluation is complete.
+Development AD synthesis/evaluation 59541 is running.
 The full test jobs and dependent evaluations are queued as shown below.
 Original-table reproduction 59537 completed all 12 commands. All 51 output
 hashes pass, and all 10 CSVs match the archived reproduction byte for byte. No new benchmark scores exist yet.
@@ -170,3 +170,18 @@ with the inactive audio penalty. Generation produces938rows per prior; P0 has
 zero generation errors and P1 has14. Only eight clips emit captions because two
 have no scheduled selections; all ten stay in the evaluation denominator.
 These are execution/selection observations, not final AD quality scores.
+
+## First completed new scores: EgoSchema pilot
+
+| Method | Flat correct / 10 | Hierarchical correct / 10 |
+|---|---:|---:|
+| Lexical novelty | 7 | 8 |
+| Semantic novelty | 7 | 7 |
+| Semantic coverage | 8 | 9 |
+| Matched uniform | 10 | 10 (same control) |
+
+All70answers are valid, including the ten reused uniform predictions. The
+three planned paired contrasts have Holm-adjusted p=1.0. Coverage improves
+one answer over the corresponding lexical allocation in this pilot, but
+uniform remains best. The490-question evaluation remains queued; no condition
+is removed or altered based on this pilot. See the bound matrix report and CSV.
