@@ -111,3 +111,29 @@ distinguishes representation/coverage from novelty and importance;
 [MiniLM model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 specifies mean pooling and 384-dimensional normalized embeddings. The encoder
 revision is pinned to `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` before inference.
+
+## Cached audio-evidence diagnostic
+
+The frozen facts contain 329 valid/7 failed REFRAMED development candidates,
+1,170 valid/10 failed test candidates, and 6,889 valid/62 failed Video-MME
+candidates. Development has 239 `none` and 90 `unknown` audio-coverage labels.
+The test set has 856 `none`, 312 `unknown`, and only 2 `partial`; Video-MME has
+6,594 `none`, 273 `unknown`, 10 `partial`, and 12 `full`. These are model/gate
+outputs, not human judgments of what a listener could infer. The AV penalty is
+zero for both `none` and `unknown`, so the existing signal can change very few
+candidate weights. See [bound counts](cached-fact-diagnostic.json).
+
+The complete frozen matrix remains unchanged. It isolates selection objectives
+using identical facts; it cannot establish that this nearly inactive audio
+coverage estimator is accurate. Any subsequent coverage-estimator change needs
+a separate development protocol and real audio/visual checks.
+
+[Netflix's guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215510667-Audio-Description-Style-Guide-v2-5)
+prioritizes relevant characters/actions and leaves room for dialogue, music,
+effects and intentional silence. [AutoAD](https://arxiv.org/abs/2303.16899)
+uses movie context, earlier AD and subtitles.
+[DistinctAD](https://arxiv.org/abs/2411.18180) addresses contextual repetition
+with trained context modeling and a distinctive-word loss. These motivate
+separating visual repetition from soundtrack redundancy; they do not validate
+our cached audio-coverage labels or demonstrate that our training-free
+semantic objective matches their methods.

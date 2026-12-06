@@ -2793,3 +2793,12 @@ metadata gate now passes. CPU59537 is the single v3 reproduction submission.
 Both failed attempts and the path mapping are retained in job receipts.
 
 Reproduction59537 completed0:0: twelve commands,51output files,zero remote hash mismatches. All10CSV hashes match the original archived reproduction. This verifies cached-table reproduction, not new inference or completion of API/human requirements.
+
+Development evaluation59541 is queued with afterok:59529; it requests CPU only
+and will synthesize actual Piper waveforms, finalize playback, evaluate and
+report both development datasets. No compute is allocated while its dependency
+is pending. A frozen-fact count audit found nearly inactive audio-coverage
+penalties (REF test only2partial among1170valid). This post-freeze diagnostic
+changes no method, weight, input membership or primary contrast. Rechecked
+Netflix, AutoAD and DistinctAD sources to separate soundtrack redundancy from
+repeated visual context.

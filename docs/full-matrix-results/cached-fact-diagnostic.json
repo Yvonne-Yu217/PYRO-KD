@@ -1,0 +1,47 @@
+{
+  "reframed-dev": {
+    "valid_candidates": 329,
+    "failed_candidates": 7,
+    "coverage_counts": {
+      "none": 239,
+      "unknown": 90
+    },
+    "importance_counts": {
+      "2": 213,
+      "3": 114,
+      "1": 2
+    },
+    "input_freeze_sha256": "6b65c3d53c24222b1b7dfdd9482109b8f359e86f6d71d22b0bdde187c957bfec"
+  },
+  "reframed-test": {
+    "valid_candidates": 1170,
+    "failed_candidates": 10,
+    "coverage_counts": {
+      "none": 856,
+      "unknown": 312,
+      "partial": 2
+    },
+    "importance_counts": {
+      "3": 472,
+      "2": 688,
+      "1": 10
+    },
+    "input_freeze_sha256": "5493fc06c7e06bd48137bd1a7144475acaf9dbdb09f36172fdc7d21c511f3cce"
+  },
+  "video-mme": {
+    "valid_candidates": 6889,
+    "failed_candidates": 62,
+    "coverage_counts": {
+      "none": 6594,
+      "partial": 10,
+      "unknown": 273,
+      "full": 12
+    },
+    "importance_counts": {
+      "2": 4638,
+      "3": 2186,
+      "1": 65
+    },
+    "input_freeze_sha256": "78c972d4fa4be01dde3d8b27af231303036749b9c6e4b2b837492113909ed7d7"
+  }
+}

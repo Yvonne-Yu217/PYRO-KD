@@ -86,6 +86,17 @@
       "source_sha": "0e8a0d3e280797060e84f62ed4fa342bc3b3aa37",
       "state_verified": "COMPLETED",
       "exit_code": "0:0"
+    },
+    {
+      "job_id": 59541,
+      "tag": "burst-11dadd391f754265",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/evaluate-dev-v2",
+      "role": "CPU complete development TTS, evaluation and paired reporting",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterok:59529",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
     }
   ]
 }
