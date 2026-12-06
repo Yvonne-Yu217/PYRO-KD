@@ -4,7 +4,8 @@ Status: HPC access restored; original 175-artifact audit passes. CPU preparation
 59505 failed before inference on a detector-label/QA-label schema collision.
 The narrow fix is source `ece342881b042b609c1677fc7c37193b950a355f`;
 CPU retry 59515 completed successfully. All five dataset preparations are complete.
-A100 development job 59529 is configuring after one automatic Slurm requeue.
+A100 development job 59529 is configuring after two automatic Slurm requeues.
+The full test jobs and dependent evaluations are queued as shown below.
 Original-table reproduction 59537 completed all 12 commands. All 51 output
 hashes pass, and all 10 CSVs match the archived reproduction byte for byte. No new benchmark scores exist yet.
 
@@ -93,8 +94,9 @@ Do not modify an existing inference worktree.
 
 Run the default development pair first. `FM_DATASETS` selects later datasets:
 `reframed-test`, `ego-heldout`, and `video-mme`. Prepare on CPU, inspect actual
-development GPU outputs, then run all declared evaluation conditions regardless
-of development accuracy. Submit GPU scripts with explicit
+development outputs through the complete evaluation/provenance gate, then run all
+declared evaluation conditions regardless of development accuracy. The queued
+full runs depend on successful development evaluation, not its score. Submit GPU scripts with explicit
 `--partition c12m85-a100-1`; the Burst CLI otherwise overrides the script with
 its CPU partition. Register job IDs/tags before monitoring or resubmission.
 
@@ -137,3 +139,23 @@ with trained context modeling and a distinctive-word loss. These motivate
 separating visual repetition from soundtrack redundancy; they do not validate
 our cached audio-coverage labels or demonstrate that our training-free
 semantic objective matches their methods.
+
+## Submitted execution graph
+
+| Stage | Job | Prerequisite | Partition |
+|---|---:|---|---|
+| Development GPU | 59529 | Prepared inputs | c12m85-a100-1 |
+| Development evaluation | 59541 | 59529 successful | n2c48m24 |
+| REFRAMED full GPU | 59554 | 59541 successful | c12m85-a100-1 |
+| EgoSchema full GPU | 59555 | 59541 successful | c12m85-a100-1 |
+| Video-MME full GPU | 59556 | 59541 successful | c12m85-a100-1 |
+| REFRAMED full evaluation | 59557 | 59554 successful | n2c48m24 |
+| EgoSchema full evaluation | 59558 | 59555 successful | n2c48m24 |
+| Video-MME full evaluation | 59560 | 59556 successful | n2c48m24 |
+
+The complete-matrix/provenance gate is automatic, so cloud recovery does not
+require another manual launch. Queued dependents allocate no compute while
+waiting. Each full GPU job is bounded at six hours; evaluation jobs at two.
+Exact submitted scripts and their hashes are archived here. An upstream failure
+requires diagnosis; the full jobs use kill-on-invalid-dependency. Source remains
+ece3428 for all inference/evaluation. No full-run score has been observed.

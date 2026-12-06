@@ -57,10 +57,10 @@
       "account": "csci_ga_2271-2026fa",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "PENDING",
+      "state_verified": "CONFIGURING",
       "reason": "BeginTime",
-      "restarts": 1,
-      "eligible_time": "2026-12-06T04:52:04"
+      "restarts": 2,
+      "eligible_time": "2026-12-06T05:02:05"
     },
     {
       "job_id": 59532,
@@ -95,6 +95,72 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
       "dependency": "afterok:59529",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+    },
+    {
+      "job_id": 59554,
+      "tag": "burst-d644a061b112478c",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/gpu-reframed-test-v2",
+      "role": "A100 full REFRAMED test matrix",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "c12m85-a100-1",
+      "dependency": "afterok:59541",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+    },
+    {
+      "job_id": 59555,
+      "tag": "burst-47e9bf4b9655474e",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/gpu-ego-heldout-v2",
+      "role": "A100 full EgoSchema 490-question matrix",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "c12m85-a100-1",
+      "dependency": "afterok:59541",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+    },
+    {
+      "job_id": 59556,
+      "tag": "burst-4a9f2f4ee7ca42ec",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/gpu-video-mme-v2",
+      "role": "A100 full Video-MME 36-question matrix",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "c12m85-a100-1",
+      "dependency": "afterok:59541",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+    },
+    {
+      "job_id": 59557,
+      "tag": "burst-e565a1b99dd0497b",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/evaluate-reframed-test-v2",
+      "role": "CPU full REFRAMED TTS and evaluation",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterok:59554",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+    },
+    {
+      "job_id": 59558,
+      "tag": "burst-ab54e768d25742ac",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/evaluate-ego-heldout-v2",
+      "role": "CPU full EgoSchema evaluation and paired statistics",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterok:59555",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+    },
+    {
+      "job_id": 59560,
+      "tag": "burst-b0f11f6ba0a044c3",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/evaluate-video-mme-v2",
+      "role": "CPU full Video-MME evaluation and paired statistics",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterok:59556",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
     }

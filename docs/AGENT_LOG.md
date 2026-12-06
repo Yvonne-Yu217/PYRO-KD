@@ -2802,3 +2802,15 @@ penalties (REF test only2partial among1170valid). This post-freeze diagnostic
 changes no method, weight, input membership or primary contrast. Rechecked
 Netflix, AutoAD and DistinctAD sources to separate soundtrack redundancy from
 repeated visual context.
+
+### FM06: complete suite queued behind automatic validity checks
+
+After two cloud-node startup requeues of59529 and no model log, amended the
+English plan before submission to use successful development evaluation as an
+automatic expansion gate. No accuracy/ranking threshold was added. Submitted
+full A100 jobs59554(REF),59555(Ego),59556(Video-MME), all afterok:59541.
+Their CPU evaluations are59557,59558,59560 respectively. All use the correct
+course account, explicit GPU partition where needed, immutable ece3428 and
+disjoint dataset output roots. The six full jobs use kill-on-invalid-dependency.
+Receipts, exact submitted wrappers and hashes are archived. No duplicate GPU
+startup request or inferred result was recorded.

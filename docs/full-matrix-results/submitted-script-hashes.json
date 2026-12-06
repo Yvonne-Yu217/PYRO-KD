@@ -1,0 +1,9 @@
+{
+  "evaluate-dev.sbatch": "ff6d481e4aa1615622607193a3e4563910acc86be66a9c4c65d6e7c4f653805e",
+  "gpu-ego-heldout.sbatch": "099840bd574606e1c6025d056a23d3c5d480b17a74e34a74b326abbce883d104",
+  "gpu-video-mme.sbatch": "b0af4ec11ca105dcf93cb3b43f7da960f1cdc23cd2e12fa84b9ca2bc8e3e195d",
+  "evaluate-ego-heldout.sbatch": "f217f368c827793f02feb1c3f367a817e40c98748d79c4897b5548d4eb9ba3ad",
+  "evaluate-video-mme.sbatch": "e45c1520c09f790a85cb53fba28262c995a6a908e181e09b38136546bb1a0802",
+  "gpu-reframed-test.sbatch": "bbe4545a10853756cd645763f1dba73a7493d7138c57a4e81edb154f3e1244ce",
+  "evaluate-reframed-test.sbatch": "d2b08d7d0e87d4c63b9ecc204685e11238e86704daab21d990103bc659ac1995"
+}
