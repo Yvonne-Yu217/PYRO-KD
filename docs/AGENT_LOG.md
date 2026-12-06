@@ -2829,3 +2829,21 @@ owned CPU channel. The queued evaluator will hash-check and reuse these files.
 All70answers valid: lexical7/8, semantic novelty7/7, coverage8/9, uniform10
 (correct/10, flat/hierarchical). All planned Holm p-values are1.0. Full methods
 remain frozen; the pilot changes no expansion decision or comparison family.
+
+### FM07: complete development evidence and independent command-channel end
+
+CPU59541 produced both complete matrix reports; its afterok full-GPU
+dependents left dependency waiting and received cloud nodes. Downloaded both
+REF priors and measured-playback audits. Recomputed all three primary paired
+contrasts locally, exactly matching the frozen report; score hashes match.
+P0 schedules938, P1 schedules909with14generation failures and15measured-TTS
+rejections. All300planned evaluation rows remain. P0 coverage flat/hierarchical
+F1=0.318950/0.315710 versus lexical0.301653/0.273413 and teammate0.312006.
+All planned Holm p-values are1.0. No method changed after these scores.
+
+The command endpoint returned HTTP500; sessions and the course queue confirm
+owned59496 ended. Authentication remains valid. Used the observed OOD Files
+endpoint for bounded downloads without allocating another command node. Batch
+execution continues independently. Condensed obsolete proposal access updates
+into current execution, development evidence and remaining work; retained the
+prospective matrix/protocol above them and the detailed failure history here.

@@ -6,10 +6,11 @@ The narrow fix is source `ece342881b042b609c1677fc7c37193b950a355f`;
 CPU retry 59515 completed successfully. All five dataset preparations are complete.
 A100 development job 59529 completed 0:0 on an A100-SXM4 40GB after
 two automatic Slurm requeues. EgoSchema pilot evaluation is complete.
-Development AD synthesis/evaluation 59541 is running.
+Development AD synthesis/evaluation 59541 is complete. Full GPU jobs have
+passed their dependency gate and are starting cloud nodes.
 The full test jobs and dependent evaluations are queued as shown below.
 Original-table reproduction 59537 completed all 12 commands. All 51 output
-hashes pass, and all 10 CSVs match the archived reproduction byte for byte. No new benchmark scores exist yet.
+hashes pass, and all 10 CSVs match the archived reproduction byte for byte. Both development datasets are now scored; full-test scores remain pending.
 
 The user requested the whole proposal suite on December 5. The live
 [Revision 1.5](https://docs.google.com/document/d/1dYGXJJ-MJxmJtZV02U4IrkQVXLPTdev9soelen7Ltyw/edit?tab=t.ickd261ntenp)
@@ -50,7 +51,7 @@ in older repo audits and is not restored as a current missing experiment.
 |---|---|
 | Original information-value selectors | REFRAMED 30 clips with P0/P1; EgoSchema 490; Video-MME 36, all complete in [archived results](../information-value-results/README.md) |
 | Context, target-order and grounded-action probes | Complete development probes, including failed gates; [grounded results](../grounded-action-results/README.md) |
-| Semantic selection on unchanged direct4 facts | All five inputs prepared; A100 development job 59529 submitted |
+| Semantic selection on unchanged direct4 facts | All five inputs prepared; both development matrices complete; full tests queued |
 | Soundtrack-residual teammate branch | Read `rishabh/soundtrack-residual` at `a44bf0d`; independent rebuilt-cache results, not interchangeable with our cache |
 | Caption-only QA teammate work | 58210 failed; continuation 58276 completed; output read permission missing, so scores remain unverified |
 
@@ -104,7 +105,7 @@ its CPU partition. Register job IDs/tags before monitoring or resubmission.
 
 The current source has passed 44 focused unit/integration and regression tests, including a
 synthetic full visual matrix and resume verification. Python compilation and
-Slurm shell syntax pass. No GPU smoke or new benchmark score exists yet.
+Slurm shell syntax pass. Real A100 execution and both complete development reports are verified below.
 
 ```bash
 .venv-semantic-tests/bin/python -m pytest -q tests/test_semantic_information.py tests/test_semantic_matrix.py tests/test_semantic_report.py tests/test_information_value.py tests/test_information_fixed_budget.py tests/test_information_coverage.py tests/test_information_requests.py tests/test_information_pipeline.py tests/test_information_qa_export.py tests/test_information_tts_sources.py tests/test_information_reporting.py
@@ -166,8 +167,8 @@ Development selection validation: all four lexical V/AV × flat/hierarchical
 controls reproduce all ten old ordered selections exactly. Semantic novelty
 changes seven of ten videos per allocation; semantic coverage changes eight.
 Every V/AV pair remains identical on all ten development videos, consistent
-with the inactive audio penalty. Generation produces938rows per prior; P0 has
-zero generation errors and P1 has14. Only eight clips emit captions because two
+with the inactive audio penalty. Generation produces 938 rows per prior; P0 has
+zero generation errors and P1 has 14. Only eight clips emit captions because two
 have no scheduled selections; all ten stay in the evaluation denominator.
 These are execution/selection observations, not final AD quality scores.
 
@@ -180,8 +181,34 @@ These are execution/selection observations, not final AD quality scores.
 | Semantic coverage | 8 | 9 |
 | Matched uniform | 10 | 10 (same control) |
 
-All70answers are valid, including the ten reused uniform predictions. The
+All 70 answers are valid, including the ten reused uniform predictions. The
 three planned paired contrasts have Holm-adjusted p=1.0. Coverage improves
 one answer over the corresponding lexical allocation in this pilot, but
-uniform remains best. The490-question evaluation remains queued; no condition
+uniform remains best. The 490-question evaluation remains queued; no condition
 is removed or altered based on this pilot. See the bound matrix report and CSV.
+
+## Complete REFRAMED development evaluation
+
+All 15 conditions × 10 clips × 2 priors are scored, with both zero-selection clips
+included. P0 retains 938/938 generated rows. P1 retains 909/938: 14 generation
+failures and 15 measured-duration rejections. Both priors have zero detected
+speech overlap; maximum excess narration-layer duration is 2.49e-14 seconds.
+
+| Method | P0 F1 flat | P0 F1 hierarchical | P1 F1 flat | P1 F1 hierarchical |
+|---|---:|---:|---:|---:|
+| Lexical novelty | 0.302 | 0.273 | 0.283 | 0.255 |
+| Semantic novelty | 0.276 | 0.276 | 0.243 | 0.243 |
+| Semantic coverage | 0.319 | 0.316 | 0.294 | 0.291 |
+
+V and AV are identical throughout development. AV_v2-shared scores 0.312 (P0)
+and 0.296 (P1); A_cue 0.306/0.276; U 0.263/0.247. The three planned P0 paired
+contrasts all have Holm p=1.0. Coverage hierarchical minus AV_v2-shared has
+mean difference 0.0037, 95% bootstrap interval [-0.0722, 0.0796]. Conditional
+BERTScore uses different matched sets and shows no established quality gain.
+Exact paired statistics reproduce locally from the downloaded score rows;
+all score-file hashes match the matrix report. See the CSV and verification JSON.
+
+Owned command allocation 59496 ended independently of the batch jobs. Login,
+queue and OOD file downloads still work; no replacement allocation or new
+credential import is needed for current monitoring. The main branch remains
+714cbaa and teammate soundtrack-residual remains a44bf0d on the latest check.

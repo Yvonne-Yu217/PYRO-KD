@@ -1,0 +1,25 @@
+{
+  "dataset": "reframed-dev",
+  "priors": {
+    "P0": {
+      "evaluation_rows": 150,
+      "scheduled": 938,
+      "rejection_counts": {},
+      "max_speech_overlap_seconds": 0.0,
+      "max_excess_narration_layer_seconds": 2.4868995751603507e-14,
+      "bertscore_signature": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=5.22.2)"
+    },
+    "P1": {
+      "evaluation_rows": 150,
+      "scheduled": 909,
+      "rejection_counts": {
+        "measured_tts_infeasible": 15,
+        "empty_or_word_budget": 14
+      },
+      "max_speech_overlap_seconds": 0.0,
+      "max_excess_narration_layer_seconds": 2.4868995751603507e-14,
+      "bertscore_signature": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=5.22.2)"
+    }
+  },
+  "primary_contrasts_reproduced": true
+}

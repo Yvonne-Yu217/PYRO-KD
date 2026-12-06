@@ -1598,3 +1598,47 @@ CPU 59505 (burst-4f59303d65fc4766) failed 1:0 before candidate preparation becau
 CPU retry 59515, burst-cd66c57f9aff4da2, directory jobs/prepare-dev-v2, is submitted. Use immutable code-v2/results-v2 and v2-source.sha. Full receipts: docs/full-matrix-results/job-receipts.json. No GPU job submitted yet.
 
 Teammate caption-QA 58210 failed; follow-up 58276 completed0:0. Account-based sacct lookup confirms it (username-only lookup could not resolve rj3089 on the command node). Scratch output permission is denied, so no caption-QA score or full coverage claim is made. Do not rerun or modify the teammate's outputs.
+
+## Full matrix: development complete, full tests released (December 6, 2026)
+
+Branch research/ad-full-matrix-20261205. Immutable inference/evaluation source
+ece342881b042b609c1677fc7c37193b950a355f at
+/scratch/yy5919/pyro-full-matrix-20261205/code-v2. Results: results-v2.
+All five dataset inputs are prepared and hash-bound. Original 175 artifacts
+rehash successfully; reproduction 59537 completes 12 commands/51 files and
+all 10 CSVs match the archive. Failed earlier preparation/reproduction attempts
+are recorded, not rerun or hidden.
+
+GPU 59529 completed 0:0 after two cloud requeues. CPU evaluation 59541 completed
+both development matrices and released its afterok dependents. REF development
+contains all 15 conditions × 10 clips × P0/P1; Ego pilot contains 70 valid answers.
+Coverage flat/hierarchical: Ego 8/10 and 9/10 (lexical 7/10,8/10; uniform 10/10);
+REF P0 F1 0.318950/0.315710 (lexical 0.301653/0.273413; AV_v2-shared 0.312006).
+All planned development Holm p-values are 1.0. P0 schedules 938; P1 schedules
+909 with 14 generation errors and 15 TTS-fit rejections. Both have zero detected
+speech overlap. Full metrics, paired reconstruction and hashes are in
+docs/full-matrix-results. No method or contrast changed after pilot scoring.
+
+Full A100 jobs, already submitted: 59554 REFRAMED test, 59555 EgoSchema heldout,
+59556 Video-MME. CPU evaluations: 59557,59558,59560 respectively. They use
+c12m85-a100-1 and n2c48m24 on csci_ga_2271-2026fa. At the last queue check
+all three GPU jobs had assigned cloud nodes after development succeeded;
+no full-test scores were available. Never duplicate these jobs. Exact wrappers
+and hashes are archived with receipts. Preserve code-v2 and results-v2.
+
+Owned command allocation 59496 ended (sessions and queue confirm); its terminal
+API returns HTTP 500. Login and OOD Files downloads remain valid. No new command
+allocation was launched. Session 59572 was visible but not attached or used;
+its course account was not verified. For status, use the existing burst sessions
+and queue first. OOD Files can retrieve small reports without a command channel.
+If later commands/accounting require a channel, verify a suitable course account
+or create an authorized replacement; do not request new credentials merely
+because the old endpoint ended.
+
+Next: verify actual full-job logs and outputs, collect each completed matrix
+report/score/playback artifacts, verify memberships and paired statistics,
+collect Slurm accounting after all known jobs are terminal, update the English
+proposal and course report/PDF, render-check every final page, and push. The
+existing PDF predates this full semantic matrix and must not be presented as
+its completed report. API budget remains $0, human labels/ratings remain absent,
+and teammate caption-QA 58276 outputs remain unreadable.

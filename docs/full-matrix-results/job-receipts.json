@@ -8,7 +8,8 @@
       "account": "csci_ga_2271-2026fa",
       "submitted_utc": "2026-12-06T04:30:00.177346+00:00",
       "state_at_receipt": "queued",
-      "state_verified": "RUNNING"
+      "state_verified": "OOD completed",
+      "note": "Command endpoint returned HTTP 500; sessions and course queue confirm ended. Batch jobs unaffected."
     },
     {
       "job_id": 59505,
@@ -101,8 +102,9 @@
       "dependency": "afterok:59529",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "RUNNING",
-      "node": "b-10-198"
+      "state_verified": "completed with both matrix reports and released afterok dependents",
+      "node": "b-10-198",
+      "validation": "development-score-verification.json"
     },
     {
       "job_id": 59554,
@@ -114,8 +116,8 @@
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "PENDING",
-      "reason": "Dependency"
+      "state_verified": "OOD queued with assigned cloud node",
+      "reason": "Starting node after successful development dependency"
     },
     {
       "job_id": 59555,
@@ -127,8 +129,8 @@
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "PENDING",
-      "reason": "Dependency"
+      "state_verified": "OOD queued with assigned cloud node",
+      "reason": "Starting node after successful development dependency"
     },
     {
       "job_id": 59556,
@@ -140,8 +142,8 @@
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "PENDING",
-      "reason": "Dependency"
+      "state_verified": "OOD queued with assigned cloud node",
+      "reason": "Starting node after successful development dependency"
     },
     {
       "job_id": 59557,

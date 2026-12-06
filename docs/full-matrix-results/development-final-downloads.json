@@ -1,0 +1,20 @@
+[
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/matrix-report.json",
+    "local": "reframed-dev-matrix-report.json",
+    "bytes": 12036,
+    "sha256": "28c49cc69069f0ee81daa770dee899b0a776893b274fc3b5ea9ef6b13ba0fdfe"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/analysis/captions-P1.json",
+    "local": "reframed-dev-captions-P1.json",
+    "bytes": 336274,
+    "sha256": "57a15299a2d403165d0828f7e43d67d505640441a0bb3df33cbf92ec992606cc"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/final-P1/report.json",
+    "local": "reframed-dev-playback-P1.json",
+    "bytes": 546830,
+    "sha256": "74c38241fe467ade1b7ec63979adca69dee250efed4de71f5adfca6abc654003"
+  }
+]
