@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Bounded stage driver for the complete frozen semantic-selector matrix."""
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import subprocess
@@ -83,15 +84,37 @@ def evaluate_qa(root, settings):
                 '--split', settings['split'], '--output', evaluation)
 
 
+def completed_audio_stage(directory, input_path, rows_name):
+    """Reuse verified complete stages; preserve interrupted directories separately."""
+    if not directory.exists():
+        return False
+    rp, output = directory / 'report.json', directory / rows_name
+    if not rp.exists() or not output.exists():
+        preserved = directory.with_name(directory.name + '.interrupted-' +
+                    datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
+        directory.rename(preserved)
+        print(json.dumps({'preserved_incomplete_audio_stage': str(preserved)}), flush=True)
+        return False
+    if read(rp)['input_sha256'] != sha(input_path):
+        raise ValueError('completed audio stage has different input')
+    for row in rows(output):
+        if sha(row['tts_audio']) != row['tts_audio_sha256']:
+            raise ValueError('completed audio waveform changed')
+    return True
+
+
 def evaluate_ad(root, settings):
     for prior in ('P0', 'P1'):
         tts = root / ('tts-' + prior)
         final = root / ('final-' + prior)
-        run('render_ad_piper.py', '--input', root / f'generations-{prior}.jsonl',
-            '--voice-dir', '/scratch/yy5919/pyro-kd-derived/models/piper-ljspeech-medium',
-            '--output-dir', tts, python='/scratch/yy5919/pyro-tts-env/bin/python')
-        run('finalize_information_value_tts.py', '--root', root, '--rendered', tts / 'rendered.jsonl',
-            '--prior', prior, '--output', final)
+        generated = root / f'generations-{prior}.jsonl'
+        if not completed_audio_stage(tts, generated, 'rendered.jsonl'):
+            run('render_ad_piper.py', '--input', generated,
+                '--voice-dir', '/scratch/yy5919/pyro-kd-derived/models/piper-ljspeech-medium',
+                '--output-dir', tts, python='/scratch/yy5919/pyro-tts-env/bin/python')
+        if not completed_audio_stage(final, tts / 'rendered.jsonl', 'final.jsonl'):
+            run('finalize_information_value_tts.py', '--root', root, '--rendered', tts / 'rendered.jsonl',
+                '--prior', prior, '--output', final)
         run('evaluate_information_captions.py', '--config', settings['config'], '--root', root,
             '--input', final / 'final.jsonl', '--output', root / 'analysis' / f'captions-{prior}.json',
             '--bertscore')
