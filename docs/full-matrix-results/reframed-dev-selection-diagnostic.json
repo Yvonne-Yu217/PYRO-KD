@@ -1,0 +1,55 @@
+{
+  "scope": "Label-free development selection diagnostics, not AD quality",
+  "pairs": {
+    "V-lexical-flat vs AV-lexical-flat": {
+      "identical_ordered_selections": 10,
+      "videos": 10,
+      "mean_set_jaccard": 1.0
+    },
+    "V-lexical-hierarchical vs AV-lexical-hierarchical": {
+      "identical_ordered_selections": 10,
+      "videos": 10,
+      "mean_set_jaccard": 1.0
+    },
+    "V-novelty-flat vs AV-novelty-flat": {
+      "identical_ordered_selections": 10,
+      "videos": 10,
+      "mean_set_jaccard": 1.0
+    },
+    "V-novelty-hierarchical vs AV-novelty-hierarchical": {
+      "identical_ordered_selections": 10,
+      "videos": 10,
+      "mean_set_jaccard": 1.0
+    },
+    "V-coverage-flat vs AV-coverage-flat": {
+      "identical_ordered_selections": 10,
+      "videos": 10,
+      "mean_set_jaccard": 1.0
+    },
+    "V-coverage-hierarchical vs AV-coverage-hierarchical": {
+      "identical_ordered_selections": 10,
+      "videos": 10,
+      "mean_set_jaccard": 1.0
+    },
+    "V-novelty-flat vs V-lexical-flat": {
+      "identical_ordered_selections": 3,
+      "videos": 10,
+      "mean_set_jaccard": 0.7171794871794872
+    },
+    "V-novelty-hierarchical vs V-lexical-hierarchical": {
+      "identical_ordered_selections": 3,
+      "videos": 10,
+      "mean_set_jaccard": 0.6967465867465867
+    },
+    "V-coverage-flat vs V-lexical-flat": {
+      "identical_ordered_selections": 2,
+      "videos": 10,
+      "mean_set_jaccard": 0.5216880341880342
+    },
+    "V-coverage-hierarchical vs V-lexical-hierarchical": {
+      "identical_ordered_selections": 2,
+      "videos": 10,
+      "mean_set_jaccard": 0.4510507792860734
+    }
+  }
+}

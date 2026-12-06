@@ -2814,3 +2814,11 @@ course account, explicit GPU partition where needed, immutable ece3428 and
 disjoint dataset output roots. The six full jobs use kill-on-invalid-dependency.
 Receipts, exact submitted wrappers and hashes are archived. No duplicate GPU
 startup request or inferred result was recorded.
+
+The third cloud-node attempt started on b-19-106. The batch log verifies
+NVIDIA A100-SXM4-40GB,40960MiB. Development embeddings and all150selection
+rows completed. Four lexical control variants reproduce every old ordered
+selection. Each semantic objective changes selections but V/AV remains equal
+for all ten development videos. Both AD priors have938generated rows; P0 has
+no errors, P1 has14. Two zero-selection clips remain in planned evaluation.
+Pilot QA proceeds; no primary score is claimed from selection diagnostics.

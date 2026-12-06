@@ -4,7 +4,9 @@ Status: HPC access restored; original 175-artifact audit passes. CPU preparation
 59505 failed before inference on a detector-label/QA-label schema collision.
 The narrow fix is source `ece342881b042b609c1677fc7c37193b950a355f`;
 CPU retry 59515 completed successfully. All five dataset preparations are complete.
-A100 development job 59529 is configuring after two automatic Slurm requeues.
+A100 development job 59529 is running on b-19-106 with an A100-SXM4 40GB
+after two automatic Slurm requeues. Development feature/selection generation
+and both AD priors are complete; EgoSchema pilot answering is underway.
 The full test jobs and dependent evaluations are queued as shown below.
 Original-table reproduction 59537 completed all 12 commands. All 51 output
 hashes pass, and all 10 CSVs match the archived reproduction byte for byte. No new benchmark scores exist yet.
@@ -159,3 +161,12 @@ waiting. Each full GPU job is bounded at six hours; evaluation jobs at two.
 Exact submitted scripts and their hashes are archived here. An upstream failure
 requires diagnosis; the full jobs use kill-on-invalid-dependency. Source remains
 ece3428 for all inference/evaluation. No full-run score has been observed.
+
+Development selection validation: all four lexical V/AV × flat/hierarchical
+controls reproduce all ten old ordered selections exactly. Semantic novelty
+changes seven of ten videos per allocation; semantic coverage changes eight.
+Every V/AV pair remains identical on all ten development videos, consistent
+with the inactive audio penalty. Generation produces938rows per prior; P0 has
+zero generation errors and P1 has14. Only eight clips emit captions because two
+have no scheduled selections; all ten stay in the evaluation denominator.
+These are execution/selection observations, not final AD quality scores.

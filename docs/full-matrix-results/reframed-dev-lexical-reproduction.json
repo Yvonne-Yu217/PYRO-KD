@@ -1,0 +1,23 @@
+{
+  "scope": "Exact lexical-control selection reproduction; no benchmark scores",
+  "checks": {
+    "V-lexical-flat": {
+      "videos": 10,
+      "mismatches": []
+    },
+    "V-lexical-hierarchical": {
+      "videos": 10,
+      "mismatches": []
+    },
+    "AV-lexical-flat": {
+      "videos": 10,
+      "mismatches": []
+    },
+    "AV-lexical-hierarchical": {
+      "videos": 10,
+      "mismatches": []
+    }
+  },
+  "source_selection_sha256": "338b561cadfd8d7917c9d6a365e3de20a2bebdc789bec025d82c8b6ff9479bc3",
+  "new_selection_sha256": "a13635b02e44db76ca806f3764184d7161670e61a80a488681d67a222d1db1df"
+}

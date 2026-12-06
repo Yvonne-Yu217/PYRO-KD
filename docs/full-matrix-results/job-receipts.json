@@ -57,10 +57,13 @@
       "account": "csci_ga_2271-2026fa",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "CONFIGURING",
+      "state_verified": "RUNNING",
       "reason": "BeginTime",
       "restarts": 2,
-      "eligible_time": "2026-12-06T05:02:05"
+      "eligible_time": "2026-12-06T05:02:05",
+      "node": "b-19-106",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "memory_mib": 40960
     },
     {
       "job_id": 59532,
@@ -96,7 +99,9 @@
       "partition": "n2c48m24",
       "dependency": "afterok:59529",
       "state_at_receipt": "submitted",
-      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "PENDING",
+      "reason": "Dependency"
     },
     {
       "job_id": 59554,
@@ -107,7 +112,9 @@
       "partition": "c12m85-a100-1",
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
-      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "PENDING",
+      "reason": "Dependency"
     },
     {
       "job_id": 59555,
@@ -118,7 +125,9 @@
       "partition": "c12m85-a100-1",
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
-      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "PENDING",
+      "reason": "Dependency"
     },
     {
       "job_id": 59556,
@@ -129,7 +138,9 @@
       "partition": "c12m85-a100-1",
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
-      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "PENDING",
+      "reason": "Dependency"
     },
     {
       "job_id": 59557,
@@ -140,7 +151,9 @@
       "partition": "n2c48m24",
       "dependency": "afterok:59554",
       "state_at_receipt": "submitted",
-      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "PENDING",
+      "reason": "Dependency"
     },
     {
       "job_id": 59558,
@@ -151,7 +164,9 @@
       "partition": "n2c48m24",
       "dependency": "afterok:59555",
       "state_at_receipt": "submitted",
-      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "PENDING",
+      "reason": "Dependency"
     },
     {
       "job_id": 59560,
@@ -162,7 +177,9 @@
       "partition": "n2c48m24",
       "dependency": "afterok:59556",
       "state_at_receipt": "submitted",
-      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "PENDING",
+      "reason": "Dependency"
     }
   ]
 }
