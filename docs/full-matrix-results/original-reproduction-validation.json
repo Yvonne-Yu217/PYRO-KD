@@ -1,0 +1,19 @@
+{
+  "job_id": 59537,
+  "completed_commands": 12,
+  "output_files": 51,
+  "remote_output_mismatches": [],
+  "csv_matches": {
+    "long-qa-frozen/qa-by-length.csv": true,
+    "long-qa-frozen/qa-results.csv": true,
+    "reframed-core-temporal/paired-contrasts.csv": true,
+    "long-qa-paired/paired-contrasts.csv": true,
+    "egoschema-heldout/qa-results.csv": true,
+    "reframed-formal-ablation5/ablation5-results.csv": true,
+    "reframed-selectors/selector-results.csv": true,
+    "egoschema-paired/paired-contrasts.csv": true,
+    "reframed-formal-core/core-results.csv": true,
+    "reframed-ablation5-temporal/paired-contrasts.csv": true
+  },
+  "all_proposal_complete": false
+}

@@ -2770,3 +2770,26 @@ Verified the user's new import with sessions. Existing59384 was a different-cour
 CPU59505 failed before inference: generic QA label rejection also matched legitimate detector event.label fields in AD inputs. No answer labels were found in the diagnosed paths. Added an exact-path audio-event exception, retaining strict rejection elsewhere, with a regression test. Committed/pushed ece3428 and created a separate immutable code-v2/results-v2 identity. All five real source schemas and fixed QA budgets pass. CPU59515 submitted once; receipt recorded. No test-time tuning or scored-output exclusion.
 
 Local44tests pass. HPC lacks pytest, so used unittest for the same25 focused cases, all passed before the schema correction; existing runtime versions remain torch2.14.1/transformers5.22.2. Teammate caption-QA accounting shows58210failed and58276completed; direct output reads are denied. No permissions were changed and no duplicate job was launched.
+
+### FM05: full input preparation and historical reproduction repair
+
+CPU59515 completed 0:0. Prepared and verified all five datasets at unchanged
+ece3428: 10 REFRAMED development clips, 10 EgoSchema pilot questions,
+30 REFRAMED test clips, 490 EgoSchema held-out questions and 12 Video-MME
+videos with 36 questions. The longer CPU preparation command hit its client
+timeout; checked process exit and every prepared/freeze artifact instead of
+submitting a duplicate. Source copies and all fact bindings match.
+
+A10059529 was submitted once on c12m85-a100-1. At 04:50 UTC Slurm requeued
+it after cloud-node configuration; Restarts=1, then a new configuring node.
+No inference log or new benchmark score exists at this observation.
+
+Historical reproduction59527 failed because current code changes formal
+experiment identities. Exact historical source0e8a0d3 was restored in a
+separate worktree for59532, which failed on the original manifest's absolute
+config paths. Added nine byte-identical relocated path aliases to a new
+manifest; all175 original bindings remain unchanged. The twelve-command
+metadata gate now passes. CPU59537 is the single v3 reproduction submission.
+Both failed attempts and the path mapping are retained in job receipts.
+
+Reproduction59537 completed0:0: twelve commands,51output files,zero remote hash mismatches. All10CSV hashes match the original archived reproduction. This verifies cached-table reproduction, not new inference or completion of API/human requirements.

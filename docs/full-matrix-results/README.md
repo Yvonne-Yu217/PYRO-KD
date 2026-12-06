@@ -3,7 +3,10 @@
 Status: HPC access restored; original 175-artifact audit passes. CPU preparation
 59505 failed before inference on a detector-label/QA-label schema collision.
 The narrow fix is source `ece342881b042b609c1677fc7c37193b950a355f`;
-CPU retry 59515 is submitted. No new benchmark scores exist yet.
+CPU retry 59515 completed successfully. All five dataset preparations are complete.
+A100 development job 59529 is configuring after one automatic Slurm requeue.
+Original-table reproduction 59537 completed all 12 commands. All 51 output
+hashes pass, and all 10 CSVs match the archived reproduction byte for byte. No new benchmark scores exist yet.
 
 The user requested the whole proposal suite on December 5. The live
 [Revision 1.5](https://docs.google.com/document/d/1dYGXJJ-MJxmJtZV02U4IrkQVXLPTdev9soelen7Ltyw/edit?tab=t.ickd261ntenp)
@@ -44,7 +47,7 @@ in older repo audits and is not restored as a current missing experiment.
 |---|---|
 | Original information-value selectors | REFRAMED 30 clips with P0/P1; EgoSchema 490; Video-MME 36, all complete in [archived results](../information-value-results/README.md) |
 | Context, target-order and grounded-action probes | Complete development probes, including failed gates; [grounded results](../grounded-action-results/README.md) |
-| Semantic selection on unchanged direct4 facts | Implemented; development preparation retry 59515 submitted |
+| Semantic selection on unchanged direct4 facts | All five inputs prepared; A100 development job 59529 submitted |
 | Soundtrack-residual teammate branch | Read `rishabh/soundtrack-residual` at `a44bf0d`; independent rebuilt-cache results, not interchangeable with our cache |
 | Caption-only QA teammate work | 58210 failed; continuation 58276 completed; output read permission missing, so scores remain unverified |
 

@@ -31,7 +31,9 @@
       "partition": "n2c48m24",
       "account": "csci_ga_2271-2026fa",
       "state_at_receipt": "submitted",
-      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "COMPLETED",
+      "exit_code": "0:0"
     },
     {
       "job_id": 59527,
@@ -41,7 +43,49 @@
       "partition": "n2c48m24",
       "account": "csci_ga_2271-2026fa",
       "state_at_receipt": "submitted",
-      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f"
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "FAILED",
+      "exit_code": "1:0",
+      "failure": "Current experiment identity code does not reconstruct historical formal generation filenames"
+    },
+    {
+      "job_id": 59529,
+      "tag": "burst-9aa51c0f687948f9",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/gpu-dev-v2",
+      "role": "A100 complete REFRAMED development and EgoSchema pilot matrix",
+      "partition": "c12m85-a100-1",
+      "account": "csci_ga_2271-2026fa",
+      "state_at_receipt": "submitted",
+      "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "state_verified": "PENDING",
+      "reason": "BeginTime",
+      "restarts": 1,
+      "eligible_time": "2026-12-06T04:52:04"
+    },
+    {
+      "job_id": 59532,
+      "tag": "burst-48086cd3cdd14058",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/reproduce-original-v2",
+      "role": "CPU original table reproduction with exact historical reporting code",
+      "partition": "n2c48m24",
+      "account": "csci_ga_2271-2026fa",
+      "state_at_receipt": "submitted",
+      "source_sha": "0e8a0d3e280797060e84f62ed4fa342bc3b3aa37",
+      "state_verified": "FAILED",
+      "exit_code": "1:0",
+      "failure": "Copied config paths absent from historical absolute-path artifact inventory; fixed with verified byte-identical aliases, preserving original bindings"
+    },
+    {
+      "job_id": 59537,
+      "tag": "burst-fa450440421d4e31",
+      "directory": "/scratch/yy5919/pyro-full-matrix-20261205/jobs/reproduce-original-v3",
+      "role": "CPU historical reproduction with verified path aliases",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "state_at_receipt": "submitted",
+      "source_sha": "0e8a0d3e280797060e84f62ed4fa342bc3b3aa37",
+      "state_verified": "COMPLETED",
+      "exit_code": "0:0"
     }
   ]
 }

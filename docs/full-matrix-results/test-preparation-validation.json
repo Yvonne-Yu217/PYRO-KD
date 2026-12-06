@@ -1,0 +1,20 @@
+{
+  "reframed-test": {
+    "videos": 30,
+    "candidates": 1180,
+    "prepared_matches_source": true,
+    "freeze_sha256": "5493fc06c7e06bd48137bd1a7144475acaf9dbdb09f36172fdc7d21c511f3cce"
+  },
+  "ego-heldout": {
+    "videos": 490,
+    "candidates": 22050,
+    "prepared_matches_source": true,
+    "freeze_sha256": "ab8adb79907b36787fce58ca7ba8b425bad0af552b9ddc4047d8bbb3edce5a74"
+  },
+  "video-mme": {
+    "videos": 12,
+    "candidates": 6951,
+    "prepared_matches_source": true,
+    "freeze_sha256": "78c972d4fa4be01dde3d8b27af231303036749b9c6e4b2b837492113909ed7d7"
+  }
+}

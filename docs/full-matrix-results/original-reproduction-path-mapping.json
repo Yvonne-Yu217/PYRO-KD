@@ -1,0 +1,52 @@
+{
+  "source_manifest": "/scratch/yy5919/pyro-resume-results/revision15-completion.json",
+  "source_sha256": "1369be50792ab255c075cd669efc17b4a6dbaa4d7bdd364d19d631b6f0ffc92c",
+  "aliases": [
+    {
+      "original": "/scratch/yy5919/pyro-revision15-records/docs/results/reframed-selector-ablations/selector-ablation-stats.json",
+      "relocated": "/scratch/yy5919/pyro-full-matrix-20261205/original-report-code/docs/results/reframed-selector-ablations/selector-ablation-stats.json",
+      "sha256": "36dee956f1f910f6231a0a7f59ab980f6768dc95deb8aa826338be4757f82c9c"
+    },
+    {
+      "original": "/scratch/yy5919/pyro-revision15-records/configs/core_temporal_contrasts.json",
+      "relocated": "/scratch/yy5919/pyro-full-matrix-20261205/original-report-code/configs/core_temporal_contrasts.json",
+      "sha256": "3791c5e73f653f53cdaeafc3ddba464c7bee369b594ae0fb34319a927e0bf2e5"
+    },
+    {
+      "original": "/scratch/yy5919/pyro-revision15-records/configs/ablation5_temporal_contrasts.json",
+      "relocated": "/scratch/yy5919/pyro-full-matrix-20261205/original-report-code/configs/ablation5_temporal_contrasts.json",
+      "sha256": "fba0e1f038f587ba30489bf6e3c9e7f78cf013f84bb16a4c0ac04a439f19dfe0"
+    },
+    {
+      "original": "/scratch/yy5919/pyro-revision15-records/configs/long_qa_comparisons.json",
+      "relocated": "/scratch/yy5919/pyro-full-matrix-20261205/original-report-code/configs/long_qa_comparisons.json",
+      "sha256": "42cb19c5f2bdf693a883b6e6a90e79bd645a82d5aad0e779d2a45fa9a6764a6c"
+    },
+    {
+      "original": "/scratch/yy5919/pyro-revision15-records/configs/long_visual_qa_frozen.json",
+      "relocated": "/scratch/yy5919/pyro-full-matrix-20261205/original-report-code/configs/long_visual_qa_frozen.json",
+      "sha256": "c9d74938fb3c135a22e1512ffd56aa566e656fa7d0658063f879a8dd5b6e1272"
+    },
+    {
+      "original": "/scratch/yy5919/pyro-revision15-records/configs/long_audio_qa_frozen.json",
+      "relocated": "/scratch/yy5919/pyro-full-matrix-20261205/original-report-code/configs/long_audio_qa_frozen.json",
+      "sha256": "d33133514e2a89f9849622e99e949884e0165be6fba78f16c0973f50a7010607"
+    },
+    {
+      "original": "/scratch/yy5919/pyro-revision15-records/configs/long_no_timeline_qa_frozen.json",
+      "relocated": "/scratch/yy5919/pyro-full-matrix-20261205/original-report-code/configs/long_no_timeline_qa_frozen.json",
+      "sha256": "2cfafeb19abc93d7c7a7eb19a20f160052ebf0f434ccfcb7b81e718337015c5f"
+    },
+    {
+      "original": "/scratch/yy5919/pyro-revision15-records/configs/egoschema_qa_comparisons.json",
+      "relocated": "/scratch/yy5919/pyro-full-matrix-20261205/original-report-code/configs/egoschema_qa_comparisons.json",
+      "sha256": "8b19a9c7e9e35a271db092dc22405375199db156ec5e562147bd28d319d13bcd"
+    },
+    {
+      "original": "/scratch/yy5919/pyro-revision15-records/configs/egoschema_qa_frozen.json",
+      "relocated": "/scratch/yy5919/pyro-full-matrix-20261205/original-report-code/configs/egoschema_qa_frozen.json",
+      "sha256": "2a0ae307b66d040232c463966000ed6b79c0679057e84736ad8462113ef87d88"
+    }
+  ],
+  "original_bindings_preserved": true
+}
