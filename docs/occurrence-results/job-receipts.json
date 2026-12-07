@@ -103,7 +103,8 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "c12m85-a100-1",
       "dependency": "afterok:63483",
-      "state": "queued/cloud startup at 2026-12-07 21:24 UTC; no inference log yet"
+      "state": "GPU stage complete; dependent CPU evaluation running",
+      "validation": "batch-63526.out ends with reframed-test GPU complete=true; P0/P1 each4147 output rows, generation failures0/1. Slurm final accounting pending collection."
     },
     {
       "job_id": 63529,
@@ -125,7 +126,8 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
       "dependency": "afterok:63526",
-      "state": "submitted"
+      "state": "RUNNING at 2026-12-07 22:07 UTC",
+      "node": "b-10-56"
     },
     {
       "job_id": 63532,
@@ -201,7 +203,7 @@
       "partition": "c12m85-a100-1",
       "dependency": "afterok:63612",
       "array": "0-8%6",
-      "state": "queued/cloud startup at 2026-12-07 21:24 UTC; no inference log yet",
+      "state": "QA array still queued/cloud startup at 2026-12-07 22:07 UTC",
       "replaces": 63524
     },
     {

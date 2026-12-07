@@ -1769,3 +1769,17 @@ Both completion markers and downloaded manifests confirm3,430 Ego and540 Video-M
 exported question-condition inputs, zero shortfalls/deletions, and502 matching
 encoder arrays. A10063526 and63660 remain in repeated cloud startup with no
 inference logs. Full occurrence scores are pending, not zero.
+
+
+## December 7, 22:07 UTC: REFRAMED GPU complete, QA still queued
+
+Both local monitoring processes exited on HTTPS read timeouts around21:28UTC.
+Fresh sessions/queue and OOD file reads now succeed without credential renewal.
+Restarted bounded monitoring and collection continuation after preserving the
+failure status. Array tasks can appear in OOD with separate raw job IDs; the
+monitor now also matches the unique submitted QA tag burst-d144286266b54731.
+
+REF63526 output confirms GPU complete=true: P0/P1 each4147 output rows with0/1
+generation failures. CPU63530 is RUNNING on b-10-56 and has rendered all4147P0
+rows; final playback placement and evaluation are still in progress. QA63660
+children remain queued/cloud configuring. No full occurrence score is claimed.

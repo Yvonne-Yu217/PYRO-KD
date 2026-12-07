@@ -3098,3 +3098,18 @@ its released afterok dependency. Downloaded and hashed both export/reuse
 manifests:3,430 EgoSchema and540 Video-MME combinations, zero shortfalls or
 export deletions,502 matching arrays. GPU work remains in cloud startup; no
 new full-test scores are inferred from this successful preparation.
+
+
+### OC10: monitoring recovery and verified full REF generation progress
+
+The user requested current full-test status. Local monitor and collector watcher
+had stopped on HTTPS read timeouts at21:28UTC; fresh CLI sessions, queue and Files
+reads succeed at22:07UTC. Reported the interruption and restarted only local
+monitoring/collection, with no duplicate cluster submissions. Preserved failed
+watcher status. Corrected monitoring to match the unique QA submission tag as
+well as parent IDs because OOD displays array children with distinct raw IDs.
+
+REF63526 logs confirm both prompt generations and complete=true. P0 has4147rows
+and zero generation failures; P1 has4147rows and one failure, retained for scoring.
+CPU63530 runs TTS/playback/evaluation and has rendered all4147P0rows. The QA array
+remains queued. Full-test performance is not inferred from generation completion.
