@@ -1,0 +1,16 @@
+[
+  {
+    "job_id": 63483,
+    "name": "batch-63483.err",
+    "sha256": "576a11ac5e84bd88de8831c2f031425307a6926ea834c3d9fe2404b8997735bb",
+    "remote": "/scratch/yy5919/pyro-occurrence-20261207/jobs/evaluate-dev-v1/batch-63483.err",
+    "local": "outputs/occurrence/logs/batch-63483.err"
+  },
+  {
+    "job_id": 63483,
+    "name": "batch-63483.out",
+    "sha256": "787878043fe9feaa3a52b6bd42fa115880193242866ab370bb322cc6e4f7e07f",
+    "remote": "/scratch/yy5919/pyro-occurrence-20261207/jobs/evaluate-dev-v1/batch-63483.out",
+    "local": "outputs/occurrence/logs/batch-63483.out"
+  }
+]

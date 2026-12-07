@@ -40,6 +40,19 @@ Verification: [accounting](full-accounting.txt), [source hashes](full-collection
 [the occurrence plan](../occurrence-results/README.md); its60s scale and
 contrast family were committed before these full semantic scores were retrieved.
 
+[Mechanism audits](mechanism-audit.json) find4,836/22,034 EgoSchema candidates
+whose best semantic match in V coverage flat is over60seconds away. In
+Video-MME the corresponding fraction is4,221/6,889. These are proxy diagnostics,
+not independent counts of missed important events. Long-video AV hierarchy
+reduces the mean largest gap209s to196.2s, but mean nearest-selection distance
+increases24.2s to28.7s and accuracy decreases19/36 to16/36. Temporal coverage
+itself has multiple definitions; quotas do not improve all of them.
+
+The audio audit confirms that all90 unknown development labels come from
+missing/generic-only evidence. The remaining239 contain retained speech/event
+evidence and receive none coverage. This distinguishes sparse evidence from the
+judge's conservative semantic decisions without relabeling either as ground truth.
+
 ## Earlier execution record
 
 Status: HPC access restored; original 175-artifact audit passes. CPU preparation

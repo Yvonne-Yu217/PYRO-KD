@@ -2910,3 +2910,74 @@ full test expansion awaits inspection of real development output. Started
 read-only mechanism audits of the previous frozen matrix using its original
 verification module and the separately hashed audit script. No test result
 changed the new60s kernel, weighting variants or comparison family.
+
+### OC03: mechanism audit, real A100 checks and bounded QA parallelism
+
+The read-only audit exceeded the240-second command-channel deadline. The CLI
+deletes its terminal on exit; a process check confirmed no audit process
+remained, while four dataset summaries were complete. Submitted only the
+unfinished Video-MME audit as bounded CPU63494; it completed0:0 in62seconds.
+All five summaries now bind their per-video files. An initial aggregate treated
+empty-selection temporal distances as zero. The corrected aggregate excludes
+undefined distances and reports its nonempty-video denominator; the initial
+aggregate is retained locally and is not used in the report.
+
+Container preparation63479 completed0:0 in5m26s with22 focused tests passing.
+A10063480 started on b-19-160, verified as A100-SXM4-40GB. Development selection
+reproduces all70 shared old/new ordered lists exactly. P0 generation completes
+926rows with zero failures. The run proceeds through P1 and pilot QA; no new
+score is inferred from generation counts.
+
+Prepared disjoint QA worker wrappers calling unchanged068d670 inference code:
+six single-condition EgoSchema workers and three four-condition Video-MME
+workers, with at most six active array tasks. A GPU preparation stage alone
+writes embeddings/selections/inputs. A CPU join first checks every expected
+answer is settled; only then may the existing no-pending-answer path validate
+provenance without loading a model. TTS/reporting remain separate. Assignments
+cover18 new QA conditions exactly once, with unchanged model, pixels, prompts,
+budgets and tests. No full worker has been submitted before development review.
+
+### OC04: development execution review and full job graph
+
+Development GPU63480 completed0:0 in10m24s on an A100-SXM4-40GB. Reviewed
+926 P0 generations with zero failures, 926 P1 generations with14 failures,
+and70 valid pilot QA outputs before submitting full inference. The full
+execution graph retains every declared condition regardless of development
+rank. A10063518 prepares full QA selections and exports; array63524 runs six
+EgoSchema conditions and three groups of four Video-MME conditions with at
+most six concurrent tasks. A10063526 generates full REFRAMED P0/P1. Both full
+inference paths depend on successful development evaluation63483. CPU63530
+handles REFRAMED TTS/evaluation; CPU63532 joins and evaluates all QA outputs.
+
+The first CPU join submission inherited48GB from the GPU wrapper, exceeding
+the n2c48m24 partition. The CLI reported rejection without a job ID. An initial
+no-job inference was corrected after queue/accounting inspection found63529,
+FAILED1:0 with BadConstraints, zero elapsed time and no allocated node.
+Preserved that rejected wrapper and receipt; corrected63532 requests16GB.
+No scientific setting or prediction changed. All successful and failed job
+identities and exact submitted wrappers are registered.
+
+### OC05: completed development scores and unchanged full evaluation
+
+Development CPU63483 completed after7m11s and released its afterok dependents.
+Downloaded both complete matrix reports, score rows, playback diagnostics and
+29 bounded source artifacts. Four larger source bindings still require remote
+hash verification; this partial collection is explicit. Raw question inputs
+remain in ignored local outputs, not version control. P0 final playback keeps
+926/926 planned rows. P1 keeps897/926:14 empty/word-budget failures and15
+measured-duration scheduling rejections. Both have zero measured speech overlap.
+
+Weighted occurrence hierarchy scores0.273778 P0 placement F1, versus0.315710
+for global coverage hierarchy and0.312006 for AV_v2. It gains on one clip,
+loses on four and ties on five relative to coverage hierarchy, with the same
+realized counts. Its pilot accuracy is8/10 versus9/10 for coverage hierarchy
+and10/10 for uniform. All four adjusted contrasts in each development family
+are nonsignificant. Preserved these negative results and updated the native
+proposal with readback verification. No retuning or ranking-based cancellation.
+
+Owned command63469 ended early after31m41s. OOD authentication, queue and Files
+remain accessible; batch work continues independently. No replacement command
+allocation is needed for current monitoring. GPU63518 and63526 are configuring;
+the remaining workers/evaluators retain their dependencies. Two local attempts
+to append this log used an incorrect exact-line patch context and changed no
+file; the corrected context succeeds.

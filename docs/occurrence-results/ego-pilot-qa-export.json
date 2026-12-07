@@ -1,0 +1,31 @@
+{
+  "questions": 10,
+  "conditions": [
+    "U-matched",
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "V-occurrence-flat",
+    "V-occurrence-hierarchical",
+    "V-weighted-occurrence-flat",
+    "V-weighted-occurrence-hierarchical"
+  ],
+  "input_sha256": {
+    "V-coverage-flat": "0de337dea41cf1e56834843121c179c75c9a3ee84e26325048e29e62a1d454c7",
+    "V-coverage-hierarchical": "444bac7266d0f6f372699fd61e912f6e21038b817eb6a8f9bee1e2e4f7424e38",
+    "V-occurrence-flat": "a94a5f04f0cdd02d2814d8e9e64af7f3e659778189c96a577ce1e8adaaf5dbd2",
+    "V-occurrence-hierarchical": "de79dbc07019c0b4a1c95b58a03d4d2bf2f05ce589ca5d74a3dedfd94f4a4c30",
+    "V-weighted-occurrence-flat": "6ed5cfd63108b43a7566bb14492df5783b072177f6faf00932529e65cde0777a",
+    "V-weighted-occurrence-hierarchical": "9a4f9c3680f402e74345f1220027a2f68511ff73953728699dbc9ff25c022013",
+    "U-matched": "ba8f0c3486ee995a148c36577b095895440c68d5d10a7fbe8d8bdaa6b3609f01"
+  },
+  "shortfalls": [],
+  "export_deletions": 0,
+  "reused_control_artifacts": {
+    "U-matched": {
+      "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/U-matched.jsonl.provenance.json": "bdc21dc189f4291952778681b2e3a20555be2070f327d675569d82fc89efe7af",
+      "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/U-matched.jsonl": "d130bdaccc5f9a5a57e98a949d60ecb439cfe127393d0d04a8d85a866cd3efea",
+      "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/U-matched.jsonl.attempts.jsonl": "c26c4bae0d62235b943837b19f88a9f33e3d69935868a1943864ef0d2ef9f7f4",
+      "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/U-matched.json": "ec69eb31158f653e3ddc0cb2280ec4850f01192aebf1530556b2ba87a39380e7"
+    }
+  }
+}

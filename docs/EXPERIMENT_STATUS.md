@@ -1,5 +1,27 @@
 # Experiment status
 
+## Current occurrence checkpoint — 7 December 2026
+
+Branch `research/ad-occurrence-20261207`; immutable GPU source `068d670`.
+The previous semantic full matrix is complete and verified in
+`docs/full-matrix-results`. Occurrence development is complete: 300 AD score
+rows and 70 pilot answers, with all eight planned contrasts reproduced.
+Weighted hierarchy scores P0 F1 0.274 versus coverage hierarchy 0.316;
+pilot accuracy 8/10 versus uniform 10/10. No demonstrated development gain.
+
+Full frozen jobs: QA selection/export 63518; A100 QA array 63524 (0–8, max six
+concurrent); REFRAMED P0/P1 A100 63526; CPU AD evaluation 63530; CPU QA join
+63532. Full results remain pending. CPU request 63529 failed at allocation
+with BadConstraints and zero runtime; the corrected request is recorded.
+Owned command channel 63469 has ended. OOD queue and Files remain available;
+no live command allocation is needed for current monitoring. Do not duplicate
+any registered job. All raw outputs and frozen sources remain in scratch.
+
+Next collect complete results, verify source hashes and memberships, reproduce
+paired statistics, publish the full comparison and update the report. Paid API
+cap remains zero, and human annotations remain absent. Neither this added
+experiment nor historical local completion establishes full proposal completion.
+
 ## Current information-value checkpoint — 2026-12-05 02:03 UTC
 
 Branch: `research/ad-information-value-20261203`. All frozen first-evaluation

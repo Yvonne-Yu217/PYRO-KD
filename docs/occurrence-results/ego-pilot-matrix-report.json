@@ -1,0 +1,177 @@
+{
+  "dataset": "ego-pilot",
+  "status": "complete matrix evaluated",
+  "scope": "exploratory repeated evaluation; all declared conditions retained",
+  "conditions": [
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "V-occurrence-flat",
+    "V-occurrence-hierarchical",
+    "V-weighted-occurrence-flat",
+    "V-weighted-occurrence-hierarchical",
+    "U-matched"
+  ],
+  "expected_videos": 10,
+  "human_ratings": "not supplied",
+  "summary": {
+    "V-coverage-flat": {
+      "correct": 8,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-coverage-hierarchical": {
+      "correct": 9,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-occurrence-flat": {
+      "correct": 9,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-occurrence-hierarchical": {
+      "correct": 9,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-weighted-occurrence-flat": {
+      "correct": 8,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-weighted-occurrence-hierarchical": {
+      "correct": 8,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "U-matched": {
+      "correct": 10,
+      "expected": 10,
+      "status_counts": {
+        "valid": 10,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    }
+  },
+  "shortfalls": [],
+  "paired_contrasts": [
+    {
+      "a": "V-weighted-occurrence-hierarchical",
+      "b": "V-coverage-hierarchical",
+      "clusters": 10,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 10,
+      "mean_diff": -0.1,
+      "ci_low": -0.4,
+      "ci_high": 0.2,
+      "only_a": 1,
+      "only_b": 2,
+      "p_value": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "a": "V-weighted-occurrence-hierarchical",
+      "b": "V-occurrence-hierarchical",
+      "clusters": 10,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 10,
+      "mean_diff": -0.1,
+      "ci_low": -0.3,
+      "ci_high": 0.0,
+      "only_a": 0,
+      "only_b": 1,
+      "p_value": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "a": "V-weighted-occurrence-hierarchical",
+      "b": "V-weighted-occurrence-flat",
+      "clusters": 10,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 10,
+      "mean_diff": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "only_a": 0,
+      "only_b": 0,
+      "p_value": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "a": "V-weighted-occurrence-hierarchical",
+      "b": "U-matched",
+      "clusters": 10,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 10,
+      "mean_diff": -0.2,
+      "ci_low": -0.5,
+      "ci_high": 0.0,
+      "only_a": 0,
+      "only_b": 2,
+      "p_value": 0.5,
+      "holm_p": 1.0
+    }
+  ],
+  "source_sha256": {
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/input-freeze.json": "db9be61cc854e624e30b192c2de75127017ed1111fc8e82d8ea31c7876f11544",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/selection.json": "59cbd5e9794654669e96d7687b04a62dc567974feaf4852f967bfb47e26417da",
+    "/scratch/yy5919/pyro-occurrence-20261207/code-v1/configs/occurrence_matrix.json": "b2b0ec48538e01f6afd40d0918898ceb2305e0b8bb33c26add362349a5e10c7e",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-coverage-flat.jsonl": "0de337dea41cf1e56834843121c179c75c9a3ee84e26325048e29e62a1d454c7",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-coverage-flat.jsonl": "d0674fe2c60247869a3fdf587c7673d84932fab729d534e5f6e103060b7caeed",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-coverage-flat.json": "a0b6d4ce7b5542dd5a4595442a1a56ec9a92f82a4251c6aeb604414b9c9aa56b",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-coverage-hierarchical.jsonl": "444bac7266d0f6f372699fd61e912f6e21038b817eb6a8f9bee1e2e4f7424e38",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-coverage-hierarchical.jsonl": "caac754d4ef36cb6bda444769946a75c65928c436bb93386e4cf8417f05ba163",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-coverage-hierarchical.json": "fa5f3b1fb1cdf77fbe1e8050f2579d3afd839bcadfbf8f5c2087b015c4dfb1bc",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-occurrence-flat.jsonl": "a94a5f04f0cdd02d2814d8e9e64af7f3e659778189c96a577ce1e8adaaf5dbd2",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-occurrence-flat.jsonl": "4d36d8c8d82bdb9251303bdecec273b479f90243b2f3b92191253db5e676521e",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-occurrence-flat.json": "af4ffb602613b009ace2d17d92d9f9be6939aeaaf34df46c6c6cd9961920f81d",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-occurrence-hierarchical.jsonl": "de79dbc07019c0b4a1c95b58a03d4d2bf2f05ce589ca5d74a3dedfd94f4a4c30",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-occurrence-hierarchical.jsonl": "23cf09c7c4ba180fa39f4bb3cd5faedadec3ad034f0cf7d5676a786b0e885c51",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-occurrence-hierarchical.json": "e3d4bc7f7d668c1de100e779f3749721228e7bd716a2623ff10c3254eeeeb141",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-weighted-occurrence-flat.jsonl": "6ed5cfd63108b43a7566bb14492df5783b072177f6faf00932529e65cde0777a",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-weighted-occurrence-flat.jsonl": "8d38c62cd7ff709258b249777cfd6dc06b8cd4ede303b410bc57a76dc9411012",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-weighted-occurrence-flat.json": "beae9a9da9e5498fefc0ffbcc09ffab0449e2aebdca9aada58d15d6389c5345b",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-weighted-occurrence-hierarchical.jsonl": "9a4f9c3680f402e74345f1220027a2f68511ff73953728699dbc9ff25c022013",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-weighted-occurrence-hierarchical.jsonl": "2ac58facaab4b32048efa07748ab96c4c8513cc393023f55132e9dce15ee5a88",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-weighted-occurrence-hierarchical.json": "36897afa3b4eaa50a4ad3ff554788acac66a76d21125ae92bef5fc7947241f15",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/U-matched.jsonl": "ba8f0c3486ee995a148c36577b095895440c68d5d10a7fbe8d8bdaa6b3609f01",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/U-matched.jsonl": "d130bdaccc5f9a5a57e98a949d60ecb439cfe127393d0d04a8d85a866cd3efea",
+    "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/U-matched.json": "ec69eb31158f653e3ddc0cb2280ec4850f01192aebf1530556b2ba87a39380e7"
+  }
+}

@@ -58,7 +58,43 @@ hold, and unknown audio evidence is not converted to known coverage. Shell
 syntax and whitespace checks pass. Synthetic results are not GPU evidence.
 
 The previous full matrix has been collected; see ../full-matrix-results.
-Next inspect the real A100 development run and complete TTS/evaluation before
-submitting the full occurrence matrix. Register all receipts immediately.
+The real development GPU and CPU evaluation are complete. The full occurrence
+matrix has been submitted with immutable source 068d670; see job-receipts.json.
 Retain all methods and failures regardless of ranking. New full-test results
 remain exploratory because these test sets have been inspected previously.
+
+## Development results, 7 December 2026
+
+| Method | REFRAMED P0 F1, flat / hierarchy | Ego pilot correct, flat / hierarchy |
+| --- | --- | --- |
+| Global coverage | 0.319 / 0.316 | 8 / 9 |
+| Occurrence coverage | 0.279 / 0.287 | 9 / 9 |
+| Importance-weighted occurrence | 0.282 / 0.274 | 8 / 8 |
+| AV_v2-shared | 0.312 | not applicable |
+| Uniform | 0.263 | 10 |
+
+Ego denominators are ten questions. REFRAMED has ten clips. V and AV remain
+identical on this development set. No planned Holm-adjusted contrast is
+significant. The proposed revision has no demonstrated development advantage.
+
+All 300 AD clip/condition/prior score rows and 70 pilot answers are present.
+P0 retains 926/926 planned narrations. P1 retains 897/926: 14 empty/word-budget
+failures and 15 measured-TTS scheduling rejections. Both priors have zero
+measured speech collision and numerical self-overlap below 1e-12 seconds.
+Shared controls exactly reproduce 140 prior AD score rows and 30 pilot answer
+rows. All eight declared development contrasts reproduce locally:
+
+```bash
+python3 scripts/verify_occurrence_scores.py --datasets reframed-dev ego-pilot \
+  --output docs/occurrence-results/development-reproduction.json
+```
+
+The download manifest checks 29 bounded artifacts. Four larger source bindings
+await a remote hash check; per-example score reconstruction is complete.
+Question inputs and raw predictions are retained in ignored local outputs and
+scratch. The tracked evaluations contain IDs, decisions, metrics and hashes.
+
+Full jobs: QA preparation 63518; A100 worker array 63524; REFRAMED A100 63526;
+REFRAMED CPU evaluation 63530; QA CPU join/evaluation 63532. They retain all
+declared methods and both AD prompts. The rejected 48GB CPU request 63529
+ran zero seconds; corrected 63532 requests 16GB. Full scores are pending.

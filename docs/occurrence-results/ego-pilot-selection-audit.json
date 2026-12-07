@@ -1,0 +1,15 @@
+{
+  "videos": 10,
+  "rows": 60,
+  "conditions": [
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "V-occurrence-flat",
+    "V-occurrence-hierarchical",
+    "V-weighted-occurrence-flat",
+    "V-weighted-occurrence-hierarchical"
+  ],
+  "shortfalls": [],
+  "selection_sha256": "59cbd5e9794654669e96d7687b04a62dc567974feaf4852f967bfb47e26417da",
+  "reused_requests": 0
+}

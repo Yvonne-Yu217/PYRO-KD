@@ -1,0 +1,65 @@
+[
+  {
+    "dataset": "ego-heldout",
+    "conditions": [
+      "V-coverage-flat"
+    ]
+  },
+  {
+    "dataset": "ego-heldout",
+    "conditions": [
+      "V-coverage-hierarchical"
+    ]
+  },
+  {
+    "dataset": "ego-heldout",
+    "conditions": [
+      "V-occurrence-flat"
+    ]
+  },
+  {
+    "dataset": "ego-heldout",
+    "conditions": [
+      "V-occurrence-hierarchical"
+    ]
+  },
+  {
+    "dataset": "ego-heldout",
+    "conditions": [
+      "V-weighted-occurrence-flat"
+    ]
+  },
+  {
+    "dataset": "ego-heldout",
+    "conditions": [
+      "V-weighted-occurrence-hierarchical"
+    ]
+  },
+  {
+    "dataset": "video-mme",
+    "conditions": [
+      "V-coverage-flat",
+      "V-coverage-hierarchical",
+      "V-occurrence-flat",
+      "V-occurrence-hierarchical"
+    ]
+  },
+  {
+    "dataset": "video-mme",
+    "conditions": [
+      "V-weighted-occurrence-flat",
+      "V-weighted-occurrence-hierarchical",
+      "AV-coverage-flat",
+      "AV-coverage-hierarchical"
+    ]
+  },
+  {
+    "dataset": "video-mme",
+    "conditions": [
+      "AV-occurrence-flat",
+      "AV-occurrence-hierarchical",
+      "AV-weighted-occurrence-flat",
+      "AV-weighted-occurrence-hierarchical"
+    ]
+  }
+]

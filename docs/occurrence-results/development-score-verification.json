@@ -1,0 +1,40 @@
+{
+  "scope": "development scores and downloaded bindings; large source bindings pending remote check",
+  "datasets": {
+    "reframed-dev": {
+      "conditions": 15,
+      "evaluated_rows": 150,
+      "recomputed_contrasts": 4,
+      "all_match": true
+    },
+    "ego-pilot": {
+      "conditions": 7,
+      "evaluated_rows": 70,
+      "recomputed_contrasts": 4,
+      "all_match": true
+    }
+  },
+  "control_reproduction": {
+    "AD": "140/140 scored rows exactly identical across P0/P1",
+    "pilot_QA": "30/30 scored rows exactly identical"
+  },
+  "playback": {
+    "P0": {
+      "planned": 926,
+      "realized": 926,
+      "rejection_counts": {},
+      "speech_overlap_seconds": 0.0,
+      "max_excess_layer_seconds": 5.3290705182007514e-14
+    },
+    "P1": {
+      "planned": 926,
+      "realized": 897,
+      "rejection_counts": {
+        "measured_tts_infeasible": 15,
+        "empty_or_word_budget": 14
+      },
+      "speech_overlap_seconds": 0.0,
+      "max_excess_layer_seconds": 2.4868995751603507e-14
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "collected_utc": "2026-12-07T20:14:37.633041+00:00",
+  "records": [
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/input-freeze.json",
+      "local": "../../outputs/occurrence/development-source/reframed-dev/input-freeze.json",
+      "sha256": "886e0234457c184312285744e29074fcdc9afc509665a5c3caa4815fd0e5fbfd",
+      "bound_hash_matches": true,
+      "bytes": 71228
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/selection.json",
+      "status": "awaits remote hash verification",
+      "bytes": 4695523
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/code-v1/configs/occurrence_matrix.json",
+      "local": "../../outputs/occurrence/development-source/reframed-dev/occurrence_matrix.json",
+      "sha256": "b2b0ec48538e01f6afd40d0918898ceb2305e0b8bb33c26add362349a5e10c7e",
+      "bound_hash_matches": true,
+      "bytes": 2250
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/analysis/captions-P0.json",
+      "local": "../../outputs/occurrence/development-source/reframed-dev/analysis/captions-P0.json",
+      "sha256": "4437739a1263c6a70b6864c971ee62532951a20545ba603ab86db469e9f1c2c2",
+      "bound_hash_matches": true,
+      "bytes": 352377
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/final-P0/final.jsonl",
+      "status": "awaits remote hash verification",
+      "bytes": 2950353
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/analysis/captions-P1.json",
+      "local": "../../outputs/occurrence/development-source/reframed-dev/analysis/captions-P1.json",
+      "sha256": "1eeca657bbb0e28ab5821d84b3b9f62ac536df9b66d404a7f43870ac2d37e2f9",
+      "bound_hash_matches": true,
+      "bytes": 340594
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/final-P1/final.jsonl",
+      "status": "awaits remote hash verification",
+      "bytes": 2659297
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/final-P0/report.json",
+      "local": "reframed-dev-final-P0-report.json",
+      "sha256": "f0cc47658b3543ef36cb5f2880b321c82e38fe27d018876e83bfc8c79ad684e7",
+      "bound_hash_matches": false,
+      "bytes": 554460
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/final-P1/report.json",
+      "local": "reframed-dev-final-P1-report.json",
+      "sha256": "c0cb635db8b6d6323cee5406a1fe1400d4828672da990749b44a0909f3e89cda",
+      "bound_hash_matches": false,
+      "bytes": 546068
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/input-freeze.json",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/input-freeze.json",
+      "sha256": "db9be61cc854e624e30b192c2de75127017ed1111fc8e82d8ea31c7876f11544",
+      "bound_hash_matches": true,
+      "bytes": 98160
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/selection.json",
+      "status": "awaits remote hash verification",
+      "bytes": 1504429
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/code-v1/configs/occurrence_matrix.json",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/occurrence_matrix.json",
+      "sha256": "b2b0ec48538e01f6afd40d0918898ceb2305e0b8bb33c26add362349a5e10c7e",
+      "bound_hash_matches": true,
+      "bytes": 2250
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-coverage-flat.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-inputs/V-coverage-flat.jsonl",
+      "sha256": "0de337dea41cf1e56834843121c179c75c9a3ee84e26325048e29e62a1d454c7",
+      "bound_hash_matches": true,
+      "bytes": 85743
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-coverage-flat.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-predictions/V-coverage-flat.jsonl",
+      "sha256": "d0674fe2c60247869a3fdf587c7673d84932fab729d534e5f6e103060b7caeed",
+      "bound_hash_matches": true,
+      "bytes": 32781
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-coverage-flat.json",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-evaluation/V-coverage-flat.json",
+      "sha256": "a0b6d4ce7b5542dd5a4595442a1a56ec9a92f82a4251c6aeb604414b9c9aa56b",
+      "bound_hash_matches": true,
+      "bytes": 3066
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-coverage-hierarchical.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-inputs/V-coverage-hierarchical.jsonl",
+      "sha256": "444bac7266d0f6f372699fd61e912f6e21038b817eb6a8f9bee1e2e4f7424e38",
+      "bound_hash_matches": true,
+      "bytes": 85905
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-coverage-hierarchical.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-predictions/V-coverage-hierarchical.jsonl",
+      "sha256": "caac754d4ef36cb6bda444769946a75c65928c436bb93386e4cf8417f05ba163",
+      "bound_hash_matches": true,
+      "bytes": 32946
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-coverage-hierarchical.json",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-evaluation/V-coverage-hierarchical.json",
+      "sha256": "fa5f3b1fb1cdf77fbe1e8050f2579d3afd839bcadfbf8f5c2087b015c4dfb1bc",
+      "bound_hash_matches": true,
+      "bytes": 3065
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-occurrence-flat.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-inputs/V-occurrence-flat.jsonl",
+      "sha256": "a94a5f04f0cdd02d2814d8e9e64af7f3e659778189c96a577ce1e8adaaf5dbd2",
+      "bound_hash_matches": true,
+      "bytes": 85820
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-occurrence-flat.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-predictions/V-occurrence-flat.jsonl",
+      "sha256": "4d36d8c8d82bdb9251303bdecec273b479f90243b2f3b92191253db5e676521e",
+      "bound_hash_matches": true,
+      "bytes": 32888
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-occurrence-flat.json",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-evaluation/V-occurrence-flat.json",
+      "sha256": "af4ffb602613b009ace2d17d92d9f9be6939aeaaf34df46c6c6cd9961920f81d",
+      "bound_hash_matches": true,
+      "bytes": 3065
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-occurrence-hierarchical.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-inputs/V-occurrence-hierarchical.jsonl",
+      "sha256": "de79dbc07019c0b4a1c95b58a03d4d2bf2f05ce589ca5d74a3dedfd94f4a4c30",
+      "bound_hash_matches": true,
+      "bytes": 85974
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-occurrence-hierarchical.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-predictions/V-occurrence-hierarchical.jsonl",
+      "sha256": "23cf09c7c4ba180fa39f4bb3cd5faedadec3ad034f0cf7d5676a786b0e885c51",
+      "bound_hash_matches": true,
+      "bytes": 33039
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-occurrence-hierarchical.json",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-evaluation/V-occurrence-hierarchical.json",
+      "sha256": "e3d4bc7f7d668c1de100e779f3749721228e7bd716a2623ff10c3254eeeeb141",
+      "bound_hash_matches": true,
+      "bytes": 3065
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-weighted-occurrence-flat.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-inputs/V-weighted-occurrence-flat.jsonl",
+      "sha256": "6ed5cfd63108b43a7566bb14492df5783b072177f6faf00932529e65cde0777a",
+      "bound_hash_matches": true,
+      "bytes": 85993
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-weighted-occurrence-flat.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-predictions/V-weighted-occurrence-flat.jsonl",
+      "sha256": "8d38c62cd7ff709258b249777cfd6dc06b8cd4ede303b410bc57a76dc9411012",
+      "bound_hash_matches": true,
+      "bytes": 33054
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-weighted-occurrence-flat.json",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-evaluation/V-weighted-occurrence-flat.json",
+      "sha256": "beae9a9da9e5498fefc0ffbcc09ffab0449e2aebdca9aada58d15d6389c5345b",
+      "bound_hash_matches": true,
+      "bytes": 3066
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/V-weighted-occurrence-hierarchical.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-inputs/V-weighted-occurrence-hierarchical.jsonl",
+      "sha256": "9a4f9c3680f402e74345f1220027a2f68511ff73953728699dbc9ff25c022013",
+      "bound_hash_matches": true,
+      "bytes": 86177
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/V-weighted-occurrence-hierarchical.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-predictions/V-weighted-occurrence-hierarchical.jsonl",
+      "sha256": "2ac58facaab4b32048efa07748ab96c4c8513cc393023f55132e9dce15ee5a88",
+      "bound_hash_matches": true,
+      "bytes": 33259
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/V-weighted-occurrence-hierarchical.json",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-evaluation/V-weighted-occurrence-hierarchical.json",
+      "sha256": "36897afa3b4eaa50a4ad3ff554788acac66a76d21125ae92bef5fc7947241f15",
+      "bound_hash_matches": true,
+      "bytes": 3066
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-inputs/U-matched.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-inputs/U-matched.jsonl",
+      "sha256": "ba8f0c3486ee995a148c36577b095895440c68d5d10a7fbe8d8bdaa6b3609f01",
+      "bound_hash_matches": true,
+      "bytes": 84306
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-predictions/U-matched.jsonl",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-predictions/U-matched.jsonl",
+      "sha256": "d130bdaccc5f9a5a57e98a949d60ecb439cfe127393d0d04a8d85a866cd3efea",
+      "bound_hash_matches": true,
+      "bytes": 31403
+    },
+    {
+      "remote": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/qa-evaluation/U-matched.json",
+      "local": "../../outputs/occurrence/development-source/ego-pilot/qa-evaluation/U-matched.json",
+      "sha256": "ec69eb31158f653e3ddc0cb2280ec4850f01192aebf1530556b2ba87a39380e7",
+      "bound_hash_matches": true,
+      "bytes": 3065
+    }
+  ]
+}

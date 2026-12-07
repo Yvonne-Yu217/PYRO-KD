@@ -1,0 +1,106 @@
+{
+  "complete": true,
+  "expected": 10,
+  "attempted": 10,
+  "valid_predictions": 10,
+  "correct": 8,
+  "accuracy": 0.8,
+  "accuracy_among_valid": 0.8,
+  "status_counts": {
+    "valid": 10,
+    "invalid_answer": 0,
+    "generation_error": 0,
+    "missing": 0
+  },
+  "superseded_error_attempts": 0,
+  "run_fingerprint": "74d2725625035f5686055529300224ba61d64eb8ac1b378e3bd248a345d93644",
+  "rows": [
+    {
+      "id": "07a9d3ee-6d81-4bb4-ba24-f8555f8b1929",
+      "video_id": "07a9d3ee-6d81-4bb4-ba24-f8555f8b1929",
+      "answer_index": 0,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": false
+    },
+    {
+      "id": "425f2fb4-a2a7-4925-94b5-25f6b0b85f78",
+      "video_id": "425f2fb4-a2a7-4925-94b5-25f6b0b85f78",
+      "answer_index": 4,
+      "predicted_index": 4,
+      "status": "valid",
+      "correct": true
+    },
+    {
+      "id": "643d9ff3-8780-4c7f-84e2-290c16b8c3c1",
+      "video_id": "643d9ff3-8780-4c7f-84e2-290c16b8c3c1",
+      "answer_index": 0,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": true
+    },
+    {
+      "id": "6d2092d3-8e9c-4097-841c-beec3c816410",
+      "video_id": "6d2092d3-8e9c-4097-841c-beec3c816410",
+      "answer_index": 0,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": true
+    },
+    {
+      "id": "811deb7d-78a8-4aed-8a7e-cb340ce8670d",
+      "video_id": "811deb7d-78a8-4aed-8a7e-cb340ce8670d",
+      "answer_index": 3,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": true
+    },
+    {
+      "id": "86cb525a-d61c-46f1-9c5f-cc7284184900",
+      "video_id": "86cb525a-d61c-46f1-9c5f-cc7284184900",
+      "answer_index": 4,
+      "predicted_index": 4,
+      "status": "valid",
+      "correct": true
+    },
+    {
+      "id": "c4bdfb22-e10a-49a0-a8fe-60ec2b966b56",
+      "video_id": "c4bdfb22-e10a-49a0-a8fe-60ec2b966b56",
+      "answer_index": 1,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": true
+    },
+    {
+      "id": "df060e0b-bd32-4e38-939f-f15919b836ae",
+      "video_id": "df060e0b-bd32-4e38-939f-f15919b836ae",
+      "answer_index": 0,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": false
+    },
+    {
+      "id": "e8b15979-31a5-4647-a61c-b1f5f079c74e",
+      "video_id": "e8b15979-31a5-4647-a61c-b1f5f079c74e",
+      "answer_index": 1,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": true
+    },
+    {
+      "id": "fdfe8e9a-b21b-4156-9f56-52d223e4e3dd",
+      "video_id": "fdfe8e9a-b21b-4156-9f56-52d223e4e3dd",
+      "answer_index": 2,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": true
+    }
+  ],
+  "denominator_policy": "all frozen expected questions; missing/invalid/errors count incorrect",
+  "dataset": "egoschema",
+  "split": "pilot",
+  "pilot_excluded": false,
+  "input_sha256": "8d38c62cd7ff709258b249777cfd6dc06b8cd4ede303b410bc57a76dc9411012",
+  "config_sha256": "ca04605bc038d32f1422b02644da4e7c0f8a0cb6563080f51f9da77e16cfd63f",
+  "answers_sha256": "a38d0aefcf8bcd5fb8888c7598b4550dc9ac6f6ad11cb2e1eae7b93e4c72468d"
+}

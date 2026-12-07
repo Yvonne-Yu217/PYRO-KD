@@ -6,8 +6,10 @@
       "role": "owned CPU submission channel",
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
-      "state": "queued",
-      "submitted_utc": "2026-12-07T19:38:20.365307+00:00"
+      "state": "completed in OOD",
+      "submitted_utc": "2026-12-07T19:38:20.365307+00:00",
+      "elapsed": "00:31:41",
+      "note": "Owned command allocation ended early; batch jobs and OOD Files remain accessible. No live command allocation remains."
     },
     {
       "job_id": 63479,
@@ -16,7 +18,9 @@
       "role": "CPU all five input preparations and container tests",
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
-      "state": "submitted"
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "container_tests": 22
     },
     {
       "job_id": 63480,
@@ -26,7 +30,13 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "c12m85-a100-1",
       "dependency": "afterok:63479",
-      "state": "submitted"
+      "state": "COMPLETED",
+      "node": "b-19-160",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "memory_mib": 40960,
+      "exit_code": "0:0",
+      "elapsed": "00:10:24",
+      "validation": "ego-pilot-qa-complete.json"
     },
     {
       "job_id": 63483,
@@ -36,7 +46,87 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
       "dependency": "afterok:63480",
+      "state": "COMPLETED",
+      "elapsed": "00:07:11",
+      "node": "b-10-21",
+      "validation": "Both development matrix reports complete; downstream afterok dependency released. Accounting exit code to collect."
+    },
+    {
+      "job_id": 63494,
+      "tag": "burst-2f0b6d568c7f4ced",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/audit-previous-long",
+      "role": "CPU remaining Video-MME mechanism audit",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:02",
+      "verifier_source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
+      "audit_source_sha": "068d670cdc3bc0ef0081809b83387e55dbedb095"
+    },
+    {
+      "job_id": 63518,
+      "tag": "burst-430058ed30174963",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/select-full-qa-v1",
+      "role": "A100 full QA embedding, selection and input export only",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "c12m85-a100-1",
+      "dependency": "afterok:63480",
       "state": "submitted"
+    },
+    {
+      "job_id": 63524,
+      "tag": "burst-849aba786c7e4fd8",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/qa-workers-v1",
+      "role": "A100 array: six Ego and three grouped Video-MME inference workers",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "c12m85-a100-1",
+      "dependency": "afterok:63518:63483",
+      "array": "0-8%6",
+      "state": "submitted"
+    },
+    {
+      "job_id": 63526,
+      "tag": "burst-9285ddb708634806",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/gpu-reframed-test-v1",
+      "role": "A100 complete REFRAMED test P0/P1 matrix",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "c12m85-a100-1",
+      "dependency": "afterok:63483",
+      "state": "submitted"
+    },
+    {
+      "job_id": 63529,
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/finish-qa-v1",
+      "role": "CPU QA join/evaluation submission rejected",
+      "state": "FAILED",
+      "failure": "48G exceeds n2c48m24 capacity. CLI reported submission failure; Slurm retained terminal job63529 with no assigned node. The initial no-job inference was corrected after queue/accounting inspection.",
+      "correction": "16G and 4 requested CPUs; preserve rejected script; use finish-qa-v2",
+      "tag": "burst-c6418d99ac9c4fd5",
+      "exit_code": "1:0",
+      "elapsed": "00:00:00",
+      "reason": "BadConstraints"
+    },
+    {
+      "job_id": 63530,
+      "tag": "burst-7741667059594c99",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/evaluate-reframed-test-v1",
+      "role": "CPU complete REFRAMED test TTS and evaluation",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterok:63526",
+      "state": "submitted"
+    },
+    {
+      "job_id": 63532,
+      "tag": "burst-42e738c767d6454d",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/finish-qa-v2",
+      "role": "CPU complete QA join, evaluation and paired statistics",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterok:63524",
+      "state": "submitted",
+      "memory": "16G"
     }
   ],
   "source_sha": "068d670cdc3bc0ef0081809b83387e55dbedb095"

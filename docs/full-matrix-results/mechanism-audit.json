@@ -1,0 +1,674 @@
+{
+  "ego-heldout": {
+    "methods": {
+      "V-lexical-flat": {
+        "videos": 490,
+        "videos_with_selection": 490,
+        "mean_largest_gap": 39.59183673469388,
+        "mean_temporal_distance_nonempty": 5.619000242056488,
+        "candidates_with_distant_best_match": 5264,
+        "candidates_in_nonempty_videos": 22034,
+        "selected": 7300
+      },
+      "V-lexical-hierarchical": {
+        "videos": 490,
+        "videos_with_selection": 490,
+        "mean_largest_gap": 36.98367346938775,
+        "mean_temporal_distance_nonempty": 5.172984542143338,
+        "candidates_with_distant_best_match": 5044,
+        "candidates_in_nonempty_videos": 22034,
+        "selected": 7300
+      },
+      "V-novelty-flat": {
+        "videos": 490,
+        "videos_with_selection": 490,
+        "mean_largest_gap": 40.265306122448976,
+        "mean_temporal_distance_nonempty": 5.508331900387655,
+        "candidates_with_distant_best_match": 5093,
+        "candidates_in_nonempty_videos": 22034,
+        "selected": 7300
+      },
+      "V-novelty-hierarchical": {
+        "videos": 490,
+        "videos_with_selection": 490,
+        "mean_largest_gap": 37.46122448979592,
+        "mean_temporal_distance_nonempty": 5.159949333339083,
+        "candidates_with_distant_best_match": 4937,
+        "candidates_in_nonempty_videos": 22034,
+        "selected": 7300
+      },
+      "V-coverage-flat": {
+        "videos": 490,
+        "videos_with_selection": 490,
+        "mean_largest_gap": 37.8734693877551,
+        "mean_temporal_distance_nonempty": 5.1630891579522755,
+        "candidates_with_distant_best_match": 4836,
+        "candidates_in_nonempty_videos": 22034,
+        "selected": 7300
+      },
+      "V-coverage-hierarchical": {
+        "videos": 490,
+        "videos_with_selection": 490,
+        "mean_largest_gap": 36.285714285714285,
+        "mean_temporal_distance_nonempty": 5.037459211326812,
+        "candidates_with_distant_best_match": 4907,
+        "candidates_in_nonempty_videos": 22034,
+        "selected": 7300
+      }
+    },
+    "audio_evidence": [
+      {
+        "evidence": "no_evidence",
+        "coverage": "unknown",
+        "count": 22034
+      }
+    ],
+    "v_av_identical": {},
+    "summary_sha256": "5e943ebbbf067fe5b5042ff5e0d329c071f19f82c28f686652509d1ba0b49517"
+  },
+  "ego-pilot": {
+    "methods": {
+      "V-lexical-flat": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "mean_largest_gap": 32.0,
+        "mean_temporal_distance_nonempty": 4.8,
+        "candidates_with_distant_best_match": 96,
+        "candidates_in_nonempty_videos": 450,
+        "selected": 150
+      },
+      "V-lexical-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "mean_largest_gap": 32.4,
+        "mean_temporal_distance_nonempty": 4.693333333333333,
+        "candidates_with_distant_best_match": 93,
+        "candidates_in_nonempty_videos": 450,
+        "selected": 150
+      },
+      "V-novelty-flat": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "mean_largest_gap": 30.8,
+        "mean_temporal_distance_nonempty": 4.3022222222222215,
+        "candidates_with_distant_best_match": 99,
+        "candidates_in_nonempty_videos": 450,
+        "selected": 150
+      },
+      "V-novelty-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "mean_largest_gap": 34.4,
+        "mean_temporal_distance_nonempty": 4.506666666666666,
+        "candidates_with_distant_best_match": 103,
+        "candidates_in_nonempty_videos": 450,
+        "selected": 150
+      },
+      "V-coverage-flat": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "mean_largest_gap": 32.4,
+        "mean_temporal_distance_nonempty": 4.444444444444445,
+        "candidates_with_distant_best_match": 85,
+        "candidates_in_nonempty_videos": 450,
+        "selected": 150
+      },
+      "V-coverage-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "mean_largest_gap": 29.6,
+        "mean_temporal_distance_nonempty": 4.302222222222222,
+        "candidates_with_distant_best_match": 86,
+        "candidates_in_nonempty_videos": 450,
+        "selected": 150
+      }
+    },
+    "audio_evidence": [
+      {
+        "evidence": "no_evidence",
+        "coverage": "unknown",
+        "count": 450
+      }
+    ],
+    "v_av_identical": {},
+    "summary_sha256": "460d6bce52fa11ec7302db5d78d29c361baa3b2437ae3c020faba51bd63b166c"
+  },
+  "reframed-dev": {
+    "methods": {
+      "V-lexical-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 61.025,
+        "mean_temporal_distance_nonempty": 10.435096921839364,
+        "candidates_with_distant_best_match": 48,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 64
+      },
+      "V-lexical-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 61.025,
+        "mean_temporal_distance_nonempty": 10.53139864878625,
+        "candidates_with_distant_best_match": 49,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 64
+      },
+      "AV-lexical-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 61.025,
+        "mean_temporal_distance_nonempty": 10.435096921839364,
+        "candidates_with_distant_best_match": 48,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 64
+      },
+      "AV-lexical-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 61.025,
+        "mean_temporal_distance_nonempty": 10.53139864878625,
+        "candidates_with_distant_best_match": 49,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 64
+      },
+      "V-novelty-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 60.751,
+        "mean_temporal_distance_nonempty": 10.779378446766046,
+        "candidates_with_distant_best_match": 45,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 63
+      },
+      "V-novelty-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 61.225,
+        "mean_temporal_distance_nonempty": 10.644908749796349,
+        "candidates_with_distant_best_match": 47,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 63
+      },
+      "AV-novelty-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 60.751,
+        "mean_temporal_distance_nonempty": 10.779378446766046,
+        "candidates_with_distant_best_match": 45,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 63
+      },
+      "AV-novelty-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 61.225,
+        "mean_temporal_distance_nonempty": 10.644908749796349,
+        "candidates_with_distant_best_match": 47,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 63
+      },
+      "V-coverage-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 59.821000000000005,
+        "mean_temporal_distance_nonempty": 9.572328104635062,
+        "candidates_with_distant_best_match": 41,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 62
+      },
+      "V-coverage-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 60.021,
+        "mean_temporal_distance_nonempty": 9.669041203364287,
+        "candidates_with_distant_best_match": 45,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 62
+      },
+      "AV-coverage-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 59.821000000000005,
+        "mean_temporal_distance_nonempty": 9.572328104635062,
+        "candidates_with_distant_best_match": 41,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 62
+      },
+      "AV-coverage-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "mean_largest_gap": 60.021,
+        "mean_temporal_distance_nonempty": 9.669041203364287,
+        "candidates_with_distant_best_match": 45,
+        "candidates_in_nonempty_videos": 273,
+        "selected": 62
+      }
+    },
+    "audio_evidence": [
+      {
+        "evidence": "events_only",
+        "coverage": "none",
+        "count": 26
+      },
+      {
+        "evidence": "generic_or_empty_only",
+        "coverage": "unknown",
+        "count": 13
+      },
+      {
+        "evidence": "no_evidence",
+        "coverage": "unknown",
+        "count": 77
+      },
+      {
+        "evidence": "speech_and_events",
+        "coverage": "none",
+        "count": 37
+      },
+      {
+        "evidence": "speech_only",
+        "coverage": "none",
+        "count": 176
+      }
+    ],
+    "v_av_identical": {
+      "V-lexical-flat vs AV-lexical-flat": [
+        10,
+        10
+      ],
+      "V-lexical-hierarchical vs AV-lexical-hierarchical": [
+        10,
+        10
+      ],
+      "V-novelty-flat vs AV-novelty-flat": [
+        10,
+        10
+      ],
+      "V-novelty-hierarchical vs AV-novelty-hierarchical": [
+        10,
+        10
+      ],
+      "V-coverage-flat vs AV-coverage-flat": [
+        10,
+        10
+      ],
+      "V-coverage-hierarchical vs AV-coverage-hierarchical": [
+        10,
+        10
+      ]
+    },
+    "summary_sha256": "f753f8138a70d29e16666cd6bbe1ff1cb03cd7cc62db613bc5b71bee67adcb58"
+  },
+  "reframed-test": {
+    "methods": {
+      "V-lexical-flat": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 49.308666666666674,
+        "mean_temporal_distance_nonempty": 8.881113130723385,
+        "candidates_with_distant_best_match": 306,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "V-lexical-hierarchical": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 41.64200000000001,
+        "mean_temporal_distance_nonempty": 8.021670355116962,
+        "candidates_with_distant_best_match": 288,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "AV-lexical-flat": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 49.308666666666674,
+        "mean_temporal_distance_nonempty": 8.881113130723385,
+        "candidates_with_distant_best_match": 306,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "AV-lexical-hierarchical": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 41.64200000000001,
+        "mean_temporal_distance_nonempty": 8.021670355116962,
+        "candidates_with_distant_best_match": 288,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "V-novelty-flat": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 48.05400000000001,
+        "mean_temporal_distance_nonempty": 8.94675068009583,
+        "candidates_with_distant_best_match": 306,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "V-novelty-hierarchical": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 42.57533333333334,
+        "mean_temporal_distance_nonempty": 8.201946228586795,
+        "candidates_with_distant_best_match": 299,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "AV-novelty-flat": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 48.05400000000001,
+        "mean_temporal_distance_nonempty": 8.94675068009583,
+        "candidates_with_distant_best_match": 306,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "AV-novelty-hierarchical": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 42.57533333333334,
+        "mean_temporal_distance_nonempty": 8.201946228586795,
+        "candidates_with_distant_best_match": 299,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "V-coverage-flat": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 41.45833333333335,
+        "mean_temporal_distance_nonempty": 8.302804187758335,
+        "candidates_with_distant_best_match": 284,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "V-coverage-hierarchical": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 40.02733333333334,
+        "mean_temporal_distance_nonempty": 7.811965778637134,
+        "candidates_with_distant_best_match": 267,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 281
+      },
+      "AV-coverage-flat": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 41.920666666666676,
+        "mean_temporal_distance_nonempty": 8.181246732867548,
+        "candidates_with_distant_best_match": 289,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 280
+      },
+      "AV-coverage-hierarchical": {
+        "videos": 30,
+        "videos_with_selection": 27,
+        "mean_largest_gap": 40.02733333333334,
+        "mean_temporal_distance_nonempty": 7.811965778637134,
+        "candidates_with_distant_best_match": 267,
+        "candidates_in_nonempty_videos": 1141,
+        "selected": 281
+      }
+    },
+    "audio_evidence": [
+      {
+        "evidence": "events_only",
+        "coverage": "none",
+        "count": 165
+      },
+      {
+        "evidence": "events_only",
+        "coverage": "partial",
+        "count": 1
+      },
+      {
+        "evidence": "generic_or_empty_only",
+        "coverage": "unknown",
+        "count": 47
+      },
+      {
+        "evidence": "no_evidence",
+        "coverage": "unknown",
+        "count": 264
+      },
+      {
+        "evidence": "speech_and_events",
+        "coverage": "none",
+        "count": 206
+      },
+      {
+        "evidence": "speech_and_events",
+        "coverage": "unknown",
+        "count": 1
+      },
+      {
+        "evidence": "speech_only",
+        "coverage": "none",
+        "count": 485
+      },
+      {
+        "evidence": "speech_only",
+        "coverage": "partial",
+        "count": 1
+      }
+    ],
+    "v_av_identical": {
+      "V-lexical-flat vs AV-lexical-flat": [
+        30,
+        30
+      ],
+      "V-lexical-hierarchical vs AV-lexical-hierarchical": [
+        30,
+        30
+      ],
+      "V-novelty-flat vs AV-novelty-flat": [
+        30,
+        30
+      ],
+      "V-novelty-hierarchical vs AV-novelty-hierarchical": [
+        30,
+        30
+      ],
+      "V-coverage-flat vs AV-coverage-flat": [
+        28,
+        30
+      ],
+      "V-coverage-hierarchical vs AV-coverage-hierarchical": [
+        30,
+        30
+      ]
+    },
+    "summary_sha256": "3249cdc1212516719d4409007e2f2b963650a34a0c918ea3fe3948e5f4668f2f"
+  },
+  "video-mme": {
+    "methods": {
+      "V-lexical-flat": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 288.64619808333333,
+        "mean_temporal_distance_nonempty": 61.63013539543005,
+        "candidates_with_distant_best_match": 4532,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "V-lexical-hierarchical": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 274.75853366666666,
+        "mean_temporal_distance_nonempty": 59.794896948547,
+        "candidates_with_distant_best_match": 4496,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "AV-lexical-flat": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 288.64619808333333,
+        "mean_temporal_distance_nonempty": 61.62323079961834,
+        "candidates_with_distant_best_match": 4532,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "AV-lexical-hierarchical": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 274.75853366666666,
+        "mean_temporal_distance_nonempty": 59.802507797669286,
+        "candidates_with_distant_best_match": 4491,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "V-novelty-flat": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 204.66666666666666,
+        "mean_temporal_distance_nonempty": 25.34223642316476,
+        "candidates_with_distant_best_match": 4444,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "V-novelty-hierarchical": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 245.88766441666667,
+        "mean_temporal_distance_nonempty": 31.27879787870917,
+        "candidates_with_distant_best_match": 4513,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "AV-novelty-flat": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 204.0,
+        "mean_temporal_distance_nonempty": 25.338947006717174,
+        "candidates_with_distant_best_match": 4447,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "AV-novelty-hierarchical": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 245.88766441666667,
+        "mean_temporal_distance_nonempty": 31.294689522353867,
+        "candidates_with_distant_best_match": 4511,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "V-coverage-flat": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 209.0,
+        "mean_temporal_distance_nonempty": 24.20980983356911,
+        "candidates_with_distant_best_match": 4221,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "V-coverage-hierarchical": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 195.55433108333332,
+        "mean_temporal_distance_nonempty": 28.7276416280113,
+        "candidates_with_distant_best_match": 4232,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "AV-coverage-flat": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 209.0,
+        "mean_temporal_distance_nonempty": 24.198713848047408,
+        "candidates_with_distant_best_match": 4223,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      },
+      "AV-coverage-hierarchical": {
+        "videos": 12,
+        "videos_with_selection": 12,
+        "mean_largest_gap": 196.22099775,
+        "mean_temporal_distance_nonempty": 28.73709109148273,
+        "candidates_with_distant_best_match": 4231,
+        "candidates_in_nonempty_videos": 6889,
+        "selected": 1259
+      }
+    },
+    "audio_evidence": [
+      {
+        "evidence": "events_only",
+        "coverage": "none",
+        "count": 181
+      },
+      {
+        "evidence": "generic_or_empty_only",
+        "coverage": "unknown",
+        "count": 5
+      },
+      {
+        "evidence": "no_evidence",
+        "coverage": "unknown",
+        "count": 258
+      },
+      {
+        "evidence": "speech_and_events",
+        "coverage": "full",
+        "count": 3
+      },
+      {
+        "evidence": "speech_and_events",
+        "coverage": "none",
+        "count": 1000
+      },
+      {
+        "evidence": "speech_and_events",
+        "coverage": "partial",
+        "count": 3
+      },
+      {
+        "evidence": "speech_only",
+        "coverage": "full",
+        "count": 9
+      },
+      {
+        "evidence": "speech_only",
+        "coverage": "none",
+        "count": 5413
+      },
+      {
+        "evidence": "speech_only",
+        "coverage": "partial",
+        "count": 7
+      },
+      {
+        "evidence": "speech_only",
+        "coverage": "unknown",
+        "count": 10
+      }
+    ],
+    "v_av_identical": {
+      "V-lexical-flat vs AV-lexical-flat": [
+        8,
+        12
+      ],
+      "V-lexical-hierarchical vs AV-lexical-hierarchical": [
+        9,
+        12
+      ],
+      "V-novelty-flat vs AV-novelty-flat": [
+        8,
+        12
+      ],
+      "V-novelty-hierarchical vs AV-novelty-hierarchical": [
+        9,
+        12
+      ],
+      "V-coverage-flat vs AV-coverage-flat": [
+        8,
+        12
+      ],
+      "V-coverage-hierarchical vs AV-coverage-hierarchical": [
+        10,
+        12
+      ]
+    },
+    "summary_sha256": "64e6ad8bfd161c602db1fc136c9e22899a209b1fdd7be434087a216bf5729750"
+  }
+}

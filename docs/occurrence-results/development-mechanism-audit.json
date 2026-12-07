@@ -1,0 +1,301 @@
+{
+  "reframed-dev": {
+    "scope": "label-free mechanism proxies; not human or reference quality",
+    "selection_sha256": "15594c13eadddaeb7eb9740b2535982f7e1f8c14f55811aabf68f726ce9c13c5",
+    "input_freeze_sha256": "886e0234457c184312285744e29074fcdc9afc509665a5c3caa4815fd0e5fbfd",
+    "summary_sha256": "958faa0d271c124844afe649efb6547048cf37b1e04bfb98f09238162c0da4df",
+    "conditions": {
+      "V-coverage-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 59.821,
+        "mean_nearest_time_seconds": 9.57232810463506,
+        "best_semantic_match_over_60s": 41,
+        "mean_global_coverage": 0.5268538534641266,
+        "mean_occurrence_coverage": 0.41787763880924905,
+        "importance_counts": {
+          "3": 30,
+          "2": 32
+        }
+      },
+      "V-coverage-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 60.021,
+        "mean_nearest_time_seconds": 9.669041203364287,
+        "best_semantic_match_over_60s": 45,
+        "mean_global_coverage": 0.5245367586612701,
+        "mean_occurrence_coverage": 0.41724584588931496,
+        "importance_counts": {
+          "3": 26,
+          "2": 36
+        }
+      },
+      "AV-coverage-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 59.821,
+        "mean_nearest_time_seconds": 9.57232810463506,
+        "best_semantic_match_over_60s": 41,
+        "mean_global_coverage": 0.5268538534641266,
+        "mean_occurrence_coverage": 0.41787763880924905,
+        "importance_counts": {
+          "3": 30,
+          "2": 32
+        }
+      },
+      "AV-coverage-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 60.021,
+        "mean_nearest_time_seconds": 9.669041203364287,
+        "best_semantic_match_over_60s": 45,
+        "mean_global_coverage": 0.5245367586612701,
+        "mean_occurrence_coverage": 0.41724584588931496,
+        "importance_counts": {
+          "3": 26,
+          "2": 36
+        }
+      },
+      "V-occurrence-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 59.021,
+        "mean_nearest_time_seconds": 9.465473265925382,
+        "best_semantic_match_over_60s": 33,
+        "mean_global_coverage": 0.5149349570274353,
+        "mean_occurrence_coverage": 0.4245025228571865,
+        "importance_counts": {
+          "3": 28,
+          "2": 34
+        }
+      },
+      "V-occurrence-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 58.621,
+        "mean_nearest_time_seconds": 9.303832666381558,
+        "best_semantic_match_over_60s": 41,
+        "mean_global_coverage": 0.5145188748836518,
+        "mean_occurrence_coverage": 0.4251864968059228,
+        "importance_counts": {
+          "3": 25,
+          "2": 37
+        }
+      },
+      "AV-occurrence-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 59.021,
+        "mean_nearest_time_seconds": 9.465473265925382,
+        "best_semantic_match_over_60s": 33,
+        "mean_global_coverage": 0.5149349570274353,
+        "mean_occurrence_coverage": 0.4245025228571865,
+        "importance_counts": {
+          "3": 28,
+          "2": 34
+        }
+      },
+      "AV-occurrence-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 58.621,
+        "mean_nearest_time_seconds": 9.303832666381558,
+        "best_semantic_match_over_60s": 41,
+        "mean_global_coverage": 0.5145188748836518,
+        "mean_occurrence_coverage": 0.4251864968059228,
+        "importance_counts": {
+          "3": 25,
+          "2": 37
+        }
+      },
+      "V-weighted-occurrence-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 58.621,
+        "mean_nearest_time_seconds": 9.601747296554253,
+        "best_semantic_match_over_60s": 35,
+        "mean_global_coverage": 0.5079076886177063,
+        "mean_occurrence_coverage": 0.41866979685620187,
+        "importance_counts": {
+          "3": 43,
+          "2": 19
+        }
+      },
+      "V-weighted-occurrence-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 59.821,
+        "mean_nearest_time_seconds": 9.631353845918866,
+        "best_semantic_match_over_60s": 37,
+        "mean_global_coverage": 0.5074205875396729,
+        "mean_occurrence_coverage": 0.418490197439561,
+        "importance_counts": {
+          "3": 42,
+          "2": 20
+        }
+      },
+      "AV-weighted-occurrence-flat": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 58.621,
+        "mean_nearest_time_seconds": 9.601747296554253,
+        "best_semantic_match_over_60s": 35,
+        "mean_global_coverage": 0.5079076886177063,
+        "mean_occurrence_coverage": 0.41866979685620187,
+        "importance_counts": {
+          "3": 43,
+          "2": 19
+        }
+      },
+      "AV-weighted-occurrence-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 8,
+        "selected": 62,
+        "candidates": 329,
+        "mean_largest_gap_seconds": 59.821,
+        "mean_nearest_time_seconds": 9.631353845918866,
+        "best_semantic_match_over_60s": 37,
+        "mean_global_coverage": 0.5074205875396729,
+        "mean_occurrence_coverage": 0.418490197439561,
+        "importance_counts": {
+          "3": 42,
+          "2": 20
+        }
+      }
+    },
+    "identical_v_av": {
+      "V-coverage-flat vs AV-coverage-flat": 10,
+      "V-coverage-hierarchical vs AV-coverage-hierarchical": 10,
+      "V-occurrence-flat vs AV-occurrence-flat": 10,
+      "V-occurrence-hierarchical vs AV-occurrence-hierarchical": 10,
+      "V-weighted-occurrence-flat vs AV-weighted-occurrence-flat": 10,
+      "V-weighted-occurrence-hierarchical vs AV-weighted-occurrence-hierarchical": 10
+    }
+  },
+  "ego-pilot": {
+    "scope": "label-free mechanism proxies; not human or reference quality",
+    "selection_sha256": "59cbd5e9794654669e96d7687b04a62dc567974feaf4852f967bfb47e26417da",
+    "input_freeze_sha256": "db9be61cc854e624e30b192c2de75127017ed1111fc8e82d8ea31c7876f11544",
+    "summary_sha256": "cfe4b5651989245d332b5f66f768a16df3276df0e4d70a5ad0d6ba0a18f109fa",
+    "conditions": {
+      "V-coverage-flat": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "selected": 150,
+        "candidates": 450,
+        "mean_largest_gap_seconds": 32.4,
+        "mean_nearest_time_seconds": 4.444444444444445,
+        "best_semantic_match_over_60s": 85,
+        "mean_global_coverage": 0.9221187174320221,
+        "mean_occurrence_coverage": 0.7605621595745239,
+        "importance_counts": {
+          "3": 110,
+          "2": 38,
+          "1": 2
+        }
+      },
+      "V-coverage-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "selected": 150,
+        "candidates": 450,
+        "mean_largest_gap_seconds": 29.6,
+        "mean_nearest_time_seconds": 4.302222222222222,
+        "best_semantic_match_over_60s": 86,
+        "mean_global_coverage": 0.9206581532955169,
+        "mean_occurrence_coverage": 0.7568694162515512,
+        "importance_counts": {
+          "3": 109,
+          "2": 39,
+          "1": 2
+        }
+      },
+      "V-occurrence-flat": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "selected": 150,
+        "candidates": 450,
+        "mean_largest_gap_seconds": 26.0,
+        "mean_nearest_time_seconds": 3.7688888888888887,
+        "best_semantic_match_over_60s": 53,
+        "mean_global_coverage": 0.8984304130077362,
+        "mean_occurrence_coverage": 0.7996453811658369,
+        "importance_counts": {
+          "3": 109,
+          "2": 39,
+          "1": 2
+        }
+      },
+      "V-occurrence-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "selected": 150,
+        "candidates": 450,
+        "mean_largest_gap_seconds": 25.2,
+        "mean_nearest_time_seconds": 3.7066666666666666,
+        "best_semantic_match_over_60s": 54,
+        "mean_global_coverage": 0.9009803593158722,
+        "mean_occurrence_coverage": 0.7973747545643006,
+        "importance_counts": {
+          "3": 104,
+          "2": 44,
+          "1": 2
+        }
+      },
+      "V-weighted-occurrence-flat": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "selected": 150,
+        "candidates": 450,
+        "mean_largest_gap_seconds": 26.8,
+        "mean_nearest_time_seconds": 3.7866666666666666,
+        "best_semantic_match_over_60s": 48,
+        "mean_global_coverage": 0.8899993121623992,
+        "mean_occurrence_coverage": 0.7940656089762781,
+        "importance_counts": {
+          "3": 129,
+          "2": 21
+        }
+      },
+      "V-weighted-occurrence-hierarchical": {
+        "videos": 10,
+        "videos_with_selection": 10,
+        "selected": 150,
+        "candidates": 450,
+        "mean_largest_gap_seconds": 24.0,
+        "mean_nearest_time_seconds": 3.7422222222222223,
+        "best_semantic_match_over_60s": 53,
+        "mean_global_coverage": 0.8878941833972931,
+        "mean_occurrence_coverage": 0.7910337585826384,
+        "importance_counts": {
+          "3": 131,
+          "2": 19
+        }
+      }
+    },
+    "identical_v_av": {}
+  }
+}

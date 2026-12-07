@@ -1,0 +1,12 @@
+{
+  "evaluate-dev.sbatch": "1c96c02da70a0555634010bff5d2635ef60650a4349aa10ef32240dbd106c8fd",
+  "prepare-all.sbatch": "cb3f217c6b67e5a3c9da02fe1648b080afba9eb31f7b492b60cba9bb4339b16c",
+  "gpu-dev.sbatch": "20717327f57afc8c78f74df537121bc04d887557f0857de8473104b085da4a9f",
+  "select-full-qa.sbatch": "9b8d3c26349aa09789c3596af55f6a9c41b0d12d50083f2f2a2a223e4b6e3a99",
+  "finish-qa-rejected-memory.sbatch": "8642e4a9b1f22cd350ec160ddee21fceeb79f0cedfe3707f21aed8cc29ec5ad6",
+  "qa-workers.sbatch": "23386f1934e0005465ed5f49074c04c76aef6c2a4f45a65438247903e7afea8b",
+  "finish-qa.sbatch": "6ddb1de7741490d0103f755e468d93cf92321a1b07f7c96cb9ef13416744c438",
+  "gpu-reframed-test.sbatch": "6ed3c1c7b6fccbbe80e9c09d3c03a0f02f963fcf17517cbd3a7efbb14f1720de",
+  "audit-previous-long.sbatch": "7f66272ffe4adaf185e009248489baab08a8aa753c0c68b96f8e518cb9805eaa",
+  "evaluate-reframed-test.sbatch": "9c9dbb3674498df06439c7ab3ebfd5c6d09ac9122870be4840ceb85df1659452"
+}
