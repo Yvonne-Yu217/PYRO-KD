@@ -1,0 +1,47 @@
+{
+  "scope": "One previously known development regression, inspected again by the agent; not human labels or a quality-rate estimate",
+  "candidate_id": "HfOMXYYPG5nx:00011",
+  "event_time": 46.0,
+  "selection_sha256": "15594c13eadddaeb7eb9740b2535982f7e1f8c14f55811aabf68f726ce9c13c5",
+  "selected_by": {
+    "V-coverage-flat": false,
+    "V-coverage-hierarchical": false,
+    "AV-coverage-flat": false,
+    "AV-coverage-hierarchical": false,
+    "V-occurrence-flat": true,
+    "V-occurrence-hierarchical": false,
+    "AV-occurrence-flat": true,
+    "AV-occurrence-hierarchical": false,
+    "V-weighted-occurrence-flat": true,
+    "V-weighted-occurrence-hierarchical": true,
+    "AV-weighted-occurrence-flat": true,
+    "AV-weighted-occurrence-hierarchical": true,
+    "U-shared": true,
+    "A_cue-shared": true,
+    "AV_v2-shared": true
+  },
+  "cached_description": "man with blood on body moves hand to chest.",
+  "cached_importance": 3,
+  "coverage": "unknown",
+  "audio_evidence": "Music only",
+  "final_P0": "Dark room with light on wall.",
+  "final_sha256": "7b2a3cf169b2e22e387936af1c4187627bb09185092182bd216e22a79a381cf5",
+  "tts_duration_seconds": 1.45525,
+  "speech_overlap_seconds": 0.0,
+  "contact_sheet_sha256": "94ad5b4ddfec2ac9a04e07b78876d2b9bce856e599a15a9940b3b89028f7fbb0",
+  "target_frame_times": [
+    45.0,
+    45.5,
+    46.5,
+    47.0
+  ],
+  "target_frame_sha256": {
+    "000091": "be1306e6a79563b7bbf6e7eae1b8617886e2549bf2731bb903ca6ce51bfe7691",
+    "000092": "b9fda88f36d700a8f8d0b970957a74fea46ed75f2c4472f4764a3c314d1bbd70",
+    "000094": "7ad8bf73075a4ce0a5fad292468dbe518dbcdde3531ba80b938e00bcb457417d",
+    "000095": "fd2246b8d530a1c7d8890b8db2252feb5716ccb275466dbd2e54e325ecd91b24"
+  },
+  "agent_observation": "Target frames show conspicuous bodily transformation and appendages. The cached hand-to-chest action is not established. Final P0 describes lighting and omits the transformation.",
+  "interpretation": "Importance-weighted occurrence hierarchy adds a previously diagnosed erroneous representation that global coverage hierarchy did not select. This controlled selection comparison supports error propagation, not a quality judgment on the entire selected set.",
+  "inference_settings_changed": false
+}

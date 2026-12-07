@@ -6,10 +6,11 @@
       "role": "owned CPU submission channel",
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
-      "state": "completed in OOD",
+      "state": "CANCELLED by 0",
       "submitted_utc": "2026-12-07T19:38:20.365307+00:00",
       "elapsed": "00:31:41",
-      "note": "Owned command allocation ended early; batch jobs and OOD Files remain accessible. No live command allocation remains."
+      "note": "Owned command allocation ended early; batch jobs and OOD Files remain accessible. No live command allocation remains.",
+      "exit_code": "0:0"
     },
     {
       "job_id": 63479,
@@ -49,7 +50,8 @@
       "state": "COMPLETED",
       "elapsed": "00:07:11",
       "node": "b-10-21",
-      "validation": "Both development matrix reports complete; downstream afterok dependency released. Accounting exit code to collect."
+      "validation": "sacct and both complete development reports verified",
+      "exit_code": "0:0"
     },
     {
       "job_id": 63494,

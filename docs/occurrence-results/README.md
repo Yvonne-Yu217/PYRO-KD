@@ -100,6 +100,12 @@ REFRAMED CPU evaluation 63530; QA CPU join/evaluation 63532. They retain all
 declared methods and both AD prompts. The rejected 48GB CPU request 63529
 ran zero seconds; corrected 63532 requests 16GB. Full scores are pending.
 
+The [development error-propagation case](development-error-propagation-case.json)
+connects a selected score-3 description to a previously inspected grounding
+error and the final caption's omission. Weighting improves the model's own
+importance proxy but can promote an inaccurate representation. This is one
+known regression inspected by the agent, not a human evaluation or error rate.
+
 CPU collector 63566 runs after the two full evaluators end, checks all bound
 source hashes, and packages score artifacts within the transfer limit. Its
 collection manifest reports missing or mismatched artifacts as failures.
