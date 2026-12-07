@@ -78,6 +78,11 @@ Ego denominators are ten questions. REFRAMED has ten clips. V and AV remain
 identical on this development set. No planned Holm-adjusted contrast is
 significant. The proposed revision has no demonstrated development advantage.
 
+[All four planned paired contrasts](figures/development-contrasts.png) show
+pointwise bootstrap intervals and within-family Holm p-values. The figure
+script validates contrast identities against the frozen configuration and
+records the exact report hashes. It can render full results once available.
+
 All 300 AD clip/condition/prior score rows and 70 pilot answers are present.
 P0 retains 926/926 planned narrations. P1 retains 897/926: 14 empty/word-budget
 failures and 15 measured-TTS scheduling rejections. Both priors have zero

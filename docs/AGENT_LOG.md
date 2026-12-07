@@ -3064,3 +3064,9 @@ now follows the replacement IDs and result directories.
 
 Released owned command channel63603 and verified OOD completed. The local
 monitor and OOD file reads continue without reserving an interactive node.
+
+Published an experiment map distinguishing original local runs, follow-ups,
+current occurrence work and outstanding human/API requirements. Rendered and
+visually inspected the two-panel development contrast figure; all eight
+comparisons and confidence intervals come from verified report artifacts.
+The plotting script checks contrast identities and refuses absent full reports.
