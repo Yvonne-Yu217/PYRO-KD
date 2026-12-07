@@ -1,0 +1,26 @@
+Occurrence-Aware Selection Plan
+December 7, 2026 | Prospective exploratory extension
+
+Problem and evidence
+The completed development matrix shows no stable advantage for hierarchy. REFRAMED P0 F1 is 0.319/0.316 for coverage flat/hierarchical and 0.312 for AV_v2-shared. EgoSchema pilot accuracy is 8/10 and 9/10 versus uniform 10/10. All planned development contrasts have Holm p=1.0. Global semantic coverage treats similar descriptions anywhere in a video as interchangeable and ignores cached importance. These mechanisms may suppress later occurrences or favor frequent background descriptions; the full-run audit will measure their frequency.
+
+Research basis
+Netflix's AD guide prioritizes relevant actions, character information, and visual reactions while leaving room for the original soundtrack. StoryTeller maintains visually grounded narrative memory whose relevance changes across scenes. What, When, and How jointly considers content, timing, and narration length. We test a smaller selection-only hypothesis using the existing frozen representations; our temporal kernel is a new design choice, not a reproduction of these systems.
+
+Hypothesis and ablations
+Compare three coverage objectives: global coverage (existing control), occurrence coverage, and occurrence coverage weighted by cached importance/3. For occurrence coverage, multiply nonnegative sentence cosine similarity by exp(-absolute time difference/60 seconds). A description can strongly represent nearby similar observations but only weakly represent a much later occurrence. The 60-second scale is fixed from the existing temporal-bin scale before new inference. Importance is a local model proxy, tested separately.
+Cross each objective with flat/hierarchical allocation and V/AV. Keep the existing half-budget hierarchy, candidate grid, K, speech gaps, timing limits, narration budget, direct4 facts, MiniLM snapshot, Qwen snapshot, and P0/P1 unchanged. Keep U, A_cue, and AV_v2 controls. No new extractor or externally retrieved movie facts enter this experiment.
+
+Audio diagnostic
+The 329 valid development candidates have 239 none and 90 unknown audio-coverage labels; neither changes the AV weight. Audit empty or generic-only evidence, retained ASR/event evidence, model-returned unknown, and selection sensitivity separately. Preserve unknown as unknown and inspect the underlying evidence before changing an audio estimator. Identical V/AV selections are a valid outcome. A_cue remains an audio-only baseline; designing a new audio trigger or suppressor requires a separate development evidence audit.
+
+Data and execution
+Follow Revision 1.5: MTG-AD for recorded pipeline checks, REFRAMED 10 development and 30 test clips, EgoSchema 10 pilot and 490 held-out questions, and the frozen 12-video/36-question Video-MME subset. EgoSchema uses visual methods only. First retrieve and validate full-matrix jobs 59554–59560; preserve their results. Then run a real A100 development smoke and the full declared new matrix in a new scratch root and immutable source revision. Reuse embeddings, generations, and controls only with matching input/model hashes. No paid API calls.
+
+Evaluation and decision
+Primary REFRAMED metric remains playable-caption placement F1 under P0, with movie-cluster bootstrap intervals and Holm adjustment across four contrasts: AV weighted-occurrence hierarchy versus AV global coverage hierarchy, AV unweighted-occurrence hierarchy, AV weighted-occurrence flat, and AV_v2-shared. P1 and V/AV contrasts are descriptive. EgoSchema uses accuracy with four corresponding visual contrasts, replacing AV_v2 with uniform; exact McNemar tests and Holm correction. Video-MME uses the four AD contrasts with video-clustered accuracy and remains descriptive at 12 videos. Retain failures and every declared condition regardless of rank. Record time coverage, duplicate suppression distance, selected importance, audio evidence availability, TTS rejection, and per-example wins/losses. Improvements on repeatedly inspected test sets are exploratory.
+
+Sources
+Netflix Audio Description Style Guide v2.5: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215510667-Audio-Description-Style-Guide-v2-5
+StoryTeller (Hahm et al., 2026): https://arxiv.org/abs/2607.11798
+What, When, and How (Sterner et al., 2026): https://arxiv.org/abs/2609.30121

@@ -2852,3 +2852,34 @@ Verified actual batch logs for all three full GPU jobs: A100-SXM4-40GB on
 b-19-77, b-19-108 and b-19-112. REF selection is complete and P0 generation
 has started; Ego embeddings cover all 490 videos; long-video selection is
 underway. OOD queue agrees that all three are running. Full scores are pending.
+
+### OC01: prospective occurrence experiment and blocked remote collection
+
+December7 user requested continued complete-pipeline execution and redesign.
+Read Burst skill and AGENTS.md; existing sessions check returned an expired
+OOD login. Started a user-operated import listener, continued local work, and
+renewed it only after expiration and another failed authentication check. No
+credentials entered chat, no allocation was created, and no batch was repeated.
+
+Fetched remote main and collaborator branches. Read da0c170's newly committed
+caption-QA aggregates and the latest human-review documentation. Raw teammate
+outputs remain unverified; tooling existence does not constitute human ratings.
+Read live Revision1.5 and preserved its dataset roles and existing experiment
+tabs. Reviewed Netflix's AD guide, the primary StoryTeller paper and What,
+When, and How; distinguished their methods from the proposed temporal kernel.
+
+Identified two code-level hypotheses: global semantic coverage treats distant
+occurrences as interchangeable and omits cached importance. Existing development
+audio-coverage counts explain V/AV equality but do not prove audio labels wrong.
+Wrote and read back a new English proposal tab before creating the new branch
+and implementation. No held-out semantic score was available for choosing the
+new objective, fixed60s scale or four contrasts.
+
+Implemented occurrence coverage, separate importance weighting, source/config
+binding, configurable shared pipeline/reporting, bounded Slurm wrappers and
+per-video mechanism audits. Original HPC ece3428 source remains untouched.
+51 focused tests pass, including new complete synthetic matrix/export/resume/
+report checks and temporal/audio/scheduler counterexamples. Shell syntax and
+git diff checks pass. These are local checks, not an A100 execution claim.
+Human contribution: task direction and login import. Agent contribution:
+research synthesis, proposal, implementation and local verification.

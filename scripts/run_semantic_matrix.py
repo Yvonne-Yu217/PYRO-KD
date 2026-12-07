@@ -74,7 +74,7 @@ def validate_source_labels(data):
     visit(data)
 
 
-def prepare(source, root):
+def prepare(source, root, *, policy=None, additional_sources=()):
     source, root = source.resolve(), root.resolve()
     if source == root:
         raise ValueError('source must be preserved')
@@ -98,10 +98,12 @@ def prepare(source, root):
         'code_sha': subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], text=True).strip(),
         'code_sha256': {str(p.relative_to(REPO)): sha(p) for p in [
             Path(__file__), REPO / 'src/selection/semantic_information.py',
-            REPO / 'src/selection/information_value.py']},
+            REPO / 'src/selection/information_value.py', *additional_sources]},
         'status': 'inputs frozen before new inference; exploratory full matrix',
         'failed_extractor_promoted': False,
     }
+    if policy is not None:
+        freeze['selection_policy'] = policy
     root.mkdir(parents=True, exist_ok=True)
     write_bound(root / 'input-freeze.json', freeze)
     write_bound(root / 'prepared.json', data)
@@ -174,6 +176,11 @@ def matrix_select(root):
     freeze, data = verify(root)
     source = Path(freeze['source'])
     facts, _ = source_facts(source, data)
+    policy = freeze.get('selection_policy', {})
+    kinds = policy.get('objectives', ['lexical', 'novelty', 'coverage'])
+    if (not kinds or len(kinds) != len(set(kinds)) or
+            set(kinds) - {'lexical', 'novelty', 'coverage', 'occurrence', 'weighted-occurrence'}):
+        raise ValueError('invalid frozen selection objectives')
     output = []
     audio = uses_audio(data)
     for video in data['videos']:
@@ -190,12 +197,19 @@ def matrix_select(root):
                 [c['facts'][0]['text'] for c in cs if not c.get('error')])):
             raise ValueError('embedding text or model binding differs')
         vectors = dict(zip(meta['ids'], np.load(path, allow_pickle=False)['embeddings']))
-        for kind in ('lexical', 'novelty', 'coverage'):
+        for kind in kinds:
             for modality in (('V', 'AV') if audio else ('V',)):
                 for mode in ('flat', 'hierarchical'):
                     penalty = modality == 'AV'
-                    objective = None if kind == 'lexical' else SemanticObjective(
-                        valid, vectors, kind=kind, audio_penalty=penalty)
+                    if kind in ('occurrence', 'weighted-occurrence'):
+                        from src.selection.occurrence_information import OccurrenceObjective
+                        objective = OccurrenceObjective(
+                            valid, vectors, audio_penalty=penalty,
+                            weighted=kind == 'weighted-occurrence',
+                            seconds=policy['occurrence_seconds'])
+                    else:
+                        objective = None if kind == 'lexical' else SemanticObjective(
+                            valid, vectors, kind=kind, audio_penalty=penalty)
                     result = select(cs, k=freeze['budgets'][vid], duration=video['duration'],
                                     gaps=video['gaps'], mode=mode, audio_penalty=penalty,
                                     qa=data['qa'], cache_novelty=kind == 'lexical', objective=objective)

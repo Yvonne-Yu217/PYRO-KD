@@ -47,21 +47,25 @@ def index_complete(rs, expected, key):
     return indexed
 
 
-def report(root, dataset):
-    cfg = read(REPO / 'configs/semantic_matrix.json')
+def report(root, dataset, config=None):
+    config = Path(config or REPO / 'configs/semantic_matrix.json')
+    cfg = read(config)
     settings = cfg['datasets'][dataset]
-    _, data = verify(root)
+    freeze, data = verify(root)
+    if freeze.get('selection_policy') != cfg.get('selection_policy'):
+        raise ValueError('selection policy differs from the frozen experiment')
     videos = {v['video_id'] for v in data['videos']}
     if len(videos) != settings['videos']:
         raise ValueError('wrong frozen video count')
     audio = uses_audio(data)
     names = [f'{modality}-{kind}-{mode}' for modality in (('V', 'AV') if audio else ('V',))
-             for kind in ('lexical', 'novelty', 'coverage') for mode in ('flat', 'hierarchical')]
+             for kind in cfg.get('selection_policy', {}).get('objectives', ['lexical', 'novelty', 'coverage'])
+             for mode in ('flat', 'hierarchical')]
     names += ['U-matched' if data['qa'] else 'U-shared']
     if audio: names += ['A_cue-shared', 'AV_v2-shared']
     bindings = {str(root / 'input-freeze.json'): sha(root / 'input-freeze.json'),
                 str(root / 'selection.json'): sha(root / 'selection.json'),
-                str(REPO / 'configs/semantic_matrix.json'): sha(REPO / 'configs/semantic_matrix.json')}
+                str(config): sha(config)}
     result = {'dataset': dataset, 'status': 'complete matrix evaluated',
               'scope': 'exploratory repeated evaluation; all declared conditions retained',
               'conditions': names, 'expected_videos': len(videos), 'human_ratings': 'not supplied'}
@@ -132,8 +136,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--dataset', required=True)
+    parser.add_argument('--config', type=Path, default=REPO / 'configs/semantic_matrix.json')
     args = parser.parse_args()
-    report(args.root, args.dataset)
+    report(args.root, args.dataset, args.config)
 
 
 if __name__ == '__main__':

@@ -1648,3 +1648,32 @@ logs. 59554 on b-19-77 completed full REF selection and entered P0 generation;
 59555 on b-19-108 emitted all 490 embedding-stage records; 59556 on b-19-112
 is selecting the long-video inputs. Their CPU evaluators remain queued.
 Current queue-checkpoint.json records the observed nodes and time.
+
+## December 7 continuation: remote collection blocked, next design prepared
+
+The latest `burst sessions` check returns an expired-login redirect. The
+temporary import listener was renewed after expiration. No current full-job
+state or full-test score was obtained; the preceding RUNNING states are the
+December 6 checkpoint. No new allocation or duplicate batch job was submitted.
+
+Fetched main (still 714cbaa) and teammate branches. Soundtrack-residual da0c170
+adds the held-out caption-QA result: U captions295/490, V_local captions294/490,
+question-only146/490, rebuilt frame U319/490 and V_local310/490. These are
+teammate-reported aggregates; raw scratch outputs remain unverified. Its stated
+Holm p-values are .081 for U captions vs frames, .0006 vs question-only, and
+.997 for V_local vs U captions. Do not infer equivalence from nonsignificance.
+Human-review tooling now includes a rating summarizer, but no actual ratings
+were discovered in this review.
+
+Created the native Occurrence-Aware Selection Plan tab t.m3viz5p11ine before
+implementation, based on development evidence and Netflix/StoryTeller/What,
+When, and How. New branch: research/ad-occurrence-20261207. Implementation
+compares global, local-occurrence and importance-weighted occurrence coverage
+at a fixed60s scale. It retains flat/hierarchical, V/AV, controls, datasets and
+P0/P1. The separate evidence audit preserves the inactive audio-coverage signal
+as a measured limitation. All51 focused tests pass; new HPC wrappers are ready.
+See docs/occurrence-results/README.md. No real new GPU smoke or result exists.
+
+Next: restore login, collect/finish the frozen semantic full matrix, inspect
+per-example diagnostics, then execute the separately frozen occurrence matrix
+development and full runs. Do not mix source versions or overwrite old outputs.

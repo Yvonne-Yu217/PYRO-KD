@@ -125,8 +125,11 @@ def main():
     parser.add_argument('stage', choices=['prepare', 'gpu', 'evaluate'])
     parser.add_argument('--base', required=True, type=Path)
     parser.add_argument('--datasets', nargs='+', required=True)
+    parser.add_argument('--config', type=Path, default=REPO / 'configs/semantic_matrix.json')
     args = parser.parse_args()
-    cfg = read(REPO / 'configs/semantic_matrix.json')
+    config = args.config.resolve()
+    config.relative_to(REPO)  # executable policy must be part of the source tree
+    cfg = read(config)
     if any(name not in cfg['datasets'] for name in args.datasets):
         parser.error('unknown dataset')
     args.base.mkdir(parents=True, exist_ok=True)
@@ -145,10 +148,17 @@ def main():
             data = read(source / 'prepared.json')
             if len(data['videos']) != settings['videos'] or data['qa'] != (settings['kind'] == 'qa'):
                 raise ValueError('wrong source membership/task')
-            prepare(source, root)
+            extras = [config, Path(__file__), REPO / 'scripts/report_semantic_matrix.py']
+            if 'selection_policy' in cfg:
+                extras.extend([REPO / 'src/selection/occurrence_information.py',
+                               REPO / 'scripts/audit_selection_mechanisms.py'])
+            prepare(source, root, policy=cfg.get('selection_policy'), additional_sources=extras)
         elif args.stage == 'gpu':
             embed(root, Path(read(args.base / 'encoder.json')['path']))
             matrix_select(root)
+            if 'selection_policy' in cfg:
+                from scripts.audit_selection_mechanisms import audit
+                audit(root, root / 'mechanism-audit')
             if settings['kind'] == 'qa':
                 export_qa(root)
                 answer_qa(root, settings, cfg['model'])
@@ -160,7 +170,7 @@ def main():
             verify(root)
             if settings['kind'] == 'qa': evaluate_qa(root, settings)
             else: evaluate_ad(root, settings)
-            run('report_semantic_matrix.py', '--root', root, '--dataset', name)
+            run('report_semantic_matrix.py', '--root', root, '--dataset', name, '--config', config)
         print(json.dumps({'dataset': name, 'stage': args.stage, 'complete': True}), flush=True)
 
 
