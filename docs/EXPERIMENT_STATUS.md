@@ -1746,3 +1746,9 @@ verify every source and reused embedding hash and all score memberships,
 reconstruct the planned paired statistics, update the English proposal/report,
 render all final PDF pages, and publish. API budget stays $0; human annotation
 requirements and unverified teammate raw caption-QA outputs remain separate.
+
+
+Future-run export optimization: branch code now computes the immutable selection
+hash once per export, avoiding repeated hashing of the73MB Ego selection file.
+Six matrix tests and a seven-condition byte-equivalence check pass. Current
+HPC inference remains pinned to068d670 and does not use this optimization.

@@ -3070,3 +3070,15 @@ current occurrence work and outstanding human/API requirements. Rendered and
 visually inspected the two-panel development contrast figure; all eight
 comparisons and confidence intervals come from verified report artifacts.
 The plotting script checks contrast identities and refuses absent full reports.
+
+
+### OC09: export bottleneck fixed for future runs
+
+During full QA export, the frozen code hashes the same73,399,354-byte selection
+file once per question per condition. Moved that calculation outside the loops
+in the reporting branch. This future-run optimization is not deployed under
+live source068d670. Six existing matrix tests pass with unittest. The initial
+pytest command failed because pytest is not installed; no dependency was added.
+Running the historical and optimized export functions on the same seven-condition
+fixture produces byte-identical input files and export manifest. Verification
+scope and source hashes are in export-hash-optimization-verification.json.

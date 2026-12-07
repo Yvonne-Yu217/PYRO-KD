@@ -259,6 +259,7 @@ def export_qa(root):
     source = Path(freeze['source'])
     reference = rows(source / 'qa-inputs/U-matched.jsonl')
     selection = read(root / 'selection.json')
+    selection_sha256 = sha(root / 'selection.json')
     by = {(r['condition'], r['video_id']): r for r in selection}
     conditions = sorted({r['condition'] for r in selection})
     out = root / 'qa-inputs'
@@ -280,7 +281,7 @@ def export_qa(root):
                  'frame_times': [t for c in cs for t in c['frame_times']],
                  'k_realized': k, 'k_shortfall': q['k_requested'] - k,
                  'protocol_status': 'exploratory; common K before selection; no export trimming',
-                 'source_sha256': {**q['source_sha256'], str(root / 'selection.json'): sha(root / 'selection.json')}}
+                 'source_sha256': {**q['source_sha256'], str(root / 'selection.json'): selection_sha256}}
             if k != freeze['budgets'][q['video_id']]:
                 shortfalls.append({'id': q['id'], 'condition': name,
                                    'expected_k': freeze['budgets'][q['video_id']], 'actual_k': k})

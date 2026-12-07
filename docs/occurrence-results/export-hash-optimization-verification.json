@@ -1,0 +1,9 @@
+{
+  "scope": "synthetic seven-condition export byte-equivalence, not a new GPU run",
+  "condition_files": 7,
+  "byte_identical_inputs_and_manifest": true,
+  "before_source": "f628f7d",
+  "after_source_sha256": "c82f27aa1fb4f4a9d8632a26e3373c65c10de5f13fa71ba9b88221574c755cda",
+  "existing_matrix_tests_passed": 6,
+  "deployed_to_live_run": false
+}
