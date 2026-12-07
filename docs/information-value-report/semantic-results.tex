@@ -1,0 +1,59 @@
+\subsection{A complete semantic-objective comparison}
+We next freeze a complete matrix on the unchanged candidate descriptions:
+lexical novelty, sentence-embedding novelty, and facility-location coverage,
+each with flat/hierarchical allocation and V/AV. The normalized MiniLM encoder
+is pinned to revision \texttt{1110a243}. Coverage maximizes the average best
+nonnegative cosine similarity to a selected description, with optional audio
+discounts on represented candidates. Unlike novelty, it does not use cached
+importance. Common QA budgets are fixed before selection; this matrix performs
+no export trimming. All methods proceed to full evaluation regardless of
+development accuracy.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & AD F1 & Ego /490 & Long /36\\
+\midrule
+Uniform & .264 & 319 & 19\\
+AV\_v2 & .450 & -- & 20\\
+Lexical flat & .402 & 317 & 20\\
+Lexical hierarchy & .414 & 314 & 20\\
+Semantic novelty flat & .434 & 316 & 22\\
+Semantic novelty hierarchy & .417 & 313 & 20\\
+Semantic coverage flat & .427 & 314 & 19\\
+Semantic coverage hierarchy & .420 & 308 & 16\\
+\bottomrule
+\end{tabular}
+\caption{Complete semantic matrix. AD and long QA use AV; silent EgoSchema
+uses V. AD is final playable-caption P0 placement F1, not a text-quality score.
+All V conditions and P1 results are preserved in the result files.}
+\end{table}
+
+The three full GPU jobs and three CPU evaluations complete successfully.
+All 900 AD evaluation rows, 3,430 EgoSchema answers and 540 Video-MME answers
+are present. Seventy-nine report-bound artifacts pass fresh hash checks;
+paired statistics are independently reconstructed. The planned AV coverage
+hierarchy versus AV\_v2 contrast is $-0.030$ F1, with movie-cluster 95\% interval
+$[-0.077,0.015]$ and Holm $p=1.0$. No planned corrected contrast in any dataset
+is significant. P0 retains all 4,141 planned condition rows, P1 retains 4,132,
+and both have zero measured speech overlap.
+
+The failure is not explained by missing QA answers. Global semantic coverage
+can represent an occurrence using a similar description from much earlier or
+later: 4,836 of 22,034 valid EgoSchema candidates have their best selected
+semantic match more than 60 seconds away under V coverage flat. This measures
+the proxy's temporal ambiguity, not independently judged omitted information.
+On long videos, AV coverage hierarchy reduces the largest empty interval from
+209 to 196 seconds on average, yet increases mean distance to a selected moment
+from 24.2 to 28.7 seconds and loses three answers. Coarse quotas therefore do not
+guarantee uniformly better temporal coverage or useful evidence retention.
+
+The audio audit separates absent evidence from model judgment. All 90 unknown
+development labels come from missing or generic-only evidence; the other 239
+candidates have retained speech or event evidence and receive none coverage.
+Test coverage changes AV-flat selections in two of thirty clips, while the
+other V/AV pairs remain identical. These observations motivate separate
+temporal-occurrence and importance ablations while preserving the existing
+audio labels for a controlled comparison.

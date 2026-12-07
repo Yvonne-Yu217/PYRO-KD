@@ -11,11 +11,14 @@
 \newcommand{\Acue}{A\textsubscript{cue}}
 \title{Choosing What to Describe: Auditing Visual Information Value and Audio Redundancy in PYRO-KD}
 \author{PYRO-KD Project Team\\\small Added research experiment, Agent Track}
-\date{5 December 2026; draft for team review}
+\date{7 December 2026; experiment checkpoint}
 \begin{document}
 \maketitle
 \begin{abstract}
 A large change in a video is not necessarily important to its story, and an audible event may not need to be narrated. We investigate visual descriptions, local importance scores, audio redundancy judgments and sequence memory as selection signals for audio description (AD), comparing global greedy selection with temporal quotas. A shared scheduler checks complete synthesized narration intervals. Development probes expose unsupported audio penalties and a writer that copies errors from tentative descriptions. On thirty frozen movie clips, corrected audio-visual selection chooses exactly the same evidence as visual-only selection. Flat and hierarchical timing F1 are 0.402 and 0.414, versus 0.450 for the teammate selector under the shared scheduler; paired comparisons do not establish superiority. All new conditions avoid detected speech collision and narration self-overlap. \input{abstract-results.tex}
+A subsequent complete semantic matrix also finds no significant planned gains.
+Time-sensitive occurrence coverage improves some development coverage proxies,
+but does not establish a task-score gain; its full evaluation is pending.
 \end{abstract}
 
 \section{Question and motivation}
@@ -89,11 +92,11 @@ Video-MME & 12 long videos and 36 questions; descriptive diagnostic.\\
 \caption{The added experiment retains Revision 1.5's data roles.}
 \end{table}
 
-The baseline is the latest main source \texttt{3840197}, reproduced unchanged on the ten REFRAMED development clips. The new development candidate set has 336 windows; the test set has 1,180. EgoSchema preparation contains 450 pilot and 22,050 evaluation windows. Video-MME contains 6,951 windows. These are prepared evidence counts, not successful model-output counts.
+The first experiment reproduces the then-current main source \texttt{3840197}, reproduced unchanged on the ten REFRAMED development clips. The new development candidate set has 336 windows; the test set has 1,180. EgoSchema preparation contains 450 pilot and 22,050 evaluation windows. Video-MME contains 6,951 windows. These are prepared evidence counts, not successful model-output counts.
 
 The same local Qwen2.5-VL-7B snapshot, \texttt{cc594898}, is used for extraction, judgments, generation and answering without fine-tuning. Paid API usage is zero. A100-SXM4 40 GB allocations execute GPU stages; separate CPU jobs validate inputs and synthesize speech. Immutable checkouts and output directories preserve failed development attempts, the original audio judge and its correction.
 
-Code, launchers, freeze records and aggregate artifacts are available in the \href{https://github.com/Yvonne-Yu217/PYRO-KD/tree/research/ad-information-value-20261203}{experiment branch}. The runbook records immutable source revisions and raw-output locations.
+Code, launchers, freeze records and aggregate artifacts are available in the \href{https://github.com/Yvonne-Yu217/PYRO-KD/tree/research/ad-occurrence-20261207}{experiment branch}. The runbook records immutable source revisions and raw-output locations.
 
 Semantic and prompt decisions use development material. The later budget/allocation follow-up also inspects label-free geometry on the already evaluated long-video subset and uses the ten-question pilot before further answering. Historical test outcomes and the teammate design were already known, so these evaluations are exploratory. Freeze records bind source revisions, prepared inputs, question membership and development checks before new evaluation inference. The generation probe was reviewed before the test freeze. QA candidates are prepared from explicit video IDs without opening answer-bearing dataset adapters; frozen label-free question files are attached only for answering, and answer files are opened by evaluation.
 
@@ -140,34 +143,64 @@ The agent inspected all sixteen frames. In the bodily-transformation case, the o
 Under P0, all 2,179 planned condition rows remain playable; P1 retains all 2,173 valid generations after six generation failures, with no additional measured-duration rejections. Every condition has zero detected speech collision and less than $3\times10^{-13}$ seconds of numerical self-overlap. V-flat/P0 contains 280 captions and 520.4 spoken seconds, compared with 277 captions and 524.3 seconds for AV\_v2-shared. Their shared-scheduler comparison therefore uses similar narration amounts, despite different selected events. Conditional P0 BERTScore is 0.8704 for V-flat on 161 matched pairs and 0.8691 for AV\_v2-shared on 177; different matched sets prevent interpreting this small difference as an overall quality gain.
 All 1,180 test candidates have persisted records: 1,170 valid descriptions and ten word-limit failures. Coverage labels are 856 none, 312 unknown and two partial, with no full labels. Neither partial-coverage candidate is selected by any condition. One cannot initially fit the required three-second narration interval; the other can fit, but remains unselected even without the audio penalty. Ordered selections match between AV-flat and V-flat, and between AV-hierarchical and V-hierarchical, on all thirty clips. Thus the audio penalty has no effect on selected test evidence. This audit binds every candidate file and the selection artifact; it does not validate the perceptual correctness of those labels.
 \input{audio-control-results.tex}
-\input{qa-results.tex}
+The first EgoSchema evaluation yields 319/490 correct for matched uniform,
+317/490 for V-flat and 314/490 for V-hierarchical; all adjusted comparisons
+are nonsignificant. On Video-MME, uniform, AV-flat and AV-hierarchical yield
+19, 20 and 21 correct of 36, respectively, with all adjusted comparisons
+nonsignificant across twelve video clusters. Full condition tables remain in
+the archived first-evaluation artifacts.
 
 EgoSchema extraction yields 22,034 valid candidates and sixteen failures: eleven token-limit failures and five empty or over-limit descriptions. Importance scores are 3 for 15,065 candidates, 2 for 6,916 and 1 for 53. Flat and hierarchical selection produce identical sets on 126 of 490 videos, with mean set Jaccard overlap 0.800. Both select fifteen moments on 476 videos and six to fourteen on the remaining fourteen. Before export, flat already covers an average of 2.982 of the three minute bins, versus all three for hierarchical selection. Thus temporal quotas have little room to improve coarse three-bin coverage on these short videos.
 
 \input{long-diagnosis.tex}
-\input{budget-results.tex}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{../information-value-results/budget-coverage.pdf}
-\caption{Label-free temporal coverage at unchanged per-video budgets. Both hierarchical methods have these counts. Fixing K alone loses coverage on video 604; the coverage-first revision improves six videos and preserves six.}
-\end{figure}
+\subsection{Budget repair isolates allocation from export}
+The first QA export trims selections after optimization, weakening temporal
+reservations. Fixing common K before selection removes export deletion but
+still loses one occupied bin on one long video, failing its development gate.
+A separately frozen coverage-first policy spreads reservations through time;
+it improves bin coverage on six of twelve long videos and preserves six.
+Its pilot accuracy falls from 8/10 to 7/10, so that revision is not expanded.
+The later complete semantic and occurrence matrices fix K before selection
+and retain the original half-budget quota rule, without export trimming.
 
-\subsection{More context can describe the wrong moment}
+\subsection{Representation probes expose temporal grounding failures}
 \input{context-results.tex}
-After the first evaluation, we returned to the same ten development clips. Two windows nearest the 25\% and 75\% positions in each clip define twenty systematic cases; four known failure windows form a separate regression cohort. The manifest freezes all 24 cases and image hashes before inference. Four-frame descriptions are compared with eight-frame descriptions using four additional context images within eight seconds, and with a structured observation followed by compression at either frame count. The output budget remains fifteen words; structured observations allow sixty words. Audio, references and QA questions are absent.
+\input{grounded-table.tex}
+We freeze twenty systematic windows at the quarter and three-quarter positions
+of the ten development clips, plus four separate known regressions. The agent
+records target facts with image positions before reading each new output;
+previous baseline captions were already known, so this is unblinded agent review.
+A gain adds a supported target fact and a loss removes one; a mixed case counts
+in both. The fixed gate requires more gains than losses, gains on at least
+three videos, and no increase in unsupported assertions or generation failures.
 
-An agent inspected every eight-image contact sheet and recorded target facts before reading the new outputs. Existing baseline captions had already been inspected, so the review is not blinded. Each fact cites target-frame positions. A gain requires at least one additional supported target fact, while a loss removes at least one; mixed cases count in both. Before scoring, the development gate required more gains than losses, gains on at least three videos, and no increase in unsupported-assertion cases or generation failures relative to direct four-frame descriptions.
+Additional nearby images and structured observation/compression all fail this
+gate. Context often moves a later action into the target moment: a seated woman
+stands, an office exit becomes coffee pouring, and birds striking a windshield
+become a later mountainside explosion. Shot-by-Shot's target-focused sampling
+and VideoHallucer's temporal-error taxonomy motivate an exact-image order
+control~\cite{shotbyshot,videohallucer}. Moving target images last yields two
+gains and nine losses on the systematic cohort, while unsupported cases rise
+from six to eleven. It improves over chronological context on some cases but
+fails the unchanged baseline gate. Direct4 remains the frozen representation.
 
-None of the three variants passes (Table~\ref{tab:context}). The eight-frame variants frequently transfer a later context action into an earlier target interval: a seated woman is described as standing, a man walking away from a desk as pouring coffee, and birds striking a windshield as a later mountainside explosion. The dense four-frame variant helps some known regressions but loses supported facts on eight systematic cases and fails generation on three. These observations identify target grounding and compression as bottlenecks before selector ranking.
+Two subsequent evidence-indexed prompts also fail. Structured v1 requests a
+caption, supporting positions, action/state category and before/after states.
+Its 24 fenced-JSON responses fail the strict parser; a declared wrapper-only
+analysis still rejects seventeen responses for content-contract violations.
+Minimal v2 removes the categorical constraints, yet all 24 responses use labeled
+lines instead of JSON. A declared two-field compatibility analysis accepts 22,
+with two word-limit failures. On the systematic cohort, v1 has zero gains and
+fourteen losses; v2 has four gains and twelve losses (Table~\ref{tab:grounded}).
+Supporting frame indices do not establish accurate action understanding.
+The complete raw outputs, separate regression reviews and source hashes remain
+in the repository; neither failed extractor is promoted to the full matrix.
 
-Shot-by-Shot uses neighboring shots, explicit shot identifiers and target-focused sampling~\cite{shotbyshot}. Our fixed-window context probe tests a simpler adaptation, without its shot classifier or full film-grammar pipeline. VideoHallucer separately identifies temporal hallucinations~\cite{videohallucer}, motivating an input-order control: keep the exact eight images and timestamps, present context first and target images last, and retain explicit per-frame roles and timestamps. This control reuses direct-four and chronological-direct-eight outputs and the same development gate. The A100 run completes all 24 new captions without generation failures. Against direct4, target-last8 has two gain cases and nine loss cases, with one mixed case, on the twenty systematic windows. Gains span only two videos, and unsupported-assertion cases rise from six to eleven. It fails the same gate. Against chronological direct8, it has six gain cases and two losses; this diagnoses sensitivity to presentation without justifying adoption. The four regressions have one gain and one loss versus direct4, with two unsupported-assertion cases for each. We retain direct4 and do not rerun the held-out sets with an unsuccessful representation.
-
-One example now correctly keeps the woman seated rather than standing and walking away, although it adds an unestablished gaze sequence. Other temporal errors persist: the plane is described as crashing into a mountain instead of experiencing bird strikes, and the office scene still imports a later coffee-cup interaction. The control changes image order and corresponding role instructions together; it does not isolate a unique attention mechanism.
-
-\input{grounded-results.tex}
+\input{semantic-results.tex}
+\input{occurrence-results.tex}
 
 \subsection{Compute and execution}
-\input{compute-results.tex}
+First-evaluation and development-probe accounting (before the semantic and occurrence matrices): \input{compute-results.tex}
 \input{grounded-compute.tex}
 The first evaluation recomputes lexical similarity against all previously selected descriptions, giving roughly $O(NK^2)$ comparisons for $N$ candidates and budget $K$. The budget follow-up caches each candidate's maximum redundancy, reducing this to $O(NK)$ updates at fixed fact count. Before changing allocation, it exactly reproduces all original pilot and long-video selections; synthetic tests also compare both implementations. Neither path requires additional model calls.
 
@@ -178,7 +211,7 @@ Generic local visual importance also differs from question relevance. The full E
 
 The fixed four-second grid can miss short actions. Four sparse frames can leave motion ambiguous. Local importance lacks global narrative context, lexical novelty cannot reliably recognize semantic repetition, and ASR plus sound labels omit information available in the actual soundtrack. A fixed narration cap does not capture professional decisions to preserve meaningful music or silence. The 30 movie clips and twelve long videos limit generalization, and historical outcome exposure prevents a confirmatory claim.
 
-The completed context and input-order probes show that these ways of adding nearby images do not reliably improve target information. A subsequent development experiment should test explicit shot boundaries and consistent character/object state before increasing the full evaluation budget. Sequence-aware selection in CoherentAD and the guide's story-relevance criterion motivate this direction~\cite{coherent,netflix}. It should also check whether the final writer expresses the selected fact: our generation probe shows that simply inserting a tentative description can preserve its error. Our follow-up tests a compact evidence-indexed representation before selector ranking. Explicit shot-boundary detection and reliable character tracking remain untested mechanisms; prompt instructions alone do not implement them.
+The completed context and input-order probes show that these ways of adding nearby images do not reliably improve target information. A subsequent development experiment should test explicit shot boundaries and consistent character/object state before increasing the full evaluation budget. Sequence-aware selection in CoherentAD and the guide's story-relevance criterion motivate this direction~\cite{coherent,netflix}. It should also check whether the final writer expresses the selected fact: our generation probe shows that simply inserting a tentative description can preserve its error. The compact evidence-indexed follow-up also fails its development gate. Explicit shot-boundary detection and reliable character tracking remain untested mechanisms; prompt instructions alone do not implement them.
 
 The budget control demonstrates that setting common K before selection prevents export deletions but does not by itself guarantee temporal coverage. The separately frozen coverage-first allocation improves long-video coverage but fails its development-answer gate (7/10 versus 8/10). Temporal coverage alone is therefore insufficient to validate preservation of useful action evidence. The original evaluation and both failed controls remain distinct versions.
 
@@ -193,6 +226,7 @@ The results support a concrete engineering recommendation: retain event and play
 \bibitem{mtg} S. Venugopalan et al. \emph{Mind The Gap (MTG-AD): Dataset and Fine-grained Evaluation for End-to-End Inline Audio Descriptions}. 2026. \url{https://arxiv.org/abs/2610.39955}.
 \bibitem{shotbyshot} J. Xie et al. \emph{Shot-by-Shot: Film-Grammar-Aware, Training-Free Audio Description Generation}. ICCV, 2025. \url{https://arxiv.org/abs/2504.01020}.
 \bibitem{videohallucer} Y. Wang et al. \emph{VideoHallucer: Evaluating Intrinsic and Extrinsic Hallucinations in Large Video-Language Models}. 2024. \url{https://arxiv.org/abs/2406.16338}.
+\bibitem{storyteller} S. H. Hahm, M. T. Dinh and S. Jin. \emph{StoryTeller: Training-Free Narrative Grounding for Long-Form Audio Description}. 2026. \url{https://arxiv.org/abs/2607.11798}.
 \bibitem{course} S. Xie. \emph{Computer Vision, Fall 2026: Project Requirements}. \href{https://www.sainingxie.com/cv-fall2026/project/}{Course project page}.
 \end{thebibliography}
 
@@ -200,17 +234,18 @@ The results support a concrete engineering recommendation: retain event and play
 \onecolumn
 \appendix
 \section{Agent Log}
-This appendix follows the course's Agent Track requirements~\cite{course}.
-\textbf{Tools and division of work.} The user identified the research concern that visual change need not imply important, audio-exclusive information, requested flat versus hierarchical comparisons, specified the repository and Revision 1.5 data, and authorized branch pushes and A100 execution. The agent researched guidelines and papers, drafted the experiment tab, implemented selectors and reports, submitted and monitored jobs, and inspected development frames. Tools were Git, Python, unit tests, the developing NYU Burst OOD CLI, Slurm, Google Docs tools, local Qwen/Piper inference and LaTeX. The user performed browser authentication import.
+This appendix records the Agent Track workflow required by the course~\cite{course}.
 
-\textbf{Where the agent and models failed.} The first structured extraction smoke emitted malformed or hallucinated facts; the pipeline switched to the established visual prompt and separate scalar judgments before scaling. P1 generation failed because the loader expected the wrong exemplar schema; the existing loader and separation check repaired it with audited cache reuse. The first audio judge inferred partial coverage from merely related sounds. A four-case generation hint then copied errors from its tentative description despite an explicit rechecking instruction. Generic EgoSchema preparation unnecessarily opened an answer-bearing adapter, and the initial long-QA path incorrectly treated every QA video as silent.
+\textbf{Tools and division of work.} The user identified the concern that visual change need not imply important, audio-exclusive information; requested flat versus hierarchical comparisons; specified Revision 1.5 and the repository; and authorized branch pushes and A100 execution. The user performed browser authentication imports. The agent researched guides and papers, wrote proposal amendments, implemented and tested selectors, submitted jobs, reconstructed statistics, inspected development frames and drafted the report. Tools were Git, Python, tests, the developing NYU Burst OOD CLI, Slurm, Google Docs tools, local Qwen/Piper inference and LaTeX. The visual reviews are agent judgments, not human annotations.
 
-\textbf{Diagnosis and verification.} Scalar extraction was inspected on real GPU outputs, not only synthetic tests. A coverage-only migration preserved visual requests and controlled outputs; final TTS audits checked waveform hashes, durations and playback times. EgoSchema preparation was rewritten to use explicit video IDs, and regenerated pilot inputs were exactly equivalent apart from source metadata. Audio-bearing QA now retains audio evidence while bypassing AD playback constraints. A separate schema check distinguishes sound-class labels from answer labels without weakening the question/prompt guard. The first freeze checker compared raw TOML to normalized configuration and failed before writing a freeze; it was corrected to use the actual loader.
+\textbf{Implementation mistakes and corrections.} The first structured extractor emitted malformed or hallucinated facts; inspected scalar prompts replaced it before scaling. P1 initially used the wrong exemplar schema; the established loader and separation check corrected it. The first audio judge penalized merely related sounds; a coverage-only migration preserved visual facts and control outputs while fixing this behavior. EgoSchema preparation unnecessarily opened an answer-bearing adapter; explicit video-ID preparation replaced it. The initial QA path treated every dataset as silent; audio-bearing selection was restored while retaining frame-only answering. A schema guard confused sound-class labels with answer labels; a path-specific check repaired it. A freeze checker compared raw TOML with normalized settings; the actual configuration loader resolved the mismatch.
 
-\textbf{Follow-up research and failure analysis.} The agent inspected all 24 development contact sheets, recording target facts before reading new context outputs; baseline captions were already known. Neither extra context nor structured observation/compression passed the frozen twenty-case gate. Rereading Shot-by-Shot and VideoHallucer motivated an exact-image target-order control. Its 24 new outputs also failed that gate, despite improving over the unsuccessful chronological-context control. The review preserves every claim, omitted fact and supporting target-frame position, and is identified as agent review. Both unsuccessful revisions remain in the report. A subsequent budget-control audit initially failed because Python integer quota keys were compared with JSON string keys; serialization normalization restored exact reproduction. Its genuine geometry failure then motivated a separately frozen coverage-first hypothesis. That revision improves temporal coverage but fails its answer gate (7/10 versus 8/10); the dependent job skips long inference. The agent inspects the eight changed frames of the sole regression and records that both windows show object handling.
+\textbf{Approaches that failed.} A tentative-description prompt copied an erroneous action despite instructions to recheck it. More context often imported later actions into an earlier target window. Reordering the same images improved some cases relative to that failed context control but still failed the original gate. Structured and minimal evidence-indexed captions returned the wrong serialization; separately declared CPU-only compatibility analyses preserved semantic constraints and still failed the content gate. A coverage-first allocation improved geometry but reduced pilot accuracy. These failures remain in the report and are not promoted as successful methods.
 
-\textbf{Evidence-indexed follow-up.} After the context and allocation failures, the agent registered a new proposal tab before branch creation and inference. The structured action probe generated valid fenced JSON but failed its strict parser on all 24 cases. A separately declared CPU-only wrapper correction retained all semantic validation and left seventeen failures; the complete agent visual review failed the original development gate. A prospective minimal-schema ablation then removed the categorical/string-equality contract without changing the images, model or target-fact rubric. The host Python initially lacked \texttt{tomllib}; preparation succeeded in the existing project container before the second GPU submission. The minimal version also returned the wrong serialization. A separately declared two-field diagnostic preserves its content and limits, yielding 22 valid captions; the systematic review still has four gains and twelve losses and fails the gate. Neither representation is expanded to a full evaluation. Exact source and request hashes, immutable checkouts and raw failed outputs are retained.
+\textbf{How results were checked.} Development reviews froze twenty systematic windows and four regressions; the agent recorded target facts before reading each new output, while prior captions were already known. Each retained claim cites image positions. Source, frame, prompt and model hashes bind inference. Exact control reuse was checked through selections, caption text, waveform hashes, measured durations and playback times. Every frozen question remains in the denominator. The complete semantic matrix verifies 79 report-bound artifacts and independently reconstructed paired tests. Two raw p-values differ by less than $6\times10^{-17}$ across runtimes; a recorded $10^{-12}$ tolerance leaves original predictions and corrected conclusions unchanged. Occurrence development passes 51 local and 22 container tests, exactly reproduces 70 shared ordered selections, 140 AD score rows and 30 pilot answer rows, and reconstructs all eight contrasts.
 
-\textbf{Infrastructure and result integrity.} Cloud-node startup failures caused Slurm to requeue the same job. Ended Jupyter command allocations were distinguished from expired authentication and from independently running batch jobs. The original long-video batch was cancelled by the system after all 6,951 candidate records were saved. A cache audit verified exact membership and input hashes before unchanged selection/export resumed on CPU and answering resumed on A100. Cancelled jobs remain in compute accounting. Source checkouts were never edited underneath live inference. Failed outputs and negative pilot results remain in the record, all frozen questions stay in denominators, and no paid API or fabricated human annotation was used. The chronological \texttt{docs/AGENT\_LOG.md}, execution status, launchers, freeze hashes and per-example artifacts provide the detailed evidence behind this appendix.
+\textbf{Execution failures and recovery.} Slurm requeued cloud-node startup failures. Ended command allocations were distinguished from expired login and independently running jobs. A cancelled long-video run had saved all 6,951 candidate records; hashes and membership were checked before resuming only unfinished work. A read-only audit timeout left four complete datasets; only the fifth was resumed in a bounded CPU job. An aggregate incorrectly treated undefined empty-selection distances as zero; the corrected version excludes them and reports the denominator. A 48GB request exceeded the CPU partition and received zero runtime; the corrected launcher requests 16GB. Raw logs and rejected scripts are preserved. Temporary owned command allocations are released after submission and collection work.
+
+\textbf{Current evidence boundary.} Full occurrence jobs use immutable source \texttt{068d670}, disjoint answer files, separate CPU evaluation and a dependent collector that fails on missing artifacts or hash mismatches. Their test scores remain pending at this checkpoint; negative development results are already published. No paid API calls or invented human ratings are used. The complete chronological \texttt{docs/AGENT\_LOG.md}, job receipts, launchers, freeze manifests and per-example metrics document reproduction and remaining requirements.
 
 \end{document}

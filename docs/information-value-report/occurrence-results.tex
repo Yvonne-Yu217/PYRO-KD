@@ -1,0 +1,73 @@
+\subsection{Separating repeated occurrences from global similarity}
+StoryTeller maintains verified narrative facts with reinforcement and decay,
+alongside an identity graph~\cite{storyteller}. Together with the AD guide's
+emphasis on relevant actions, this motivates two separate controlled changes:
+prevent a distant similar event from fully representing a current occurrence,
+and test whether cached importance improves coverage. We retain the original
+descriptions, audio judgments, constraints and model. No identity graph or
+external movie metadata is added.
+
+Let $k(i,j)=\max(0,\cos(e_i,e_j))$ for normalized description embeddings.
+Occurrence coverage replaces this with
+\begin{align}
+ k_\tau(i,j)&=k(i,j)\exp(-|t_i-t_j|/60),\\
+ F(S)&=\frac{1}{N}\sum_i w_i\max_{j\in S}k_\tau(i,j).
+\end{align}
+The unweighted variant sets $w_i=1$; the weighted variant uses $s_i/3$.
+AV multiplies these represented-candidate weights by the existing audio
+residual. This is a temporal coverage proxy, not StoryTeller's narrative-memory
+implementation. Sixty seconds is fixed from the existing bin scale before
+inference, without a parameter sweep.
+
+The proposal is registered before implementation and before collection of the
+previous full semantic scores. Every dataset retains coverage, occurrence and
+weighted occurrence crossed with flat/hierarchical and available V/AV, plus
+shared controls. Four contrasts compare weighted hierarchy with global
+coverage hierarchy, unweighted occurrence hierarchy, weighted flat and the
+shared baseline (AV\_v2 for AD/long QA; uniform for EgoSchema). Each family
+uses the same cluster and multiplicity rules as earlier evaluations.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+Method & AD F1 & Ego /10\\
+\midrule
+Global coverage & .319/.316 & 8/9\\
+Occurrence & .279/.287 & 9/9\\
+Weighted occurrence & .282/.274 & 8/8\\
+AV\_v2 / uniform & .312 & 10\\
+\bottomrule
+\end{tabular}
+\caption{Completed occurrence development matrix. AD uses AV; V produces
+the same selections here. All four adjusted contrasts in each family are
+nonsignificant. Full occurrence results are pending at this checkpoint.}
+\end{table}
+
+The method changes its intended proxies without establishing a development
+gain. On the pilot videos, occurrence hierarchy reduces the mean nearest-frame
+distance from 4.30 to 3.71 seconds. Importance weighting increases selected
+score-3 moments from 104 to 131 of 150, yet loses one answer. On REFRAMED,
+weighted hierarchy gains placement F1 on one clip, loses on four and ties on
+five relative to global coverage hierarchy, with the same caption counts.
+An importance score supplied by the same model is therefore not evidence of
+preserving the information needed by another task.
+
+One known development regression demonstrates the propagation path. Weighted
+occurrence hierarchy adds a 46-second candidate that global coverage hierarchy
+did not select. Its cached description says a person moves a hand to the chest,
+with importance 3. Inspection of the same four target frames instead shows a
+prominent bodily transformation. The final P0 caption describes only room
+lighting; it fits the gap but misses the event. This case links representation,
+scoring and final expression: stronger selection weights cannot repair a wrong
+fact or ensure that the writer conveys the selected information. It is a known
+agent-reviewed regression, not a random quality sample.
+
+All 300 AD score rows and 70 pilot answers are complete. P0 keeps 926 planned
+narrations; P1 keeps 897 of 926, with 14 generation failures and 15 measured-TTS
+rejections. Both retain zero measured speech collision. Shared controls exactly
+reproduce 140 earlier AD score rows and 30 pilot answer rows. Full evaluation
+uses unchanged source \texttt{068d670}; all conditions proceed regardless of rank.
+
+\input{occurrence-full-results.tex}

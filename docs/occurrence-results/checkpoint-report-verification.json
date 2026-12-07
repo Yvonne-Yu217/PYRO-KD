@@ -1,0 +1,30 @@
+{
+  "status": "checkpoint: full semantic matrix complete; occurrence development complete; occurrence test pending",
+  "created_utc": "2026-12-07T20:36:31.002752+00:00",
+  "pdf_sha256": "02a592551357d4395c4a96a3fb91aa4e612dd99837d33de0578ba8f03defa244",
+  "pages": 10,
+  "research_text_last_page": 9,
+  "references_start_page": 9,
+  "agent_log_page": 10,
+  "visual_review": "All ten final rendered pages checked; unchanged page images verified byte-identical to previously inspected images; no clipping or table overflow",
+  "latex_check": "no overfull boxes or undefined references",
+  "tex_sha256": {
+    "docs/information-value-report/abstract-results.tex": "7ad3ecd376aef87c4295e89186dd4b67cef429970e65671b6ddef2b1f719666e",
+    "docs/information-value-report/audio-control-results.tex": "5a1c3ac0b656e674cf3d574d3bb91e08a994cf84336b040f5067cd44d30bc1ac",
+    "docs/information-value-report/budget-results.tex": "e5f336487c26becbc4e476e5837e6ad5a2514a6eb82d5069fb1ba352ec15cf41",
+    "docs/information-value-report/compute-results.tex": "d7b4dbef0b785455e37f5070bc29e9db582b3fe2bc7ef911d1f6e29faa9d8b37",
+    "docs/information-value-report/context-results.tex": "30cc68734e545772ec23c8b6df5bab3e41d2d88e0a6cf3d7713cffc891b309d7",
+    "docs/information-value-report/development-table.tex": "9b8f73d0bfc9a6e1546641d9271ae207c378da894b6a417ebbf9e58dfb508615",
+    "docs/information-value-report/grounded-compute.tex": "3f2c60c5bb995158902d6a833e40936d31f25332072712d98098ed1a768e7fae",
+    "docs/information-value-report/grounded-results.tex": "e5d551611d7003b6d14d720609b36c23a48be2d964c14f0887aba906fe34298a",
+    "docs/information-value-report/grounded-table.tex": "55f73e32068d8eb290056472494ea9df09654fb4d316b77dde3c652ed1bb9703",
+    "docs/information-value-report/long-diagnosis.tex": "cbab9ea25d3938b114b0d76a8dda7f9a731570c4f0d93e962555e13f63ad9c22",
+    "docs/information-value-report/main.tex": "8000db928ed7779b6135e783cddf69741ca7997c5d097a53882332979df97dd4",
+    "docs/information-value-report/occurrence-full-results.tex": "13248ba78c401c907e66d5677659624efd2830c0a3057f2fe68e5dd6d0188071",
+    "docs/information-value-report/occurrence-results.tex": "8e0f7135a30f76692ba76f60d61e7fafa1bb84913dfbf6a6cf366018f3386c1a",
+    "docs/information-value-report/qa-results.tex": "b86f62aba7aff7b218804f2011e4b108548e2719cdeb42f315f4cd3d444aa3c4",
+    "docs/information-value-report/semantic-results.tex": "6664c8418b2972d2fcb17210df3027cb29422c253caf35b4bd53704c53a581b1",
+    "docs/information-value-report/test-results.tex": "5469bbc32bf7adfcb4dfd2c445873b05adfeb914199bba5edbef491391929b94"
+  },
+  "inference_source_sha": "068d670cdc3bc0ef0081809b83387e55dbedb095"
+}

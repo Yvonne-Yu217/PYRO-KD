@@ -24,11 +24,21 @@ def verify(root, datasets):
         settings = cfg['datasets'][dataset]
         qa = dataset.startswith('ego-') or dataset == 'video-mme'
         binary = dataset.startswith('ego-')
+        expected_names = {f'{modality}-{objective}-{mode}'
+                          for modality in (('V',) if binary else ('V', 'AV'))
+                          for objective in cfg['selection_policy']['objectives']
+                          for mode in ('flat', 'hierarchical')}
+        expected_names.add('U-matched' if qa else 'U-shared')
+        if not binary:
+            expected_names.update(('A_cue-shared', 'AV_v2-shared'))
+        assert set(report['conditions']) == expected_names
         if qa:
             rows = {name: read(root / f'{dataset}-qa-evaluation-{name}.json')['rows']
                     for name in report['conditions']}
             key, metric, group = 'id', 'correct', 'video_id'
             for name, values in rows.items():
+                assert all(row['correct'] == (row['status'] == 'valid' and
+                           row['predicted_index'] == row['answer_index']) for row in values)
                 assert sum(row['correct'] for row in values) == report['summary'][name]['correct']
                 assert Counter(row['status'] for row in values) == Counter(
                     {k: v for k, v in report['summary'][name]['status_counts'].items() if v})
@@ -58,7 +68,14 @@ def verify(root, datasets):
                 scored = read(root / f'{dataset}-analysis-captions-{prior}.json')
                 assert scored['summary'] == report['summary'][prior]
                 for name in report['conditions']:
-                    index_complete([r for r in scored['videos'] if r['condition'] == name], expected, 'video_id')
+                    values = [r for r in scored['videos'] if r['condition'] == name]
+                    index_complete(values, expected, 'video_id')
+                    summary = next(r for r in scored['summary'] if r['condition'] == name)
+                    assert math.isclose(summary['macro_f1'], sum(r['f1'] for r in values) / len(values), abs_tol=1e-12)
+                    for row in values:
+                        denominator = 2 * row['tp'] + row['fp'] + row['fn']
+                        f1 = 2 * row['tp'] / denominator if denominator else 0.0
+                        assert math.isclose(row['f1'], f1, abs_tol=1e-12)
                 playback = read(root / f'{dataset}-final-{prior}-report.json')['videos']
                 for name in report['conditions']:
                     index_complete([r for r in playback if r['condition'] == name], expected, 'video_id')

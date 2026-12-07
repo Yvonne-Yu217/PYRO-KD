@@ -37,3 +37,13 @@ binds their table to exact inference and review hashes. It does not overwrite
 the original evaluation tables or expand failed development methods to test sets.
 
 The current December 5 report is ten pages: research text ends on page 9, references occupy the remainder of page 9, and the Agent Log is page 10. All ten rendered pages were visually inspected. Current PDF/source hashes and completed execution checks are in `docs/grounded-action-results/report-verification.json`. The two new caption representations fail their unchanged development gates, so neither is expanded into a new full selector matrix.
+
+
+The December 7 checkpoint adds the complete semantic matrix and completed
+occurrence development matrix. It is ten pages: research text and references
+through page nine, Agent Log on page ten. All final rendered pages were checked;
+no overfull boxes or undefined references remain. The occurrence full evaluation
+is explicitly pending. See `../occurrence-results/report-checkpoint.pdf` and its
+`checkpoint-report-verification.json`. Run `python3 scripts/refresh_occurrence_report.py`
+from the repository root to generate the new full table only when all three
+verified reports exist; missing datasets produce a pending statement, never zeros.

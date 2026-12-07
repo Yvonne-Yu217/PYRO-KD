@@ -3009,3 +3009,29 @@ the previously untransferred large sources. Its inputs remain immutable.
 Submitted CPU63566 afterany63530:63532 to verify and package all five splits;
 missing scores or hash mismatches explicitly fail collection. No GPU or model
 work is added by the collector. Record its own source hash separately from068d670.
+
+
+### OC07: case-level diagnosis, course audit and checkpoint report
+
+Repeated inspection of the bound HfOMXYYPG5nx:00011 contact sheet confirms the
+previously diagnosed transformation omission. Weighted occurrence hierarchy
+adds this cached score-3 candidate; global coverage hierarchy and unweighted
+occurrence hierarchy omit it. The final caption still describes lighting.
+The case records all condition memberships and is labeled a known agent-reviewed
+regression, not a quality-rate estimate. No inference setting changes.
+
+Fresh course-page access succeeds through a direct public HTTP request after
+the web tool returned an internal error. Saved its hash and the actual Agent
+Track/report requirements. Condensed the report while retaining every failed
+probe's counts and complete artifacts. Added the completed semantic matrix and
+negative occurrence development results, keeping full occurrence explicitly
+pending. Ten-page checkpoint compiles without warnings; all final page images
+were inspected or verified identical to inspected pages. Agent Log is page10;
+research text ends on page9. The copied PDF and all TeX hashes are recorded.
+A second editing command repeated the earlier wrong working-directory path;
+using the repository root and latexmk -cd fixed it without changing results.
+
+Released owned command63557 after collector submission and confirmed the OOD
+session completed. A local read-only monitor records queue snapshots and bounded
+logs without occupying a cluster node. GPU jobs remain in cloud configuration;
+node reassignments are not counted as model execution or duplicate submissions.

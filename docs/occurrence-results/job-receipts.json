@@ -136,10 +136,10 @@
       "role": "owned replacement CPU command channel for bounded collectors and accounting",
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
-      "state": "RUNNING",
+      "state": "completed in OOD after requested cancellation",
       "submitted_utc": "2026-12-07T20:21:11.567416+00:00",
       "node": "b-9-6",
-      "validation": "Attached and doctor passed; command channel only."
+      "validation": "Owned channel released after submission and collection; session readback confirms completed"
     },
     {
       "job_id": 63566,

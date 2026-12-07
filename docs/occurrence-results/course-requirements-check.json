@@ -1,0 +1,18 @@
+{
+  "url": "https://www.sainingxie.com/cv-fall2026/project/",
+  "retrieved_utc": "2026-12-07T20:29:58.381975+00:00",
+  "http_status": 200,
+  "sha256": "8dac4896ec92c6e233a3a80beae8f1fabfe27e0a01d221537b4926ed1c01bc19",
+  "requirements": [
+    "Research report: 4-9 pages excluding references, LaTeX PDF",
+    "Agent Log appendix excluded from page limit",
+    "Agent Log: tooling/work division, failures, manual diagnoses and verification",
+    "Incremental repository history and code walkthrough",
+    "Track and project format declaration",
+    "Truthful individual contributions"
+  ],
+  "pending_human_items": [
+    "Individual human contribution details deferred by user",
+    "Team code walkthrough and submission"
+  ]
+}
