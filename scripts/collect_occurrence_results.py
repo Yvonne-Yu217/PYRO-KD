@@ -52,6 +52,24 @@ def collect(base, destination, datasets):
         else:
             exports += [root / 'analysis' / ('captions-' + prior + '.json') for prior in ('P0', 'P1')]
             exports += [root / ('final-' + prior) / 'report.json' for prior in ('P0', 'P1')]
+        reuse_verified = 0
+        if dataset in ('ego-heldout', 'video-mme'):
+            reuse_path = root / 'embedding-reuse.json'
+            if not reuse_path.exists():
+                result['errors'].append('embedding reuse manifest missing: ' + dataset)
+            else:
+                reuse = read(reuse_path)
+                assert reuse['new_freeze_sha256'] == sha(root / 'input-freeze.json')
+                assert len(reuse['rows']) == report['expected_videos']
+                assert len({r['destination'] for r in reuse['rows']}) == len(reuse['rows'])
+                for row in reuse['rows']:
+                    source, target = Path(row['source']), Path(row['destination'])
+                    assert target.parent == root / 'embeddings'
+                    assert sha(source) == sha(target) == row['source_array_sha256']
+                    assert sha(source.with_suffix('.json')) == row['source_metadata_sha256']
+                    assert sha(target.with_suffix('.json')) == row['destination_metadata_sha256']
+                    reuse_verified += 1
+                exports.append(reuse_path)
         downloads = []
         for source in exports:
             if not source.exists():
@@ -64,7 +82,8 @@ def collect(base, destination, datasets):
                 result['errors'].append('compressed export exceeds transfer cap: ' + str(target))
             downloads.append({'source': str(source), 'source_sha256': sha(source),
                               'path': str(target), 'sha256': sha(target), 'bytes': target.stat().st_size})
-        item = {'bindings': bindings, 'downloads': downloads}
+        item = {'bindings': bindings, 'downloads': downloads,
+                'reused_embedding_arrays_verified': reuse_verified}
         audit_root = root / 'mechanism-audit'
         if (audit_root / 'summary.json').exists():
             audit = read(audit_root / 'summary.json')

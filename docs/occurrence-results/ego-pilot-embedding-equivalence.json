@@ -1,0 +1,90 @@
+{
+  "adapter_sha256": "d95eef45c53d6244d99aa5e91eeb91fc2937ff39e78fcc8caba56822eb4885b1",
+  "verify_only": true,
+  "old_freeze_sha256": "429bd721b18edd737e74a95fabe0546e109995251e8e62de79734b7a4714e833",
+  "new_freeze_sha256": "db9be61cc854e624e30b192c2de75127017ed1111fc8e82d8ea31c7876f11544",
+  "video_count": 10,
+  "all_byte_identical": true,
+  "rows": [
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/07a9d3ee-6d81-4bb4-ba24-f8555f8b1929.npz",
+      "source_array_sha256": "ce8e2886e78f3c5538ee086189eee5f6aba199414a3dc892774ecb73d25f147a",
+      "source_metadata_sha256": "32d06028d2e64d69f43b87c5e8734ba4a083b91eeb4b921dfb4ffdf8a7f9cb8f",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/07a9d3ee-6d81-4bb4-ba24-f8555f8b1929.npz",
+      "destination_metadata_sha256": "9d02aa09cf8b5e3b42211ee58bdb4f1132879ed38119adbb9b519d995186454f",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/425f2fb4-a2a7-4925-94b5-25f6b0b85f78.npz",
+      "source_array_sha256": "6fb8e524064d0c215412f0847eece8505d6b4347736ee6e62a2ffeafee4fbd0c",
+      "source_metadata_sha256": "5342d5070cbcb082061d5303db56a3ffa0c9adceb55e09a3577d92064a23faee",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/425f2fb4-a2a7-4925-94b5-25f6b0b85f78.npz",
+      "destination_metadata_sha256": "e3460b8b3911abb3d9c56b8c2a9205c3d4b3f1725d71a076d8919cc12137f573",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/643d9ff3-8780-4c7f-84e2-290c16b8c3c1.npz",
+      "source_array_sha256": "f1dd7cdf9600e66e3a526e051ad0e06db1179cf21b6bf958be38a6b45807ac5e",
+      "source_metadata_sha256": "521216ec082a859521d1b4a1cfd94704cba9e0adcd2ec27a913bcecbc6cba297",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/643d9ff3-8780-4c7f-84e2-290c16b8c3c1.npz",
+      "destination_metadata_sha256": "d7e88f4a14312ba129cc5113656a9ce95a39741ef09d1250048cd7810231aabf",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/6d2092d3-8e9c-4097-841c-beec3c816410.npz",
+      "source_array_sha256": "c5d27e05c658be8306183c6bd5794b76532fa22cb60e959995bec2daaf538aed",
+      "source_metadata_sha256": "7bf4d429853c69e6150c42a3d393306fc43378ba87a192ac0b4f202c1923e5ea",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/6d2092d3-8e9c-4097-841c-beec3c816410.npz",
+      "destination_metadata_sha256": "a158adc954012d21bf471698c1951fb860848eda49b9f2ea9823ef7b9c2295f7",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/811deb7d-78a8-4aed-8a7e-cb340ce8670d.npz",
+      "source_array_sha256": "bb61632fd5a83b8524d81594be8175ef528259c34f303eacc90c9b073b919dfa",
+      "source_metadata_sha256": "58db0def2c983fd7dfc0d90347554f3bebe84d6510ca513c744a4667f62dbaf7",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/811deb7d-78a8-4aed-8a7e-cb340ce8670d.npz",
+      "destination_metadata_sha256": "8b424016697971e2d86720d99dc1c801e34e6e28f58abdc86f082a0595b1354b",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/86cb525a-d61c-46f1-9c5f-cc7284184900.npz",
+      "source_array_sha256": "47da853a1509acc81c76ec1abe6390a4de34c9d50964dde06ee700fe1171f55d",
+      "source_metadata_sha256": "e458d4825fc0f4bfa0f1a0e18e10e729092ba2338bdf8daffb45739817bfecad",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/86cb525a-d61c-46f1-9c5f-cc7284184900.npz",
+      "destination_metadata_sha256": "c7910643cdab31e82c198eaceaf5b7194a4fa4d0c44a263d8bf99d06afe9d7f3",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/c4bdfb22-e10a-49a0-a8fe-60ec2b966b56.npz",
+      "source_array_sha256": "266a95e47ab8f7e8035770b15f1738160bbd8381eb09faac527f6ebea571db74",
+      "source_metadata_sha256": "0a221537ca394181b68716344a5b31ad8af379ada4defd6e9211e03d7683aee4",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/c4bdfb22-e10a-49a0-a8fe-60ec2b966b56.npz",
+      "destination_metadata_sha256": "57299c6630c1e33f9594af2d938812d8d84a4b2717d6c713419f946fbc0f5845",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/df060e0b-bd32-4e38-939f-f15919b836ae.npz",
+      "source_array_sha256": "5367a14e1d8b17c4fdad8017f9c28fc14fffcff5dd5d04eafd1eac8fed77e40e",
+      "source_metadata_sha256": "f30156ec7b69959b0e4822b4766c0b78b6198ea804341796daae994cfa0855cb",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/df060e0b-bd32-4e38-939f-f15919b836ae.npz",
+      "destination_metadata_sha256": "99f1cca41103e27787ce850ac80c87eeb58f730749e9cdeaa0b45d8471ad5557",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/e8b15979-31a5-4647-a61c-b1f5f079c74e.npz",
+      "source_array_sha256": "cc20ceb987990f287fb0a0bb265662a6cad6d4f955414c3b5845963f3f9b85b6",
+      "source_metadata_sha256": "94dc81131ed7c392ee6fe12f20e562cdf34bd60a787ef49a3640bffdf6c506a9",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/e8b15979-31a5-4647-a61c-b1f5f079c74e.npz",
+      "destination_metadata_sha256": "4b8c2694d4689b390c61f0db818c0bca8d458bdf4fd64e8e9e0e8e01165d4973",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-pilot/embeddings/fdfe8e9a-b21b-4156-9f56-52d223e4e3dd.npz",
+      "source_array_sha256": "e2e0c0cbea8bed50c4ff034811139abb147fd156e1ccf556e4fe39cfd8d1b5cb",
+      "source_metadata_sha256": "ccab50bd0f606b414840e9489a779598a367ced5f58e797887f06d115b5a87f1",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/ego-pilot/embeddings/fdfe8e9a-b21b-4156-9f56-52d223e4e3dd.npz",
+      "destination_metadata_sha256": "094dc5ffbc846c9edf80b572afd6280cb1fdcdb281f9580748e898a04a9d03cf",
+      "byte_identical_arrays": true
+    }
+  ]
+}

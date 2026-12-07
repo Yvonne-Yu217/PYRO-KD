@@ -74,7 +74,11 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "c12m85-a100-1",
       "dependency": "afterok:63480",
-      "state": "submitted"
+      "state": "CANCELLED by 4645820",
+      "exit_code": "0:0",
+      "replacement_reason": "Strictly verified embedding-cache reuse; Slurm rejected array dependency updates, so replace the unstarted dependency chain.",
+      "elapsed": "00:05:43",
+      "execution_note": "Cancelled during cloud configuration; no output embeddings or inference logs."
     },
     {
       "job_id": 63524,
@@ -85,7 +89,11 @@
       "partition": "c12m85-a100-1",
       "dependency": "afterok:63518:63483",
       "array": "0-8%6",
-      "state": "submitted"
+      "state": "CANCELLED by 4645820",
+      "exit_code": "0:0",
+      "replacement_reason": "Strictly verified embedding-cache reuse; Slurm rejected array dependency updates, so replace the unstarted dependency chain.",
+      "elapsed": "00:00:00",
+      "execution_note": "Cancelled while PENDING; no assigned node and no inference executed."
     },
     {
       "job_id": 63526,
@@ -127,8 +135,12 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
       "dependency": "afterok:63524",
-      "state": "submitted",
-      "memory": "16G"
+      "state": "CANCELLED by 4645820",
+      "memory": "16G",
+      "exit_code": "0:0",
+      "replacement_reason": "Strictly verified embedding-cache reuse; Slurm rejected array dependency updates, so replace the unstarted dependency chain.",
+      "elapsed": "00:00:00",
+      "execution_note": "Cancelled while PENDING; no assigned node and no inference executed."
     },
     {
       "job_id": 63557,
@@ -149,8 +161,70 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
       "dependency": "afterany:63530:63532",
+      "state": "CANCELLED by 4645820",
+      "collector_sha256": "bcfd075ff06531fca338f48c731a27007a35f3f371f4a0569decdfe5b2b59674",
+      "exit_code": "0:0",
+      "replacement_reason": "Strictly verified embedding-cache reuse; Slurm rejected array dependency updates, so replace the unstarted dependency chain.",
+      "elapsed": "00:00:00",
+      "execution_note": "Cancelled while PENDING; no assigned node and no inference executed."
+    },
+    {
+      "job_id": 63603,
+      "session_id": "fc90ccec-4f23-4df8-9ab6-d95d65c298a8",
+      "role": "owned CPU channel for cache equivalence check and dependency repair",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "state": "RUNNING",
+      "submitted_utc": "2026-12-07T20:40:02.873616+00:00",
+      "node": "b-9-12",
+      "validation": "Attached and doctor verified correct account"
+    },
+    {
+      "job_id": 63612,
+      "tag": "burst-8f0afa934d2648d7",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/select-full-qa-cached-v1",
+      "role": "CPU verified encoder reuse, full QA selection and export",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterany:63518",
       "state": "submitted",
-      "collector_sha256": "bcfd075ff06531fca338f48c731a27007a35f3f371f4a0569decdfe5b2b59674"
+      "source_sha": "068d670cdc3bc0ef0081809b83387e55dbedb095",
+      "adapter_sha256": "d95eef45c53d6244d99aa5e91eeb91fc2937ff39e78fcc8caba56822eb4885b1"
+    },
+    {
+      "job_id": 63660,
+      "tag": "burst-d144286266b54731",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/qa-workers-v2",
+      "role": "replacement A100 array with unchanged six Ego and three grouped Video-MME workers",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "c12m85-a100-1",
+      "dependency": "afterok:63612",
+      "array": "0-8%6",
+      "state": "submitted",
+      "replaces": 63524
+    },
+    {
+      "job_id": 63661,
+      "tag": "burst-fe55ceaf46cd473d",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/finish-qa-v3",
+      "role": "replacement CPU QA join/evaluation",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterok:63660",
+      "state": "submitted",
+      "replaces": 63532
+    },
+    {
+      "job_id": 63668,
+      "tag": "burst-9a9eb3fe65394b39",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/collect-full-v2",
+      "role": "CPU final source and reused embedding verification, bounded score packaging and accounting",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterany:63530:63661",
+      "state": "submitted",
+      "collector_sha256": "0f0892824d2a1e039b4d93fa0388572a7ba26533ece489f816a4e2ceae66c4c5",
+      "replaces": 63566
     }
   ],
   "source_sha": "068d670cdc3bc0ef0081809b83387e55dbedb095"

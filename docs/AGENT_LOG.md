@@ -3035,3 +3035,29 @@ Released owned command63557 after collector submission and confirmed the OOD
 session completed. A local read-only monitor records queue snapshots and bounded
 logs without occupying a cluster node. GPU jobs remain in cloud configuration;
 node reassignments are not counted as model execution or duplicate submissions.
+
+
+### OC08: strict cache reuse and unstarted dependency-chain replacement
+
+Repeated A100 cloud configuration/requeue delayed full inference. All20
+fresh development embedding arrays are byte-identical to the prior semantic
+run. Added a separately hashed adapter with five integrity tests, rejecting
+changed descriptions, order, encoder, pooling, source hashes and conflicting
+existing arrays. Registered the execution-only amendment in the native plan
+before deployment. Immutable scientific source068d670 remains unchanged.
+
+Slurm rejected both attempted in-place dependency edits with “Unspecified
+error”; readback retained the old dependency. Cancelled the unstarted QA
+chain63518/63524/63532/63566 only after confirming no model outputs. Array,
+join and collector had zero runtime/no nodes;63518 had343s of cloud startup.
+Replaced it with CPU63612, A100array63660, CPUjoin63661 and collector63668.
+REF63526/63530 remain unchanged. CPU63612 is running the frozen selectors.
+A requested REF walltime reduction did not take effect; readback remains6h.
+No model settings or comparison families changed. New exact wrappers and
+receipts are retained, including the cancelled/rejected jobs.
+
+A local OOD Files read timed out; subsequent sessions and queue reads succeeded.
+This was not an expired login. A Drive write reported a transport error but
+readback confirmed it had committed; no duplicate text was inserted. Updated
+and read back the current graph in the native proposal. The read-only monitor
+now follows the replacement IDs and result directories.

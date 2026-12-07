@@ -1,0 +1,90 @@
+{
+  "adapter_sha256": "d95eef45c53d6244d99aa5e91eeb91fc2937ff39e78fcc8caba56822eb4885b1",
+  "verify_only": true,
+  "old_freeze_sha256": "6b65c3d53c24222b1b7dfdd9482109b8f359e86f6d71d22b0bdde187c957bfec",
+  "new_freeze_sha256": "886e0234457c184312285744e29074fcdc9afc509665a5c3caa4815fd0e5fbfd",
+  "video_count": 10,
+  "all_byte_identical": true,
+  "rows": [
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/l5lLQICPOcnb.npz",
+      "source_array_sha256": "7d86392d4f288256e6bd70242ad1578425ce783f427aae45deb595f896ef60d7",
+      "source_metadata_sha256": "29303705dfd42a8a62722943d8d369095fc78085eef73219d2cf6ce75e11f256",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/l5lLQICPOcnb.npz",
+      "destination_metadata_sha256": "13bfd88f7e0937775ce3a7b1df4406b74ab0ade565df6783215c03378cc2a0dc",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/v2gCnXXTSp6W.npz",
+      "source_array_sha256": "f8809a741c1f14953515bfc2748ab706296aa31625d196819d592f13f58d76cc",
+      "source_metadata_sha256": "53e18a1cf1819852c54aea1128c25825730cf5e413dc847ccdb92ba45a28ed83",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/v2gCnXXTSp6W.npz",
+      "destination_metadata_sha256": "251b09c23ffcbfbb1b2e42dea6a299b496fa99218a98e7249bfd21dd79bd36c4",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/q78W0DyIxH79.npz",
+      "source_array_sha256": "15cd25bd4a9ef6b4554bf304d670e11a0b2a6006b9782eeed6a078cd7b58990c",
+      "source_metadata_sha256": "be11c43ee61d2a11260038a6e9d58f750a32fb7b610cb914d90555d1e70dfc0d",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/q78W0DyIxH79.npz",
+      "destination_metadata_sha256": "923d9e5a3004c71c2716387ca9043904a490d5a27b3a4c5922089e24554f0327",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/HfOMXYYPG5nx.npz",
+      "source_array_sha256": "3a9d90b1e32ef03ff823e9fbc239ddc847c9f9538c15a5cd87f7f730259682ee",
+      "source_metadata_sha256": "6348a5d63aabdeecc56e584d489b6e6b89bc6d1302c7fd66f7716f7db7589521",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/HfOMXYYPG5nx.npz",
+      "destination_metadata_sha256": "2553c4339025130f0026b77bcf28bd77a8aa4b449e603ce94387fe45ff487e25",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/QP7CsuF86J2V.npz",
+      "source_array_sha256": "d8853bdb8658b6c1e7e58a2e6c883274d9c674955718e268a2e256072f8772e2",
+      "source_metadata_sha256": "5334720e7a50d41ca6b0531279fc358e6b708e2c24541f4b6017e19ae6a33144",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/QP7CsuF86J2V.npz",
+      "destination_metadata_sha256": "6db4b7c92265bb0429ab406041a20548bbf91b96f55b4628f4c844d53f373701",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/nhzM_vBuMrVq.npz",
+      "source_array_sha256": "c5ec816f084eb288ec38ac2458c14f841b516b09a81e6f51edf3d02f0662eae7",
+      "source_metadata_sha256": "5a299c66705e09871fab54f276fbb73f7c545ac984a66d7c27368730533f0463",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/nhzM_vBuMrVq.npz",
+      "destination_metadata_sha256": "29c461ad92dbbbbe6e2d6fae28a1d6ccbe7305fccc90b37980e8d96c8a4179bc",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/CxWby8RuUwU6.npz",
+      "source_array_sha256": "4216e45186483e8e1956c1b3772633a6b5d4fa456ccdad34c1a40d09f011c2fe",
+      "source_metadata_sha256": "75e9d7492a9fe0a7c36e1d94804c4bc39b48c9ae3e9718ed3c52cbf9992fcc53",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/CxWby8RuUwU6.npz",
+      "destination_metadata_sha256": "ea8ec2c5407169627f31740e20408d027615fca4288da660eea80579df67cbd9",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/XW8ibMVLyUUG.npz",
+      "source_array_sha256": "3afa523a22f8cf75908639f2f88b5c5ff30d9dd788c67135f82711b42b436148",
+      "source_metadata_sha256": "da61b9873e5f579eaeecf14867058fc59b2afa342284b1a0f9953b553dcabd14",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/XW8ibMVLyUUG.npz",
+      "destination_metadata_sha256": "f0f649f4cb33cbe4262f038c9d059cbee7106b21d9624168b280e3df9acaebaf",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/KqNcAcZWNijZ.npz",
+      "source_array_sha256": "5440c3bba78a1900fd3a707942d66710da7eec98ac4f7c71fc2e292bad144870",
+      "source_metadata_sha256": "02a379d707604fb080f94e8d696ac293b55998fe47a56e8188698faa1addcbe9",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/KqNcAcZWNijZ.npz",
+      "destination_metadata_sha256": "2582e1950716e6a68b1031b2bb9d17d5d2f8e6bb1bf014ef328a4a492b9fb8f0",
+      "byte_identical_arrays": true
+    },
+    {
+      "source": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-dev/embeddings/eFTqT0_Z632j.npz",
+      "source_array_sha256": "ebb83c40aaa966c07f88b9e32452da807f9b2ac316f6abd031fa6ff61b8c5c44",
+      "source_metadata_sha256": "02b14ba8cd6b080afea9ccac7a65125d105f3464c6419fe2eb9e4d41eba39fb6",
+      "destination": "/scratch/yy5919/pyro-occurrence-20261207/results-v1/reframed-dev/embeddings/eFTqT0_Z632j.npz",
+      "destination_metadata_sha256": "7f5371af6172e476a79ce4d5cb709ac78cc13688898fe1ded67e5ec7caeae6af",
+      "byte_identical_arrays": true
+    }
+  ]
+}

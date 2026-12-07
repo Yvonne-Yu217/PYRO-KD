@@ -1719,3 +1719,30 @@ A10063480 depends on it and runs development; CPU63483 evaluates development.
 Receipts and exact scripts are in docs/occurrence-results. No full occurrence
 test job is submitted before inspecting the development execution. Source,
 temporal scale, objective variants and planned contrasts remain unchanged.
+
+
+## December 7, 21:05 UTC: development verified, full occurrence executing
+
+Development63479/63480/63483 completed0:0. All300AD rows and70pilot answers
+are verified. Global/occurrence/weighted P0 F1 flat/hierarchy are
+.319/.316, .279/.287 and .282/.274; no planned contrast is significant.
+All31 report source bindings and20 mechanism audits pass remote checks.
+The checkpoint report includes the completed old semantic matrix and these
+negative development findings; full occurrence is explicitly pending.
+
+Strict cache reuse replaces redundant GPU encoding after20/20 byte-identical
+development arrays and five local integrity tests. Current graph:
+63612(CPU frozen QA selection/export) -> 63660(A100 QA array) -> 63661(CPUQA).
+63526(A100 REF) -> 63530(CPU REF). Collector63668 follows both evaluators.
+Old63518/63524/63532/63566 cancelled before inference after Slurm rejected
+an in-place array dependency update. Preserve all receipts and scripts.
+Source068d670, datasets, models and scientific settings remain frozen.
+CPU63612 is RUNNING; REF63526 is repeatedly in cloud startup; QA array waits
+for successful CPU preparation. A attempted shorter REF walltime was not
+applied; actual requested limit remains6h. OOD login works.
+
+Next: monitor actual model logs, collect collection-full-v2 after completion,
+verify every source and reused embedding hash and all score memberships,
+reconstruct the planned paired statistics, update the English proposal/report,
+render all final PDF pages, and publish. API budget stays $0; human annotation
+requirements and unverified teammate raw caption-QA outputs remain separate.
