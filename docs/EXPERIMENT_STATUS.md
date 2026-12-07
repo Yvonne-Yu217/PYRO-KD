@@ -1752,3 +1752,13 @@ Future-run export optimization: branch code now computes the immutable selection
 hash once per export, avoiding repeated hashing of the73MB Ego selection file.
 Six matrix tests and a seven-condition byte-equivalence check pass. Current
 HPC inference remains pinned to068d670 and does not use this optimization.
+
+
+Local bounded continuation lives in ignored outputs/occurrence:
+monitor_burst.py records current queue/log evidence; watch_full_collection.py
+waits for collection-full-v2 and runs download_full_collection.py, full score
+reconstruction, table refresh and contrast plotting. Inspect
+full-continuation-status.json and full-continuation.log before rerunning any
+step. These processes use OOD Files without an interactive allocation. They
+stop on access/data errors or a bounded deadline; final analysis and PDF
+inspection remain pending. Owned63603 was released and OOD confirms completed.

@@ -34,6 +34,7 @@ def main():
             rows.append((label + (' flat' if mode == 'flat' else ' hierarchy'),
                          ad['AV-' + name]['macro_f1'], ego['V-' + name]['correct'], long['AV-' + name]['correct']))
     rows += [('Uniform', ad['U-shared']['macro_f1'], ego['U-matched']['correct'], long['U-matched']['correct']),
+             ('A_cue', ad['A_cue-shared']['macro_f1'], None, long['A_cue-shared']['correct']),
              ('AV_v2', ad['AV_v2-shared']['macro_f1'], None, long['AV_v2-shared']['correct'])]
     with (ROOT / 'full-primary-summary.csv').open('w') as f:
         writer = csv.writer(f)

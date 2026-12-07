@@ -3082,3 +3082,12 @@ pytest command failed because pytest is not installed; no dependency was added.
 Running the historical and optimized export functions on the same seven-condition
 fixture produces byte-identical input files and export manifest. Verification
 scope and source hashes are in export-hash-optimization-verification.json.
+
+
+The bounded local continuation checks for the remote collection manifest,
+then downloads with compressed/uncompressed hash checks, reconstructs full
+per-example statistics, and generates tables/figures. It stops on any failure
+or polling deadline and does not publish conclusions or launch new experiments.
+Human-facing report text and rendered figures still require agent inspection.
+Added the A_cue control to the future full primary summary alongside U and AV_v2;
+all V/AV/P0/P1 results remain in the full per-example artifacts.
