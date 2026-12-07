@@ -1745,3 +1745,19 @@ exporter computes it; softened "did not change timing"; added the AV trigger/sup
 numbers. Rebuilt main.pdf with tectonic (12 pages, no undefined references or overfull
 boxes; page 6 read). No new inference. Not verified: the long-video count range
 1,484 to 1,494 (no committed source found), references and dataset facts.
+
+## 2026-12-07: Burst access tool and AV gap-fit check
+
+**Human:** Prajanya asked to set up
+`caigun/NYU-burst-OOD-connect-for-agents`, chose the AV gap-fit check, and
+performed the Burst sign-in and session import.
+
+**Agent (Claude Code):** read the third-party CLI, skill and tests; installed
+commit `8b99f1b` outside this repository; wrote `scripts/check_av_gap_fit.py`
+and one integration test; launched and cancelled CPU job 63601.
+
+**Evidence and limits:** the tool's offline tests passed 21 of 22; the failure
+was its relocated-checkout test, where the symlinked interpreter could not
+import `websocket`. `tests/test_experiment_integration.py` passed 16 of 16 on
+synthetic data. The check has not run on real data because pg2963 cannot read
+the development caches.

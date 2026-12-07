@@ -1102,3 +1102,19 @@ older artifacts. See the integration entry in docs/AGENT_LOG.md for validation.
 - Pending CPU-only dev tuning: `python scripts/tune_weights.py --config configs/experiments/reframed_dev_av_v2.toml --base AV_v2`
 - Status: registered, not yet executed on HPC/dev cache.
 - Note: `AV_v2` changes were informed by Revision 1.5 test-set diagnostics, so any subsequent evaluation on the frozen 30 REFRAMED test clips must be labeled test-informed (not held-out).
+
+## 2026-12-07 AV gap-fit check (dev only): blocked on data access
+
+CPU-only Jupyter job 63601 (account pg2963, partition interactive) was used for
+read-only checks and cancelled afterwards; no batch job was submitted and no GPU
+was used. `/scratch/yy5919/pyro-kd-derived` is not readable by pg2963, and
+pg2963's scratch holds no REFRAMED development caches. The check has not run.
+
+Next action: someone who can read the development caches runs, from a separate
+checkout of branch `prajanya/av-gap-fit-check` (record its SHA):
+
+    python scripts/check_av_gap_fit.py --config configs/experiments/reframed_dev_nonzero_tuning.toml --set 'experiment.name="av_gap_fit_check_v1"'
+
+Output: `<output_root>/av_gap_fit_check_v1/eval/av_gap_fit_check.json`. Sanity
+condition: `AV_gf0.0` macro F1 reproduces 0.4834 from
+`docs/verification/development-cv-evidence.json`.
