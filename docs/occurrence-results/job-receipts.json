@@ -127,6 +127,28 @@
       "dependency": "afterok:63524",
       "state": "submitted",
       "memory": "16G"
+    },
+    {
+      "job_id": 63557,
+      "session_id": "7356f919-5c3d-4e34-a4a4-90ff4db18b9d",
+      "role": "owned replacement CPU command channel for bounded collectors and accounting",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "state": "RUNNING",
+      "submitted_utc": "2026-12-07T20:21:11.567416+00:00",
+      "node": "b-9-6",
+      "validation": "Attached and doctor passed; command channel only."
+    },
+    {
+      "job_id": 63566,
+      "tag": "burst-d97733500b954bdf",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/collect-full-v1",
+      "role": "CPU final source hash verification, bounded score packaging and accounting",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterany:63530:63532",
+      "state": "submitted",
+      "collector_sha256": "bcfd075ff06531fca338f48c731a27007a35f3f371f4a0569decdfe5b2b59674"
     }
   ],
   "source_sha": "068d670cdc3bc0ef0081809b83387e55dbedb095"

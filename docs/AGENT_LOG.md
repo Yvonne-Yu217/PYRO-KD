@@ -2981,3 +2981,31 @@ allocation is needed for current monitoring. GPU63518 and63526 are configuring;
 the remaining workers/evaluators retain their dependencies. Two local attempts
 to append this log used an incorrect exact-line patch context and changed no
 file; the corrected context succeeds.
+
+
+### OC06: independent development reconstruction and bounded final collection
+
+Recomputed all eight development contrasts from downloaded per-example rows;
+all match within1e-12. Shared controls reproduce140/140 AD rows across P0/P1
+and30/30 pilot answer rows. The occurrence kernel improves the intended pilot
+timing proxy (nearest-selected distance4.30 to3.71seconds), while importance
+weighting raises selected score-3 moments104 to131 but loses one answer.
+These proxy improvements are not treated as independent content-quality gains.
+
+Published development evidence in f9fa7af. Raw model stderr contains terminal
+formatting/trailing spaces; preserved exact logs in ignored outputs and scratch,
+committing their hashes instead of modifying raw evidence to pass whitespace
+checks. A report build initially used a repository-relative path from the LaTeX
+subdirectory; corrected that path. Two table widths were reduced; compilation
+now reports no overfull boxes or unresolved references. The full-results PDF is
+not delivered while occurrence test scores remain pending.
+
+Created owned CPU channel63557 only to submit a bounded final collector and
+perform accounting/hash checks. First attach preceded Jupyter readiness; the
+next attach and doctor succeeded on b-9-6, with the correct course account.
+A10063518/63526 are CONFIGURING, not executing model code. Development collector
+successfully rehashes31 report bindings and20 mechanism-audit files, including
+the previously untransferred large sources. Its inputs remain immutable.
+Submitted CPU63566 afterany63530:63532 to verify and package all five splits;
+missing scores or hash mismatches explicitly fail collection. No GPU or model
+work is added by the collector. Record its own source hash separately from068d670.

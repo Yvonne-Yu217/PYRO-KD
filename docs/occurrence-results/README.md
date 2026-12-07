@@ -89,8 +89,9 @@ python3 scripts/verify_occurrence_scores.py --datasets reframed-dev ego-pilot \
   --output docs/occurrence-results/development-reproduction.json
 ```
 
-The download manifest checks 29 bounded artifacts. Four larger source bindings
-await a remote hash check; per-example score reconstruction is complete.
+The download manifest checks 29 bounded artifacts. Remote collection now
+verifies all 31 report source bindings and all 20 per-video mechanism audits;
+per-example score reconstruction is complete.
 Question inputs and raw predictions are retained in ignored local outputs and
 scratch. The tracked evaluations contain IDs, decisions, metrics and hashes.
 
@@ -98,3 +99,7 @@ Full jobs: QA preparation 63518; A100 worker array 63524; REFRAMED A100 63526;
 REFRAMED CPU evaluation 63530; QA CPU join/evaluation 63532. They retain all
 declared methods and both AD prompts. The rejected 48GB CPU request 63529
 ran zero seconds; corrected 63532 requests 16GB. Full scores are pending.
+
+CPU collector 63566 runs after the two full evaluators end, checks all bound
+source hashes, and packages score artifacts within the transfer limit. Its
+collection manifest reports missing or mismatched artifacts as failures.
