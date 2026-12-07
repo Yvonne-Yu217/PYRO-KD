@@ -3061,3 +3061,6 @@ This was not an expired login. A Drive write reported a transport error but
 readback confirmed it had committed; no duplicate text was inserted. Updated
 and read back the current graph in the native proposal. The read-only monitor
 now follows the replacement IDs and result directories.
+
+Released owned command channel63603 and verified OOD completed. The local
+monitor and OOD file reads continue without reserving an interactive node.

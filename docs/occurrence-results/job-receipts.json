@@ -174,10 +174,10 @@
       "role": "owned CPU channel for cache equivalence check and dependency repair",
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
-      "state": "RUNNING",
+      "state": "completed in OOD after requested cancellation",
       "submitted_utc": "2026-12-07T20:40:02.873616+00:00",
       "node": "b-9-12",
-      "validation": "Attached and doctor verified correct account"
+      "validation": "Owned idle submission channel released; OOD sessions confirms completed. Batch jobs continue independently."
     },
     {
       "job_id": 63612,
