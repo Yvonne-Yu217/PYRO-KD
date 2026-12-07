@@ -1,0 +1,16 @@
+condition,correct,expected,accuracy
+V-lexical-flat,19,36,0.5277777777777778
+V-lexical-hierarchical,20,36,0.5555555555555556
+V-novelty-flat,22,36,0.6111111111111112
+V-novelty-hierarchical,21,36,0.5833333333333334
+V-coverage-flat,20,36,0.5555555555555556
+V-coverage-hierarchical,16,36,0.4444444444444444
+AV-lexical-flat,20,36,0.5555555555555556
+AV-lexical-hierarchical,20,36,0.5555555555555556
+AV-novelty-flat,22,36,0.6111111111111112
+AV-novelty-hierarchical,20,36,0.5555555555555556
+AV-coverage-flat,19,36,0.5277777777777778
+AV-coverage-hierarchical,16,36,0.4444444444444444
+U-matched,19,36,0.5277777777777778
+A_cue-shared,21,36,0.5833333333333334
+AV_v2-shared,20,36,0.5555555555555556

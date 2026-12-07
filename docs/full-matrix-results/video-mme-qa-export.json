@@ -1,0 +1,59 @@
+{
+  "questions": 36,
+  "conditions": [
+    "AV-coverage-flat",
+    "AV-coverage-hierarchical",
+    "AV-lexical-flat",
+    "AV-lexical-hierarchical",
+    "AV-novelty-flat",
+    "AV-novelty-hierarchical",
+    "AV_v2-shared",
+    "A_cue-shared",
+    "U-matched",
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "V-lexical-flat",
+    "V-lexical-hierarchical",
+    "V-novelty-flat",
+    "V-novelty-hierarchical"
+  ],
+  "input_sha256": {
+    "AV-coverage-flat": "61839701b194c2e6ba1df4fb4697279bdf33feffaa50cd260b7218e2a9db33ba",
+    "AV-coverage-hierarchical": "0fcd8508ec9f6fe6a5756ca15bcff45f962e574bb3731f4eb718efc9ca98b504",
+    "AV-lexical-flat": "8967a6d8255ed869d2580c41f4c32d337cd4b09f967c9449966deeb3fe2751f7",
+    "AV-lexical-hierarchical": "a4ecabc6463466906bba0134ad08831b29ac79163c532fddf102f051fd1c58aa",
+    "AV-novelty-flat": "cd3aa826b7c9495ec2fb26fec9e04e68c1a4f780141ab0eb1666a8ba8a8e99e6",
+    "AV-novelty-hierarchical": "929d1482e453b767055762c7b5f69b59ef39a2500ef66b057f0850128aa1c815",
+    "V-coverage-flat": "15a40eb453d96c905d199b8af32d97e3a3628f8f0db6466325b3adc75d0cc996",
+    "V-coverage-hierarchical": "bdf7bb7312f4e97da9584c3180623fb22ed93ba86a23e0fd2802bf39697ba0f4",
+    "V-lexical-flat": "e91b668b2c6f1d461c920ae2860d603db6724dc02afd776c4f647b186f13fe71",
+    "V-lexical-hierarchical": "b2819c633bd978e8df31f4ea508556e74dbd3e7adbc2edcb09ff3ecd2f25f84f",
+    "V-novelty-flat": "186c42e9409e72ebf29b23a59f5a7418cbcb76bba3afd07fdd9b5a0e4358993f",
+    "V-novelty-hierarchical": "e59972ee44d9e2a2d2294831b6d8038064414da2d849e448aff1a1c71db7edb1",
+    "U-matched": "0a8c777827470aff7582714e7e7dc663720b36b2fdbca2cc70c9c0fbf278e7c6",
+    "A_cue-shared": "22deff151df3dd62f3a51d59b053a904476308b9133f72974dd736799de6fb45",
+    "AV_v2-shared": "1c54d3ebf724b5ab20e6019b95a89b0d41bb5efc29f49eba1a3524516410a0b1"
+  },
+  "shortfalls": [],
+  "export_deletions": 0,
+  "reused_control_artifacts": {
+    "U-matched": {
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/U-matched.jsonl.provenance.json": "1125427f9cc68672027a9a9cb39dd5818ca486f8a2e8e71da185abaa6a1d1108",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/U-matched.jsonl": "20d1c88ed3bcd976e7e630ddc4ecaed0572c6a6941f48eae54e6c29c090c78b4",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/U-matched.jsonl.attempts.jsonl": "a44b1c85be1db5841be04dd456441dfac7832b88e4ca61850c783bec7d6c5c92",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/U-matched.json": "1b7d4a2d65c63d71ddaf2492493fe0a5ab1d9e7bc71f70497278cfcab685ad89"
+    },
+    "A_cue-shared": {
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/A_cue-shared.jsonl.provenance.json": "c4860f91aed5f28f93358682b59dc5c52e74cdce07b20b856524b2238321a86c",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/A_cue-shared.jsonl": "8fee47c59a87414e5edf5fc197d914c2e8aefd2f6232bd1f89ef150702768ab0",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/A_cue-shared.jsonl.attempts.jsonl": "d5b49c1f0f3c37b2d1947856e713f3e777000160f26176785c1150e9d41255d1",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/A_cue-shared.json": "d9de0ed375d6e4fc6dd9bd913c0214e6b350385bdcfa42bf569a0a636f026ef5"
+    },
+    "AV_v2-shared": {
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV_v2-shared.jsonl": "a001ff9a434f61546432b708559d8e772f9b639c02022ea4619a40abb6d091b0",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV_v2-shared.jsonl.attempts.jsonl": "89dd44dfc96c6371cb238616e5b840d78aed122a2c6311f617fb7c0382092eb1",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV_v2-shared.jsonl.provenance.json": "5c6719920215619b910f8d239c1cc0314c585db1d550490c7d56078d36508781",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV_v2-shared.json": "90a5c69806a728377647925b988532e545434c489be03897033338e4aef36aa4"
+    }
+  }
+}

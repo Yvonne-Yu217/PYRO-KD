@@ -1,0 +1,15 @@
+{
+  "videos": 490,
+  "rows": 2940,
+  "conditions": [
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "V-lexical-flat",
+    "V-lexical-hierarchical",
+    "V-novelty-flat",
+    "V-novelty-hierarchical"
+  ],
+  "shortfalls": [],
+  "selection_sha256": "8b66f80b242a0b013482b5524589b4f702bfdc99f95c5c6d145df77303da32ba",
+  "reused_requests": 0
+}

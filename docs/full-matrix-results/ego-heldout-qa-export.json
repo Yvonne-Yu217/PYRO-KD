@@ -1,0 +1,31 @@
+{
+  "questions": 490,
+  "conditions": [
+    "U-matched",
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "V-lexical-flat",
+    "V-lexical-hierarchical",
+    "V-novelty-flat",
+    "V-novelty-hierarchical"
+  ],
+  "input_sha256": {
+    "V-coverage-flat": "999fd8047e150633635726dcebccbcb8275b098bf106e5503d96eccba6da2a2e",
+    "V-coverage-hierarchical": "cb2f4dae47a3f1104a2efab4c64d21bbecefaf452d123756ea489f9cf219c72f",
+    "V-lexical-flat": "571c48b23048013c5289336785f5de1ebdcf5801538a024b1be572fda0fa536b",
+    "V-lexical-hierarchical": "32a59ef66f1cff16295c5b75a808509681ef52cecab108fefe20294d7add0427",
+    "V-novelty-flat": "65d1277af57538a2ebc1a5dcacb300fa80edc592520838ccbb1c5e5c1c7dd4d0",
+    "V-novelty-hierarchical": "f4e31df3ad810a4b2f02a40f5f536d7c41b8409bb581e628762095e29cdc464c",
+    "U-matched": "1e9f766cce73c492a2fd0699af42e5837d1af5086af395e890d51b420d03133e"
+  },
+  "shortfalls": [],
+  "export_deletions": 0,
+  "reused_control_artifacts": {
+    "U-matched": {
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/U-matched.jsonl.provenance.json": "c0e09efcd7989e1a124f57545997eb941eb5de9e8ae538990edf08092c089a77",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/U-matched.jsonl": "02892ff1af5742537ad91ee31f0c68a49d9fc508c6c379cc6e8c20d80c16cdfc",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/U-matched.jsonl.attempts.jsonl": "d2a4d2659556b72421f46720de219509a9201d48ffd3dd2412d5fbd2b137abd7",
+      "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/U-matched.json": "13acaafc3a298a15b1193525e0d993371d1fbb1e34f647cef88083648229c85c"
+    }
+  }
+}

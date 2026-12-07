@@ -1,0 +1,194 @@
+[
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-test/matrix-report.json",
+    "local": "reframed-test-matrix-report.json",
+    "bytes": 12191,
+    "sha256": "191789ebb1948b471d1c27d2796118229acf15b2847dfee203abcf38cf0e3b57"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-test/selection-audit.json",
+    "local": "reframed-test-selection-audit.json",
+    "bytes": 59161,
+    "sha256": "a19669a18bec6eb690f914d91f9e9f35e8864980d04ee15193791331cbf31dc3"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/matrix-report.json",
+    "local": "ego-heldout-matrix-report.json",
+    "bytes": 7411,
+    "sha256": "cfe71a21baa7fb33bb5956e598df370f056fc3905e8b461276a26c0e1a97c6ec"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-complete.json",
+    "local": "ego-heldout-qa-complete.json",
+    "bytes": 1486,
+    "sha256": "0a690030e9a8f8bc18783518eb2c2b3b0c2624cf576e58fd279a4aac66c45417"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-export.json",
+    "local": "ego-heldout-qa-export.json",
+    "bytes": 1722,
+    "sha256": "7059dfd2ca9ee4cc0984b7b0241b94234da0782d948d623be0386fef846b4d07"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/selection-audit.json",
+    "local": "ego-heldout-selection-audit.json",
+    "bytes": 350,
+    "sha256": "e9179ef211d355c95dc968a2f9ac52092f4647131e5fa23d8ae84e86f390a3c7"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/U-matched.json",
+    "local": "ego-heldout-qa-evaluation-U-matched.json",
+    "bytes": 110312,
+    "sha256": "13acaafc3a298a15b1193525e0d993371d1fbb1e34f647cef88083648229c85c"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-coverage-flat.json",
+    "local": "ego-heldout-qa-evaluation-V-coverage-flat.json",
+    "bytes": 110317,
+    "sha256": "ecb7a302149e2780242f5fbc362061f2f19578b696e3ee72a1778c3685c19f32"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-coverage-hierarchical.json",
+    "local": "ego-heldout-qa-evaluation-V-coverage-hierarchical.json",
+    "bytes": 110323,
+    "sha256": "fab448a9126341a1ca59b937097e68b66febc69a894d3f296c2a505fb25e8b1e"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-lexical-flat.json",
+    "local": "ego-heldout-qa-evaluation-V-lexical-flat.json",
+    "bytes": 110314,
+    "sha256": "731d4cd6d119e5a915e017b7baf8befb00052a6a2617b2317ae8d0047fbf5f09"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-lexical-hierarchical.json",
+    "local": "ego-heldout-qa-evaluation-V-lexical-hierarchical.json",
+    "bytes": 110317,
+    "sha256": "b115ba3fe122ca1024ea90262e018595ce97ecc21669bb5ba33206fb019a6766"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-novelty-flat.json",
+    "local": "ego-heldout-qa-evaluation-V-novelty-flat.json",
+    "bytes": 110315,
+    "sha256": "ac27494e5dc3037c483063ea178f66092f0dc1230a284127c717905105e7a558"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-novelty-hierarchical.json",
+    "local": "ego-heldout-qa-evaluation-V-novelty-hierarchical.json",
+    "bytes": 110318,
+    "sha256": "48ac5613a092879514825579e2f792ef9b168da36f43edb9595b9851f9517e2a"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/matrix-report.json",
+    "local": "video-mme-matrix-report.json",
+    "bytes": 13696,
+    "sha256": "c162854af273329e55063910c6b27e820b98676548fe4a74463fd5f25e7b819e"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-complete.json",
+    "local": "video-mme-qa-complete.json",
+    "bytes": 3169,
+    "sha256": "e7d44b5691a96532034edea97471c9e2d6285f9004cb403de110085feeed251b"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-export.json",
+    "local": "video-mme-qa-export.json",
+    "bytes": 4171,
+    "sha256": "7cb5054aabe97d590a0541c05bbf894fe4cbeeec3c8faa5b1f67549cacc2dc11"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/selection-audit.json",
+    "local": "video-mme-selection-audit.json",
+    "bytes": 512,
+    "sha256": "f0e9379b67042c16147bd7a3a24a74d909d9f65bd23a5f874380911cd41d98b8"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-coverage-flat.json",
+    "local": "video-mme-qa-evaluation-AV-coverage-flat.json",
+    "bytes": 9758,
+    "sha256": "78d84eadda876c59746b5d42e6ef2125a0135776683dffe82e8ce171bec8878e"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-coverage-hierarchical.json",
+    "local": "video-mme-qa-evaluation-AV-coverage-hierarchical.json",
+    "bytes": 9776,
+    "sha256": "3f604be22509348f997a776b2685d17681cc2bc1be9b74458c725329a1a9f4cf"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-lexical-flat.json",
+    "local": "video-mme-qa-evaluation-AV-lexical-flat.json",
+    "bytes": 9711,
+    "sha256": "f03b831817f2f5c61c42be63b6ca15f82acf514c9cf94d1b00e789a526283325"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-lexical-hierarchical.json",
+    "local": "video-mme-qa-evaluation-AV-lexical-hierarchical.json",
+    "bytes": 9741,
+    "sha256": "364b053e749d4070b04281f369ccdf9e262e01b3e745dc97f3c60f281a36b76a"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-novelty-flat.json",
+    "local": "video-mme-qa-evaluation-AV-novelty-flat.json",
+    "bytes": 9768,
+    "sha256": "0edc58649b5c56a9077920bccd52b47123395320a9186ec0d9caa663dde06dff"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-novelty-hierarchical.json",
+    "local": "video-mme-qa-evaluation-AV-novelty-hierarchical.json",
+    "bytes": 9771,
+    "sha256": "ba9e60a01a1a889a90a0a958b08647a72c3c0cb81e37f8838e27a48921f2e1a7"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV_v2-shared.json",
+    "local": "video-mme-qa-evaluation-AV_v2-shared.json",
+    "bytes": 9771,
+    "sha256": "90a5c69806a728377647925b988532e545434c489be03897033338e4aef36aa4"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/A_cue-shared.json",
+    "local": "video-mme-qa-evaluation-A_cue-shared.json",
+    "bytes": 9785,
+    "sha256": "d9de0ed375d6e4fc6dd9bd913c0214e6b350385bdcfa42bf569a0a636f026ef5"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/U-matched.json",
+    "local": "video-mme-qa-evaluation-U-matched.json",
+    "bytes": 9787,
+    "sha256": "1b7d4a2d65c63d71ddaf2492493fe0a5ab1d9e7bc71f70497278cfcab685ad89"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-coverage-flat.json",
+    "local": "video-mme-qa-evaluation-V-coverage-flat.json",
+    "bytes": 9771,
+    "sha256": "d62aecc13459bd086dc0cd6a49ab35505b12ca8e385053a076eeea044984af46"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-coverage-hierarchical.json",
+    "local": "video-mme-qa-evaluation-V-coverage-hierarchical.json",
+    "bytes": 9776,
+    "sha256": "7ea342a3b7274cf86612e8031d4e14c7b4b78f94ff083e38dd519639ed15c057"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-lexical-flat.json",
+    "local": "video-mme-qa-evaluation-V-lexical-flat.json",
+    "bytes": 9742,
+    "sha256": "e0340f5fbaab37bd440997a13fa5876a270b0a989ac3f0ed517752de71de130c"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-lexical-hierarchical.json",
+    "local": "video-mme-qa-evaluation-V-lexical-hierarchical.json",
+    "bytes": 9741,
+    "sha256": "4b572e3e6109cfa328a3410968852c1ca8834d9de079d4edf03ff5848ce9326c"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-novelty-flat.json",
+    "local": "video-mme-qa-evaluation-V-novelty-flat.json",
+    "bytes": 9768,
+    "sha256": "eb400c67f36bef0a02480b86cdec05da9923e5800d9b7554ffa67f08d60ee412"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-novelty-hierarchical.json",
+    "local": "video-mme-qa-evaluation-V-novelty-hierarchical.json",
+    "bytes": 9769,
+    "sha256": "adfcb3ad7d71e2758b89b4f509a1dd026d2fc3b4dc4dcd2e127280a5ea406102"
+  }
+]

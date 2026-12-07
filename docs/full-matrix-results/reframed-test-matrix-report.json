@@ -1,0 +1,398 @@
+{
+  "dataset": "reframed-test",
+  "status": "complete matrix evaluated",
+  "scope": "exploratory repeated evaluation; all declared conditions retained",
+  "conditions": [
+    "V-lexical-flat",
+    "V-lexical-hierarchical",
+    "V-novelty-flat",
+    "V-novelty-hierarchical",
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "AV-lexical-flat",
+    "AV-lexical-hierarchical",
+    "AV-novelty-flat",
+    "AV-novelty-hierarchical",
+    "AV-coverage-flat",
+    "AV-coverage-hierarchical",
+    "U-shared",
+    "A_cue-shared",
+    "AV_v2-shared"
+  ],
+  "expected_videos": 30,
+  "human_ratings": "not supplied",
+  "paired_contrasts": [
+    {
+      "a": "AV-coverage-hierarchical",
+      "b": "AV_v2-shared",
+      "clusters": 10,
+      "metric": "f1",
+      "resampling_unit": "group",
+      "n": 10,
+      "mean_diff": -0.029998972908749255,
+      "ci_low": -0.07743354238094771,
+      "ci_high": 0.014872117356461295,
+      "n_pairs": 10,
+      "n_nonzero": 10,
+      "w_plus": 18.0,
+      "w_minus": 37.0,
+      "p_value": 0.375,
+      "method": "exact",
+      "median_diff": -0.01310045420257755,
+      "holm_p": 1.0
+    },
+    {
+      "a": "AV-coverage-hierarchical",
+      "b": "AV-coverage-flat",
+      "clusters": 10,
+      "metric": "f1",
+      "resampling_unit": "group",
+      "n": 10,
+      "mean_diff": -0.007520021577992575,
+      "ci_low": -0.027830687830687807,
+      "ci_high": 0.01310391240286759,
+      "n_pairs": 10,
+      "n_nonzero": 9,
+      "w_plus": 16.0,
+      "w_minus": 29.0,
+      "p_value": 0.49609375,
+      "method": "exact",
+      "median_diff": -0.00970819304152637,
+      "holm_p": 1.0
+    },
+    {
+      "a": "AV-coverage-hierarchical",
+      "b": "V-coverage-hierarchical",
+      "clusters": 10,
+      "metric": "f1",
+      "resampling_unit": "group",
+      "n": 10,
+      "mean_diff": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_pairs": 10,
+      "n_nonzero": 0,
+      "w_plus": null,
+      "w_minus": null,
+      "p_value": 1.0,
+      "method": "no nonzero differences",
+      "median_diff": 0.0,
+      "holm_p": 1.0
+    }
+  ],
+  "summary": {
+    "P0": [
+      {
+        "condition": "AV-coverage-flat",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.42734265734165167,
+        "text_matched_pairs": 171,
+        "conditional_bertscore_f1": 0.8687851805435983
+      },
+      {
+        "condition": "AV-coverage-hierarchical",
+        "videos": 30,
+        "valid_captions": 281,
+        "planned_k": 281,
+        "requested_k": 388,
+        "macro_f1": 0.4198226357636591,
+        "text_matched_pairs": 168,
+        "conditional_bertscore_f1": 0.8681096643919036
+      },
+      {
+        "condition": "AV-lexical-flat",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.402412219985771,
+        "text_matched_pairs": 161,
+        "conditional_bertscore_f1": 0.8704352115992433
+      },
+      {
+        "condition": "AV-lexical-hierarchical",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.41355205706763704,
+        "text_matched_pairs": 170,
+        "conditional_bertscore_f1": 0.8695189174483804
+      },
+      {
+        "condition": "AV-novelty-flat",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.4340564185140275,
+        "text_matched_pairs": 176,
+        "conditional_bertscore_f1": 0.8697098835625432
+      },
+      {
+        "condition": "AV-novelty-hierarchical",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.4172322255304142,
+        "text_matched_pairs": 167,
+        "conditional_bertscore_f1": 0.8696436043271047
+      },
+      {
+        "condition": "AV_v2-shared",
+        "videos": 30,
+        "valid_captions": 277,
+        "planned_k": 277,
+        "requested_k": 388,
+        "macro_f1": 0.44982160867240834,
+        "text_matched_pairs": 177,
+        "conditional_bertscore_f1": 0.8690536136681077
+      },
+      {
+        "condition": "A_cue-shared",
+        "videos": 30,
+        "valid_captions": 275,
+        "planned_k": 275,
+        "requested_k": 388,
+        "macro_f1": 0.42081538935945045,
+        "text_matched_pairs": 166,
+        "conditional_bertscore_f1": 0.8699392511183957
+      },
+      {
+        "condition": "U-shared",
+        "videos": 30,
+        "valid_captions": 227,
+        "planned_k": 227,
+        "requested_k": 388,
+        "macro_f1": 0.26447378247870823,
+        "text_matched_pairs": 124,
+        "conditional_bertscore_f1": 0.8675806834813087
+      },
+      {
+        "condition": "V-coverage-flat",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.4301204351194295,
+        "text_matched_pairs": 172,
+        "conditional_bertscore_f1": 0.868822441198105
+      },
+      {
+        "condition": "V-coverage-hierarchical",
+        "videos": 30,
+        "valid_captions": 281,
+        "planned_k": 281,
+        "requested_k": 388,
+        "macro_f1": 0.4198226357636591,
+        "text_matched_pairs": 168,
+        "conditional_bertscore_f1": 0.8681096643919036
+      },
+      {
+        "condition": "V-lexical-flat",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.402412219985771,
+        "text_matched_pairs": 161,
+        "conditional_bertscore_f1": 0.8704352115992433
+      },
+      {
+        "condition": "V-lexical-hierarchical",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.41355205706763704,
+        "text_matched_pairs": 170,
+        "conditional_bertscore_f1": 0.8695189174483804
+      },
+      {
+        "condition": "V-novelty-flat",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.4340564185140275,
+        "text_matched_pairs": 176,
+        "conditional_bertscore_f1": 0.8697098835625432
+      },
+      {
+        "condition": "V-novelty-hierarchical",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.4172322255304142,
+        "text_matched_pairs": 167,
+        "conditional_bertscore_f1": 0.8696436043271047
+      }
+    ],
+    "P1": [
+      {
+        "condition": "AV-coverage-flat",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.42734265734165167,
+        "text_matched_pairs": 171,
+        "conditional_bertscore_f1": 0.87007047523532
+      },
+      {
+        "condition": "AV-coverage-hierarchical",
+        "videos": 30,
+        "valid_captions": 281,
+        "planned_k": 281,
+        "requested_k": 388,
+        "macro_f1": 0.41506073100175433,
+        "text_matched_pairs": 167,
+        "conditional_bertscore_f1": 0.8688007821579893
+      },
+      {
+        "condition": "AV-lexical-flat",
+        "videos": 30,
+        "valid_captions": 279,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.39419284676639776,
+        "text_matched_pairs": 160,
+        "conditional_bertscore_f1": 0.8698653090745211
+      },
+      {
+        "condition": "AV-lexical-hierarchical",
+        "videos": 30,
+        "valid_captions": 279,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.40534896386454383,
+        "text_matched_pairs": 169,
+        "conditional_bertscore_f1": 0.8695942667814401
+      },
+      {
+        "condition": "AV-novelty-flat",
+        "videos": 30,
+        "valid_captions": 279,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.42586146531907426,
+        "text_matched_pairs": 175,
+        "conditional_bertscore_f1": 0.8697909222330366
+      },
+      {
+        "condition": "AV-novelty-hierarchical",
+        "videos": 30,
+        "valid_captions": 279,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.409029132327321,
+        "text_matched_pairs": 166,
+        "conditional_bertscore_f1": 0.8700425330414829
+      },
+      {
+        "condition": "AV_v2-shared",
+        "videos": 30,
+        "valid_captions": 276,
+        "planned_k": 277,
+        "requested_k": 388,
+        "macro_f1": 0.4499925488433485,
+        "text_matched_pairs": 177,
+        "conditional_bertscore_f1": 0.8699293308338877
+      },
+      {
+        "condition": "A_cue-shared",
+        "videos": 30,
+        "valid_captions": 275,
+        "planned_k": 275,
+        "requested_k": 388,
+        "macro_f1": 0.42081538935945045,
+        "text_matched_pairs": 166,
+        "conditional_bertscore_f1": 0.8708064215010908
+      },
+      {
+        "condition": "U-shared",
+        "videos": 30,
+        "valid_captions": 227,
+        "planned_k": 227,
+        "requested_k": 388,
+        "macro_f1": 0.26447378247870823,
+        "text_matched_pairs": 124,
+        "conditional_bertscore_f1": 0.8678733845872264
+      },
+      {
+        "condition": "V-coverage-flat",
+        "videos": 30,
+        "valid_captions": 280,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.4301204351194295,
+        "text_matched_pairs": 172,
+        "conditional_bertscore_f1": 0.8698921418467234
+      },
+      {
+        "condition": "V-coverage-hierarchical",
+        "videos": 30,
+        "valid_captions": 281,
+        "planned_k": 281,
+        "requested_k": 388,
+        "macro_f1": 0.41506073100175433,
+        "text_matched_pairs": 167,
+        "conditional_bertscore_f1": 0.8688007821579893
+      },
+      {
+        "condition": "V-lexical-flat",
+        "videos": 30,
+        "valid_captions": 279,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.39419284676639776,
+        "text_matched_pairs": 160,
+        "conditional_bertscore_f1": 0.8698653101921081
+      },
+      {
+        "condition": "V-lexical-hierarchical",
+        "videos": 30,
+        "valid_captions": 279,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.40534896386454383,
+        "text_matched_pairs": 169,
+        "conditional_bertscore_f1": 0.8695942660760597
+      },
+      {
+        "condition": "V-novelty-flat",
+        "videos": 30,
+        "valid_captions": 279,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.42586146531907426,
+        "text_matched_pairs": 175,
+        "conditional_bertscore_f1": 0.8697909218924386
+      },
+      {
+        "condition": "V-novelty-hierarchical",
+        "videos": 30,
+        "valid_captions": 279,
+        "planned_k": 280,
+        "requested_k": 388,
+        "macro_f1": 0.409029132327321,
+        "text_matched_pairs": 166,
+        "conditional_bertscore_f1": 0.8700425319642906
+      }
+    ]
+  },
+  "source_sha256": {
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-test/input-freeze.json": "5493fc06c7e06bd48137bd1a7144475acaf9dbdb09f36172fdc7d21c511f3cce",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-test/selection.json": "00efc21cc3178e562d9b6c26074bc49970be94e00133c3a94832f71ee5f5dbfc",
+    "/scratch/yy5919/pyro-full-matrix-20261205/code-v2/configs/semantic_matrix.json": "f2e1bca87280b8872df4eeaba96cf937a81c605e7f2d8c5b73cf36f5d4f6fa9d",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-test/analysis/captions-P0.json": "947d0ec5e743378a188a71adb91d2fb01888b3b01347955c296a30e333c8df1c",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-test/final-P0/final.jsonl": "deac72f4513d71ffc6981eb5f6754dc61c0aebf154d21bd4fafed2da7159566a",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-test/analysis/captions-P1.json": "cca840f8c353a79bd3936439c54e6edef21a92e7d5cab0dae4d81aa249ccf259",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/reframed-test/final-P1/final.jsonl": "2d01e7f71bc0f7e4253767faaaff08e7cb02fcb612172d7073667faa552606f5"
+  }
+}

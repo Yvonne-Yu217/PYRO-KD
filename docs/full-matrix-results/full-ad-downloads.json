@@ -1,0 +1,32 @@
+[
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/accounting.txt",
+    "local": "full-accounting.txt",
+    "sha256": "ab740f34d16de7373b57159ef14ed440c4d02471f7266b49f84c7177e1ddf26e"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/analysis-captions-P0.json.gz",
+    "local": "reframed-test-analysis-captions-P0.json",
+    "sha256": "947d0ec5e743378a188a71adb91d2fb01888b3b01347955c296a30e333c8df1c"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/analysis-captions-P1.json.gz",
+    "local": "reframed-test-analysis-captions-P1.json",
+    "sha256": "cca840f8c353a79bd3936439c54e6edef21a92e7d5cab0dae4d81aa249ccf259"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/collection.json",
+    "local": "full-collection.json",
+    "sha256": "b185035be129cea6d95d353f5b626bbeee1f311086b89487186f33280114766f"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/final-P0-report.json.gz",
+    "local": "reframed-test-final-P0-report.json",
+    "sha256": "32c98934b14c9f1616e1e4db5f3d4cc6e2be362fc6eb19764c7ee368c6dd97ec"
+  },
+  {
+    "remote": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/final-P1-report.json.gz",
+    "local": "reframed-test-final-P1-report.json",
+    "sha256": "ad46bbc1d95af1cba020649b94c3c15a0dc50fd419ac2fc46ba413d7ebd6620e"
+  }
+]

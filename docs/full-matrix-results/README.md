@@ -1,5 +1,47 @@
 # Full proposal coverage and continuation
 
+## Completed full evaluation, collected December 7
+
+All three full GPU jobs59554/59555/59556 and CPU evaluations59557/59558/59560
+completed0:0. Remote hashes match all79 matrix-report source bindings. Local
+membership and paired-statistics reconstruction passes for900 AD evaluation
+rows,3,430 EgoSchema answers and540 Video-MME answers. Floating-point differences
+in two Video-MME p-values are at most5.6e-17; counts, intervals and conclusions
+agree. Earlier pending/running entries below document the execution history.
+
+| Method | REFRAMED P0 F1, flat / hierarchy | Ego correct/490, flat / hierarchy | Video-MME correct/36, flat / hierarchy |
+|---|---:|---:|---:|
+| Lexical V | .402 / .414 |317 /314|19 /20|
+| Semantic novelty V | .434 / .417 |316 /313|22 /21|
+| Semantic coverage V | .430 / .420 |314 /308|20 /16|
+| Lexical AV | .402 / .414 |not applicable|20 /20|
+| Semantic novelty AV | .434 / .417 |not applicable|22 /20|
+| Semantic coverage AV | .427 / .420 |not applicable|19 /16|
+| Uniform shared/matched | .264 |319|19|
+| A_cue shared | .421 |not applicable|21|
+| AV_v2 shared | .450 |not applicable|20|
+
+The primary AV coverage hierarchy is0.030 below AV_v2 in REFRAMED, with a
+movie-cluster95% CI[-.077,.015] and Holm p=1.0. Coverage does not beat uniform
+on EgoSchema; all three corrected tests are nonsignificant. Video-MME coverage
+hierarchy loses four questions against AV_v2; this12-video result is descriptive.
+Selecting a method by the largest value in this expanded table would be
+post-hoc selection. P1 and all per-example results remain in the accompanying
+JSON/CSV files.
+
+Both AD priors have zero measured VAD/Whisper speech overlap. P0 schedules
+4,141/4,141 planned rows; P1 schedules4,132 with nine explicit rejections.
+These counts aggregate condition rows and are not unique model requests.
+The safe scheduler succeeds, while content selection remains the limitation.
+
+Verification: [accounting](full-accounting.txt), [source hashes](full-collection.json),
+[local score reconstruction](full-score-verification.json), and the three
+`*-matrix-report.json` files. The next prospective ablation is documented in
+[the occurrence plan](../occurrence-results/README.md); its60s scale and
+contrast family were committed before these full semantic scores were retrieved.
+
+## Earlier execution record
+
 Status: HPC access restored; original 175-artifact audit passes. CPU preparation
 59505 failed before inference on a detector-label/QA-label schema collision.
 The narrow fix is source `ece342881b042b609c1677fc7c37193b950a355f`;

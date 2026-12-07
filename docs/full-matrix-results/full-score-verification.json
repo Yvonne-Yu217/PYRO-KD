@@ -1,0 +1,23 @@
+{
+  "ego-heldout": {
+    "score_hashes_match": true,
+    "memberships_complete": true,
+    "paired_statistics_reproduced": true,
+    "numeric_tolerance": 1e-12,
+    "max_difference": 0,
+    "answers": 3430
+  },
+  "video-mme": {
+    "score_hashes_match": true,
+    "memberships_complete": true,
+    "paired_statistics_reproduced": true,
+    "numeric_tolerance": 1e-12,
+    "max_difference": 5.551115123125783e-17,
+    "answers": 540
+  },
+  "reframed-test": {
+    "score_hashes_match": true,
+    "membership_rows": 900,
+    "paired_statistics_reproduced": true
+  }
+}

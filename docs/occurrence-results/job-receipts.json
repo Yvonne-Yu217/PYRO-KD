@@ -1,0 +1,43 @@
+{
+  "jobs": [
+    {
+      "job_id": 63469,
+      "session_id": "9cc82a26-ccc2-4a4c-aa25-3127a7ded807",
+      "role": "owned CPU submission channel",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "state": "queued",
+      "submitted_utc": "2026-12-07T19:38:20.365307+00:00"
+    },
+    {
+      "job_id": 63479,
+      "tag": "burst-e3a1e2a7b6b54593",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/prepare-all-v1",
+      "role": "CPU all five input preparations and container tests",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "state": "submitted"
+    },
+    {
+      "job_id": 63480,
+      "tag": "burst-cf825f2cacc54ef1",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/gpu-dev-v1",
+      "role": "A100 complete development matrix",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "c12m85-a100-1",
+      "dependency": "afterok:63479",
+      "state": "submitted"
+    },
+    {
+      "job_id": 63483,
+      "tag": "burst-eb0fb27fa1924ae2",
+      "directory": "/scratch/yy5919/pyro-occurrence-20261207/jobs/evaluate-dev-v1",
+      "role": "CPU development TTS and complete paired evaluation",
+      "account": "csci_ga_2271-2026fa",
+      "partition": "n2c48m24",
+      "dependency": "afterok:63480",
+      "state": "submitted"
+    }
+  ],
+  "source_sha": "068d670cdc3bc0ef0081809b83387e55dbedb095"
+}

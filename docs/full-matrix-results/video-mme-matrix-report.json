@@ -1,0 +1,286 @@
+{
+  "dataset": "video-mme",
+  "status": "complete matrix evaluated",
+  "scope": "exploratory repeated evaluation; all declared conditions retained",
+  "conditions": [
+    "V-lexical-flat",
+    "V-lexical-hierarchical",
+    "V-novelty-flat",
+    "V-novelty-hierarchical",
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "AV-lexical-flat",
+    "AV-lexical-hierarchical",
+    "AV-novelty-flat",
+    "AV-novelty-hierarchical",
+    "AV-coverage-flat",
+    "AV-coverage-hierarchical",
+    "U-matched",
+    "A_cue-shared",
+    "AV_v2-shared"
+  ],
+  "expected_videos": 12,
+  "human_ratings": "not supplied",
+  "summary": {
+    "V-lexical-flat": {
+      "correct": 19,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-lexical-hierarchical": {
+      "correct": 20,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-novelty-flat": {
+      "correct": 22,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-novelty-hierarchical": {
+      "correct": 21,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-coverage-flat": {
+      "correct": 20,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-coverage-hierarchical": {
+      "correct": 16,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "AV-lexical-flat": {
+      "correct": 20,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "AV-lexical-hierarchical": {
+      "correct": 20,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "AV-novelty-flat": {
+      "correct": 22,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "AV-novelty-hierarchical": {
+      "correct": 20,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "AV-coverage-flat": {
+      "correct": 19,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "AV-coverage-hierarchical": {
+      "correct": 16,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "U-matched": {
+      "correct": 19,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "A_cue-shared": {
+      "correct": 21,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "AV_v2-shared": {
+      "correct": 20,
+      "expected": 36,
+      "status_counts": {
+        "valid": 36,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    }
+  },
+  "shortfalls": [],
+  "paired_contrasts": [
+    {
+      "a": "AV-coverage-hierarchical",
+      "b": "AV_v2-shared",
+      "clusters": 12,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 12,
+      "mean_diff": -0.1111111111111111,
+      "ci_low": -0.25,
+      "ci_high": 0.0,
+      "n_pairs": 12,
+      "n_nonzero": 3,
+      "w_plus": 0,
+      "w_minus": 6.0,
+      "p_value": 0.17356816655592158,
+      "method": "normal+tie+continuity",
+      "median_diff": 0.0,
+      "holm_p": 0.5207044996677648
+    },
+    {
+      "a": "AV-coverage-hierarchical",
+      "b": "AV-coverage-flat",
+      "clusters": 12,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 12,
+      "mean_diff": -0.08333333333333333,
+      "ci_low": -0.19444444444444445,
+      "ci_high": 0.027777777777777776,
+      "n_pairs": 12,
+      "n_nonzero": 5,
+      "w_plus": 2.5,
+      "w_minus": 12.5,
+      "p_value": 0.20309178757716792,
+      "method": "normal+tie+continuity",
+      "median_diff": 0.0,
+      "holm_p": 0.5207044996677648
+    },
+    {
+      "a": "AV-coverage-hierarchical",
+      "b": "V-coverage-hierarchical",
+      "clusters": 12,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 12,
+      "mean_diff": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_pairs": 12,
+      "n_nonzero": 0,
+      "w_plus": null,
+      "w_minus": null,
+      "p_value": 1.0,
+      "method": "no nonzero differences",
+      "median_diff": 0.0,
+      "holm_p": 1.0
+    }
+  ],
+  "source_sha256": {
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/input-freeze.json": "78c972d4fa4be01dde3d8b27af231303036749b9c6e4b2b837492113909ed7d7",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/selection.json": "c56b66c141d1ddc28a04481400265ad995f7b0676113b8c29520f143044d6c3b",
+    "/scratch/yy5919/pyro-full-matrix-20261205/code-v2/configs/semantic_matrix.json": "f2e1bca87280b8872df4eeaba96cf937a81c605e7f2d8c5b73cf36f5d4f6fa9d",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/V-lexical-flat.jsonl": "e91b668b2c6f1d461c920ae2860d603db6724dc02afd776c4f647b186f13fe71",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/V-lexical-flat.jsonl": "26f83e7fe426f95325ec891a5c4c3e66a74f0adace74c98afe6467be1ed5157a",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-lexical-flat.json": "e0340f5fbaab37bd440997a13fa5876a270b0a989ac3f0ed517752de71de130c",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/V-lexical-hierarchical.jsonl": "b2819c633bd978e8df31f4ea508556e74dbd3e7adbc2edcb09ff3ecd2f25f84f",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/V-lexical-hierarchical.jsonl": "af71c2c0d7f9f4f79ea7f8ac45c8dadfa4c546f7d66dbb7e70e9fa7b17841411",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-lexical-hierarchical.json": "4b572e3e6109cfa328a3410968852c1ca8834d9de079d4edf03ff5848ce9326c",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/V-novelty-flat.jsonl": "186c42e9409e72ebf29b23a59f5a7418cbcb76bba3afd07fdd9b5a0e4358993f",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/V-novelty-flat.jsonl": "d373d7a423fa5dcece4f65e7208e1fa603f376cf2881dd559b6f01a3544a162e",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-novelty-flat.json": "eb400c67f36bef0a02480b86cdec05da9923e5800d9b7554ffa67f08d60ee412",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/V-novelty-hierarchical.jsonl": "e59972ee44d9e2a2d2294831b6d8038064414da2d849e448aff1a1c71db7edb1",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/V-novelty-hierarchical.jsonl": "ac73f2c02073a3c2527a6e2396a57060f656cd46078ead95bcc1de0ab4a77bde",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-novelty-hierarchical.json": "adfcb3ad7d71e2758b89b4f509a1dd026d2fc3b4dc4dcd2e127280a5ea406102",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/V-coverage-flat.jsonl": "15a40eb453d96c905d199b8af32d97e3a3628f8f0db6466325b3adc75d0cc996",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/V-coverage-flat.jsonl": "7e6317a3091fc286a59f930503937ad982674d6d54f63229b2c1e6acab4261df",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-coverage-flat.json": "d62aecc13459bd086dc0cd6a49ab35505b12ca8e385053a076eeea044984af46",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/V-coverage-hierarchical.jsonl": "bdf7bb7312f4e97da9584c3180623fb22ed93ba86a23e0fd2802bf39697ba0f4",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/V-coverage-hierarchical.jsonl": "8c722f1edd7f9bf3e4824b4ccb627804618d9cb0c6fa4390a7529c410c19567e",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/V-coverage-hierarchical.json": "7ea342a3b7274cf86612e8031d4e14c7b4b78f94ff083e38dd519639ed15c057",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/AV-lexical-flat.jsonl": "8967a6d8255ed869d2580c41f4c32d337cd4b09f967c9449966deeb3fe2751f7",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV-lexical-flat.jsonl": "08a7941bd99cadd5d75bd10736c677802f58c50dded92f0ee7c178f424b4ac6e",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-lexical-flat.json": "f03b831817f2f5c61c42be63b6ca15f82acf514c9cf94d1b00e789a526283325",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/AV-lexical-hierarchical.jsonl": "a4ecabc6463466906bba0134ad08831b29ac79163c532fddf102f051fd1c58aa",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV-lexical-hierarchical.jsonl": "a6bc31bd67e2803456cdd06a160297d8e5b1d0a1efb6d47132d988d90986a26b",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-lexical-hierarchical.json": "364b053e749d4070b04281f369ccdf9e262e01b3e745dc97f3c60f281a36b76a",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/AV-novelty-flat.jsonl": "cd3aa826b7c9495ec2fb26fec9e04e68c1a4f780141ab0eb1666a8ba8a8e99e6",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV-novelty-flat.jsonl": "b1ee9cb70dd99df4d76e352529a1ec0806f3cd2622cbaf07e360c9f6f57e450c",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-novelty-flat.json": "0edc58649b5c56a9077920bccd52b47123395320a9186ec0d9caa663dde06dff",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/AV-novelty-hierarchical.jsonl": "929d1482e453b767055762c7b5f69b59ef39a2500ef66b057f0850128aa1c815",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV-novelty-hierarchical.jsonl": "cccc41b51e2695cefad4a7b4959c3ef7d1370a564c98ccdff6057344cca64021",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-novelty-hierarchical.json": "ba9e60a01a1a889a90a0a958b08647a72c3c0cb81e37f8838e27a48921f2e1a7",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/AV-coverage-flat.jsonl": "61839701b194c2e6ba1df4fb4697279bdf33feffaa50cd260b7218e2a9db33ba",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV-coverage-flat.jsonl": "ade7d97b2c438a0a91d710bcd19f3011d9235f03bf36a589716404c2764b2fa5",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-coverage-flat.json": "78d84eadda876c59746b5d42e6ef2125a0135776683dffe82e8ce171bec8878e",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/AV-coverage-hierarchical.jsonl": "0fcd8508ec9f6fe6a5756ca15bcff45f962e574bb3731f4eb718efc9ca98b504",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV-coverage-hierarchical.jsonl": "062d298d119510bf5e76b220f3714bf24a04fe9b73cbf78c2fe81bc510ad1ea7",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV-coverage-hierarchical.json": "3f604be22509348f997a776b2685d17681cc2bc1be9b74458c725329a1a9f4cf",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/U-matched.jsonl": "0a8c777827470aff7582714e7e7dc663720b36b2fdbca2cc70c9c0fbf278e7c6",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/U-matched.jsonl": "20d1c88ed3bcd976e7e630ddc4ecaed0572c6a6941f48eae54e6c29c090c78b4",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/U-matched.json": "1b7d4a2d65c63d71ddaf2492493fe0a5ab1d9e7bc71f70497278cfcab685ad89",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/A_cue-shared.jsonl": "22deff151df3dd62f3a51d59b053a904476308b9133f72974dd736799de6fb45",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/A_cue-shared.jsonl": "8fee47c59a87414e5edf5fc197d914c2e8aefd2f6232bd1f89ef150702768ab0",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/A_cue-shared.json": "d9de0ed375d6e4fc6dd9bd913c0214e6b350385bdcfa42bf569a0a636f026ef5",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-inputs/AV_v2-shared.jsonl": "1c54d3ebf724b5ab20e6019b95a89b0d41bb5efc29f49eba1a3524516410a0b1",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-predictions/AV_v2-shared.jsonl": "a001ff9a434f61546432b708559d8e772f9b639c02022ea4619a40abb6d091b0",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/video-mme/qa-evaluation/AV_v2-shared.json": "90a5c69806a728377647925b988532e545434c489be03897033338e4aef36aa4"
+  }
+}

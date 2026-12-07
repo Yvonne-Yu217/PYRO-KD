@@ -2883,3 +2883,30 @@ report checks and temporal/audio/scheduler counterexamples. Shell syntax and
 git diff checks pass. These are local checks, not an A100 execution claim.
 Human contribution: task direction and login import. Agent contribution:
 research synthesis, proposal, implementation and local verification.
+
+### OC02: successful reconnect, full matrix evidence, next real execution
+
+User imported login; sessions succeeded and all listed sessions had ended.
+Launched authorized CPU command channel63469, verified its account through
+queue, waited for Running, and attached. An earlier attach while configuring
+correctly refused; no duplicate allocation was created. Queried accounting:
+all six full-matrix jobs completed0:0. Filtered unrelated array entries from
+the accounting interpretation; retained unfiltered accounting locally and
+published only the requested exact job IDs.
+
+Downloaded bounded files through OOD Files. AD evaluations exceeded1MiB, so
+compressed them on the command node and transferred each bounded archive.
+Revalidated79 remote hashes, reconstructed all memberships and paired tests.
+An initial exact-float comparison failed for two Video-MME p-values differing
+by at most5.6e-17 across runtimes; recorded a1e-12 numerical tolerance after
+checking that counts, intervals and corrected conclusions match. Raw results
+remain unchanged. The whole semantic matrix has no significant primary gain;
+all failures and inferior hierarchy results are retained.
+
+Fetched the already-published occurrence source into a new immutable worktree,
+recorded its SHA, and submitted CPU preparation63479, dependent A100 development
+63480 and CPU evaluation63483. Dataset preparation covers all five splits;
+full test expansion awaits inspection of real development output. Started
+read-only mechanism audits of the previous frozen matrix using its original
+verification module and the separately hashed audit script. No test result
+changed the new60s kernel, weighting variants or comparison family.

@@ -1,0 +1,8 @@
+condition,correct,expected,accuracy
+V-lexical-flat,317,490,0.6469387755102041
+V-lexical-hierarchical,314,490,0.6408163265306123
+V-novelty-flat,316,490,0.6448979591836734
+V-novelty-hierarchical,313,490,0.6387755102040816
+V-coverage-flat,314,490,0.6408163265306123
+V-coverage-hierarchical,308,490,0.6285714285714286
+U-matched,319,490,0.6510204081632653

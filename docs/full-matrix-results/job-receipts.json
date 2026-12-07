@@ -116,10 +116,13 @@
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "RUNNING",
+      "state_verified": "COMPLETED",
       "node": "b-19-77",
       "gpu": "NVIDIA A100-SXM4-40GB",
-      "memory_mib": 40960
+      "memory_mib": 40960,
+      "exit_code": "0:0",
+      "elapsed": "00:06:40",
+      "verification": "full-accounting.txt and full-score-verification.json"
     },
     {
       "job_id": 59555,
@@ -131,10 +134,13 @@
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "RUNNING",
+      "state_verified": "COMPLETED",
       "node": "b-19-108",
       "gpu": "NVIDIA A100-SXM4-40GB",
-      "memory_mib": 40960
+      "memory_mib": 40960,
+      "exit_code": "0:0",
+      "elapsed": "03:38:09",
+      "verification": "full-accounting.txt and full-score-verification.json"
     },
     {
       "job_id": 59556,
@@ -146,10 +152,13 @@
       "dependency": "afterok:59541",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "RUNNING",
+      "state_verified": "COMPLETED",
       "node": "b-19-112",
       "gpu": "NVIDIA A100-SXM4-40GB",
-      "memory_mib": 40960
+      "memory_mib": 40960,
+      "exit_code": "0:0",
+      "elapsed": "01:03:08",
+      "verification": "full-accounting.txt and full-score-verification.json"
     },
     {
       "job_id": 59557,
@@ -161,8 +170,11 @@
       "dependency": "afterok:59554",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "PENDING",
-      "reason": "Dependency"
+      "state_verified": "COMPLETED",
+      "reason": "Dependency",
+      "exit_code": "0:0",
+      "elapsed": "00:27:28",
+      "verification": "full-accounting.txt and full-score-verification.json"
     },
     {
       "job_id": 59558,
@@ -174,8 +186,11 @@
       "dependency": "afterok:59555",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "PENDING",
-      "reason": "Dependency"
+      "state_verified": "COMPLETED",
+      "reason": "Dependency",
+      "exit_code": "0:0",
+      "elapsed": "00:02:28",
+      "verification": "full-accounting.txt and full-score-verification.json"
     },
     {
       "job_id": 59560,
@@ -187,8 +202,11 @@
       "dependency": "afterok:59556",
       "state_at_receipt": "submitted",
       "source_sha": "ece342881b042b609c1677fc7c37193b950a355f",
-      "state_verified": "PENDING",
-      "reason": "Dependency"
+      "state_verified": "COMPLETED",
+      "reason": "Dependency",
+      "exit_code": "0:0",
+      "elapsed": "00:01:10",
+      "verification": "full-accounting.txt and full-score-verification.json"
     }
   ]
 }

@@ -1,0 +1,8 @@
+JobID|JobName|Account|State|ExitCode|Elapsed|AllocCPUS|AllocTRES|NodeList|Submit
+59554|burst-d644a061b112478c|csci_ga_2271-2026fa|COMPLETED|0:0|00:06:40|12|billing=12,cpu=12,gres/gpu=1,mem=48G,node=1|b-19-77|2026-12-06T05:03:26
+59555|burst-47e9bf4b9655474e|csci_ga_2271-2026fa|COMPLETED|0:0|03:38:09|12|billing=12,cpu=12,gres/gpu=1,mem=48G,node=1|b-19-108|2026-12-06T05:03:49
+59556|burst-4a9f2f4ee7ca42ec|csci_ga_2271-2026fa|COMPLETED|0:0|01:03:08|12|billing=12,cpu=12,gres/gpu=1,mem=48G,node=1|b-19-112|2026-12-06T05:04:16
+59557|burst-e565a1b99dd0497b|csci_ga_2271-2026fa|COMPLETED|0:0|00:27:28|24|billing=24,cpu=24,mem=16G,node=1|b-10-17|2026-12-06T05:04:37
+59558|burst-ab54e768d25742ac|csci_ga_2271-2026fa|COMPLETED|0:0|00:02:28|24|billing=24,cpu=24,mem=16G,node=1|b-10-192|2026-12-06T05:04:54
+59560|burst-b0f11f6ba0a044c3|csci_ga_2271-2026fa|COMPLETED|0:0|00:01:10|24|billing=24,cpu=24,mem=16G,node=1|b-10-4|2026-12-06T05:05:15
+63469|ood-jupyter|csci_ga_2271-2026fa|RUNNING|0:0|00:02:01|2|billing=2,cpu=2,mem=1500M,node=1|b-9-11|2026-12-07T19:38:08

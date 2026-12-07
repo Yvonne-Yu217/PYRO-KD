@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "reframed-test": {
+      "status": "complete matrix evaluated",
+      "verified_hashes": 7
+    },
+    "ego-heldout": {
+      "status": "complete matrix evaluated",
+      "verified_hashes": 24
+    },
+    "video-mme": {
+      "status": "complete matrix evaluated",
+      "verified_hashes": 48
+    }
+  },
+  "archives": [
+    {
+      "file": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/analysis-captions-P0.json.gz",
+      "sha256": "947d0ec5e743378a188a71adb91d2fb01888b3b01347955c296a30e333c8df1c",
+      "compressed_bytes": 95495
+    },
+    {
+      "file": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/analysis-captions-P1.json.gz",
+      "sha256": "cca840f8c353a79bd3936439c54e6edef21a92e7d5cab0dae4d81aa249ccf259",
+      "compressed_bytes": 96874
+    },
+    {
+      "file": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/final-P0-report.json.gz",
+      "sha256": "32c98934b14c9f1616e1e4db5f3d4cc6e2be362fc6eb19764c7ee368c6dd97ec",
+      "compressed_bytes": 78107
+    },
+    {
+      "file": "/scratch/yy5919/pyro-full-matrix-20261205/collection-20261207/final-P1-report.json.gz",
+      "sha256": "ad46bbc1d95af1cba020649b94c3c15a0dc50fd419ac2fc46ba413d7ebd6620e",
+      "compressed_bytes": 78479
+    }
+  ]
+}

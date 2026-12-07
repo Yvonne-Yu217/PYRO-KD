@@ -1,0 +1,162 @@
+{
+  "dataset": "ego-heldout",
+  "status": "complete matrix evaluated",
+  "scope": "exploratory repeated evaluation; all declared conditions retained",
+  "conditions": [
+    "V-lexical-flat",
+    "V-lexical-hierarchical",
+    "V-novelty-flat",
+    "V-novelty-hierarchical",
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "U-matched"
+  ],
+  "expected_videos": 490,
+  "human_ratings": "not supplied",
+  "summary": {
+    "V-lexical-flat": {
+      "correct": 317,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-lexical-hierarchical": {
+      "correct": 314,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-novelty-flat": {
+      "correct": 316,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-novelty-hierarchical": {
+      "correct": 313,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-coverage-flat": {
+      "correct": 314,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "V-coverage-hierarchical": {
+      "correct": 308,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    },
+    "U-matched": {
+      "correct": 319,
+      "expected": 490,
+      "status_counts": {
+        "valid": 490,
+        "invalid_answer": 0,
+        "generation_error": 0,
+        "missing": 0
+      }
+    }
+  },
+  "shortfalls": [],
+  "paired_contrasts": [
+    {
+      "a": "V-coverage-flat",
+      "b": "U-matched",
+      "clusters": 490,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 490,
+      "mean_diff": -0.01020408163265306,
+      "ci_low": -0.0326530612244898,
+      "ci_high": 0.012244897959183673,
+      "only_a": 13,
+      "only_b": 18,
+      "p_value": 0.47312965989112854,
+      "holm_p": 0.5725574493408203
+    },
+    {
+      "a": "V-coverage-hierarchical",
+      "b": "U-matched",
+      "clusters": 490,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 490,
+      "mean_diff": -0.022448979591836733,
+      "ci_low": -0.04693877551020408,
+      "ci_high": 0.004081632653061225,
+      "only_a": 15,
+      "only_b": 26,
+      "p_value": 0.11727520595741225,
+      "holm_p": 0.35182561787223676
+    },
+    {
+      "a": "V-coverage-hierarchical",
+      "b": "V-coverage-flat",
+      "clusters": 490,
+      "metric": "correct",
+      "resampling_unit": "video_id",
+      "n": 490,
+      "mean_diff": -0.012244897959183673,
+      "ci_low": -0.030612244897959183,
+      "ci_high": 0.006122448979591836,
+      "only_a": 8,
+      "only_b": 14,
+      "p_value": 0.28627872467041016,
+      "holm_p": 0.5725574493408203
+    }
+  ],
+  "source_sha256": {
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/input-freeze.json": "ab8adb79907b36787fce58ca7ba8b425bad0af552b9ddc4047d8bbb3edce5a74",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/selection.json": "8b66f80b242a0b013482b5524589b4f702bfdc99f95c5c6d145df77303da32ba",
+    "/scratch/yy5919/pyro-full-matrix-20261205/code-v2/configs/semantic_matrix.json": "f2e1bca87280b8872df4eeaba96cf937a81c605e7f2d8c5b73cf36f5d4f6fa9d",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-inputs/V-lexical-flat.jsonl": "571c48b23048013c5289336785f5de1ebdcf5801538a024b1be572fda0fa536b",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/V-lexical-flat.jsonl": "2048a8c71173369cd4228dd6decd6eec08c5883a51ce27c55b4c59e2b1026029",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-lexical-flat.json": "731d4cd6d119e5a915e017b7baf8befb00052a6a2617b2317ae8d0047fbf5f09",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-inputs/V-lexical-hierarchical.jsonl": "32a59ef66f1cff16295c5b75a808509681ef52cecab108fefe20294d7add0427",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/V-lexical-hierarchical.jsonl": "8bfaec738120d1835bb49bff706b9fde222facfa88ba67bcf54a2af61bec1781",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-lexical-hierarchical.json": "b115ba3fe122ca1024ea90262e018595ce97ecc21669bb5ba33206fb019a6766",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-inputs/V-novelty-flat.jsonl": "65d1277af57538a2ebc1a5dcacb300fa80edc592520838ccbb1c5e5c1c7dd4d0",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/V-novelty-flat.jsonl": "4072c55cb6b5270d1144a456302533f18f29850189fa5271528c75c80f3b2ef4",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-novelty-flat.json": "ac27494e5dc3037c483063ea178f66092f0dc1230a284127c717905105e7a558",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-inputs/V-novelty-hierarchical.jsonl": "f4e31df3ad810a4b2f02a40f5f536d7c41b8409bb581e628762095e29cdc464c",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/V-novelty-hierarchical.jsonl": "35c9692187fad742709b72819cdd2555adcf1b19165cd73835a0e39248ee0fa0",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-novelty-hierarchical.json": "48ac5613a092879514825579e2f792ef9b168da36f43edb9595b9851f9517e2a",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-inputs/V-coverage-flat.jsonl": "999fd8047e150633635726dcebccbcb8275b098bf106e5503d96eccba6da2a2e",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/V-coverage-flat.jsonl": "a43b96ab7a1b66df933b16a3f1778336b0a10ffe6b2282d0aeaba0ff32dd11d2",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-coverage-flat.json": "ecb7a302149e2780242f5fbc362061f2f19578b696e3ee72a1778c3685c19f32",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-inputs/V-coverage-hierarchical.jsonl": "cb2f4dae47a3f1104a2efab4c64d21bbecefaf452d123756ea489f9cf219c72f",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/V-coverage-hierarchical.jsonl": "e204528188c082d213e4b7d2e2611290b411d9ced82656aa191117d8988c91f4",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/V-coverage-hierarchical.json": "fab448a9126341a1ca59b937097e68b66febc69a894d3f296c2a505fb25e8b1e",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-inputs/U-matched.jsonl": "1e9f766cce73c492a2fd0699af42e5837d1af5086af395e890d51b420d03133e",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-predictions/U-matched.jsonl": "02892ff1af5742537ad91ee31f0c68a49d9fc508c6c379cc6e8c20d80c16cdfc",
+    "/scratch/yy5919/pyro-full-matrix-20261205/results-v2/ego-heldout/qa-evaluation/U-matched.json": "13acaafc3a298a15b1193525e0d993371d1fbb1e34f647cef88083648229c85c"
+  }
+}

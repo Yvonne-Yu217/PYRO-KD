@@ -1,0 +1,2725 @@
+{
+  "videos": 30,
+  "rows": 450,
+  "conditions": [
+    "AV-coverage-flat",
+    "AV-coverage-hierarchical",
+    "AV-lexical-flat",
+    "AV-lexical-hierarchical",
+    "AV-novelty-flat",
+    "AV-novelty-hierarchical",
+    "AV_v2-shared",
+    "A_cue-shared",
+    "U-shared",
+    "V-coverage-flat",
+    "V-coverage-hierarchical",
+    "V-lexical-flat",
+    "V-lexical-hierarchical",
+    "V-novelty-flat",
+    "V-novelty-hierarchical"
+  ],
+  "shortfalls": [
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "V-lexical-flat",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "V-lexical-hierarchical",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "AV-lexical-flat",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "V-novelty-flat",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "V-novelty-hierarchical",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "AV-novelty-flat",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "V-coverage-flat",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "V-coverage-hierarchical",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "AV-coverage-flat",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "V-lexical-flat",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "V-lexical-hierarchical",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "AV-lexical-flat",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "V-novelty-flat",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "V-novelty-hierarchical",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "AV-novelty-flat",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "V-coverage-flat",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "V-coverage-hierarchical",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "AV-coverage-flat",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "V-lexical-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "V-lexical-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "AV-lexical-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "V-novelty-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "V-novelty-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "AV-novelty-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "V-coverage-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "V-coverage-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "AV-coverage-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "V-lexical-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "V-lexical-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "AV-lexical-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "V-novelty-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "V-novelty-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "AV-novelty-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "V-coverage-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "V-coverage-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "AV-coverage-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "V-lexical-flat",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "V-lexical-hierarchical",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "AV-lexical-flat",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "V-novelty-flat",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "V-novelty-hierarchical",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "AV-novelty-flat",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "V-coverage-flat",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "V-coverage-hierarchical",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "AV-coverage-flat",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "V-lexical-flat",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "V-lexical-hierarchical",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "AV-lexical-flat",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "V-novelty-flat",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "V-novelty-hierarchical",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "AV-novelty-flat",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "V-coverage-flat",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "V-coverage-hierarchical",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "AV-coverage-flat",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "V-lexical-flat",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "V-lexical-hierarchical",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "AV-lexical-flat",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "V-novelty-flat",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "V-novelty-hierarchical",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "AV-novelty-flat",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "V-coverage-flat",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "V-coverage-hierarchical",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "AV-coverage-flat",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "V-lexical-flat",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "V-lexical-hierarchical",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "AV-lexical-flat",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "V-novelty-flat",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "V-novelty-hierarchical",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "AV-novelty-flat",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "V-coverage-flat",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "V-coverage-hierarchical",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "AV-coverage-flat",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "V-lexical-flat",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "V-lexical-hierarchical",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "AV-lexical-flat",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "V-novelty-flat",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "V-novelty-hierarchical",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "AV-novelty-flat",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "V-coverage-flat",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "V-coverage-hierarchical",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "AV-coverage-flat",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "V-lexical-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "V-lexical-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "AV-lexical-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "V-novelty-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "V-novelty-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "AV-novelty-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "V-coverage-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "V-coverage-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "AV-coverage-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "V-lexical-flat",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "V-lexical-hierarchical",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "AV-lexical-flat",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "V-novelty-flat",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "V-novelty-hierarchical",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "AV-novelty-flat",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "V-coverage-flat",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "V-coverage-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "AV-coverage-flat",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "V-lexical-flat",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "V-lexical-hierarchical",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "AV-lexical-flat",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "V-novelty-flat",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "V-novelty-hierarchical",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "AV-novelty-flat",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "V-coverage-flat",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "V-coverage-hierarchical",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "AV-coverage-flat",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "V-lexical-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "V-lexical-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "AV-lexical-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "V-novelty-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "V-novelty-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "AV-novelty-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "V-coverage-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "V-coverage-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "AV-coverage-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "V-lexical-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "V-lexical-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "AV-lexical-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "V-novelty-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "V-novelty-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "AV-novelty-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "V-coverage-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "V-coverage-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "AV-coverage-flat",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "V-lexical-flat",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "V-lexical-hierarchical",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "AV-lexical-flat",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "V-novelty-flat",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "V-novelty-hierarchical",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "AV-novelty-flat",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "V-coverage-flat",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "V-coverage-hierarchical",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "AV-coverage-flat",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "V-lexical-flat",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "V-lexical-hierarchical",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "AV-lexical-flat",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "V-novelty-flat",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "V-novelty-hierarchical",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "AV-novelty-flat",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "V-coverage-flat",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "V-coverage-hierarchical",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "AV-coverage-flat",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "V-lexical-flat",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "V-lexical-hierarchical",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "AV-lexical-flat",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "V-novelty-flat",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "V-novelty-hierarchical",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "AV-novelty-flat",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "V-coverage-flat",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "V-coverage-hierarchical",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "AV-coverage-flat",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "V-lexical-flat",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "V-lexical-hierarchical",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "AV-lexical-flat",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "V-novelty-flat",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "V-novelty-hierarchical",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "AV-novelty-flat",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "V-coverage-flat",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "V-coverage-hierarchical",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "AV-coverage-flat",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "V-lexical-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "V-lexical-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "AV-lexical-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "V-novelty-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "V-novelty-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "AV-novelty-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "V-coverage-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "V-coverage-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "AV-coverage-flat",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "V-lexical-flat",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "V-lexical-hierarchical",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "AV-lexical-flat",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "V-novelty-flat",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "V-novelty-hierarchical",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "AV-novelty-flat",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "V-coverage-flat",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "V-coverage-hierarchical",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "AV-coverage-flat",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "V-lexical-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "V-lexical-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "AV-lexical-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "V-novelty-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "V-novelty-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "AV-novelty-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "V-coverage-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "V-coverage-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "AV-coverage-flat",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "V-lexical-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "V-lexical-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "AV-lexical-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "V-novelty-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "V-novelty-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "AV-novelty-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "V-coverage-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "V-coverage-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "AV-coverage-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "V-lexical-flat",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "V-lexical-hierarchical",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "AV-lexical-flat",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "V-novelty-flat",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "V-novelty-hierarchical",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "AV-novelty-flat",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "V-coverage-flat",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "V-coverage-hierarchical",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "AV-coverage-flat",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "V-lexical-flat",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "V-lexical-hierarchical",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "AV-lexical-flat",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "V-novelty-flat",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "V-novelty-hierarchical",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "AV-novelty-flat",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "V-coverage-flat",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "V-coverage-hierarchical",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "AV-coverage-flat",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 21,
+      "realized": 11
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "V-lexical-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "V-lexical-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "AV-lexical-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "V-novelty-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "V-novelty-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "AV-novelty-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "V-coverage-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "V-coverage-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "AV-coverage-flat",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "V-lexical-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "V-lexical-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "AV-lexical-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "V-novelty-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "V-novelty-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "AV-novelty-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "V-coverage-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "V-coverage-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "AV-coverage-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "V-lexical-flat",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "V-lexical-hierarchical",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "AV-lexical-flat",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "V-novelty-flat",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "V-novelty-hierarchical",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "AV-novelty-flat",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "V-coverage-flat",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "V-coverage-hierarchical",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "AV-coverage-flat",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "V-lexical-flat",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "V-lexical-hierarchical",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "AV-lexical-flat",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "V-novelty-flat",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "V-novelty-hierarchical",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "AV-novelty-flat",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "V-coverage-flat",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "V-coverage-hierarchical",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "AV-coverage-flat",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "V-lexical-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "V-lexical-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "AV-lexical-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "V-novelty-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "V-novelty-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "AV-novelty-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "V-coverage-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "V-coverage-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "AV-coverage-flat",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "V-lexical-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "V-lexical-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "AV-lexical-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "AV-lexical-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "V-novelty-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "V-novelty-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "AV-novelty-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "AV-novelty-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "V-coverage-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "V-coverage-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "AV-coverage-flat",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "AV-coverage-hierarchical",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "U-shared",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "U-shared",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "U-shared",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "U-shared",
+      "requested": 7,
+      "realized": 2
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "U-shared",
+      "requested": 5,
+      "realized": 0
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "U-shared",
+      "requested": 25,
+      "realized": 16
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "U-shared",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "U-shared",
+      "requested": 15,
+      "realized": 3
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "U-shared",
+      "requested": 3,
+      "realized": 0
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "U-shared",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "U-shared",
+      "requested": 7,
+      "realized": 2
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "U-shared",
+      "requested": 34,
+      "realized": 14
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "U-shared",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "U-shared",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "U-shared",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "U-shared",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "U-shared",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "U-shared",
+      "requested": 12,
+      "realized": 3
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "U-shared",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "U-shared",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "U-shared",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "U-shared",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "U-shared",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "U-shared",
+      "requested": 21,
+      "realized": 3
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "U-shared",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "U-shared",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "U-shared",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "U-shared",
+      "requested": 12,
+      "realized": 6
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "U-shared",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "U-shared",
+      "requested": 11,
+      "realized": 6
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "A_cue-shared",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "A_cue-shared",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "A_cue-shared",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "A_cue-shared",
+      "requested": 7,
+      "realized": 3
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "A_cue-shared",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "A_cue-shared",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "A_cue-shared",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "A_cue-shared",
+      "requested": 15,
+      "realized": 10
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "A_cue-shared",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "A_cue-shared",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "A_cue-shared",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "A_cue-shared",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "A_cue-shared",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "A_cue-shared",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "A_cue-shared",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "A_cue-shared",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "A_cue-shared",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "A_cue-shared",
+      "requested": 12,
+      "realized": 8
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "A_cue-shared",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "A_cue-shared",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "A_cue-shared",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "A_cue-shared",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "A_cue-shared",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "A_cue-shared",
+      "requested": 21,
+      "realized": 10
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "A_cue-shared",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "A_cue-shared",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "A_cue-shared",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "A_cue-shared",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "A_cue-shared",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "A_cue-shared",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "zM3TiMkJ_DDZ",
+      "condition": "AV_v2-shared",
+      "requested": 43,
+      "realized": 34
+    },
+    {
+      "video_id": "cWQi172fc4_p",
+      "condition": "AV_v2-shared",
+      "requested": 16,
+      "realized": 12
+    },
+    {
+      "video_id": "FCskdO_WFQ5e",
+      "condition": "AV_v2-shared",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "9TqVTYpf_Ndy",
+      "condition": "AV_v2-shared",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "Wy_AaNCfzc_o",
+      "condition": "AV_v2-shared",
+      "requested": 5,
+      "realized": 2
+    },
+    {
+      "video_id": "mrEfJcER6AYY",
+      "condition": "AV_v2-shared",
+      "requested": 25,
+      "realized": 19
+    },
+    {
+      "video_id": "LbrAzd5kfvof",
+      "condition": "AV_v2-shared",
+      "requested": 15,
+      "realized": 11
+    },
+    {
+      "video_id": "Fz8lDj3lgV58",
+      "condition": "AV_v2-shared",
+      "requested": 15,
+      "realized": 12
+    },
+    {
+      "video_id": "XqL_Exul9JqE",
+      "condition": "AV_v2-shared",
+      "requested": 3,
+      "realized": 1
+    },
+    {
+      "video_id": "EdbtrdK5gZSC",
+      "condition": "AV_v2-shared",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "URJKJijOnEs_",
+      "condition": "AV_v2-shared",
+      "requested": 7,
+      "realized": 4
+    },
+    {
+      "video_id": "_ZtvoOooXix5",
+      "condition": "AV_v2-shared",
+      "requested": 34,
+      "realized": 26
+    },
+    {
+      "video_id": "VdeBUxmW0K_A",
+      "condition": "AV_v2-shared",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "O_BiVwxyF17a",
+      "condition": "AV_v2-shared",
+      "requested": 2,
+      "realized": 0
+    },
+    {
+      "video_id": "_Iiy7W4NNteS",
+      "condition": "AV_v2-shared",
+      "requested": 4,
+      "realized": 0
+    },
+    {
+      "video_id": "5G21L0_TC5K4",
+      "condition": "AV_v2-shared",
+      "requested": 6,
+      "realized": 4
+    },
+    {
+      "video_id": "_BjchgrAWAxM",
+      "condition": "AV_v2-shared",
+      "requested": 9,
+      "realized": 7
+    },
+    {
+      "video_id": "1Q_Xlv2OQWsy",
+      "condition": "AV_v2-shared",
+      "requested": 12,
+      "realized": 6
+    },
+    {
+      "video_id": "jdaGqC2tmFl8",
+      "condition": "AV_v2-shared",
+      "requested": 3,
+      "realized": 2
+    },
+    {
+      "video_id": "Bdg9hvz4obAD",
+      "condition": "AV_v2-shared",
+      "requested": 27,
+      "realized": 21
+    },
+    {
+      "video_id": "ml1BV2SPaFSF",
+      "condition": "AV_v2-shared",
+      "requested": 20,
+      "realized": 15
+    },
+    {
+      "video_id": "eqaPWbz_gqD8",
+      "condition": "AV_v2-shared",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "sDMuBUgC6SgW",
+      "condition": "AV_v2-shared",
+      "requested": 5,
+      "realized": 4
+    },
+    {
+      "video_id": "Y_VUFhPLVeJN",
+      "condition": "AV_v2-shared",
+      "requested": 21,
+      "realized": 10
+    },
+    {
+      "video_id": "yG0zJls2UJJe",
+      "condition": "AV_v2-shared",
+      "requested": 7,
+      "realized": 5
+    },
+    {
+      "video_id": "g8ew63BIIwEe",
+      "condition": "AV_v2-shared",
+      "requested": 11,
+      "realized": 9
+    },
+    {
+      "video_id": "SPFnjwnUECib",
+      "condition": "AV_v2-shared",
+      "requested": 17,
+      "realized": 13
+    },
+    {
+      "video_id": "mgjX94dRCtNB",
+      "condition": "AV_v2-shared",
+      "requested": 12,
+      "realized": 9
+    },
+    {
+      "video_id": "Bz9iXZc3QVHs",
+      "condition": "AV_v2-shared",
+      "requested": 13,
+      "realized": 10
+    },
+    {
+      "video_id": "LnKORjoJDRZe",
+      "condition": "AV_v2-shared",
+      "requested": 11,
+      "realized": 9
+    }
+  ],
+  "selection_sha256": "00efc21cc3178e562d9b6c26074bc49970be94e00133c3a94832f71ee5f5dbfc",
+  "reused_requests": 1232
+}

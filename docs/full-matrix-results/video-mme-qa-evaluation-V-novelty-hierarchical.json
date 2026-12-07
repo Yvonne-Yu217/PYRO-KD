@@ -1,0 +1,443 @@
+{
+  "complete": true,
+  "expected": 36,
+  "attempted": 36,
+  "valid_predictions": 36,
+  "correct": 21,
+  "accuracy": 0.5833333333333334,
+  "accuracy_among_valid": 0.5833333333333334,
+  "status_counts": {
+    "valid": 36,
+    "invalid_answer": 0,
+    "generation_error": 0,
+    "missing": 0
+  },
+  "superseded_error_attempts": 0,
+  "run_fingerprint": "b2793d4bea5cd5367a982882625b5febb749affa2e08f2f22909ab2c89e3927e",
+  "rows": [
+    {
+      "id": "604-1",
+      "video_id": "604",
+      "answer_index": 2,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": true,
+      "domain": "Knowledge"
+    },
+    {
+      "id": "604-2",
+      "video_id": "604",
+      "answer_index": 2,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": false,
+      "domain": "Knowledge"
+    },
+    {
+      "id": "604-3",
+      "video_id": "604",
+      "answer_index": 1,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": true,
+      "domain": "Knowledge"
+    },
+    {
+      "id": "616-1",
+      "video_id": "616",
+      "answer_index": 0,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": true,
+      "domain": "Knowledge"
+    },
+    {
+      "id": "616-2",
+      "video_id": "616",
+      "answer_index": 3,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": true,
+      "domain": "Knowledge"
+    },
+    {
+      "id": "616-3",
+      "video_id": "616",
+      "answer_index": 0,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": false,
+      "domain": "Knowledge"
+    },
+    {
+      "id": "710-1",
+      "video_id": "710",
+      "answer_index": 3,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": true,
+      "domain": "Film & Television"
+    },
+    {
+      "id": "710-2",
+      "video_id": "710",
+      "answer_index": 0,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": false,
+      "domain": "Film & Television"
+    },
+    {
+      "id": "710-3",
+      "video_id": "710",
+      "answer_index": 3,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": true,
+      "domain": "Film & Television"
+    },
+    {
+      "id": "729-1",
+      "video_id": "729",
+      "answer_index": 1,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": true,
+      "domain": "Film & Television"
+    },
+    {
+      "id": "729-2",
+      "video_id": "729",
+      "answer_index": 2,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": true,
+      "domain": "Film & Television"
+    },
+    {
+      "id": "729-3",
+      "video_id": "729",
+      "answer_index": 1,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": true,
+      "domain": "Film & Television"
+    },
+    {
+      "id": "753-1",
+      "video_id": "753",
+      "answer_index": 2,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": true,
+      "domain": "Sports Competition"
+    },
+    {
+      "id": "753-2",
+      "video_id": "753",
+      "answer_index": 0,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": true,
+      "domain": "Sports Competition"
+    },
+    {
+      "id": "753-3",
+      "video_id": "753",
+      "answer_index": 1,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": true,
+      "domain": "Sports Competition"
+    },
+    {
+      "id": "763-1",
+      "video_id": "763",
+      "answer_index": 0,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": false,
+      "domain": "Sports Competition"
+    },
+    {
+      "id": "763-2",
+      "video_id": "763",
+      "answer_index": 3,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": false,
+      "domain": "Sports Competition"
+    },
+    {
+      "id": "763-3",
+      "video_id": "763",
+      "answer_index": 1,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": false,
+      "domain": "Sports Competition"
+    },
+    {
+      "id": "802-1",
+      "video_id": "802",
+      "answer_index": 2,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": true,
+      "domain": "Artistic Performance"
+    },
+    {
+      "id": "802-2",
+      "video_id": "802",
+      "answer_index": 3,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": false,
+      "domain": "Artistic Performance"
+    },
+    {
+      "id": "802-3",
+      "video_id": "802",
+      "answer_index": 2,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": false,
+      "domain": "Artistic Performance"
+    },
+    {
+      "id": "808-1",
+      "video_id": "808",
+      "answer_index": 0,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": true,
+      "domain": "Artistic Performance"
+    },
+    {
+      "id": "808-2",
+      "video_id": "808",
+      "answer_index": 0,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": false,
+      "domain": "Artistic Performance"
+    },
+    {
+      "id": "808-3",
+      "video_id": "808",
+      "answer_index": 3,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": false,
+      "domain": "Artistic Performance"
+    },
+    {
+      "id": "857-1",
+      "video_id": "857",
+      "answer_index": 0,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": false,
+      "domain": "Life Record"
+    },
+    {
+      "id": "857-2",
+      "video_id": "857",
+      "answer_index": 3,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": false,
+      "domain": "Life Record"
+    },
+    {
+      "id": "857-3",
+      "video_id": "857",
+      "answer_index": 1,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": false,
+      "domain": "Life Record"
+    },
+    {
+      "id": "864-1",
+      "video_id": "864",
+      "answer_index": 1,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": false,
+      "domain": "Life Record"
+    },
+    {
+      "id": "864-2",
+      "video_id": "864",
+      "answer_index": 2,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": true,
+      "domain": "Life Record"
+    },
+    {
+      "id": "864-3",
+      "video_id": "864",
+      "answer_index": 1,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": true,
+      "domain": "Life Record"
+    },
+    {
+      "id": "891-1",
+      "video_id": "891",
+      "answer_index": 1,
+      "predicted_index": 1,
+      "status": "valid",
+      "correct": true,
+      "domain": "Multilingual"
+    },
+    {
+      "id": "891-2",
+      "video_id": "891",
+      "answer_index": 1,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": false,
+      "domain": "Multilingual"
+    },
+    {
+      "id": "891-3",
+      "video_id": "891",
+      "answer_index": 0,
+      "predicted_index": 0,
+      "status": "valid",
+      "correct": true,
+      "domain": "Multilingual"
+    },
+    {
+      "id": "898-1",
+      "video_id": "898",
+      "answer_index": 3,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": true,
+      "domain": "Multilingual"
+    },
+    {
+      "id": "898-2",
+      "video_id": "898",
+      "answer_index": 3,
+      "predicted_index": 3,
+      "status": "valid",
+      "correct": true,
+      "domain": "Multilingual"
+    },
+    {
+      "id": "898-3",
+      "video_id": "898",
+      "answer_index": 2,
+      "predicted_index": 2,
+      "status": "valid",
+      "correct": true,
+      "domain": "Multilingual"
+    }
+  ],
+  "denominator_policy": "all frozen expected questions; missing/invalid/errors count incorrect",
+  "by_video": {
+    "604": {
+      "questions": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666
+    },
+    "616": {
+      "questions": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666
+    },
+    "710": {
+      "questions": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666
+    },
+    "729": {
+      "questions": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "753": {
+      "questions": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "763": {
+      "questions": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "802": {
+      "questions": 3,
+      "correct": 1,
+      "accuracy": 0.3333333333333333
+    },
+    "808": {
+      "questions": 3,
+      "correct": 1,
+      "accuracy": 0.3333333333333333
+    },
+    "857": {
+      "questions": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "864": {
+      "questions": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666
+    },
+    "891": {
+      "questions": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666
+    },
+    "898": {
+      "questions": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    }
+  },
+  "by_domain": {
+    "Artistic Performance": {
+      "questions": 6,
+      "correct": 2,
+      "accuracy": 0.3333333333333333
+    },
+    "Film & Television": {
+      "questions": 6,
+      "correct": 5,
+      "accuracy": 0.8333333333333334
+    },
+    "Knowledge": {
+      "questions": 6,
+      "correct": 4,
+      "accuracy": 0.6666666666666666
+    },
+    "Life Record": {
+      "questions": 6,
+      "correct": 2,
+      "accuracy": 0.3333333333333333
+    },
+    "Multilingual": {
+      "questions": 6,
+      "correct": 5,
+      "accuracy": 0.8333333333333334
+    },
+    "Sports Competition": {
+      "questions": 6,
+      "correct": 3,
+      "accuracy": 0.5
+    }
+  },
+  "scope": "fixed-question accuracy on the selected long-video subset; no whole-benchmark claim",
+  "input_sha256": "ac73f2c02073a3c2527a6e2396a57060f656cd46078ead95bcc1de0ab4a77bde",
+  "membership_sha256": "89fbfe9305bb8cdff028c67829a95369affc1095795911c001d5cf56422b397a",
+  "subset_sha256": "5966315180cbd7650d4c99b2469cd55c167688f39d0dab2e4bf7d2e6f84a5f03",
+  "annotations_sha256": "7fffab8ed38ecc2f9f0eca4c44d8a11636f0ee96116ede83580c8b9ae0faf986"
+}

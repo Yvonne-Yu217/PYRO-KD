@@ -1677,3 +1677,23 @@ See docs/occurrence-results/README.md. No real new GPU smoke or result exists.
 Next: restore login, collect/finish the frozen semantic full matrix, inspect
 per-example diagnostics, then execute the separately frozen occurrence matrix
 development and full runs. Do not mix source versions or overwrite old outputs.
+
+## Login restored and full matrix collected
+
+User import verified by successful sessions; no suitable active channel existed.
+Created owned63469/9cc82a26-ccc2-4a4c-aa25-3127a7ded807 on the authorized course
+account, attached after Running. All six old full jobs completed0:0. Collected
+three full reports,22 QA evaluation files, both AD evaluations and playback
+reports. All79 bound remote artifacts match; local paired statistics and
+memberships pass. REFRAMED coverage AV flat/hierarchy=.427343/.419823 versus
+AV_v2=.449822. Ego coverage314/308 versus U319. Video-MME coverage AV19/16 versus
+AV_v2 20; all planned corrected contrasts are nonsignificant. P0/P1 playback
+has zero speech overlap, with4,141/4,132 final rows out of4,141 planned per prior.
+
+Fetched research/ad-occurrence-20261207 to immutable068d670cdc3bc0ef0081809b83387e55dbedb095
+at /scratch/yy5919/pyro-occurrence-20261207/code-v1. Source SHA recorded in
+v1-source.sha. CPU63479 prepares all five inputs and runs container tests;
+A10063480 depends on it and runs development; CPU63483 evaluates development.
+Receipts and exact scripts are in docs/occurrence-results. No full occurrence
+test job is submitted before inspecting the development execution. Source,
+temporal scale, objective variants and planned contrasts remain unchanged.
