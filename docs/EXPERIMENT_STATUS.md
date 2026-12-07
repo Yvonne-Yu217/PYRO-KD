@@ -1762,3 +1762,10 @@ full-continuation-status.json and full-continuation.log before rerunning any
 step. These processes use OOD Files without an interactive allocation. They
 stop on access/data errors or a bounded deadline; final analysis and PDF
 inspection remain pending. Owned63603 was released and OOD confirms completed.
+
+
+At21:24UTC, CPU63612 is completed in OOD and its afterok QA dependency released.
+Both completion markers and downloaded manifests confirm3,430 Ego and540 Video-MME
+exported question-condition inputs, zero shortfalls/deletions, and502 matching
+encoder arrays. A10063526 and63660 remain in repeated cloud startup with no
+inference logs. Full occurrence scores are pending, not zero.

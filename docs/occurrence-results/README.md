@@ -1,7 +1,7 @@
 # Occurrence-aware coverage experiment
 
-Status at 21:05 UTC on December 7: the previous full semantic matrix and
-new occurrence development matrix are complete and verified. Occurrence full
+Status at 21:24 UTC on December 7: the previous full semantic matrix and
+new occurrence development matrix are complete and verified. Occurrence full QA preparation is complete; A100
 inference/evaluation remains pending. The development revision does not show
 a reliable gain. Immutable scientific source is 068d670; execution adapters
 have separate recorded hashes. The ten-page checkpoint report is available
@@ -125,3 +125,10 @@ known regression inspected by the agent, not a human evaluation or error rate.
 CPU collector 63668 runs after the two full evaluators end, checks all bound
 source hashes, and packages score artifacts within the transfer limit. Its
 collection manifest reports missing or mismatched artifacts as failures.
+
+
+CPU preparation63612 completed. The [manifest verification](full-preparation-verification.json)
+confirms3,430 EgoSchema and540 Video-MME question-condition inputs, zero budget
+shortfalls/export deletions, and502 byte-identical reused encoder arrays. A100
+array63660 has passed its afterok gate and is in cloud startup. No new full-test
+score is available at this checkpoint.

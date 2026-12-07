@@ -3091,3 +3091,10 @@ or polling deadline and does not publish conclusions or launch new experiments.
 Human-facing report text and rendered figures still require agent inspection.
 Added the A_cue control to the future full primary summary alongside U and AV_v2;
 all V/AV/P0/P1 results remain in the full per-example artifacts.
+
+
+Verified CPU63612 completion through OOD, both dataset completion markers and
+its released afterok dependency. Downloaded and hashed both export/reuse
+manifests:3,430 EgoSchema and540 Video-MME combinations, zero shortfalls or
+export deletions,502 matching arrays. GPU work remains in cloud startup; no
+new full-test scores are inferred from this successful preparation.

@@ -103,7 +103,7 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "c12m85-a100-1",
       "dependency": "afterok:63483",
-      "state": "submitted"
+      "state": "queued/cloud startup at 2026-12-07 21:24 UTC; no inference log yet"
     },
     {
       "job_id": 63529,
@@ -187,9 +187,10 @@
       "account": "csci_ga_2271-2026fa",
       "partition": "n2c48m24",
       "dependency": "afterany:63518",
-      "state": "submitted",
+      "state": "completed in OOD; afterok dependency released",
       "source_sha": "068d670cdc3bc0ef0081809b83387e55dbedb095",
-      "adapter_sha256": "d95eef45c53d6244d99aa5e91eeb91fc2937ff39e78fcc8caba56822eb4885b1"
+      "adapter_sha256": "d95eef45c53d6244d99aa5e91eeb91fc2937ff39e78fcc8caba56822eb4885b1",
+      "validation": "Both CACHED_SELECTION_COMPLETE markers; 3430 Ego and 540 Video-MME exported combinations; 502 reused embedding arrays. Full accounting follows collector."
     },
     {
       "job_id": 63660,
@@ -200,7 +201,7 @@
       "partition": "c12m85-a100-1",
       "dependency": "afterok:63612",
       "array": "0-8%6",
-      "state": "submitted",
+      "state": "queued/cloud startup at 2026-12-07 21:24 UTC; no inference log yet",
       "replaces": 63524
     },
     {

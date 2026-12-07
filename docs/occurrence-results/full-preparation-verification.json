@@ -1,0 +1,53 @@
+{
+  "scope": "completed CPU preparation manifests; GPU answering and full score verification still pending",
+  "datasets": {
+    "ego-heldout": {
+      "questions": 490,
+      "conditions": [
+        "U-matched",
+        "V-coverage-flat",
+        "V-coverage-hierarchical",
+        "V-occurrence-flat",
+        "V-occurrence-hierarchical",
+        "V-weighted-occurrence-flat",
+        "V-weighted-occurrence-hierarchical"
+      ],
+      "exported_question_condition_rows": 3430,
+      "reused_embedding_arrays": 490,
+      "shortfalls": 0,
+      "export_deletions": 0,
+      "manifest_sha256": {
+        "qa-export.json": "a000ee4b9f2e2bd729271d8240ba420891ea5619f2cd090ba39fd56ef742c923",
+        "embedding-reuse.json": "2d24617441c0d0bdc3ed04241324657e36f28d9d146d255dd5345e902ea00859"
+      }
+    },
+    "video-mme": {
+      "questions": 36,
+      "conditions": [
+        "AV-coverage-flat",
+        "AV-coverage-hierarchical",
+        "AV-occurrence-flat",
+        "AV-occurrence-hierarchical",
+        "AV-weighted-occurrence-flat",
+        "AV-weighted-occurrence-hierarchical",
+        "AV_v2-shared",
+        "A_cue-shared",
+        "U-matched",
+        "V-coverage-flat",
+        "V-coverage-hierarchical",
+        "V-occurrence-flat",
+        "V-occurrence-hierarchical",
+        "V-weighted-occurrence-flat",
+        "V-weighted-occurrence-hierarchical"
+      ],
+      "exported_question_condition_rows": 540,
+      "reused_embedding_arrays": 12,
+      "shortfalls": 0,
+      "export_deletions": 0,
+      "manifest_sha256": {
+        "qa-export.json": "6d3a624d574c31a63a2e0234188651c275f92769ede8867347c85a62a01a789e",
+        "embedding-reuse.json": "fbaaae45dcdd7ab8ceb87e16bd9f59b7446c8792769713910b6c429f834ed90d"
+      }
+    }
+  }
+}
