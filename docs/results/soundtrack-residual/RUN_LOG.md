@@ -481,3 +481,19 @@ Reading (descriptive; the metric shares AV_sr's tagger and concept-sound pairs, 
 
 Files: `eval/dialogue_redundancy.json`, `eval/sound_redundancy.json` in the test experiment directory;
 summary script `$SR_ROOT/reports/sr_test_redundancy.py`.
+
+## AV vs audio-only analysis (2026-12-08, descriptive, after the freeze)
+
+Script `docs/results/soundtrack-residual/analysis/av_vs_audio_diagnostics.py` (0d887cb), run on the Burst
+CPU session; output `$SR_ROOT/reports/av_vs_audio.json`. Write-up: Claude Doc "Test-run analysis: can AV beat
+audio-only selection?" (https://claude.ai/artifact/X4Rw5DeYVhcXA4VtkzXFXB).
+
+- Part A (test, read-only) reproduces every frozen selector F1. Picks in pauses fitting 12+ words hit 51-61%
+  for all selectors; A_cue and AV_v2 put 84% of picks there, AV_sr_flat 71%. Re-weighting AV_sr_flat's per-length
+  hit rates to AV_v2's mix closes about 60% of its precision gap. AV_v2 picks are within 2 s of an A_cue pick 77%
+  of the time. Human AD starts: median 6.3 s after speech ends, 36% within 2 s, 7.5% inside speech.
+- Post-hoc test comparisons with A_cue (movie-clustered bootstrap, seed 0): AV_v2 +0.032 [+0.003, +0.063]
+  (Wilcoxon p 0.081); AV_sr_flat -0.020 [-0.074, +0.036]; V_sr_flat -0.020 [-0.071, +0.032].
+- Part B (dev only, 10 clips; weight 0 reproduces A_cue 0.488, AV_v2 0.483, AV_sr_flat 0.381):
+  AV_sr_flat + w*GF: 0.381 / 0.380 / 0.405 / 0.395 (w = 0 / 0.25 / 0.5 / 1);
+  A_cue + lam*SRinfo: 0.488 / 0.498 / 0.489 / 0.473; AV_v2 + lam*SRinfo: 0.483 / 0.452 / 0.467 / 0.449.
