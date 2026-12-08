@@ -1168,3 +1168,14 @@ source `0718eb3` plus the uploaded config (sha256 `79f1a49e…`). Outputs under
 Job 63976 COMPLETED 0:0 (14 min on 2 A100s, 27 requeues from boot failures); 380
 of 380 captions. Failures fall 12 to 8 (P0) and 14 to 8 (P1) with gap fit 0.5.
 Results: `docs/results/av-gap-fit-dev/captions/`. No jobs from this work remain.
+
+### 2026-12-08: AV headroom tuning (`av_headroom_tuning_v1`, development only)
+
+CPU job 67052 (`n2c48m24`, account pg2963), source `8702164`. AV grid: nse
+{-0.5, 0.5}, sc {0.5, 1.0}, gap fit {0, 0.25, 0.5, 1.0}; objective is macro F1
+minus 0.05 times the share of moments with room for under 6 words (values from
+`reframed_dev_av_v2.toml`). No GPU, no test clips, no frozen config change.
+
+**67052 COMPLETE (exit 0).** Best: gap fit 0.25, F1 0.492; cross-validated held-out
+0.481 against 0.483 frozen. No reason to change weights. Results:
+`docs/results/av-headroom-tuning-dev/`.

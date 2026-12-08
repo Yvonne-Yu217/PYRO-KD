@@ -1795,3 +1795,9 @@ source paths; it now records copies kept in the output root and refuses a change
 rerun before writing anything. Added `tests/test_shell_syntax.py` and one bridge
 test. Existing frozen bridges were not modified. The setup script was syntax
 checked only, not run on the cluster.
+
+**Headroom tuning (8 December):** after pushing the fixes as `8702164`, the agent
+chose a CPU-only development tuning (Prajanya did not name an experiment) and ran
+job 67052. The frozen point reproduced its recorded F1. Tuning did not improve on
+the frozen weights under cross-validation. `tune()` still accepts `ok_degraded`
+selections, so that reproduction is the evidence the audio cues loaded.
