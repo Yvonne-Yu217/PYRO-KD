@@ -1118,3 +1118,53 @@ checkout of branch `prajanya/av-gap-fit-check` (record its SHA):
 Output: `<output_root>/av_gap_fit_check_v1/eval/av_gap_fit_check.json`. Sanity
 condition: `AV_gf0.0` macro F1 reproduces 0.4834 from
 `docs/verification/development-cv-evidence.json`.
+
+### 2026-12-07 later: first run on real data is INVALID
+
+Access to Yvonne's development dataset and caches was verified from pg2963
+(10 clips, 110 links, no unreadable file). CPU Jupyter job 63669 ran source
+`0718eb3` with pg2963's `wdia-env` and was cancelled afterwards. Output:
+`/scratch/pg2963/pyro-av-gap-fit-check/experiments/av_gap_fit_check_v1/eval/av_gap_fit_check.json`.
+
+Do not use it. All 10 clips reported `stale_audio_cues`, so every selector ran
+without audio cues; frozen AV scored 0.3999, not the recorded 0.4834. WAV and
+VAD stamps match, and 6 of 7 recorded cue sources verify. The seventh,
+`/home/yy5919/PYRO-KD/outputs/verification/reframed-dev-speech-cues.json`
+(sha256 recorded in each `audio_cues.json`), is not readable by pg2963.
+
+Next action: get a readable copy of that file, verify its hash, build a
+pg2963-owned bridge that points at the copy (Yvonne's files unchanged), and
+rerun as `av_gap_fit_check_v2` with the script that rejects `ok_degraded`.
+
+
+### 2026-12-07: AV gap-fit check v2 COMPLETE (supersedes the next action above)
+
+CPU job 63713, source `0718eb3`, exit 0, all statuses `ok`, then cancelled; no
+GPU. Frozen AV 0.4834 and A_cue 0.5137 reproduce the recorded development F1.
+Gap fit 0.5 gives F1 0.4806 and 10 tight moments against 17. Results and
+commands: `docs/results/av-gap-fit-dev/`. Open question: whether fewer tight
+moments reduces caption failures (not run; needs GPU generation on dev).
+
+### 2026-12-07: AV gap-fit caption test (`reframed_dev_av_gapfit_captions_v1`)
+
+Plan: `docs/AV_GAP_FIT_CAPTION_PLAN.md`, approved by Prajanya. Account pg2963,
+source `0718eb3` plus the uploaded config (sha256 `79f1a49e…`). Outputs under
+`/scratch/pg2963/pyro-av-gap-fit-check/`. Jobs, registered as submitted:
+
+- 63737: model download (CPU, `n2c48m24`), submit directory `pyro-av-gap-fit-check/jobs`.
+- 63746: GPU smoke test, 4 moments per run (`c12m85-a100-1`, 1 GPU).
+- 63746 cancelled at Prajanya's request: two cloud nodes (b-19-76, b-19-146) never
+  finished booting; no code ran.
+- 63831: one job, 4-moment smoke gate then the full 380 captions
+  (`c12m85-a100-1`, 45 min, requeue-safe, excludes the two nodes above).
+- 63831 cancelled: never started (many A100 nodes cycling through the 10-minute
+  boot limit). A `g2-standard-12` submission was rejected for this account; no job.
+- 63976: same smoke-gated job on `c24m170-a100-2` (2 GPUs, 30-minute limit, at most
+  1 GPU-hour). Both arms run in this one job, so the comparison is unaffected.
+
+
+### 2026-12-08: AV gap-fit caption test COMPLETE
+
+Job 63976 COMPLETED 0:0 (14 min on 2 A100s, 27 requeues from boot failures); 380
+of 380 captions. Failures fall 12 to 8 (P0) and 14 to 8 (P1) with gap fit 0.5.
+Results: `docs/results/av-gap-fit-dev/captions/`. No jobs from this work remain.

@@ -1,0 +1,82 @@
+# Development-only caption test of AV's gap-fit weight (docs/AV_GAP_FIT_CAPTION_PLAN.md).
+# Settings follow reframed_local_dev_pilot.toml; only the matrix, the second AV
+# selector and the model location differ. No API model. Set PYRO_CACHE,
+# PYRO_OUTPUTS and PYRO_QWEN (a local snapshot of revision cc594898).
+
+[experiment]
+name = "reframed_dev_av_gapfit_captions_v1"
+seed = 0
+task = "ad"
+allow_test = false            # tune and iterate on dev only
+
+[dataset]
+name = "reframed"
+# HF layout (data/mtg-ad) or the Globus copy, e.g. MTG_AD_ROOT=/scratch/<netid>/mtg-ad-transfer/mtg-ad
+root = "${REFRAMED_ROOT:-/scratch/yy5919/pyro-kd-derived/datasets/reframed}"
+split = "validation"
+subset = "dev"                # the 10 fixed dev videos; "all" = 332 validation videos
+splits_config = "configs/reframed_splits.json"
+
+[paths]
+cache_root = "${PYRO_CACHE:-/scratch/yy5919/pyro-kd-derived/cache/reframed-pr22-bridge}"
+output_root = "${PYRO_OUTPUTS:-/scratch/yy5919/pyro-resume-results}/experiments"
+
+[k_rule]
+# K = max(1, round(rate * minutes)); the rate comes from splits_config when unset.
+
+[selection]
+tolerance_seconds = 2.0
+duration_slack_seconds = 1.0
+num_frames = 4                # held constant: 4 frames across 2 s
+span_seconds = 2.0
+
+[matrix]
+selectors = ["AV", "AV_gf05"]
+priors = ["P0", "P1"]
+models = ["qwen"]
+
+[models.qwen]
+backend = "hf_vlm"
+model = "${PYRO_QWEN:-/scratch/pg2963/hf_cache/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5}"
+batch_size = 1
+request_batch = 1
+attn_impl = "sdpa"
+
+[generation]
+max_new_tokens = 128
+temperature = 0.0             # held constant
+word_limit_policy = "flag"
+timeline = true              # proposal core context; ablation 5 varies it
+timeline_window_seconds = 30.0
+exemplars_path = "${PYRO_P1:-/scratch/yy5919/pyro-kd-derived/prompts/reframed-train-p1.json}"
+
+[evaluation]
+baseline = "AV"
+resamples = 10000
+tts_words_per_second = 2.5    # base TTS rate; rendered at 1.2x = 3 words/s, matching the word cap
+tts_speed = 1.2
+text_metrics = ["bertscore", "sentence_cosine", "clip_text"]
+
+[ablations]
+enabled = []   # "3" needs the Whisper-tag cue set; "7" belongs on long videos
+nse_magnitude = 0.5
+
+[ablations.timeline]          # ablation 5: set after the selector-only results pick the top selector
+selector = "AV"
+model = "qwen"
+audio_native_model = "omni"
+prior = "P0"
+
+[selectors.AV]
+base = "AV"
+[selectors.AV.options.weights]
+gf = 0.0
+nse = 0.5
+sc = 1.0
+
+[selectors.AV_gf05]
+base = "AV"
+[selectors.AV_gf05.options.weights]
+gf = 0.5
+nse = 0.5
+sc = 1.0

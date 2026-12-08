@@ -71,3 +71,35 @@ def test_bridge_records_the_speech_cue_method_that_actually_ran(tmp_path):
     assert record['config']['sc']['deictic']['phrases'] == list(DEICTIC_PHRASES)
     assert 'semantic_threshold' not in json.dumps(record['config'])  # the native settings are gone
     assert record['config']['nse'] == merged_config(None)['nse']
+
+
+def test_bridge_records_its_own_source_copies(tmp_path, monkeypatch):
+    import pytest
+    from scripts import bridge_hpc_audio_caches as script
+
+    private = tmp_path / 'private'
+    private.mkdir()
+    splits = private / 'splits.json'
+    splits.write_text('{}')
+    cues = private / 'cues.json'
+    cues.write_text(json.dumps({'complete': True, 'split_sha256': script.sha(splits), 'videos': [{'video_id': 'v'}]}))
+    (tmp_path / 'cache' / 'v').mkdir(parents=True)
+    out = tmp_path / 'out'
+    monkeypatch.setattr(script, 'frozen_video_ids', lambda *_: ['v'])
+    monkeypatch.setattr(script, 'bridge', lambda *_: {'events': [], 'speech_cues': [], 'bridge_sources': {}})
+    monkeypatch.setattr(script, 'write_cues', lambda d, r: (d / 'audio_cues.json').write_text(json.dumps(r)))
+    argv = ['bridge', '--cache-root', str(tmp_path / 'cache'), '--speech-cues', str(cues),
+            '--splits', str(splits), '--output-root', str(out)]
+    monkeypatch.setattr('sys.argv', argv)
+
+    script.main()
+    sources = json.loads((out / 'v' / 'audio_cues.json').read_text())['bridge_sources']
+    assert {Path(s).parent for s in sources} == {out.resolve()}
+    assert all(script.sha(s) == digest for s, digest in sources.items())
+    script.main()  # unchanged inputs: rerun is a no-op
+
+    kept = (out / 'source-speech-cues.json').read_bytes()
+    cues.write_text(cues.read_text() + '\n')
+    with pytest.raises(ValueError, match='new output-root'):
+        script.main()
+    assert (out / 'source-speech-cues.json').read_bytes() == kept

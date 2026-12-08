@@ -305,7 +305,7 @@ audio_native_model = "m2"
 
     def test_06b_av_gap_fit_check_is_dev_only_and_counts_tight_picks(self):
         from scripts.check_av_gap_fit import check, main
-        from src.experiments.data import load_records
+        from src.experiments.data import clear_context_cache, load_records
 
         cfg = cfgmod.load_config(self.config)
         records = [r for r in load_records(cfg) if r.video_id != "noaudio"]
@@ -320,6 +320,16 @@ audio_native_model = "m2"
         self.assertTrue((self.out / "gapfit" / "eval" / "av_gap_fit_check.json").is_file())
         with self.assertRaises(ConfigError):
             check(cfg, load_records(cfg))  # a video without VAD fails the run instead of being skipped
+        cues = self.cache_root / "talky" / "audio_cues.json"
+        saved = cues.read_text()
+        cues.unlink()
+        clear_context_cache()
+        try:
+            with self.assertRaisesRegex(ConfigError, "ok_degraded"):
+                check(cfg, records)  # selecting without audio cues must not pass as a result
+        finally:
+            cues.write_text(saved)
+            clear_context_cache()
         with self.assertRaises(ConfigError):
             check(cfgmod.apply_overrides(cfg, ['dataset.split="test"']), records)
 

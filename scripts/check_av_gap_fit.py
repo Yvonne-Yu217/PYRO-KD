@@ -68,8 +68,9 @@ def check(cfg: dict, records) -> dict:
         speech = [tuple(s) for s in ctx.audio_features.get("speech", [])]
         for label in VARIANTS:
             sel = run_selector(spec_for(label), ctx, k)
-            if sel.status not in ("ok", "ok_degraded"):
-                raise ConfigError(f"{record.video_id}: {label} returned {sel.status}")
+            # "ok_degraded" means the audio cues were rejected or absent; the comparison is about them.
+            if sel.status != "ok":
+                raise ConfigError(f"{record.video_id}: {label} returned {sel.status}; {ctx.missing}")
             words = [word_limit_for_gap(available_gap(t, speech, ctx.duration)) for t in sel.times]
             rows.append({
                 "video_id": record.video_id, "variant": label, "status": sel.status, "requested": k,

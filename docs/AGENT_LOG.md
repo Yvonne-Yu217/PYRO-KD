@@ -1761,3 +1761,37 @@ was its relocated-checkout test, where the symlinked interpreter could not
 import `websocket`. `tests/test_experiment_integration.py` passed 16 of 16 on
 synthetic data. The check has not run on real data because pg2963 cannot read
 the development caches.
+
+**Mistake and correction (same day):** the check accepted `ok_degraded`
+selections, so a first real run without audio cues exited 0 and printed
+plausible numbers. The sanity comparison with 0.4834 exposed it. The script now
+fails on any status but `ok`, with a test. A broad `find` over the shared folder
+also ran past its timeout and was stopped.
+
+
+**Completion:** Yvonne copied the missing cue source and made the dataset and
+caches readable. The agent wrote `scripts/redirect_cue_source.py` with two
+tests, verified the copy's sha256 against all 10 cue records, and reran at
+`0718eb3` (CPU job 63713). Frozen AV and A_cue reproduced their recorded
+development F1. No captions were generated, so the effect on caption failures
+remains unverified.
+
+**Planning (same day):** from the existing development captions the agent found
+that moments with room for under 6 words failed far more often, and wrote
+`docs/AV_GAP_FIT_CAPTION_PLAN.md`. No job or model download was started.
+
+**Caption test (7-8 December):** Prajanya approved the plan and asked for the
+stuck job to be cancelled, debugged and rerun. The agent found many A100 nodes
+failing to boot, saw an L4 submission rejected for the account, and moved to two
+A100s. Job 63976 completed 380 captions. Failures fell 12 to 8 (P0) and 14 to 8
+(P1), within the predicted ranges, on 10 development clips. Only 48 of 95 captions
+match the pilot word for word under each prompt, so settings are compared within
+the run. Captions were not rated.
+
+**Bug fixes (8 December):** Prajanya asked to fix the two open bugs and push to
+main. `hpc/setup_env.sh` did not parse: an apostrophe in a comment ended the
+quoted container command. `scripts/bridge_hpc_audio_caches.py` recorded private
+source paths; it now records copies kept in the output root and refuses a changed
+rerun before writing anything. Added `tests/test_shell_syntax.py` and one bridge
+test. Existing frozen bridges were not modified. The setup script was syntax
+checked only, not run on the cluster.
