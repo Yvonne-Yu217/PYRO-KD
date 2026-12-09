@@ -10,12 +10,12 @@ Status values: `planned`, `hold`, `running`, `done`, `failed`, `dropped`.
 
 ## Rules
 
-- **Tuning set** (`tune`): REFRAMED validation minus the 10 dev clips (86 clips), membership in
-  `configs/reframed_tune_splits.json` (new file; `configs/reframed_splits.json` stays untouched).
+- **Tuning set** (`tune`): REFRAMED validation minus the 10 dev clips (84 eligible clips), membership in
+  `configs/reframed_sweep_splits.json` (`clips`; `configs/reframed_splits.json` stays untouched).
   Add seeded train clips only if 86 cannot separate the finalists.
 - **Dev** (10 clips): sanity check only; T00 must reproduce the frozen numbers.
 - **test-v2**: the REFRAMED test clips not in the frozen 30 (up to 61), same selection rule as the
-  frozen test, membership in `configs/reframed_test_v2_splits.json`. Frozen before any tuning
+  frozen test, membership in `configs/reframed_sweep_splits.json` (`test.video_ids`). Frozen before any tuning
   result is read; run once, after the freeze below.
 - **Frozen 30 test**: not rerun for selection decisions; may be reported for continuity only.
 - Timing is chosen by selector-only macro F1 (±2 s) with movie-grouped 5-fold cross-validation on
@@ -28,11 +28,13 @@ Status values: `planned`, `hold`, `running`, `done`, `failed`, `dropped`.
 
 | ID | Task | Status | Job / commit | Notes |
 |---|---|---|---|---|
-| S0.1 | Merge main's HPC setup fixes (cb950ec) into this branch | planned | | `setup_env.sh` parse fix and own-env install |
-| S0.2 | Write `reframed_tune_splits.json` (86 val clips) | planned | | seeded, excludes dev 10 |
-| S0.3 | Write `reframed_test_v2_splits.json` (unused test clips) | planned | | check AD + subtitle availability, movie overlap with frozen 30 |
-| S0.4 | Cache tune set (VAD 6.2.3, Whisper, cues, CLIP, AST) | planned | | CPU, ~2.4 min/clip; pattern `hpc/slurm/sr_prepare_dev_vad623.sbatch` |
-| S0.5 | Cache test-v2 (same pipeline) | planned | | no outcomes read |
+| S0.1 | Merge main's HPC setup fixes (cb950ec) into this branch | done | d778900 | `setup_env.sh` parse fix and own-env install |
+| S0.2 | Tuning set in `configs/reframed_sweep_splits.json` (`clips`, subset dev) | done | `scripts/make_sweep_splits.py` | 84 clips (94 eligible − 10 dev), 10 movies, all shared with dev |
+| S0.3 | test-v2 in `configs/reframed_sweep_splits.json` (`test.video_ids`, subset test_sample) | done | `scripts/make_sweep_splits.py` | 61 clips; select_test over all 91 reproduces the frozen 30 first; same 10 movies as frozen 30 |
+| S0.4 | Cache tune set (VAD 6.2.3, Whisper, cues, CLIP, AST) | planned | | `hpc/slurm/sr_prepare_sweep.sbatch` SWEEP_SUBSET=dev |
+| S0.5 | Cache test-v2 (same pipeline) | planned | | SWEEP_SUBSET=test; no outcomes read |
+| S0.7 | Download Qwen3-VL-8B, InternVL3.5-8B-HF, Qwen3-VL-30B-A3B | planned | | `hpc/slurm/sr_download_vlms.sbatch` |
+| S0.8 | Dev smoke: 4 models × U/A_cue/AV_v2, 10 dev clips | planned | | `configs/experiments/sweep_dev_vlm_smoke.toml` |
 | S0.6 | Dev sanity: T00 reproduces the dev selector-only F1 recorded in the soundtrack-residual RUN_LOG for A_cue and AV_v2 on the same caches | planned | | |
 
 ## Stage A: timing and selector variants (CPU, selector-only F1 on `tune`)

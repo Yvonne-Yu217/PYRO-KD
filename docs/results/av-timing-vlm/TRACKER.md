@@ -34,9 +34,10 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 - ✅ Tag our best branch and push the tag
 - ✅ Create the working branch and the run matrix
-- ⬜ Bring in main's HPC setup fixes (S0.1)
-- ⬜ Pick the tuning clips: 86 REFRAMED validation clips that aren't dev clips (S0.2)
-- ⬜ Pick the fresh test clips (test-v2): unused REFRAMED test clips (S0.3)
+- ✅ Bring in main's HPC setup fixes (S0.1); all 659 unit tests pass
+- ✅ Pick the tuning clips: **84** REFRAMED validation clips (2 lack AD or subtitles), 202 min (S0.2)
+- ✅ Pick the fresh test clips (test-v2): the **61** unused REFRAMED test clips, 155 min (S0.3). Both in `configs/reframed_sweep_splits.json`
+- ⬜ Download the new VLMs (Qwen3-VL-8B, Qwen3-VL-30B-A3B, InternVL3.5-8B) on Burst
 - ⬜ Compute audio/visual features for the tuning clips on Burst (S0.4)
 - ⬜ Compute features for the test-v2 clips on Burst (S0.5)
 - ⬜ Check that the 10 dev clips still give the old numbers (S0.6)
@@ -51,6 +52,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 ## Step 2: Models on the fresh test set
 
 - ⬜ Score the frozen picks once, with no model (B0): **this is the main result**
+- ⬜ Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips)
 - ⬜ Qwen2.5-VL-7B, our current model (B1)
 - ⬜ Qwen3-VL-8B (B2)
 - ⬜ Qwen3-VL-30B-A3B, needs 2 GPUs (B3)
@@ -84,6 +86,8 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 | Frozen test, AV_sr_flat timing F1 | 0.465 | same |
 
 ## Notes and blockers
+
+- REFRAMED validation and test each cover only **10 movies**. The tuning clips share movies with the dev clips, and test-v2 shares movies with the frozen 30 (different clips). Results generalize across clips, not across new movies.
 
 - Burst login is yours: run `./burst --profile cv auth-web` in `~/NYU-burst-OOD-connect-for-agents` when a step needs the cluster.
 - GPU jobs waiting in the queue have been cancelled on the hour; resubmit if one hasn't started by then.

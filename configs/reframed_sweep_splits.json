@@ -1,0 +1,672 @@
+{
+  "dataset": "igorsterner/reframed",
+  "seed": 0,
+  "selection": "select_test rule (movie-balanced-binary-availability-v2) over the whole split",
+  "frozen_splits_sha256": "96bc45bab00287e11423f5eef68083a389349253ca49c0d67f64a2a63f5e22c6",
+  "metadata_sha256": {
+    "validation.jsonl": "30e8e2fce70d36d9caed78d31ecbc38c85042c04d70d00064d3a8ef056b80a46",
+    "test.jsonl": "1e641456d72b953da4fbea8c539d0879fdbc3125d8afba3256be929c086aeb86"
+  },
+  "script": "scripts/make_sweep_splits.py",
+  "split": "validation",
+  "use": "AV timing x VLM sweep. clips = tuning set (subset dev); test = test-v2 (subset test_sample), run once after the sweep freeze",
+  "k_rule": {
+    "formula": "K = max(1, round(rate_per_minute * video_duration / 60))",
+    "rate_per_minute": 5.0,
+    "source": "median merged US AD descriptions/min on validation (merge gap 0.5 s)"
+  },
+  "tune": {
+    "eligible_in_split": 94,
+    "excluded_dev_ids": [
+      "CxWby8RuUwU6",
+      "HfOMXYYPG5nx",
+      "KqNcAcZWNijZ",
+      "QP7CsuF86J2V",
+      "XW8ibMVLyUUG",
+      "eFTqT0_Z632j",
+      "l5lLQICPOcnb",
+      "nhzM_vBuMrVq",
+      "q78W0DyIxH79",
+      "v2gCnXXTSp6W"
+    ],
+    "movies_shared_with_dev": 10,
+    "num_clips": 84,
+    "num_movies": 10,
+    "per_movie_counts": {
+      "tt0097576": 9,
+      "tt0105236": 11,
+      "tt0119528": 8,
+      "tt0905372": 8,
+      "tt1038919": 9,
+      "tt1190080": 9,
+      "tt1282140": 6,
+      "tt1285016": 9,
+      "tt1568346": 8,
+      "tt1650062": 7
+    },
+    "total_minutes": 201.9
+  },
+  "test": {
+    "split": "test",
+    "selection": "select_test rule (movie-balanced-binary-availability-v2) over the whole split; frozen 30 removed",
+    "selection_version": "movie-balanced-binary-availability-v2",
+    "eligible_in_split": 91,
+    "excluded_frozen_test_ids": [
+      "zM3TiMkJ_DDZ",
+      "cWQi172fc4_p",
+      "FCskdO_WFQ5e",
+      "9TqVTYpf_Ndy",
+      "Wy_AaNCfzc_o",
+      "mrEfJcER6AYY",
+      "LbrAzd5kfvof",
+      "Fz8lDj3lgV58",
+      "XqL_Exul9JqE",
+      "EdbtrdK5gZSC",
+      "URJKJijOnEs_",
+      "_ZtvoOooXix5",
+      "VdeBUxmW0K_A",
+      "O_BiVwxyF17a",
+      "_Iiy7W4NNteS",
+      "5G21L0_TC5K4",
+      "_BjchgrAWAxM",
+      "1Q_Xlv2OQWsy",
+      "jdaGqC2tmFl8",
+      "Bdg9hvz4obAD",
+      "ml1BV2SPaFSF",
+      "eqaPWbz_gqD8",
+      "sDMuBUgC6SgW",
+      "Y_VUFhPLVeJN",
+      "yG0zJls2UJJe",
+      "g8ew63BIIwEe",
+      "SPFnjwnUECib",
+      "mgjX94dRCtNB",
+      "Bz9iXZc3QVHs",
+      "LnKORjoJDRZe"
+    ],
+    "movies_shared_with_frozen_test": 10,
+    "video_ids": [
+      "ifLGNx4ARbRx",
+      "DcyGej9_7VcJ",
+      "r5LDWgwFmQYH",
+      "W_AA5DI6kqIP",
+      "NDz02ajS2Rkx",
+      "1qNeGCriI1zR",
+      "Yb2imFBlHKkp",
+      "8hTRc4sY_MLG",
+      "iej4pOjaYQM8",
+      "_VtrRZ5QgIPl",
+      "1jUZEIy5W7Oj",
+      "2MskCuKvTIVF",
+      "Qf9tl5ffpfh1",
+      "lG1YO2oNHjFG",
+      "K_oHwNZ0u42s",
+      "nhG3fu2CQLE0",
+      "XdtHVwU5UhXh",
+      "86WPq2MTHVms",
+      "P7mvG8BBbdUn",
+      "APF8HxVbjFWp",
+      "FVI9F1edgivI",
+      "koGw8kwcTE_S",
+      "rzPr6enlk1HY",
+      "MhT4OC8rnG16",
+      "U9_h_YTynZD9",
+      "SEVIl1xBd4_G",
+      "QdezEvVFvPfS",
+      "JLrrXmz1jny5",
+      "KUYp9gIi_8Mn",
+      "VFICKPoEv4un",
+      "kFe4yFMenJ4U",
+      "FCYNP17ZXmZ6",
+      "RtFYAMYk4oVG",
+      "sJYA7BdLr2IY",
+      "jWkK_dmWy_os",
+      "3SJm97MCmVn3",
+      "fuYi58aHF8iJ",
+      "ZxWD_EH2krta",
+      "v044pDZlcIHc",
+      "GwdAydQFY6eK",
+      "TartBZGXcTHO",
+      "2Rj_PIReZfTm",
+      "6g86a6HnoDhj",
+      "l5Hlyecs4VHM",
+      "b_nMwJOBy2L3",
+      "dC4FTFDqv9ZR",
+      "W5eRO6mGx87p",
+      "LEnTWZueydM7",
+      "h147ZGqiXbxh",
+      "vfD_xqC6ALsb",
+      "DGNY5EBhZDpt",
+      "r4h4_Y4CSywP",
+      "ha2W_s4ezwRW",
+      "Kj54oLOHxXz6",
+      "UwybOKDynkyB",
+      "A_wwEOXq6hk6",
+      "Zmq9A7rdn_po",
+      "tKVIt0ZnSw5u",
+      "11g9_vcZpqZq",
+      "HZw4a0nkYFJK",
+      "00dL1VMQ4VmB"
+    ],
+    "num_clips": 61,
+    "num_movies": 10,
+    "per_movie_counts": {
+      "tt10655524": 5,
+      "tt11145118": 3,
+      "tt12261776": 6,
+      "tt12299608": 4,
+      "tt1448754": 6,
+      "tt1684562": 8,
+      "tt17024450": 7,
+      "tt21235248": 7,
+      "tt27534307": 8,
+      "tt5433140": 7
+    },
+    "total_minutes": 154.9
+  },
+  "clips": [
+    {
+      "video_id": "whuhnJDxMKfm",
+      "movie": "the-social-network",
+      "imdb_id": "tt1285016",
+      "video_duration": 167.58
+    },
+    {
+      "video_id": "z6AeY_y7Casa",
+      "movie": "the_girl_with_the_dragon_tattoo",
+      "imdb_id": "tt1568346",
+      "video_duration": 96.8
+    },
+    {
+      "video_id": "PqhL8UMMoOeQ",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 131.68
+    },
+    {
+      "video_id": "b7q123mpYWnG",
+      "movie": "2012",
+      "imdb_id": "tt1190080",
+      "video_duration": 194.05
+    },
+    {
+      "video_id": "nqDlpxBAZCCM",
+      "movie": "1220551-bounty_hunter",
+      "imdb_id": "tt1038919",
+      "video_duration": 158.5
+    },
+    {
+      "video_id": "UMBOdTivgjBj",
+      "movie": "liar_liar",
+      "imdb_id": "tt0119528",
+      "video_duration": 154.16
+    },
+    {
+      "video_id": "XgMvWYNAK0MA",
+      "movie": "indiana_jones_and_the_last_crusade",
+      "imdb_id": "tt0097576",
+      "video_duration": 133.75
+    },
+    {
+      "video_id": "A6Ld5Ma7Ahjt",
+      "movie": "super_8",
+      "imdb_id": "tt1650062",
+      "video_duration": 133.84
+    },
+    {
+      "video_id": "jn26MYplmLCv",
+      "movie": "the-social-network",
+      "imdb_id": "tt1285016",
+      "video_duration": 181.72
+    },
+    {
+      "video_id": "p9_3a61i_3Mb",
+      "movie": "the_girl_with_the_dragon_tattoo",
+      "imdb_id": "tt1568346",
+      "video_duration": 121.58
+    },
+    {
+      "video_id": "rZ9VFuAaiyaI",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 131.73
+    },
+    {
+      "video_id": "TkVtasBICkDs",
+      "movie": "2012",
+      "imdb_id": "tt1190080",
+      "video_duration": 218.01
+    },
+    {
+      "video_id": "u5vBn5QyUiTo",
+      "movie": "the_thing_2011",
+      "imdb_id": "tt0905372",
+      "video_duration": 150.03
+    },
+    {
+      "video_id": "q6Y7dRkuXm45",
+      "movie": "1220551-bounty_hunter",
+      "imdb_id": "tt1038919",
+      "video_duration": 93.97
+    },
+    {
+      "video_id": "JxcIFs5WBIbA",
+      "movie": "liar_liar",
+      "imdb_id": "tt0119528",
+      "video_duration": 167.05
+    },
+    {
+      "video_id": "sUMchD_JHx5L",
+      "movie": "indiana_jones_and_the_last_crusade",
+      "imdb_id": "tt0097576",
+      "video_duration": 133.12
+    },
+    {
+      "video_id": "quHbrSfM_ZTl",
+      "movie": "super_8",
+      "imdb_id": "tt1650062",
+      "video_duration": 133.68
+    },
+    {
+      "video_id": "LKwIuAitIDRV",
+      "movie": "easy-a",
+      "imdb_id": "tt1282140",
+      "video_duration": 154.04
+    },
+    {
+      "video_id": "rA5cozFfnpxf",
+      "movie": "the-social-network",
+      "imdb_id": "tt1285016",
+      "video_duration": 106.6
+    },
+    {
+      "video_id": "zlZYqzRVl2J1",
+      "movie": "the_girl_with_the_dragon_tattoo",
+      "imdb_id": "tt1568346",
+      "video_duration": 92.39
+    },
+    {
+      "video_id": "qPyuOQUNjItO",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 133.59
+    },
+    {
+      "video_id": "_caNP6_xeuR1",
+      "movie": "the_thing_2011",
+      "imdb_id": "tt0905372",
+      "video_duration": 93.81
+    },
+    {
+      "video_id": "oklxxsedTRZN",
+      "movie": "1220551-bounty_hunter",
+      "imdb_id": "tt1038919",
+      "video_duration": 117.24
+    },
+    {
+      "video_id": "4s1Byt82N9AC",
+      "movie": "indiana_jones_and_the_last_crusade",
+      "imdb_id": "tt0097576",
+      "video_duration": 130.08
+    },
+    {
+      "video_id": "ut_lU7BFS16_",
+      "movie": "super_8",
+      "imdb_id": "tt1650062",
+      "video_duration": 132.73
+    },
+    {
+      "video_id": "HUgrQ3A_eGu_",
+      "movie": "easy-a",
+      "imdb_id": "tt1282140",
+      "video_duration": 151.65
+    },
+    {
+      "video_id": "pGTigiBSius1",
+      "movie": "the-social-network",
+      "imdb_id": "tt1285016",
+      "video_duration": 177.42
+    },
+    {
+      "video_id": "GFENuPCg0fTs",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 133.59
+    },
+    {
+      "video_id": "nj1R0itm2vCs",
+      "movie": "2012",
+      "imdb_id": "tt1190080",
+      "video_duration": 178.54
+    },
+    {
+      "video_id": "rsBwiMHAkv_T",
+      "movie": "the_thing_2011",
+      "imdb_id": "tt0905372",
+      "video_duration": 135.4
+    },
+    {
+      "video_id": "Frnj7HVAdk7d",
+      "movie": "1220551-bounty_hunter",
+      "imdb_id": "tt1038919",
+      "video_duration": 207.8
+    },
+    {
+      "video_id": "SjxEVU6agBbA",
+      "movie": "liar_liar",
+      "imdb_id": "tt0119528",
+      "video_duration": 178.31
+    },
+    {
+      "video_id": "OyRfCyRbqaQr",
+      "movie": "super_8",
+      "imdb_id": "tt1650062",
+      "video_duration": 132.12
+    },
+    {
+      "video_id": "0uugA3DORcvR",
+      "movie": "easy-a",
+      "imdb_id": "tt1282140",
+      "video_duration": 157.94
+    },
+    {
+      "video_id": "K8avjR6U4Y0P",
+      "movie": "the-social-network",
+      "imdb_id": "tt1285016",
+      "video_duration": 148.93
+    },
+    {
+      "video_id": "JW0Yvfh6mTIr",
+      "movie": "the_girl_with_the_dragon_tattoo",
+      "imdb_id": "tt1568346",
+      "video_duration": 88.59
+    },
+    {
+      "video_id": "Qlq31vNSEYgf",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 133.79
+    },
+    {
+      "video_id": "IG5mGUxlEyym",
+      "movie": "2012",
+      "imdb_id": "tt1190080",
+      "video_duration": 161.29
+    },
+    {
+      "video_id": "q2qwjkeGrrwE",
+      "movie": "the_thing_2011",
+      "imdb_id": "tt0905372",
+      "video_duration": 172.43
+    },
+    {
+      "video_id": "48MOrym8iPKv",
+      "movie": "1220551-bounty_hunter",
+      "imdb_id": "tt1038919",
+      "video_duration": 113.78
+    },
+    {
+      "video_id": "rTo8_3qo6H75",
+      "movie": "liar_liar",
+      "imdb_id": "tt0119528",
+      "video_duration": 179.56
+    },
+    {
+      "video_id": "HGqlxBp59puh",
+      "movie": "indiana_jones_and_the_last_crusade",
+      "imdb_id": "tt0097576",
+      "video_duration": 130.5
+    },
+    {
+      "video_id": "GnnnJQPjFp4S",
+      "movie": "super_8",
+      "imdb_id": "tt1650062",
+      "video_duration": 134.56
+    },
+    {
+      "video_id": "tK4YWDe_CUBT",
+      "movie": "easy-a",
+      "imdb_id": "tt1282140",
+      "video_duration": 122.37
+    },
+    {
+      "video_id": "0Eagx4MJGnyD",
+      "movie": "the_girl_with_the_dragon_tattoo",
+      "imdb_id": "tt1568346",
+      "video_duration": 131.73
+    },
+    {
+      "video_id": "V4oD_XDsZALP",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 105.63
+    },
+    {
+      "video_id": "L6jmcLZ8BeGz",
+      "movie": "2012",
+      "imdb_id": "tt1190080",
+      "video_duration": 220.99
+    },
+    {
+      "video_id": "ug881vFqUOYe",
+      "movie": "the_thing_2011",
+      "imdb_id": "tt0905372",
+      "video_duration": 178.82
+    },
+    {
+      "video_id": "LsS7vKJQD2ij",
+      "movie": "1220551-bounty_hunter",
+      "imdb_id": "tt1038919",
+      "video_duration": 124.48
+    },
+    {
+      "video_id": "Y9co5wrrLEfd",
+      "movie": "liar_liar",
+      "imdb_id": "tt0119528",
+      "video_duration": 175.01
+    },
+    {
+      "video_id": "6Bpg1OpYOQWO",
+      "movie": "indiana_jones_and_the_last_crusade",
+      "imdb_id": "tt0097576",
+      "video_duration": 117.84
+    },
+    {
+      "video_id": "4BQnj4H0bMwX",
+      "movie": "easy-a",
+      "imdb_id": "tt1282140",
+      "video_duration": 93.0
+    },
+    {
+      "video_id": "q3jrMnxjIgfY",
+      "movie": "the-social-network",
+      "imdb_id": "tt1285016",
+      "video_duration": 177.47
+    },
+    {
+      "video_id": "ofdvX951xl2S",
+      "movie": "the_girl_with_the_dragon_tattoo",
+      "imdb_id": "tt1568346",
+      "video_duration": 106.33
+    },
+    {
+      "video_id": "i15vnD3dGwfB",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 133.75
+    },
+    {
+      "video_id": "RiCreDyuEkgn",
+      "movie": "2012",
+      "imdb_id": "tt1190080",
+      "video_duration": 179.82
+    },
+    {
+      "video_id": "pmdUUpTdfgR_",
+      "movie": "the_thing_2011",
+      "imdb_id": "tt0905372",
+      "video_duration": 142.99
+    },
+    {
+      "video_id": "_yXhIiznArCS",
+      "movie": "liar_liar",
+      "imdb_id": "tt0119528",
+      "video_duration": 180.4
+    },
+    {
+      "video_id": "aoSJ6hDZpV5S",
+      "movie": "indiana_jones_and_the_last_crusade",
+      "imdb_id": "tt0097576",
+      "video_duration": 135.26
+    },
+    {
+      "video_id": "adVWGcc7_J_V",
+      "movie": "super_8",
+      "imdb_id": "tt1650062",
+      "video_duration": 132.42
+    },
+    {
+      "video_id": "lInkGcvpHUYA",
+      "movie": "easy-a",
+      "imdb_id": "tt1282140",
+      "video_duration": 172.71
+    },
+    {
+      "video_id": "cwxPHjAmkpQU",
+      "movie": "the-social-network",
+      "imdb_id": "tt1285016",
+      "video_duration": 164.79
+    },
+    {
+      "video_id": "IWfhHWNv7m5N",
+      "movie": "the_girl_with_the_dragon_tattoo",
+      "imdb_id": "tt1568346",
+      "video_duration": 150.33
+    },
+    {
+      "video_id": "f0Hb_H9O8w19",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 133.75
+    },
+    {
+      "video_id": "D8h_90GtfzRW",
+      "movie": "2012",
+      "imdb_id": "tt1190080",
+      "video_duration": 145.22
+    },
+    {
+      "video_id": "kW5vvqPRg0mW",
+      "movie": "the_thing_2011",
+      "imdb_id": "tt0905372",
+      "video_duration": 155.78
+    },
+    {
+      "video_id": "_Hz44A2ZjE2V",
+      "movie": "1220551-bounty_hunter",
+      "imdb_id": "tt1038919",
+      "video_duration": 153.79
+    },
+    {
+      "video_id": "_lF5fsJVEJTo",
+      "movie": "liar_liar",
+      "imdb_id": "tt0119528",
+      "video_duration": 179.72
+    },
+    {
+      "video_id": "cHVzN4hQbVo4",
+      "movie": "indiana_jones_and_the_last_crusade",
+      "imdb_id": "tt0097576",
+      "video_duration": 132.87
+    },
+    {
+      "video_id": "5hmI4gYylyRD",
+      "movie": "super_8",
+      "imdb_id": "tt1650062",
+      "video_duration": 134.75
+    },
+    {
+      "video_id": "d7rw8fuixyd0",
+      "movie": "the-social-network",
+      "imdb_id": "tt1285016",
+      "video_duration": 185.88
+    },
+    {
+      "video_id": "klVz0el6OTvm",
+      "movie": "the_girl_with_the_dragon_tattoo",
+      "imdb_id": "tt1568346",
+      "video_duration": 66.11
+    },
+    {
+      "video_id": "Rh7WqzgjeydA",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 131.5
+    },
+    {
+      "video_id": "UJtgPUH_IolO",
+      "movie": "2012",
+      "imdb_id": "tt1190080",
+      "video_duration": 129.68
+    },
+    {
+      "video_id": "T9bfm2XbXjx_",
+      "movie": "the_thing_2011",
+      "imdb_id": "tt0905372",
+      "video_duration": 153.62
+    },
+    {
+      "video_id": "w0kenrhZOI0f",
+      "movie": "1220551-bounty_hunter",
+      "imdb_id": "tt1038919",
+      "video_duration": 188.25
+    },
+    {
+      "video_id": "SZ3nNJlVXIh6",
+      "movie": "liar_liar",
+      "imdb_id": "tt0119528",
+      "video_duration": 153.0
+    },
+    {
+      "video_id": "fdFr_ih2IPrU",
+      "movie": "indiana_jones_and_the_last_crusade",
+      "imdb_id": "tt0097576",
+      "video_duration": 133.05
+    },
+    {
+      "video_id": "mJwbSCdw94_E",
+      "movie": "the-social-network",
+      "imdb_id": "tt1285016",
+      "video_duration": 184.44
+    },
+    {
+      "video_id": "H__1sSCrb6JX",
+      "movie": "2012",
+      "imdb_id": "tt1190080",
+      "video_duration": 174.92
+    },
+    {
+      "video_id": "D4PeSSTP21X_",
+      "movie": "1220551-bounty_hunter",
+      "imdb_id": "tt1038919",
+      "video_duration": 60.65
+    },
+    {
+      "video_id": "w8eh5cW9FbzJ",
+      "movie": "indiana_jones_and_the_last_crusade",
+      "imdb_id": "tt0097576",
+      "video_duration": 123.35
+    },
+    {
+      "video_id": "YjxRBu__KINc",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 138.67
+    },
+    {
+      "video_id": "WLqn4nZLh_tm",
+      "movie": "reservoir_dogs",
+      "imdb_id": "tt0105236",
+      "video_duration": 132.38
+    }
+  ]
+}
