@@ -311,3 +311,20 @@ T11. Report both numbers; a model that respects the limit (or truncation, as in 
 
 - After the login: Stage C build 69576 failed (no pyarrow in the shared env); driver now uses a private overlay (96765ef). Resubmitted: build 69899 → C1 run 69900 → score 69901. B2 Qwen3-VL-8B: 69902 rf-v2, 69903 rf-b, 69904 mtg; C2 run 69905 → score 69906.
 - Stage C inputs built (69899): long 6 conditions × 36 questions / 12 videos, medium 6 × 126 / 42 videos → `outputs/sweep-qa/{long,medium}/inputs`. C1 (69900) and C2 (69905) running.
+
+### B1 result: Qwen2.5-VL-7B on MTG-AD test (69387; 1712 moments, 99 of 101 videos have moments)
+
+| pick set | generated F1 [95% CI] | errors | over word budget |
+|---|---|---|---|
+| U | 0.205 [0.181, 0.230] | 167 | 82 |
+| A_cue_T00 | 0.403 [0.372, 0.435] | 129 | 35 |
+| A_cue_T11 | 0.426 [0.393, 0.459] | 166 | 73 |
+| AV_v2_T00 | 0.453 [0.418, 0.486] | 126 | 39 |
+| AV_v2_T11 | **0.460** [0.425, 0.493] | 165 | 78 |
+| AV_pf_T11 | 0.409 [0.379, 0.439] | 137 | 59 |
+| O (oracle) | 0.744 [0.702, 0.783] | 119 | 38 |
+
+On MTG-AD the B0 picture carries through generation: AV_v2 beats A_cue at both timings (+0.050 at T00,
++0.034 at T11), and the 1 s delay still helps both despite roughly doubling over-budget captions
+(A_cue 35 → 73, AV_v2 39 → 78). Unlike test-v2, the placement gain here outweighs the budget loss.
+Status "incomplete" only reflects the 2 videos with no prepared moments (7C5bhTWdZec, Hnn8ytpOBGM), same as B0.
