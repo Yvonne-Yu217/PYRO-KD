@@ -36,7 +36,7 @@ Status values: `planned`, `hold`, `running`, `done`, `failed`, `dropped`.
 | S0.5b | Cache MTG-AD tuning 100 (`mtg-tune`) and test 101 (`mtg-test`), 2 shards each | running | 68969, 68970; 68972, 68973 → cues 68971, 68974 | copied from the transfer copy only; missing videos listed |
 | S0.6 | Dev sanity: T00 reproduces the dev selector-only F1 recorded in the soundtrack-residual RUN_LOG for A_cue and AV_v2 on the same caches (expect 0.505 / 0.518 on VAD 6.2.3) | done: 0.505 / 0.518 reproduced | 68981 | full sweep on dev 10 → `reports/sweep/timing-dev10.json`; dev numbers are not used for decisions |
 | S0.9 | Download Video-MME medium (42 videos) | running | 68982 | `configs/video_mme_medium_members.json` |
-| S0.10 | Cache Video-MME medium (multilingual Whisper as for long) | queued | 69016 (whisper dl), 69017-69019, cues 69020 | |
+| S0.10 | Cache Video-MME medium (multilingual Whisper as for long) | queued | 69016 (whisper dl, done), 69034-69036, cues 69037 | |
 
 ## Data (memberships fixed 2026-12-09, before any tuning result)
 
@@ -136,3 +136,4 @@ V_local apply; this compares VLMs as captioners, scored by QA accuracy from the 
 - rf-train-tune s0 (68963): 92/93 clips; bI5U5Jdpegbr returns 403 at the source and is dropped by sweep_available_splits (recorded as missing).
 - Smoke selection 68976 reproduced dev U 0.340 / A_cue 0.505 / AV_v2 0.518. Smoke generation for the new models was resubmitted after their weights finished downloading (68975): 69010 qwen3_8b, 69011 internvl35_8b, 69012 qwen3_30b; 68977 qwen25_7b still running.
 - Dev-10 timing sweep (68981, descriptive only, 10 clips): best A_cue T11 (delay 1 s) 0.525; best AV_v2 T07 0.531; AV_pf adds nothing over A_cue at λ ≤ 1. Not used for decisions.
+- Video-MME medium download 68982: 34/42 verified, 8 ranged-transfer failures; resumed as 69033 and caching re-chained (afterany; missing videos are recorded by sweep_available_splits). 69012 (qwen3_30b smoke) hit NODE_FAIL and was requeued by Slurm.
