@@ -175,3 +175,4 @@ Missing: bI5U5Jdpegbr (source 403), IwjGXASRbVHT, jjRceKpv6f6w (incomplete featu
 
 Preset weights (vn 0.5, memory_blend 0.25) are best on MTG (T11 0.489) and within 0.002 of the best on
 REFRAMED train (vn 0.5 / blend 0 at T11: 0.476 vs 0.474). No weight change is supported; A3 keeps the preset.
+- Smoke 69010 (qwen3_8b) failed: offline repo-ID lookup (pinned downloads leave no refs/main). Configs now load pinned snapshot paths; 69011/69012 cancelled; resubmitted as 69271 qwen3_8b, 69272 internvl35_8b, 69273 qwen3_30b. Done since: mtg-test s0, rf-val-tune s1, cues rf-testv2, vmme-long shards 2-3.
