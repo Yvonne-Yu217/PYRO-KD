@@ -40,6 +40,10 @@ def movies(root: Path | None) -> dict[str, str]:
     return {c.video_id: c.movie_id for split in ("train", "validation", "test") for c in load_split(root, split)}
 
 
+def fmt(p) -> str:
+    return "n/a (no differing clips)" if p is None else f"{p:.3g}"
+
+
 def mean(xs) -> float:
     xs = list(xs)
     return math.fsum(xs) / len(xs) if xs else float("nan")
@@ -95,7 +99,7 @@ def main() -> None:
               "|---|---|---|---|---|---|---|"]
     for r in rows:
         lines.append(f"| {r['contrast']} | {r['delta']:+.3f} | [{r['ci95'][0]:+.3f}, {r['ci95'][1]:+.3f}] | "
-                     f"{r['groups']} | {r['wins']}/{r['losses']} | {r['p']:.3g} | {r['p_holm']:.3g} |")
+                     f"{r['groups']} | {r['wins']}/{r['losses']} | {fmt(r['p'])} | {fmt(r['p_holm'])} |")
     args.output_md.write_text("\n".join(lines) + "\n")
     if args.output_json:
         args.output_json.write_text(json.dumps({"label": args.label, "common": common, "contrasts": rows}, indent=2) + "\n")
