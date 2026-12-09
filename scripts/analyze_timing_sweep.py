@@ -131,6 +131,27 @@ def analyze(table, group, tie, k, seed, resamples):
     return out
 
 
+def pooled_choice(tables: dict, tie: float) -> dict:
+    """Per family: dataset-macro mean F1 per timing (timings present in every dataset), simplicity tie rule."""
+    out = {}
+    families = set.intersection(*(set(t) for t in tables.values()))
+    for fam in sorted(families):
+        if fam == "A_cue":
+            keep = lambda t: not t.startswith(VISUAL_TIMINGS)  # noqa: E731
+        else:
+            keep = lambda t: True  # noqa: E731
+        timings = set.intersection(*(set(t[fam]) for t in tables.values()))
+        timings = {t for t in timings if keep(t)}
+        per_ds = {ds: {t: mean(tab[fam][t].values()) for t in timings} for ds, tab in tables.items()}
+        macro = {t: mean(per_ds[ds][t] for ds in tables) for t in timings}
+        best = max(macro.values())
+        chosen = min((t for t, m in macro.items() if m >= best - tie), key=simplicity)
+        out[fam] = {"T00": macro["T00"], "chosen": chosen, "chosen_f1": macro[chosen],
+                    "delta_by_dataset": {ds: per_ds[ds][chosen] - per_ds[ds]["T00"] for ds in tables},
+                    "top3": [(t, round(m, 4)) for m, t in sorted(((m, t) for t, m in macro.items()), reverse=True)[:3]]}
+    return out
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--sweep", action="append", required=True, help="dataset=path; repeat to merge files")
@@ -164,6 +185,18 @@ def main() -> None:
             lines.append(f"| {fam} | {r['n_videos']} | {r['n_groups']} | {r['T00']:.3f} | {r['chosen']} | "
                          f"{r['chosen_f1']:.3f} | {r['chosen_minus_T00']:+.3f} [{r['ci95'][0]:+.3f}, {r['ci95'][1]:+.3f}] | "
                          f"{r['cv_tuned']:.3f} | {r['cv_T00']:.3f} | {' '.join(r['cv_fold_picks'])} |")
+        lines.append("")
+    if len(by_dataset) > 1:
+        pooled = pooled_choice({ds: load(paths, args.merge_weights) for ds, paths in by_dataset.items()}, args.tie)
+        report["_pooled"] = pooled
+        names = sorted(by_dataset)
+        lines += ["## Pooled across datasets (each dataset's mean F1 weighted equally)", "",
+                  "| selector | T00 | chosen | chosen F1 | " + " | ".join(f"Δ {d}" for d in names) + " | top 3 |",
+                  "|---|---|---|---|" + "---|" * len(names) + "---|"]
+        for fam, r in pooled.items():
+            lines.append(f"| {fam} | {r['T00']:.3f} | {r['chosen']} | {r['chosen_f1']:.3f} | "
+                         + " | ".join(f"{r['delta_by_dataset'][d]:+.3f}" for d in names)
+                         + " | " + ", ".join(f"{t} {m:.3f}" for t, m in r["top3"]) + " |")
         lines.append("")
     args.output_json.write_text(json.dumps(report, indent=2) + "\n")
     args.output_md.write_text("\n".join(lines) + "\n")
