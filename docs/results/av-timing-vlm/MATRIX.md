@@ -231,3 +231,26 @@ The timing sweep always loads vision, so Stage A is unaffected; A_cue and AV_v2 
 (delay retiming uses no vision; AV_v2 already loaded it). The frozen AV_pf_T11 spec is rerun unchanged on
 each test set (69299 rf-v2, 69300 rf-b, 69301 mtg); the buggy files are kept under `selections/_bug-spec-uses-visual/`.
 - AV_pf reruns 69299-69301 could not write into the v1 experiment dirs (guard: output-determining code changed). Test and smoke experiments renamed to `_v2` (a14fb07) and rerun in full on fixed code: B0v2 69321 rf-v2, 69322 rf-b, 69323 mtg; smoke selection 69324 → generation 69325 qwen25_7b, 69326 qwen3_8b, 69327 internvl35_8b, 69328 qwen3_30b. v1 A_cue/AV_v2 numbers must reproduce in v2.
+
+### B0 result: MTG-AD test (v2 run 69323; 99/101 videos scored by every selector; `reports/sweep/B0-mtg.md`)
+
+2 videos lack VAD/visual caches (not run for the audio and AV selectors; recorded in `not_run`).
+
+| pick set | macro F1 |
+|---|---|
+| U | 0.210 |
+| A_cue_T00 | 0.424 |
+| A_cue_T11 | 0.450 |
+| AV_v2_T00 | 0.473 |
+| AV_v2_T11 | **0.483** |
+| AV_pf_T11 | 0.429 |
+| O (oracle) | 0.877 |
+
+| contrast | Δ F1 | 95% CI (by video) | wins/losses | Wilcoxon p | Holm p |
+|---|---|---|---|---|---|
+| AV_v2_T11 − A_cue_T11 (main) | **+0.034** | [+0.014, +0.054] | 51/24 | 0.003 | **0.009** |
+| A_cue_T11 − A_cue_T00 | +0.025 | [+0.011, +0.040] | 27/11 | 0.0008 | **0.003** |
+| AV_v2_T11 − AV_v2_T00 | +0.011 | [−0.000, +0.022] | 27/16 | 0.122 | 0.122 |
+| AV_pf_T11 − A_cue_T11 | −0.021 | [−0.034, −0.009] | 18/43 | 0.006 | 0.011 |
+
+### Smoke (dev 10, v2): Qwen2.5-VL-7B (69325) generated F1: U 0.216, A_cue 0.487, AV_v2 0.520. Others running.

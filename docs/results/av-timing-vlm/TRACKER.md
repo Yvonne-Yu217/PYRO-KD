@@ -66,7 +66,8 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 - 🔄 Score the frozen picks once, with no model (B0): **this is the main result**
   - ✅ REFRAMED test-v2 (61 clips): **the 1-second delay helps both A_cue (+0.023) and AV_v2 (+0.019), with CIs above zero**; but AV_v2 and A_cue tie at 0.477 (main contrast +0.000)
-  - 🔄 Test B and MTG-AD test: running
+  - ✅ MTG-AD test (99 videos): **AV_v2 beats A_cue by +0.034 (significant)**; the 1 s delay helps A_cue by +0.025 (significant) and AV_v2 by +0.011; pause-first AV is worse (−0.021)
+  - 🔄 Test B: running
   - 🔧 Bug found and fixed: pause-first AV ran without its visual input on the test sets; rerun in full on fixed code (other results reproduced exactly). With vision, pause-first AV is slightly worse than A_cue on test-v2 (0.463 vs 0.477)
 - 🔄 Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips)
 - ⬜ Qwen2.5-VL-7B, our current model (B1)
