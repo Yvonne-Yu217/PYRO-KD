@@ -3,7 +3,7 @@
 #   PYRO_CACHE=$SR_ROOT/cache/sweep/rf-testv2-bridge python scripts/run_experiment.py --config configs/experiments/sweep_test_rf_v2.toml --stage selector-only
 
 [experiment]
-name = "sweep_test_rf_v2_v1"
+name = "sweep_test_rf_v2_v2"
 seed = 0
 task = "ad"
 allow_test = true
