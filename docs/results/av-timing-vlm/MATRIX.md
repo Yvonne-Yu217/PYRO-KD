@@ -102,7 +102,7 @@ Conditions: U, V_local, A_cue@best, AV_v2@best, AV_pf@best.
 
 | ID | Model | Status | Job | Notes |
 |---|---|---|---|---|
-| C1 | Qwen2.5-VL-7B | planned | | |
+| C1 | Qwen2.5-VL-7B | running | build 69576 → run 69577 → score 69578 | long (36 q) + medium (126 q); conditions U, V_local, A_cue T00/T11, AV_v2 T00/T11 |
 | C2 | Qwen3-VL-8B | planned | | |
 | C3 | Qwen3-VL-30B-A3B bf16 | planned | | long videos: check image count fits memory |
 | C4 | InternVL3.5-8B | planned | | if B4 runs |
@@ -287,3 +287,4 @@ each test set (69299 rf-v2, 69300 rf-b, 69301 mtg); the buggy files are kept und
 
 The 1 s delay helps both selectors on all three sets (same sign everywhere). AV_v2 ≥ A_cue on all three,
 clearly on MTG-AD. Pause-first AV is worse than A_cue everywhere.
+- Video-MME long recached and bridged (12/12, cues 69231). Stage C driver `hpc/slurm/sr_sweep_qa.sh` (3c0f83e): AV_pf left out of QA (dropped after B0).

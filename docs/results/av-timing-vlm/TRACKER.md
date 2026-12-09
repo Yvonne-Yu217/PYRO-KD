@@ -21,10 +21,10 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 | # | Step | What it answers | Status |
 |---|---|---|---|
-| 0 | Setup: bigger tuning set + fresh test sets (REFRAMED, MTG-AD, Video-MME) | Enough clips and movies to trust a 0.03 difference | 🔄 |
-| 1 | Try timing settings and a new AV (CPU) | Does moving *when* inside a pause we narrate help? Can AV beat A_cue? | ⬜ |
-| 2 | Run several VLMs on the winners (GPU) | Does a bigger or different model write better descriptions? | ⬜ |
-| 3 | Video-MME question answering | Do better picks or models help long-video QA? (for interest only) | ⬜ |
+| 0 | Setup: bigger tuning set + fresh test sets (REFRAMED, MTG-AD, Video-MME) | Enough clips and movies to trust a 0.03 difference | ✅ |
+| 1 | Try timing settings and a new AV (CPU) | Does moving *when* inside a pause we narrate help? Can AV beat A_cue? | ✅ |
+| 2 | Run several VLMs on the winners (GPU) | Does a bigger or different model write better descriptions? | 🔄 |
+| 3 | Video-MME question answering | Do better picks or models help long-video QA? (for interest only) | 🔄 |
 | 4 | EgoSchema captions | Which model captions best? | ⏸️ on hold |
 | 5 | Compare everything and write up | Final tables for the report | ⬜ |
 
@@ -77,9 +77,10 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 - ⬜ InternVL3.5-8B, a non-Qwen model (B4)
 - ⬜ Qwen2.5-Omni-7B, hears the audio directly; optional (B5)
 
-## Step 3: Video-MME QA (12 long videos, 36 questions)
+## Step 3: Video-MME QA (12 long videos / 36 questions + 42 medium videos / 126 questions)
 
-- ⬜ Qwen2.5-VL-7B (C1) · ⬜ Qwen3-VL-8B (C2) · ⬜ Qwen3-VL-30B (C3) · ⬜ InternVL3.5-8B (C4) · ⬜ Omni (C5)
+- ✅ Long videos recached with the same pipeline as everything else
+- 🔄 Qwen2.5-VL-7B (C1) · ⬜ Qwen3-VL-8B (C2) · ⬜ Qwen3-VL-30B (C3) · ⬜ InternVL3.5-8B (C4) · ⬜ Omni (C5)
 
 ## Step 4: EgoSchema captions ⏸️
 
