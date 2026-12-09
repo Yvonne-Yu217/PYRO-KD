@@ -157,3 +157,21 @@ Missing: 6 videos not in the transfer copy (1pOGEqW2gNs, S8dDBKVn5y0, coGOr5-6hj
 | AV_pf1 | 0.408 | T11 | 0.437 | +0.029 [+0.016, +0.044] | 0.437 | 0.408 |
 
 All 5 CV folds pick T11 (1 s delay) for every selector. AV_v2 leads A_cue by 0.034 at both timings; the pause-visual bonus (λ > 0) lowers F1.
+
+### Stage A result: REFRAMED train tuning (69162; 183/186 clips, 92 movies; `reports/sweep/stageA-rf-train.md`)
+
+Missing: bI5U5Jdpegbr (source 403), IwjGXASRbVHT, jjRceKpv6f6w (incomplete features).
+
+| selector | T00 | chosen | chosen F1 | Δ vs T00 [95% CI] | CV tuned | CV T00 | fold picks |
+|---|---|---|---|---|---|---|---|
+| A_cue | 0.440 | T07 | 0.452 | +0.012 [+0.006, +0.020] | 0.451 | 0.440 | T07 ×4, T11 |
+| AV_v2 | 0.464 | T11 | 0.474 | +0.009 [−0.001, +0.020] | 0.464 | 0.464 | T04 T11 T00 T11 T11 |
+| AV_pf0 | 0.440 | T07 | 0.452 | +0.012 [+0.006, +0.020] | 0.451 | 0.440 | |
+| AV_pf0.25 | 0.439 | T11 | 0.456 | +0.016 [+0.005, +0.028] | 0.456 | 0.439 | T11 ×5 |
+| AV_pf0.5 | 0.435 | T11 | 0.453 | +0.018 [+0.007, +0.028] | 0.453 | 0.435 | T11 ×5 |
+| AV_pf1 | 0.431 | T11 | 0.448 | +0.017 [+0.008, +0.027] | 0.448 | 0.431 | T11 ×5 |
+
+### A3 (AV_v2 weight grid; 69240 mtg, 69241 rf-train)
+
+Preset weights (vn 0.5, memory_blend 0.25) are best on MTG (T11 0.489) and within 0.002 of the best on
+REFRAMED train (vn 0.5 / blend 0 at T11: 0.476 vs 0.474). No weight change is supported; A3 keeps the preset.
