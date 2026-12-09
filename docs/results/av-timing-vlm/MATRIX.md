@@ -142,3 +142,18 @@ V_local apply; this compares VLMs as captioners, scored by QA accuracy from the 
 - Video-MME long recached with our pipeline for consistency (VAD 6.2.3): download 69213 → prep 69214-69217 → cues 69218 (`cache/sweep/vmme-long-bridge`). Team caches lack source MP4s, so videos are re-fetched via `configs/video_mme_long_members.json`.
 - Rule fix: A_cue picks only audio-only timings (T00-T24); visual retimings are the AV_pf family.
 - Long download 69213: 5/12 verified (range-transfer errors). Retried as 69226 (5 tries in one job) → second prep pass 69227-69230 (after the download and the first pass) → cues 69231. First-pass shards rf-train-tune-0, mtg-tune-0, rf-train-testB-0 completed; cues mtg-tune running.
+
+### Stage A result: MTG-AD tuning (69163; 93/100 videos; `reports/sweep/stageA-mtg.md`)
+
+Missing: 6 videos not in the transfer copy (1pOGEqW2gNs, S8dDBKVn5y0, coGOr5-6hj8, Y6SJ5Bzj7DA, m1pNjyJ_Ids, rlg5n9UWBG0), 1 ASR failure (NtUjRbnMziM, "VAD interval outside audio").
+
+| selector | T00 | chosen | chosen F1 | Δ vs T00 [95% CI] | CV tuned | CV T00 |
+|---|---|---|---|---|---|---|
+| A_cue | 0.432 | T11 | 0.455 | +0.023 [+0.012, +0.035] | 0.455 | 0.432 |
+| AV_v2 | 0.468 | T11 | 0.489 | +0.020 [+0.010, +0.031] | 0.489 | 0.468 |
+| AV_pf0 | 0.432 | T11 | 0.455 | +0.023 [+0.012, +0.035] | 0.455 | 0.432 |
+| AV_pf0.25 | 0.431 | T11 | 0.454 | +0.024 [+0.013, +0.036] | 0.454 | 0.431 |
+| AV_pf0.5 | 0.419 | T11 | 0.446 | +0.027 [+0.014, +0.042] | 0.446 | 0.419 |
+| AV_pf1 | 0.408 | T11 | 0.437 | +0.029 [+0.016, +0.044] | 0.437 | 0.408 |
+
+All 5 CV folds pick T11 (1 s delay) for every selector. AV_v2 leads A_cue by 0.034 at both timings; the pause-visual bonus (λ > 0) lowers F1.
