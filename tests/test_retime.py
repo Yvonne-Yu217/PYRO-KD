@@ -96,5 +96,18 @@ class SelectorIntegrationTest(unittest.TestCase):
         self.assertTrue(10.0 <= picked.times[0] <= 20.0 or 50.0 <= picked.times[0] <= 60.0)
 
 
+class SpecUsesVisualTest(unittest.TestCase):
+    """The experiment runner loads visual features only when spec_uses_visual says so."""
+
+    def test_pause_bonus_and_visual_retime_need_vision(self):
+        from src.selection.registry import spec_uses_visual
+        a_cue = {"name": "x", "base": "A_cue"}
+        self.assertFalse(spec_uses_visual(a_cue))
+        self.assertFalse(spec_uses_visual({**a_cue, "options": {"retime": {"mode": "delay", "seconds": 1}}}))
+        self.assertTrue(spec_uses_visual({**a_cue, "options": {"pause_visual_weight": 0.25}}))
+        self.assertTrue(spec_uses_visual({**a_cue, "options": {"retime": {"mode": "visual", "window": 4}}}))
+        self.assertTrue(spec_uses_visual({**a_cue, "options": {"retime": {"mode": "delay_visual", "seconds": 1}}}))
+
+
 if __name__ == "__main__":
     unittest.main()

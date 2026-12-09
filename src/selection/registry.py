@@ -160,8 +160,11 @@ def spec_uses_visual(spec: str | dict) -> bool:
         return spec["options"]["variant"] in soundtrack_residual.VISUAL_VARIANTS
     if spec["kind"] != "two_stage":
         return False
-    weights = two_stage.merge_config(spec.get("options"))["weights"]
-    return weights.get("vn", 0) != 0 or weights.get("av_disagreement", 0) != 0
+    cfg = two_stage.merge_config(spec.get("options"))
+    weights = cfg["weights"]
+    return (weights.get("vn", 0) != 0 or weights.get("av_disagreement", 0) != 0
+            or float(cfg.get("pause_visual_weight", 0)) > 0
+            or (cfg.get("retime") is not None and retime_mod.needs_visual(cfg["retime"])))
 
 
 def run_selector(spec: str | dict, context: SelectionContext, k: int) -> Selection:
