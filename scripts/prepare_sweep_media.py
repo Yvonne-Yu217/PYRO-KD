@@ -46,7 +46,8 @@ def mtg_lookup(data_dir: Path, split: str):
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--splits", type=Path, required=True)
-    p.add_argument("--subset", choices=("dev", "test"), required=True)
+    p.add_argument("--subset", choices=("dev", "test", "long"), required=True,
+                   help="long = a frozen Video-MME subset file (long or medium)")
     p.add_argument("--data-dir", type=Path, required=True)
     p.add_argument("--cache-dir", type=Path, required=True)
     p.add_argument("--source-dir", type=Path)
@@ -59,7 +60,11 @@ def main() -> None:
     ids = frozen_video_ids(config, args.subset)
     i, n = (int(x) for x in args.shard.split("/"))
     ids = ids[i::n]
-    if config["dataset"] == "google/mind-the-gap-inline-ad":
+    if config["dataset"] == "lmms-eval/Video-MME":
+        def no_download(vid, out):
+            raise FileNotFoundError(f"{vid}: download Video-MME with scripts/download_video_mme_subset.py first")
+        filename, duration, download = (lambda vid: f"{vid}.mp4"), (lambda vid: None), no_download
+    elif config["dataset"] == "google/mind-the-gap-inline-ad":
         split = config["dev"]["split"] if args.subset == "dev" else config["test"]["split"]
         filename, duration, download = mtg_lookup(args.data_dir, split)
     else:
@@ -87,7 +92,8 @@ def main() -> None:
             manifest = preprocess_video(target, args.cache_dir / vid, fps=args.fps)
             info = manifest["media_info"]
             row.update(frames=len(manifest["frames"]), audio=bool(manifest["audio_path"]),
-                       duration=info["duration"], drift=round(info["duration"] - duration(vid), 2))
+                       duration=info["duration"],
+                       drift=None if duration(vid) is None else round(info["duration"] - duration(vid), 2))
         except Exception as exc:  # keep going; report every failure
             row["error"] = f"{type(exc).__name__}: {exc}"[:500]
             failures.append(vid)

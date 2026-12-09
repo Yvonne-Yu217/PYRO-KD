@@ -19,7 +19,9 @@ REQUIRED = ("manifest.json", "audio_features.json", "speech_features.json", "eve
 
 def restrict(config: dict, subset: str, keep: set[str]) -> dict:
     out = json.loads(json.dumps(config))
-    if config["dataset"] == "google/mind-the-gap-inline-ad":
+    if config["dataset"] == "lmms-eval/Video-MME":
+        out["videos"] = [v for v in config["videos"] if v["video_id"] in keep]
+    elif config["dataset"] == "google/mind-the-gap-inline-ad":
         if subset == "dev":
             out["dev"]["videos"] = [v for v in config["dev"]["videos"] if v["video_id"] in keep]
         else:
@@ -34,7 +36,7 @@ def restrict(config: dict, subset: str, keep: set[str]) -> dict:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--splits", type=Path, required=True)
-    p.add_argument("--subset", choices=("dev", "test"), required=True)
+    p.add_argument("--subset", choices=("dev", "test", "long"), required=True)
     p.add_argument("--cache-dir", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()

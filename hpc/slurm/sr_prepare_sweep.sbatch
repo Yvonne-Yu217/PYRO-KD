@@ -9,6 +9,9 @@
 #   SWEEP_SHARD   i/n (default 0/1)
 #   SWEEP_DATA    dataset dir with metadata + videos/ (default: REFRAMED under $SR_ROOT/datasets/reframed)
 #   SWEEP_SOURCE  read-only directory to copy <id>.mp4 from
+#   SWEEP_WHISPER / SWEEP_LANGUAGE / SWEEP_MODEL_REPORT  ASR model, language and pinned report (default English
+#                 small.en with reports/audio-models.json; Video-MME uses Systran/faster-whisper-small, auto,
+#                 reports/multilingual-speech-download.json, as the team's long-video caches)
 #   sbatch --account=csci_ga_2271-2026fa --partition=n2c48m24 --export=ALL,SWEEP_SPLITS=...,SWEEP_SUBSET=dev,SWEEP_NAME=rf-val-tune hpc/slurm/sr_prepare_sweep.sbatch
 # Resubmitting resumes: finished media and feature caches are reused.
 #SBATCH --job-name=sr-sweep-prep
@@ -49,7 +52,7 @@ export HF_HUB_OFFLINE=1
 step "VAD (6.2.3)"
 in_env ro "$PY scripts/cache_audio_features.py --cache-dir $CACHE" || echo "VAD exit $?"
 step "Whisper words"
-in_env ro "CUDA_VISIBLE_DEVICES= $PY scripts/cache_speech_features.py --cache-dir $CACHE --model-report $SR_ROOT/reports/audio-models.json" || echo "speech exit $?"
+in_env ro "CUDA_VISIBLE_DEVICES= $PY scripts/cache_speech_features.py --cache-dir $CACHE --model-report ${SWEEP_MODEL_REPORT:-$SR_ROOT/reports/audio-models.json} --model-id ${SWEEP_WHISPER:-Systran/faster-whisper-small.en} --language ${SWEEP_LANGUAGE:-en}" || echo "speech exit $?"
 step "AST/CLAP events"
 in_env ro "CUDA_VISIBLE_DEVICES= $PY scripts/cache_event_features.py --cache-dir $CACHE --model-report $SR_ROOT/reports/audio-models.json" || echo "event exit $?"
 step "onsets"
