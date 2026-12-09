@@ -34,9 +34,9 @@ Status values: `planned`, `hold`, `running`, `done`, `failed`, `dropped`.
 | S0.4 | Cache REFRAMED tuning: validation 84 (`rf-val-tune`) + train 186 (`rf-train-tune`, 2 shards) | running | 68959; 68963, 68964 → cues 68960, 68965 | `sr_prepare_sweep.sbatch` + `sr_sweep_cues.sbatch` |
 | S0.5 | Cache test sets: REFRAMED test-v2 61 (`rf-testv2`), Test B 186 (`rf-train-testB`, 2 shards) | running | 68961; 68966, 68967 → cues 68962, 68968 | no outcomes read |
 | S0.5b | Cache MTG-AD tuning 100 (`mtg-tune`) and test 101 (`mtg-test`), 2 shards each | running | 68969, 68970; 68972, 68973 → cues 68971, 68974 | copied from the transfer copy only; missing videos listed |
-| S0.6 | Dev sanity: T00 reproduces the dev selector-only F1 recorded in the soundtrack-residual RUN_LOG for A_cue and AV_v2 on the same caches (expect 0.505 / 0.518 on VAD 6.2.3) | running | 68981 | full sweep on dev 10 → `reports/sweep/timing-dev10.json`; dev numbers are not used for decisions |
+| S0.6 | Dev sanity: T00 reproduces the dev selector-only F1 recorded in the soundtrack-residual RUN_LOG for A_cue and AV_v2 on the same caches (expect 0.505 / 0.518 on VAD 6.2.3) | done: 0.505 / 0.518 reproduced | 68981 | full sweep on dev 10 → `reports/sweep/timing-dev10.json`; dev numbers are not used for decisions |
 | S0.9 | Download Video-MME medium (42 videos) | running | 68982 | `configs/video_mme_medium_members.json` |
-| S0.10 | Cache Video-MME medium (multilingual Whisper as for long) | planned | | |
+| S0.10 | Cache Video-MME medium (multilingual Whisper as for long) | queued | 69016 (whisper dl), 69017-69019, cues 69020 | |
 
 ## Data (memberships fixed 2026-12-09, before any tuning result)
 
@@ -128,3 +128,11 @@ V_local apply; this compares VLMs as captioners, scored by QA accuracy from the 
 | E2 | Model × pick-set table of generated F1 and text metrics | planned |
 | E3 | Video-MME accuracy by model × condition (descriptive) | planned |
 | E4 | Write-up and Agent Log entry | planned |
+
+## Job log (Dec 9 morning)
+
+- Prep shards 68959/68961/68964/68966 were held after "user env retrieval failed" and could not be released; resubmitted as 69000/69002/69004/69006 (cues 69001/69003/69005/69007).
+- 68972 (mtg-test s0) failed at once: the MTG annotation check raced with another shard writing validation.jsonl. Resubmitted as 69008 (cues 69009).
+- rf-train-tune s0 (68963): 92/93 clips; bI5U5Jdpegbr returns 403 at the source and is dropped by sweep_available_splits (recorded as missing).
+- Smoke selection 68976 reproduced dev U 0.340 / A_cue 0.505 / AV_v2 0.518. Smoke generation for the new models was resubmitted after their weights finished downloading (68975): 69010 qwen3_8b, 69011 internvl35_8b, 69012 qwen3_30b; 68977 qwen25_7b still running.
+- Dev-10 timing sweep (68981, descriptive only, 10 clips): best A_cue T11 (delay 1 s) 0.525; best AV_v2 T07 0.531; AV_pf adds nothing over A_cue at λ ≤ 1. Not used for decisions.
