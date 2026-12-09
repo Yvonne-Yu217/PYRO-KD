@@ -45,8 +45,11 @@ def movie_of() -> dict[str, str]:
     return out
 
 
-def load(paths: list[str]) -> dict[str, dict[str, dict[str, float]]]:
-    """family -> timing -> {video: f1}; several files (same dataset) are merged."""
+def load(paths: list[str], merge_weights: bool = False) -> dict[str, dict[str, dict[str, float]]]:
+    """family -> timing -> {video: f1}; several files (same dataset) are merged.
+
+    merge_weights: an A3 grid family "AV_v2|vn1,mb0" joins family AV_v2 with choice key "T11|vn1,mb0",
+    so CV chooses weights and timing together (preset weights keep the bare timing key)."""
     table: dict[str, dict[str, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
     for path in paths:
         data = json.loads(Path(path).read_text())
@@ -54,6 +57,9 @@ def load(paths: list[str]) -> dict[str, dict[str, dict[str, float]]]:
             raise SystemExit(f"{path} is not complete")
         for name, res in data["results"].items():
             family, timing = name.split("@")
+            if merge_weights and "|" in family:
+                family, weights = family.split("|", 1)
+                timing = f"{timing}|{weights}"
             for vid, row in res["per_video"].items():
                 if "f1" in row:
                     table[family][timing][vid] = row["f1"]
@@ -132,6 +138,7 @@ def main() -> None:
     p.add_argument("--folds", type=int, default=5)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--resamples", type=int, default=10000)
+    p.add_argument("--merge-weights", action="store_true", help="A3 grid: choose weights and timing jointly")
     p.add_argument("--output-md", type=Path, required=True)
     p.add_argument("--output-json", type=Path, required=True)
     args = p.parse_args()
@@ -145,7 +152,7 @@ def main() -> None:
                          f"Tie rule {args.tie}; {args.folds} group folds; movie-clustered bootstrap "
                          f"{args.resamples} resamples (descriptive). Tuning data only.", ""]
     for ds, paths in sorted(by_dataset.items()):
-        table = load(paths)
+        table = load(paths, args.merge_weights)
         vids = {v for fam in table.values() for t in fam.values() for v in t}
         group = {v: movies.get(v, v) for v in vids} if ds.startswith("rf") else {v: v for v in vids}
         res = analyze(table, group, args.tie, args.folds, args.seed, args.resamples)

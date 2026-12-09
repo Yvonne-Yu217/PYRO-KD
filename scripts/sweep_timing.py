@@ -62,6 +62,21 @@ def selectors(cfg: dict, lambdas: tuple[float, ...]) -> dict[str, dict]:
     return out
 
 
+def av_weight_grid(cfg: dict) -> dict[str, dict]:
+    """A3: AV_v2 with visual-novelty weight x memory blend; the preset (vn 0.5, blend 0.25) keeps its plain name."""
+    base = selectors(cfg, ())["AV_v2"]
+    out = {}
+    for vn in (0.25, 0.5, 1.0):
+        for mb in (0.0, 0.25, 0.5):
+            spec = copy.deepcopy(base)
+            opts = spec.setdefault("options", {})
+            opts["weights"] = {**opts.get("weights", {}), "vn": vn}
+            opts["memory_blend"] = mb
+            name = "AV_v2" if (vn, mb) == (0.5, 0.25) else f"AV_v2|vn{vn:g},mb{mb:g}"
+            out[name] = spec
+    return out
+
+
 def variant_spec(base: dict, name: str, timing: dict) -> dict:
     spec = copy.deepcopy(base)
     spec["name"] = name
@@ -76,6 +91,8 @@ def main() -> None:
     p.add_argument("--lambdas", default="0,0.25,0.5,1", help="AV_pf pause-visual weights")
     p.add_argument("--only", default=None, help="comma-separated variant-name prefixes (debugging)")
     p.add_argument("--limit", type=int, default=None, help="first N videos (debugging)")
+    p.add_argument("--av-weight-grid", action="store_true", help="A3: sweep AV_v2 weights instead of the selector set")
+    p.add_argument("--timings", default=None, help="comma-separated timing codes to keep (default: all)")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -99,8 +116,10 @@ def main() -> None:
     print(f"loaded {len(contexts)} videos ({len(skipped)} skipped) in {time.time() - t0:.0f} s", flush=True)
 
     lambdas = tuple(float(x) for x in args.lambdas.split(","))
+    bases = av_weight_grid(cfg) if args.av_weight_grid else selectors(cfg, lambdas)
+    keep = set(args.timings.split(",")) if args.timings else None
     variants = {f"{s}@{t}": variant_spec(base, f"{s}@{t}", timing)
-                for s, base in selectors(cfg, lambdas).items() for t, timing in timings().items()}
+                for s, base in bases.items() for t, timing in timings().items() if keep is None or t in keep}
     if args.only:
         prefixes = tuple(args.only.split(","))
         variants = {k: v for k, v in variants.items() if k.startswith(prefixes)}
