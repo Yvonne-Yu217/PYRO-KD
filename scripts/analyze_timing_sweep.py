@@ -7,6 +7,8 @@ from the sweep splits files) or by video (MTG-AD). For each selector family:
   (tie rule below) and score it on the held-out fold. Reported next to T00 on the same folds.
 - Final choice: best mean F1 over all tuning clips, but any timing within --tie of the best
   loses to a simpler one (order: T00, snap grid, delay, fraction, visual, delay-visual).
+- A_cue stays audio-only: its choice excludes the visual retimings (T31-T42); those are the
+  AV_pf family at lambda 0.
 - Movie-clustered bootstrap CI for (chosen - T00) on the tuning clips (descriptive; the test
   sets decide).
 
@@ -92,9 +94,14 @@ def clustered_ci(diff: dict[str, float], group: dict[str, str], resamples: int, 
     return mean(diff.values()), stats[int(0.025 * resamples)], stats[int(0.975 * resamples) - 1]
 
 
+VISUAL_TIMINGS = ("T3", "T4")  # retime to a visual moment: not allowed for the audio-only A_cue
+
+
 def analyze(table, group, tie, k, seed, resamples):
     out = {}
     for family, scores in sorted(table.items()):
+        if family == "A_cue":
+            scores = {t: v for t, v in scores.items() if not t.startswith(VISUAL_TIMINGS)}
         vids = sorted(set.intersection(*(set(s) for s in scores.values())))
         cv_tuned, cv_t00, picks = [], [], []
         for fold in folds(vids, group, k, seed):

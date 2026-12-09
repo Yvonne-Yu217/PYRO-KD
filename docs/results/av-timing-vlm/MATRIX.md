@@ -70,7 +70,7 @@ plus λ × the pause's peak visual importance, time chosen by the timing rule). 
 
 | ID | Selector | Timings | Extra grid | Status | Job | Best timing (CV F1) |
 |---|---|---|---|---|---|---|
-| A1 | A_cue | T00–T42 (23) | none | planned | | |
+| A1 | A_cue | T00–T24 chosen from (T31–T42 run but excluded: they use vision; = AV_pf λ 0) | none | planned | | |
 | A2 | AV_v2 | T00–T42 (23) | none | planned | | |
 | A3 | AV_v2 weights | T00 + A2 best | vn ∈ {0.25, 0.5, 1}, memory_blend ∈ {0, 0.25, 0.5} via `src/experiments/tuning.py` | planned | | |
 | A4 | AV_pf | T00–T42 (23) | λ ∈ {0, 0.25, 0.5, 1} | planned | | |
@@ -139,3 +139,5 @@ V_local apply; this compares VLMs as captioners, scored by QA accuracy from the 
 - Video-MME medium download 68982: 34/42 verified, 8 ranged-transfer failures; resumed as 69033 and caching re-chained (afterany; missing videos are recorded by sweep_available_splits). 69012 (qwen3_30b smoke) hit NODE_FAIL and was requeued by Slurm.
 - Stage A timing sweeps queued behind the cue jobs: 69161 rf-val-tune (after 69001), 69162 rf-train-tune (after 69005), 69163 mtg-tune (after 68971) → `reports/sweep/timing-<name>.json`. Burst Jupyter channels died twice (HTTP 500 after 45-60 min); the watcher now relaunches them.
 - 69000/69002 (rf-val-tune, rf-testv2, single shard) held again with "user env retrieval failed"; cancelled with their dependents and resubmitted as 2 shards each: rf-val-tune 69187/69188 → cues 69189 → Stage A 69190; rf-testv2 69191/69192 → cues 69193. vmme-medium shard 1 done (14/14 videos). Smoke jobs 68977/69010/69011 hit NODE_FAIL and were requeued by Slurm.
+- Video-MME long recached with our pipeline for consistency (VAD 6.2.3): download 69213 → prep 69214-69217 → cues 69218 (`cache/sweep/vmme-long-bridge`). Team caches lack source MP4s, so videos are re-fetched via `configs/video_mme_long_members.json`.
+- Rule fix: A_cue picks only audio-only timings (T00-T24); visual retimings are the AV_pf family.
