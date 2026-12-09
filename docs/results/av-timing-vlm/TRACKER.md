@@ -56,6 +56,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
   - ✅ MTG-AD (93 videos): **a 1-second delay helps every selector by about +0.02**; AV_v2 still beats A_cue by 0.034; the pause-first visual bonus hurts
   - 🔄 REFRAMED train tuning (183 clips): running
   - ⏳ REFRAMED validation tuning: waiting for caching
+  - 🔄 AV_v2 weight search (A3) on all three tuning sets
 - ⬜ AV_v2 with 23 timing settings (A2), plus a weight search (A3)
 - ⬜ New "pause-first" AV: audio picks the pause, vision picks the moment inside it (A4, A5)
 - ⬜ Freeze the winners, at most 2 per selector (A6)

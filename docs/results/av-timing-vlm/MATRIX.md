@@ -72,7 +72,7 @@ plus λ × the pause's peak visual importance, time chosen by the timing rule). 
 |---|---|---|---|---|---|---|
 | A1 | A_cue | T00–T24 chosen from (T31–T42 run but excluded: they use vision; = AV_pf λ 0) | none | planned | | |
 | A2 | AV_v2 | T00–T42 (23) | none | planned | | |
-| A3 | AV_v2 weights | T00 + A2 best | vn ∈ {0.25, 0.5, 1}, memory_blend ∈ {0, 0.25, 0.5} via `src/experiments/tuning.py` | planned | | |
+| A3 | AV_v2 weights | T00, T07, T11, T21, T31 | vn ∈ {0.25, 0.5, 1} × memory_blend ∈ {0, 0.25, 0.5}; weights and timing chosen jointly (`--merge-weights`) | running | 69240 mtg, 69241 rf-train, 69242 rf-val | |
 | A4 | AV_pf | T00–T42 (23) | λ ∈ {0, 0.25, 0.5, 1} | planned | | |
 | A5 | AV_pf + I(1−R) bonus | A4 best | bonus ∈ {0, 0.1, 0.25} | planned | | |
 | A6 | Freeze: pick ≤ 2 finalists per selector, tag `sweep-frozen-v1` | | | planned | | |
