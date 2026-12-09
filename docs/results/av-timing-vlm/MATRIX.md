@@ -230,3 +230,4 @@ A_cue_T11 − A_cue_T00, AV_v2_T11 − AV_v2_T00, AV_pf_T11 − A_cue_T11.
 The timing sweep always loads vision, so Stage A is unaffected; A_cue and AV_v2 test runs are unaffected
 (delay retiming uses no vision; AV_v2 already loaded it). The frozen AV_pf_T11 spec is rerun unchanged on
 each test set (69299 rf-v2, 69300 rf-b, 69301 mtg); the buggy files are kept under `selections/_bug-spec-uses-visual/`.
+- AV_pf reruns 69299-69301 could not write into the v1 experiment dirs (guard: output-determining code changed). Test and smoke experiments renamed to `_v2` (a14fb07) and rerun in full on fixed code: B0v2 69321 rf-v2, 69322 rf-b, 69323 mtg; smoke selection 69324 → generation 69325 qwen25_7b, 69326 qwen3_8b, 69327 internvl35_8b, 69328 qwen3_30b. v1 A_cue/AV_v2 numbers must reproduce in v2.
