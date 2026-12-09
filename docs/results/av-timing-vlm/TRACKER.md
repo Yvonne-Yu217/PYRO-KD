@@ -81,7 +81,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 ## Step 3: Video-MME QA (12 long videos / 36 questions + 42 medium videos / 126 questions)
 
 - ✅ Long videos recached with the same pipeline as everything else
-- 🔄 Qwen2.5-VL-7B (C1) · 🔄 Qwen3-VL-8B (C2) · ⬜ Qwen3-VL-8B (C2) · ⬜ Qwen3-VL-30B (C3) · ⬜ InternVL3.5-8B (C4) · ⬜ Omni (C5)
+- 🔄 Qwen2.5-VL-7B (C1) · 🔄 Qwen3-VL-8B (C2) · ⬜ Qwen3-VL-30B (C3) · ⬜ InternVL3.5-8B (C4) · ⬜ Omni (C5)
 
 ## Step 4: EgoSchema captions ⏸️
 
