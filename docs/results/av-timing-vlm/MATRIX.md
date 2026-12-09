@@ -84,8 +84,8 @@ Pick sets (fixed after A6): **U**, **O**, **A_cue@T00**, **A_cue@best**, **AV_v2
 
 | ID | Model | Hardware | Status | Job | Notes |
 |---|---|---|---|---|---|
-| B0 | (none) selector-only F1, all pick sets | CPU | planned | | primary result |
-| B1 | Qwen2.5-VL-7B-Instruct @cc59489 (baseline) | 1× A100 40 GB | planned | | same as frozen tests |
+| B0 | (none) selector-only F1, all pick sets | CPU | done | 69321-69323 (v2) | primary result; see B0 summary below |
+| B1 | Qwen2.5-VL-7B-Instruct @cc59489 (baseline) | 1× A100 40 GB | running | 69385 rf-v2, 69386 rf-b, 69387 mtg | all 7 pick sets, P0 |
 | B2 | Qwen3-VL-8B-Instruct | 1× A100 40 GB | planned | | preset `qwen3-vl-8b` in `src/generation/hf_vlm.py` |
 | B3 | Qwen3-VL-30B-A3B-Instruct, bf16 | 2× A100 40 GB (`c24m170-a100-2`) | planned | | no 4-bit: bitsandbytes failed on a 30B in this repo |
 | B4 | InternVL3.5-8B (or MiniCPM-V 4.5) | 1× A100 40 GB | planned | | non-Qwen family; check transformers support first |

@@ -71,7 +71,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
   - 📌 **Overall: the 1-second delay helps on all three test sets; AV_v2 is at least as good as A_cue everywhere and clearly better on MTG-AD; pause-first AV does not work**
   - 🔧 Bug found and fixed: pause-first AV ran without its visual input on the test sets; rerun in full on fixed code (other results reproduced exactly). With vision, pause-first AV is slightly worse than A_cue on test-v2 (0.463 vs 0.477)
 - 🔄 Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips)
-- ⬜ Qwen2.5-VL-7B, our current model (B1)
+- 🔄 Qwen2.5-VL-7B, our current model (B1): generating captions on all three test sets
 - ⬜ Qwen3-VL-8B (B2)
 - ⬜ Qwen3-VL-30B-A3B, needs 2 GPUs (B3)
 - ⬜ InternVL3.5-8B, a non-Qwen model (B4)
