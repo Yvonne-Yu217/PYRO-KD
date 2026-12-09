@@ -254,3 +254,36 @@ each test set (69299 rf-v2, 69300 rf-b, 69301 mtg); the buggy files are kept und
 | AV_pf_T11 − A_cue_T11 | −0.021 | [−0.034, −0.009] | 18/43 | 0.006 | 0.011 |
 
 ### Smoke (dev 10, v2): Qwen2.5-VL-7B (69325) generated F1: U 0.216, A_cue 0.487, AV_v2 0.520. Others running.
+
+### B0 result: REFRAMED Test B (v2 run 69322; 174/186 clips scored by every selector, 90 movies; `reports/sweep/B0-rf-b.md`)
+
+12 clips lack VAD/visual caches (not run for audio/AV selectors).
+
+| pick set | macro F1 |
+|---|---|
+| U | 0.306 |
+| A_cue_T00 | 0.442 |
+| A_cue_T11 | 0.454 |
+| AV_v2_T00 | 0.460 |
+| AV_v2_T11 | **0.470** |
+| AV_pf_T11 | 0.423 |
+| O (oracle) | 0.916 |
+
+| contrast | Δ F1 | 95% CI (movie-clustered) | wins/losses | Wilcoxon p | Holm p |
+|---|---|---|---|---|---|
+| AV_v2_T11 − A_cue_T11 (main) | +0.016 | [+0.000, +0.033] | 61/41 | 0.058 | 0.116 |
+| A_cue_T11 − A_cue_T00 | +0.012 | [+0.000, +0.023] | 47/18 | 0.030 | 0.090 |
+| AV_v2_T11 − AV_v2_T00 | +0.010 | [−0.001, +0.020] | 45/23 | 0.091 | 0.116 |
+| AV_pf_T11 − A_cue_T11 | −0.031 | [−0.043, −0.018] | 22/72 | 1.5e-5 | 6.1e-5 |
+
+### B0 summary across the three test sets
+
+| contrast | test-v2 (61) | Test B (174) | MTG-AD test (99) |
+|---|---|---|---|
+| AV_v2_T11 − A_cue_T11 | +0.000 | +0.016 (borderline) | **+0.034** (Holm 0.009) |
+| A_cue_T11 − A_cue_T00 | +0.023 (CI > 0) | +0.012 (borderline) | **+0.025** (Holm 0.003) |
+| AV_v2_T11 − AV_v2_T00 | +0.019 (Holm 0.045) | +0.010 | +0.011 |
+| AV_pf_T11 − A_cue_T11 | −0.014 | −0.031 | −0.021 |
+
+The 1 s delay helps both selectors on all three sets (same sign everywhere). AV_v2 ≥ A_cue on all three,
+clearly on MTG-AD. Pause-first AV is worse than A_cue everywhere.
