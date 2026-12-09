@@ -1,0 +1,95 @@
+# AV timing x VLM sweep, Stage A tuning set: MTG-AD validation tuning videos (100).
+# Selector-only timing sweep (scripts/sweep_timing.py) and, later, selector-only runs of the frozen variants.
+# Tuning membership only (subset dev); see docs/results/av-timing-vlm/MATRIX.md.
+#   PYRO_CACHE=$SR_ROOT/cache/sweep/mtg-tune-bridge python scripts/sweep_timing.py --config configs/experiments/sweep_tune_mtg.toml --output ...
+
+[experiment]
+name = "sweep_tune_mtg_v1"
+seed = 0
+task = "ad"
+allow_test = false
+
+[dataset]
+name = "mtg-ad"
+root = "${MTG_AD_ROOT}"
+split = "validation"
+subset = "dev"
+splits_config = "configs/mtg_ad_sweep_splits.json"
+
+[paths]
+cache_root = "${PYRO_CACHE}"
+output_root = "${PYRO_OUTPUTS}/experiments"
+
+[k_rule]
+
+[selection]
+tolerance_seconds = 2.0
+duration_slack_seconds = 1.0
+num_frames = 4
+span_seconds = 2.0
+
+[matrix]
+selectors = ["U", "A", "AV_v2"]
+a_selector = "A_cue"
+priors = ["P0"]
+models = ["qwen25_7b", "qwen3_8b", "qwen3_30b", "internvl35_8b"]
+
+[models.qwen25_7b]
+backend = "hf_vlm"
+model = "${QWEN25_VL_7B}"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[models.qwen3_8b]
+backend = "hf_vlm"
+model = "Qwen/Qwen3-VL-8B-Instruct"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[models.qwen3_30b]
+backend = "hf_vlm"
+model = "Qwen/Qwen3-VL-30B-A3B-Instruct"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[models.internvl35_8b]
+backend = "hf_vlm"
+model = "OpenGVLab/InternVL3_5-8B-HF"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[generation]
+max_new_tokens = 192
+temperature = 0.0
+word_limit_policy = "flag"
+timeline = true
+timeline_window_seconds = 30.0
+exemplars_path = "${PYRO_P1:-/scratch/yy5919/pyro-kd-derived/prompts/reframed-train-p1.json}"
+
+[evaluation]
+baseline = "U"
+resamples = 10000
+tts_words_per_second = 2.5
+tts_speed = 1.2
+text_metrics = ["bertscore", "sentence_cosine", "clip_text"]
+
+[ablations]
+enabled = []
+
+[selectors.A_cue]
+base = "A_cue"
+[selectors.A_cue.options.weights]
+gf = 0.5
+nse = 0.5
+sc = 0.5
+
+[selectors.AV_v2]
+base = "AV_v2"
