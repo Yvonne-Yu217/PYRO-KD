@@ -1,0 +1,203 @@
+{
+  "repo": "lmms-eval/Video-MME",
+  "revision": "ead1408f75b618502df9a1d8e0950166bf0a2a0b",
+  "videos": [
+    {
+      "video_id": "808",
+      "videoID": "leG0U5wzGlA",
+      "duration": "long",
+      "domain": "Artistic Performance",
+      "member": {
+        "name": "data/leG0U5wzGlA.mp4",
+        "size": 155685039,
+        "compressed_size": 154751735,
+        "crc": 1408324864,
+        "compression": 8,
+        "header_offset": 1872615185,
+        "archive": "videos_chunked_11.zip",
+        "archive_bytes": 5123466459
+      }
+    },
+    {
+      "video_id": "802",
+      "videoID": "TYmHe20p_zU",
+      "duration": "long",
+      "domain": "Artistic Performance",
+      "member": {
+        "name": "data/TYmHe20p_zU.mp4",
+        "size": 192063366,
+        "compressed_size": 191158575,
+        "crc": 3677045177,
+        "compression": 8,
+        "header_offset": 567864456,
+        "archive": "videos_chunked_16.zip",
+        "archive_bytes": 5105597041
+      }
+    },
+    {
+      "video_id": "710",
+      "videoID": "IPqb_oDlGBU",
+      "duration": "long",
+      "domain": "Film & Television",
+      "member": {
+        "name": "data/IPqb_oDlGBU.mp4",
+        "size": 109574127,
+        "compressed_size": 108820328,
+        "crc": 449152759,
+        "compression": 8,
+        "header_offset": 582013456,
+        "archive": "videos_chunked_10.zip",
+        "archive_bytes": 5251346789
+      }
+    },
+    {
+      "video_id": "729",
+      "videoID": "bBazRZOxl-k",
+      "duration": "long",
+      "domain": "Film & Television",
+      "member": {
+        "name": "data/bBazRZOxl-k.mp4",
+        "size": 153673574,
+        "compressed_size": 152149206,
+        "crc": 1744830320,
+        "compression": 8,
+        "header_offset": 892129217,
+        "archive": "videos_chunked_05.zip",
+        "archive_bytes": 5095830066
+      }
+    },
+    {
+      "video_id": "616",
+      "videoID": "aansXcMqnNk",
+      "duration": "long",
+      "domain": "Knowledge",
+      "member": {
+        "name": "data/aansXcMqnNk.mp4",
+        "size": 245922408,
+        "compressed_size": 244462979,
+        "crc": 4150633582,
+        "compression": 8,
+        "header_offset": 2498014933,
+        "archive": "videos_chunked_04.zip",
+        "archive_bytes": 5163884703
+      }
+    },
+    {
+      "video_id": "604",
+      "videoID": "0RxMZBLeqRI",
+      "duration": "long",
+      "domain": "Knowledge",
+      "member": {
+        "name": "data/0RxMZBLeqRI.mp4",
+        "size": 303033867,
+        "compressed_size": 302349466,
+        "crc": 3316976088,
+        "compression": 8,
+        "header_offset": 2825070941,
+        "archive": "videos_chunked_01.zip",
+        "archive_bytes": 5179377199
+      }
+    },
+    {
+      "video_id": "864",
+      "videoID": "VFntoBRGF1A",
+      "duration": "long",
+      "domain": "Life Record",
+      "member": {
+        "name": "data/VFntoBRGF1A.mp4",
+        "size": 630969202,
+        "compressed_size": 630054955,
+        "crc": 2353494638,
+        "compression": 8,
+        "header_offset": 523600254,
+        "archive": "videos_chunked_17.zip",
+        "archive_bytes": 5277591301
+      }
+    },
+    {
+      "video_id": "857",
+      "videoID": "25Pt1AZO9EM",
+      "duration": "long",
+      "domain": "Life Record",
+      "member": {
+        "name": "data/25Pt1AZO9EM.mp4",
+        "size": 92269189,
+        "compressed_size": 91277827,
+        "crc": 498150852,
+        "compression": 8,
+        "header_offset": 261428773,
+        "archive": "videos_chunked_02.zip",
+        "archive_bytes": 5326504615
+      }
+    },
+    {
+      "video_id": "898",
+      "videoID": "K9MQATj3894",
+      "duration": "long",
+      "domain": "Multilingual",
+      "member": {
+        "name": "data/K9MQATj3894.mp4",
+        "size": 546490066,
+        "compressed_size": 545942039,
+        "crc": 969008736,
+        "compression": 8,
+        "header_offset": 4512820767,
+        "archive": "videos_chunked_10.zip",
+        "archive_bytes": 5251346789
+      }
+    },
+    {
+      "video_id": "891",
+      "videoID": "uuCVnqV4cNc",
+      "duration": "long",
+      "domain": "Multilingual",
+      "member": {
+        "name": "data/uuCVnqV4cNc.mp4",
+        "size": 233097342,
+        "compressed_size": 232643143,
+        "crc": 1782667972,
+        "compression": 8,
+        "header_offset": 3329403884,
+        "archive": "videos_chunked_16.zip",
+        "archive_bytes": 5105597041
+      }
+    },
+    {
+      "video_id": "753",
+      "videoID": "RwdvZLz-aSk",
+      "duration": "long",
+      "domain": "Sports Competition",
+      "member": {
+        "name": "data/RwdvZLz-aSk.mp4",
+        "size": 231196499,
+        "compressed_size": 230581340,
+        "crc": 4270659894,
+        "compression": 8,
+        "header_offset": 4306001921,
+        "archive": "videos_chunked_14.zip",
+        "archive_bytes": 5291514653
+      }
+    },
+    {
+      "video_id": "763",
+      "videoID": "sDWOsWawxPc",
+      "duration": "long",
+      "domain": "Sports Competition",
+      "member": {
+        "name": "data/sDWOsWawxPc.mp4",
+        "size": 327871988,
+        "compressed_size": 327293332,
+        "crc": 65908202,
+        "compression": 8,
+        "header_offset": 969300126,
+        "archive": "videos_chunked_15.zip",
+        "archive_bytes": 5283263670
+      }
+    }
+  ],
+  "complete": true,
+  "source_sha256": {
+    "configs/video_mme_long_subset.json": "5966315180cbd7650d4c99b2469cd55c167688f39d0dab2e4bf7d2e6f84a5f03",
+    "data/video-mme/inventory.json": "3299e03b357451dd29857993c5644d501489c36db771a4611deb621d1ec33774"
+  }
+}
