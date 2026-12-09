@@ -206,7 +206,7 @@ Pick sets: **U, O, A_cue_T00, A_cue_T11, AV_v2_T00, AV_v2_T11, AV_pf_T11 (λ 0.2
 Predeclared contrasts on the test sets (movie-clustered bootstrap): AV_v2_T11 − A_cue_T11 (main),
 A_cue_T11 − A_cue_T00, AV_v2_T11 − AV_v2_T00, AV_pf_T11 − A_cue_T11.
 
-### B0 result: REFRAMED test-v2 (69287; 61/61 clips, 10 movies; `reports/sweep/B0-rf-v2.md`)
+### B0 result: REFRAMED test-v2 (v2 run 69321 on fixed code; v1 69287 identical except AV_pf; 61/61 clips, 10 movies; `reports/sweep/B0-rf-v2.md`)
 
 | pick set | macro F1 |
 |---|---|
@@ -215,15 +215,15 @@ A_cue_T11 − A_cue_T00, AV_v2_T11 − AV_v2_T00, AV_pf_T11 − A_cue_T11.
 | A_cue_T11 | 0.477 |
 | AV_v2_T00 | 0.458 |
 | AV_v2_T11 | 0.477 |
-| AV_pf_T11 | rerun pending (bug, below) |
+| AV_pf_T11 | 0.463 |
 | O (oracle) | 0.845 |
 
 | contrast | Δ F1 | 95% CI (movie-clustered) | wins/losses | Wilcoxon p | Holm p |
 |---|---|---|---|---|---|
 | AV_v2_T11 − A_cue_T11 (main) | +0.000 | [−0.024, +0.025] | 18/17 | 0.857 | 0.857 |
-| A_cue_T11 − A_cue_T00 | +0.023 | [+0.010, +0.036] | 15/6 | 0.026 | 0.052 |
-| AV_v2_T11 − AV_v2_T00 | +0.019 | [+0.003, +0.037] | 17/4 | 0.011 | 0.034 |
-| AV_pf_T11 − A_cue_T11 | rerun pending | | | | |
+| A_cue_T11 − A_cue_T00 | +0.023 | [+0.010, +0.036] | 15/6 | 0.026 | 0.078 |
+| AV_v2_T11 − AV_v2_T00 | +0.019 | [+0.003, +0.037] | 17/4 | 0.011 | 0.045 |
+| AV_pf_T11 − A_cue_T11 | −0.014 | [−0.030, −0.000] | 12/21 | 0.158 | 0.316 |
 
 **Bug found in B0 (fixed in 90b1937):** `spec_uses_visual` ignored `pause_visual_weight` and visual retime modes, so
 `run_experiment.py` loaded no visual features for AV_pf and it collapsed to A_cue (identical picks on 61/61 clips).
