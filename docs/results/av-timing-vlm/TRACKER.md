@@ -52,7 +52,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 ## Step 1: Timing and the new AV (tuning clips only)
 
 - ✅ Timing code written and tested (moves a pick inside its pause; selection unchanged)
-- ⬜ A_cue with 23 timing settings (A1)
+- ⏳ A_cue, AV_v2 and pause-first AV with 23 timing settings (A1, A2, A4): queued, starts automatically when the caches finish
 - ⬜ AV_v2 with 23 timing settings (A2), plus a weight search (A3)
 - ⬜ New "pause-first" AV: audio picks the pause, vision picks the moment inside it (A4, A5)
 - ⬜ Freeze the winners, at most 2 per selector (A6)
