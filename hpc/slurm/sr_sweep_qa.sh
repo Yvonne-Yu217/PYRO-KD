@@ -13,6 +13,13 @@ OUT=$R/outputs/sweep-qa
 ANN=$R/datasets/video-mme/test.parquet
 SHA=7fffab8ed38ecc2f9f0eca4c44d8a11636f0ee96116ede83580c8b9ae0faf986
 SEL=configs/experiments/sweep_test_rf_v2.toml
+# pyarrow (annotation parquet) is not in the shared env: a private overlay, as for silero-vad 6.2.3
+PA=$R/tmp/pyarrow
+python -c 'import pyarrow' 2>/dev/null || {
+  [ -d "$PA/pyarrow" ] || python -m pip install -q --no-deps --target "$PA" pyarrow
+  export PYTHONPATH="$PA${PYTHONPATH:+:$PYTHONPATH}"
+  python -c 'import pyarrow; print("pyarrow", pyarrow.__version__)'
+}
 # condition: builder selector | config key ("-" = none)
 CONDITIONS="U:U:- V_local:V_local:- A_cue_T00:A_cue:A_cue_T00 A_cue_T11:A_cue:A_cue_T11 AV_v2_T00:AV:AV_v2_T00 AV_v2_T11:AV:AV_v2_T11"
 
