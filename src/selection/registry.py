@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 import json
 from typing import Any
 
-from src.selection import soundtrack_residual, two_stage
+from src.selection import retime as retime_mod, soundtrack_residual, two_stage
 from src.selection.cues import CueBundle, build_cue_bundle
 from src.selection.hierarchical import select_hierarchical
 from src.utils.audio_selector import AudioSelector
@@ -198,10 +198,16 @@ def run_selector(spec: str | dict, context: SelectionContext, k: int) -> Selecti
     if uses_visual and context.visual_features is None:
         return Selection(name, [], "missing_visual_features", k, diagnostics={"reason": context.missing.get("visual")})
     bundle = context.bundle(use_visual=uses_visual)
+    # Sweep options that read vision without changing the selector's own streams (A_cue keeps its
+    # audio-only candidates and diversity): a separate visual bundle, used only for those options.
+    visual = None
+    if (retime_mod.needs_visual(cfg["retime"]) or float(cfg["pause_visual_weight"]) > 0) \
+            and context.visual_features is not None:
+        visual = bundle if uses_visual else context.bundle(use_visual=True)
     if spec.get("budget", "flat") == "hierarchical":
-        result = select_hierarchical(bundle, k, options, spec.get("hierarchy"))
+        result = select_hierarchical(bundle, k, options, spec.get("hierarchy"), visual=visual)
     else:
-        result = two_stage.select(bundle, k, options)
+        result = two_stage.select(bundle, k, options, visual=visual)
     status = result.status
     if status == "ok" and context.audio_cues is None and (
         cfg["weights"].get("nse", 0) != 0 or cfg["candidate_streams"] != ["vn"]

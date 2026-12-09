@@ -43,6 +43,7 @@ import math
 from typing import Any
 
 from src.generation.prompts import WORDS_PER_SECOND, word_limit_for_gap
+from src.selection import retime as retime_mod
 from src.selection.cues import CueBundle
 from src.utils.audio_features import available_gap
 from src.utils.selection import MIN_SEPARATION_SECONDS
@@ -75,6 +76,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "min_separation": MIN_SEPARATION_SECONDS,
     "salience_window_seconds": 0.5,
     "require_vad": True,
+    # Sweep options (docs/results/av-timing-vlm/MATRIX.md); the defaults leave selection unchanged.
+    "retime": None,               # move picks inside their pause after selection; see src/selection/retime.py
+    "pause_visual_weight": 0.0,   # + w * peak visual novelty of the pause a candidate sits in (AV_pf)
 }
 
 
@@ -100,6 +104,9 @@ def merge_config(overrides: dict | None) -> dict:
         raise ValueError("mmr_temporal_lambda must be nonnegative")
     if int(cfg["headroom_min_words"]) < 0 or float(cfg["headroom_penalty"]) < 0:
         raise ValueError("headroom_min_words and headroom_penalty must be nonnegative")
+    retime_mod.validate(cfg["retime"])
+    if float(cfg["pause_visual_weight"]) < 0:
+        raise ValueError("pause_visual_weight must be nonnegative")
     return cfg
 
 
@@ -199,8 +206,23 @@ def overlap_fraction(p: float, speech: list[tuple[float, float]] | None, seconds
     return min(1.0, collided / seconds)
 
 
-def generate_candidates(bundle: CueBundle, cfg: dict) -> tuple[list[Candidate], dict]:
-    """Stage 1 + 2: candidates with placements and per-term values."""
+def pause_visual_peak(p: float, gaps, visual: CueBundle | None) -> float:
+    """Peak visual novelty inside the usable gap containing p (0 outside gaps or without visual features)."""
+    if visual is None or visual.vn is None or not gaps:
+        return 0.0
+    gap = retime_mod.containing_gap(p, gaps)
+    if gap is None:
+        return 0.0
+    lo, hi = visual.index(gap[0]), visual.index(gap[1])
+    return max(visual.vn[lo:hi + 1], default=0.0)
+
+
+def generate_candidates(bundle: CueBundle, cfg: dict, visual: CueBundle | None = None) -> tuple[list[Candidate], dict]:
+    """Stage 1 + 2: candidates with placements and per-term values.
+
+    ``visual`` (a bundle built with visual features) is read only for pause_visual_weight; it never
+    changes the candidate streams, novelty or diversity of ``bundle``.
+    """
     weights = cfg["weights"]
     nse_w, sc_w = cfg["nse_components"], cfg["sc_components"]
     n = len(bundle.grid)
@@ -276,6 +298,11 @@ def generate_candidates(bundle: CueBundle, cfg: dict) -> tuple[list[Candidate], 
             c.salience + weights.get("gf", 0) * c.gf - weights.get("op", 0) * c.op
             - float(cfg["headroom_penalty"]) * shortfall_words
         )
+        pv = float(cfg["pause_visual_weight"])
+        if pv > 0:
+            peak = pause_visual_peak(p, bundle.gaps, visual)
+            c.components["pause_visual"] = peak
+            c.score += pv * peak
         previous = candidates.get(p)
         if previous is None or c.score > previous.score:
             candidates[p] = c
@@ -401,12 +428,34 @@ def greedy_select(
     return sorted(chosen, key=lambda c: c.time)
 
 
-def select(bundle: CueBundle, k: int, config: dict | None = None) -> SelectionResult:
+def apply_retime(chosen: list[Candidate], bundle: CueBundle, cfg: dict, visual: CueBundle | None,
+                 diagnostics: dict) -> tuple[list[float], list[dict]]:
+    """Final times and records; with cfg['retime'] set, picks move inside their pause."""
+    times = [c.time for c in chosen]
+    records = [c.to_dict() for c in chosen]
+    spec = cfg["retime"]
+    if not spec:
+        return times, records
+    vb = visual if visual is not None else bundle
+    new, stats = retime_mod.retime(times, bundle.gaps, spec, cfg["min_words"], cfg["min_separation"],
+                                   grid=vb.grid, vn=vb.vn, shots=vb.shots)
+    stats["visual_available"] = vb.vn is not None
+    diagnostics["retime"] = stats
+    for record, t in zip(records, new):
+        if t != record["time"]:
+            record["retimed_from"] = record["time"]
+            record["time"] = t
+    order = sorted(range(len(new)), key=lambda i: new[i])
+    return [new[i] for i in order], [records[i] for i in order]
+
+
+def select(bundle: CueBundle, k: int, config: dict | None = None, visual: CueBundle | None = None) -> SelectionResult:
     """Flat two-stage selection of up to K moments over the whole video."""
     cfg = merge_config(config)
-    candidates, diagnostics = generate_candidates(bundle, cfg)
+    candidates, diagnostics = generate_candidates(bundle, cfg, visual)
     if diagnostics.get("status") == "no_vad":
         return SelectionResult([], [], "missing_vad", diagnostics)
     chosen = greedy_select(candidates, k, bundle, cfg)
     diagnostics.update(n_candidates=len(candidates), shortfall=k - len(chosen))
-    return SelectionResult([c.time for c in chosen], [c.to_dict() for c in chosen], "ok", diagnostics)
+    times, records = apply_retime(chosen, bundle, cfg, visual, diagnostics)
+    return SelectionResult(times, records, "ok", diagnostics)
