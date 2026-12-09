@@ -205,3 +205,28 @@ Pick sets: **U, O, A_cue_T00, A_cue_T11, AV_v2_T00, AV_v2_T11, AV_pf_T11 (λ 0.2
 `configs/experiments/sweep_test_{rf_v2,rf_b,mtg}.toml`; each spec was checked equal to the swept variant.
 Predeclared contrasts on the test sets (movie-clustered bootstrap): AV_v2_T11 − A_cue_T11 (main),
 A_cue_T11 − A_cue_T00, AV_v2_T11 − AV_v2_T00, AV_pf_T11 − A_cue_T11.
+
+### B0 result: REFRAMED test-v2 (69287; 61/61 clips, 10 movies; `reports/sweep/B0-rf-v2.md`)
+
+| pick set | macro F1 |
+|---|---|
+| U | 0.324 |
+| A_cue_T00 | 0.454 |
+| A_cue_T11 | 0.477 |
+| AV_v2_T00 | 0.458 |
+| AV_v2_T11 | 0.477 |
+| AV_pf_T11 | rerun pending (bug, below) |
+| O (oracle) | 0.845 |
+
+| contrast | Δ F1 | 95% CI (movie-clustered) | wins/losses | Wilcoxon p | Holm p |
+|---|---|---|---|---|---|
+| AV_v2_T11 − A_cue_T11 (main) | +0.000 | [−0.024, +0.025] | 18/17 | 0.857 | 0.857 |
+| A_cue_T11 − A_cue_T00 | +0.023 | [+0.010, +0.036] | 15/6 | 0.026 | 0.052 |
+| AV_v2_T11 − AV_v2_T00 | +0.019 | [+0.003, +0.037] | 17/4 | 0.011 | 0.034 |
+| AV_pf_T11 − A_cue_T11 | rerun pending | | | | |
+
+**Bug found in B0 (fixed in 90b1937):** `spec_uses_visual` ignored `pause_visual_weight` and visual retime modes, so
+`run_experiment.py` loaded no visual features for AV_pf and it collapsed to A_cue (identical picks on 61/61 clips).
+The timing sweep always loads vision, so Stage A is unaffected; A_cue and AV_v2 test runs are unaffected
+(delay retiming uses no vision; AV_v2 already loaded it). The frozen AV_pf_T11 spec is rerun unchanged on
+each test set (69299 rf-v2, 69300 rf-b, 69301 mtg); the buggy files are kept under `selections/_bug-spec-uses-visual/`.

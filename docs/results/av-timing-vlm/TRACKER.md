@@ -64,7 +64,10 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 ## Step 2: Models on the fresh test set
 
-- ⬜ Score the frozen picks once, with no model (B0): **this is the main result**
+- 🔄 Score the frozen picks once, with no model (B0): **this is the main result**
+  - ✅ REFRAMED test-v2 (61 clips): **the 1-second delay helps both A_cue (+0.023) and AV_v2 (+0.019), with CIs above zero**; but AV_v2 and A_cue tie at 0.477 (main contrast +0.000)
+  - 🔄 Test B and MTG-AD test: running
+  - 🔧 Bug found and fixed: pause-first AV ran without its visual input on the test sets; rerunning it (other results unaffected)
 - 🔄 Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips)
 - ⬜ Qwen2.5-VL-7B, our current model (B1)
 - ⬜ Qwen3-VL-8B (B2)
