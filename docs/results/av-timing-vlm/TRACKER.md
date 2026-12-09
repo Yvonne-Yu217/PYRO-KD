@@ -46,8 +46,8 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 - 🔄 Compute audio/visual features for all tuning clips on Burst (S0.4), 6 jobs
 - 🔄 Compute features for all test clips on Burst (S0.5), 6 jobs
 - ✅ Check that the 10 dev clips still give the old numbers (S0.6): A_cue 0.505, AV_v2 0.518 reproduced
-- 🔄 Download the 42 medium Video-MME videos (2.6 GB)
-- 🔄 Cache Video-MME medium features (queued behind the download)
+- ✅ Download the 42 medium Video-MME videos (2.6 GB)
+- ✅ Cache Video-MME medium features (42/42 videos)
 
 ## Step 1: Timing and the new AV (tuning clips only)
 

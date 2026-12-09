@@ -36,7 +36,7 @@ Status values: `planned`, `hold`, `running`, `done`, `failed`, `dropped`.
 | S0.5b | Cache MTG-AD tuning 100 (`mtg-tune`) and test 101 (`mtg-test`), 2 shards each | running | 68969, 68970; 68972, 68973 → cues 68971, 68974 | copied from the transfer copy only; missing videos listed |
 | S0.6 | Dev sanity: T00 reproduces the dev selector-only F1 recorded in the soundtrack-residual RUN_LOG for A_cue and AV_v2 on the same caches (expect 0.505 / 0.518 on VAD 6.2.3) | done: 0.505 / 0.518 reproduced | 68981 | full sweep on dev 10 → `reports/sweep/timing-dev10.json`; dev numbers are not used for decisions |
 | S0.9 | Download Video-MME medium (42 videos) | running | 68982 | `configs/video_mme_medium_members.json` |
-| S0.10 | Cache Video-MME medium (multilingual Whisper as for long) | queued | 69016 (whisper dl, done), 69034-69036, cues 69037 | |
+| S0.10 | Cache Video-MME medium (multilingual Whisper as for long) | done: 42/42 cached and bridged (`cache/sweep/vmme-medium-bridge`) | 69016 (whisper dl, done), 69034-69036, cues 69037 | |
 
 ## Data (memberships fixed 2026-12-09, before any tuning result)
 
