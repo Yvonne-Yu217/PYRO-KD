@@ -289,3 +289,24 @@ The 1 s delay helps both selectors on all three sets (same sign everywhere). AV_
 clearly on MTG-AD. Pause-first AV is worse than A_cue everywhere.
 - Video-MME long recached and bridged (12/12, cues 69231). Stage C driver `hpc/slurm/sr_sweep_qa.sh` (3c0f83e): AV_pf left out of QA (dropped after B0).
 - 11:54 EST: Burst OOD login expired (watcher exit 3). In flight: B1 69385-69387, C 69576→69577→69578, smoke 69326-69328. Next on resume: read smoke results → submit B2-B4 and C2-C4; score B1 (generated F1) and C1.
+
+### B1 result: Qwen2.5-VL-7B on REFRAMED test-v2 (69385; 764 moments per pick set)
+
+| pick set | generated F1 | errors | over word budget | hit token limit |
+|---|---|---|---|---|
+| U | 0.286 | 80 | | |
+| A_cue_T00 | **0.439** | 31 | 24 | 7 |
+| A_cue_T11 | 0.429 | 50 | 43 | 7 |
+| AV_v2_T00 | 0.432 | 43 | 32 | 11 |
+| AV_v2_T11 | 0.427 | 59 | 49 | 10 |
+| AV_pf_T11 | 0.413 | 45 | | |
+| O (oracle) | 0.662 | 53 | | |
+
+**Trade-off:** the 1 s delay improves selector-only F1 (B0) but shortens the time to the next speech, so the
+word limit is smaller and Qwen2.5 overruns it more often (over-budget A_cue 24 → 43, AV_v2 32 → 49). With
+`word_limit_policy = "flag"` an over-budget description counts as an error, so generated F1 falls slightly at
+T11. Report both numbers; a model that respects the limit (or truncation, as in caption QA) would keep the B0 gain.
+
+### Smoke: Qwen3-VL-8B (69326) dev generated F1: U 0.252, A_cue 0.484, AV_v2 0.525 (passes). B2/C2 submitted.
+
+- After the login: Stage C build 69576 failed (no pyarrow in the shared env); driver now uses a private overlay (96765ef). Resubmitted: build 69899 → C1 run 69900 → score 69901. B2 Qwen3-VL-8B: 69902 rf-v2, 69903 rf-b, 69904 mtg; C2 run 69905 → score 69906.

@@ -17,10 +17,6 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 ---
 
-> **Paused 11:54 EST Dec 9: Burst login expired.** Run `cd ~/NYU-burst-OOD-connect-for-agents && ./burst --profile cv auth-web`
-> and tell Claude. Queued jobs keep running meanwhile: B1 Qwen2.5 captions (69385-69387), Stage C Qwen2.5 QA
-> (69576 → 69577 → 69578), smoke tests for Qwen3-8B / InternVL / Qwen3-30B (69326-69328).
-
 ## The big picture (5 steps)
 
 | # | Step | What it answers | Status |
@@ -74,9 +70,10 @@ Plain-English view of everything on the list. The detailed run-by-run record is
   - ✅ Test B (174 clips, 90 movies): AV_v2 beats A_cue by +0.016 (borderline); 1 s delay +0.01 for both; pause-first AV worse (−0.031)
   - 📌 **Overall: the 1-second delay helps on all three test sets; AV_v2 is at least as good as A_cue everywhere and clearly better on MTG-AD; pause-first AV does not work**
   - 🔧 Bug found and fixed: pause-first AV ran without its visual input on the test sets; rerun in full on fixed code (other results reproduced exactly). With vision, pause-first AV is slightly worse than A_cue on test-v2 (0.463 vs 0.477)
-- 🔄 Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips)
-- 🔄 Qwen2.5-VL-7B, our current model (B1): generating captions on all three test sets
-- ⬜ Qwen3-VL-8B (B2)
+- 🔄 Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips): ✅ Qwen2.5, ✅ Qwen3-8B, 🔄 InternVL, 🔄 Qwen3-30B
+- 🔄 Qwen2.5-VL-7B, our current model (B1): test-v2 done, Test B and MTG-AD running
+  - ⚠️ **Trade-off found:** with real captions, the 1 s delay is slightly *worse* (A_cue 0.429 vs 0.439) because it leaves less time before the next dialogue, so the model overruns the word limit more often (24 → 43 over-budget). Picks are better placed, but captions must be shorter
+- 🔄 Qwen3-VL-8B (B2): submitted on all three test sets
 - ⬜ Qwen3-VL-30B-A3B, needs 2 GPUs (B3)
 - ⬜ InternVL3.5-8B, a non-Qwen model (B4)
 - ⬜ Qwen2.5-Omni-7B, hears the audio directly; optional (B5)
@@ -84,7 +81,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 ## Step 3: Video-MME QA (12 long videos / 36 questions + 42 medium videos / 126 questions)
 
 - ✅ Long videos recached with the same pipeline as everything else
-- 🔄 Qwen2.5-VL-7B (C1) · ⬜ Qwen3-VL-8B (C2) · ⬜ Qwen3-VL-30B (C3) · ⬜ InternVL3.5-8B (C4) · ⬜ Omni (C5)
+- 🔄 Qwen2.5-VL-7B (C1) · 🔄 Qwen3-VL-8B (C2) · ⬜ Qwen3-VL-8B (C2) · ⬜ Qwen3-VL-30B (C3) · ⬜ InternVL3.5-8B (C4) · ⬜ Omni (C5)
 
 ## Step 4: EgoSchema captions ⏸️
 
