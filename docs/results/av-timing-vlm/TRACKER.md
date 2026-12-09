@@ -17,6 +17,10 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 ---
 
+> **Paused 11:54 EST Dec 9: Burst login expired.** Run `cd ~/NYU-burst-OOD-connect-for-agents && ./burst --profile cv auth-web`
+> and tell Claude. Queued jobs keep running meanwhile: B1 Qwen2.5 captions (69385-69387), Stage C Qwen2.5 QA
+> (69576 → 69577 → 69578), smoke tests for Qwen3-8B / InternVL / Qwen3-30B (69326-69328).
+
 ## The big picture (5 steps)
 
 | # | Step | What it answers | Status |

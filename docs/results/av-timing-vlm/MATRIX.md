@@ -288,3 +288,4 @@ each test set (69299 rf-v2, 69300 rf-b, 69301 mtg); the buggy files are kept und
 The 1 s delay helps both selectors on all three sets (same sign everywhere). AV_v2 ≥ A_cue on all three,
 clearly on MTG-AD. Pause-first AV is worse than A_cue everywhere.
 - Video-MME long recached and bridged (12/12, cues 69231). Stage C driver `hpc/slurm/sr_sweep_qa.sh` (3c0f83e): AV_pf left out of QA (dropped after B0).
+- 11:54 EST: Burst OOD login expired (watcher exit 3). In flight: B1 69385-69387, C 69576→69577→69578, smoke 69326-69328. Next on resume: read smoke results → submit B2-B4 and C2-C4; score B1 (generated F1) and C1.
