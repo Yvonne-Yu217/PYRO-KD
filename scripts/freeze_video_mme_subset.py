@@ -1,4 +1,4 @@
-"""Freeze a label-blind, domain-stratified Video-MME long evaluation subset."""
+"""Freeze a label-blind, domain-stratified Video-MME evaluation subset (long by default)."""
 import argparse
 import hashlib
 import json
@@ -13,6 +13,7 @@ def main():
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--per-domain',type=int,default=2)
     p.add_argument('--seed',type=int,default=0)
+    p.add_argument('--duration',choices=('short','medium','long'),default='long')
     args=p.parse_args()
     if args.output.exists(): raise FileExistsError('subset already frozen; do not silently resample')
     if args.per_domain<1: raise ValueError('positive domain sample required')
@@ -20,7 +21,7 @@ def main():
     rows=pq.read_table(args.annotations,columns=['video_id','videoID','duration','domain']).to_pylist()
     videos={}
     for row in rows:
-        if row['duration']!='long': continue
+        if row['duration']!=args.duration: continue
         if row['video_id'] in videos and videos[row['video_id']]!=row:
             raise ValueError('inconsistent video metadata')
         videos[row['video_id']]=row
@@ -31,8 +32,8 @@ def main():
         selected.extend(sorted(candidates,key=lambda r:(hashlib.sha256(f"{args.seed}:{r['video_id']}".encode()).hexdigest(),r['video_id']))[:args.per_domain])
     release=json.loads(args.release.read_text())
     record={'dataset':release['repo'],'revision':release['revision'],'official_split':'test',
-            'use':'small held-out long-form QA evaluation subset; not a tuning set',
-            'selection':'duration long; per-domain ascending SHA256(seed:video_id); no question/answer columns read',
+            'use':f'small held-out {args.duration}-duration QA evaluation subset; not a tuning set',
+            'selection':f'duration {args.duration}; per-domain ascending SHA256(seed:video_id); no question/answer columns read',
             'seed':args.seed,'per_domain':args.per_domain,'eligible_videos':len(videos),
             'annotations_sha256':hashlib.sha256(args.annotations.read_bytes()).hexdigest(),
             'videos':selected,'availability_policy':'retain selected IDs and report missing/unusable audio; no performance-based replacement'}

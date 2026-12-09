@@ -81,3 +81,28 @@ def test_heldout_cli_emits_exact_label_free_membership(tmp_path):
     assert all(r['split']=='heldout' and len(r['frames'])==4 for r in rows)
     assert 'DO_NOT_COPY' not in output.read_text()
     assert all('answer' not in r for r in rows)
+
+
+def test_sweep_memberships_resolve_and_stay_disjoint():
+    reframed = json.loads(Path('configs/reframed_sweep_splits.json').read_text())
+    train = json.loads(Path('configs/reframed_sweep_train_splits.json').read_text())
+    mtg = json.loads(Path('configs/mtg_ad_sweep_splits.json').read_text())
+    frozen = json.loads(Path('configs/reframed_splits.json').read_text())
+    assert (len(frozen_video_ids(reframed, 'dev')), len(frozen_video_ids(reframed, 'test'))) == (84, 61)
+    assert (len(frozen_video_ids(train, 'dev')), len(frozen_video_ids(train, 'test'))) == (186, 186)
+    assert (len(frozen_video_ids(mtg, 'dev')), len(frozen_video_ids(mtg, 'test'))) == (100, 101)
+    tune = set(frozen_video_ids(reframed, 'dev')) | set(frozen_video_ids(train, 'dev'))
+    test = set(frozen_video_ids(reframed, 'test')) | set(frozen_video_ids(train, 'test'))
+    old = set(frozen_video_ids(frozen, 'dev')) | set(frozen_video_ids(frozen, 'test'))
+    assert not tune & test and not tune & old and not test & old
+    tune_movies = {c['movie'] for c in train['clips']}
+    assert len(tune_movies) == train['tune']['num_movies']
+    assert not set(train['tune']['per_movie_counts']) & set(train['test']['per_movie_counts'])
+    mtg_frozen = json.loads(Path('configs/mtg_ad_splits.json').read_text())
+    assert not set(frozen_video_ids(mtg, 'dev')) & {v['video_id'] for v in mtg_frozen['dev']['videos']}
+
+
+def test_mtg_schema_rejects_overlap():
+    bad = {'dataset': 'google/mind-the-gap-inline-ad', 'dev': {'videos': [{'video_id': 'a'}]}, 'test': {'video_ids': ['a']}}
+    with pytest.raises(ValueError):
+        frozen_video_ids(bad, 'dev')

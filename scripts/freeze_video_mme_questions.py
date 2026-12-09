@@ -13,6 +13,9 @@ def freeze_questions(rows, subset):
     videos = {row['video_id']: row for row in subset['videos']}
     if not videos or len(videos) != len(subset['videos']):
         raise ValueError('unique nonempty frozen video membership required')
+    durations = {row['duration'] for row in subset['videos']}
+    if len(durations) != 1:
+        raise ValueError('frozen subset must have one duration class')
     selected, seen = [], set()
     for row in rows:
         if set(row) != set(ID_COLUMNS):
@@ -20,7 +23,7 @@ def freeze_questions(rows, subset):
         if row['video_id'] not in videos:
             continue
         source = videos[row['video_id']]
-        if row['duration'] != 'long' or any(row[k] != source[k] for k in ('videoID', 'duration', 'domain')):
+        if row['duration'] not in durations or any(row[k] != source[k] for k in ('videoID', 'duration', 'domain')):
             raise ValueError('video metadata differs from frozen subset')
         ident = row['question_id']
         if not isinstance(ident, str) or not ident.strip() or ident in seen:

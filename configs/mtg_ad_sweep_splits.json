@@ -1,0 +1,758 @@
+{
+  "dataset": "google/mind-the-gap-inline-ad",
+  "seed": 0,
+  "use": "AV timing x VLM sweep. dev = tuning set; test = all official test videos, run once after the sweep freeze.",
+  "k_rule": {
+    "formula": "K = max(1, round(rate_per_minute * duration_seconds / 60))",
+    "rate_per_minute": 3.48,
+    "source": "median GT AD segments per minute over the 332 validation videos"
+  },
+  "frozen_splits_sha256": "27a950da647d567cf5826ef2290b4e6bb96592ad3c0053deefcd31c574444f2e",
+  "script": "scripts/make_sweep_mtg_splits.py",
+  "dev": {
+    "split": "validation",
+    "selection": "category-stratified seeded sample (select_stratified) of validation minus the frozen 10 dev videos; 100 videos",
+    "excluded_dev_ids": [
+      "5EyHvPx7JY8",
+      "AWVtdHqZ_8c",
+      "CUF3onU96-M",
+      "D8IoHD-NtWM",
+      "EeKx5urmDz0",
+      "OrD9lJWgStU",
+      "d_xyD3nNQuo",
+      "m0XgSrdYQRY",
+      "oMxYJ8YQr30",
+      "rt-E4QOfvRs"
+    ],
+    "num_videos": 100,
+    "total_minutes": 477.4,
+    "categories": {
+      "Cooking": 12,
+      "Education": 17,
+      "Fashion": 1,
+      "Nature": 10,
+      "Science": 5,
+      "Travel": 8,
+      "Vlog": 47
+    },
+    "videos": [
+      {
+        "video_id": "0cJVyzaI9Zw",
+        "category": "Education",
+        "duration_seconds": 361.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "1Q4rC5NXeXc",
+        "category": "Vlog",
+        "duration_seconds": 453.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "1pOGEqW2gNs",
+        "category": "Nature",
+        "duration_seconds": 146.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "26skipx8kXk",
+        "category": "Vlog",
+        "duration_seconds": 293.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "3qEnUEi10H0",
+        "category": "Vlog",
+        "duration_seconds": 380.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "4MNmHUz3rak",
+        "category": "Vlog",
+        "duration_seconds": 425.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "4nHCYYJ6_JU",
+        "category": "Vlog",
+        "duration_seconds": 299.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "5HwrJFOTovM",
+        "category": "Vlog",
+        "duration_seconds": 293.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "5xpneZ6d1Rs",
+        "category": "Vlog",
+        "duration_seconds": 358.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "6Fupbk14Atk",
+        "category": "Vlog",
+        "duration_seconds": 422.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "9gNE4NDY9hw",
+        "category": "Travel",
+        "duration_seconds": 285.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "B-laA922H8Y",
+        "category": "Vlog",
+        "duration_seconds": 361.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "BqME3kaIviM",
+        "category": "Vlog",
+        "duration_seconds": 289.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "Cen4e4carqI",
+        "category": "Nature",
+        "duration_seconds": 280.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "CrUQKHaib7U",
+        "category": "Cooking",
+        "duration_seconds": 367.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "Crt4aJWIxRY",
+        "category": "Travel",
+        "duration_seconds": 418.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "D_Eh2YOXep4",
+        "category": "Vlog",
+        "duration_seconds": 267.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "FJibG4fxdQQ",
+        "category": "Vlog",
+        "duration_seconds": 326.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "GxhfPLRNHLY",
+        "category": "Education",
+        "duration_seconds": 372.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "JYBPfBGvY6M",
+        "category": "Vlog",
+        "duration_seconds": 287.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "JjypCDNSavw",
+        "category": "Science",
+        "duration_seconds": 226.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "KMOerON0kdE",
+        "category": "Fashion",
+        "duration_seconds": 327.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "KMc627HFymU",
+        "category": "Vlog",
+        "duration_seconds": 356.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "KMcK6FZsmWA",
+        "category": "Education",
+        "duration_seconds": 427.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "Klml6fUm_fY",
+        "category": "Travel",
+        "duration_seconds": 262.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "MPzeZclnU5A",
+        "category": "Cooking",
+        "duration_seconds": 152.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "MrSATrlfaME",
+        "category": "Vlog",
+        "duration_seconds": 253.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "NtUjRbnMziM",
+        "category": "Vlog",
+        "duration_seconds": 263.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "O-3RoyeApOo",
+        "category": "Education",
+        "duration_seconds": 197.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "PUHMf5mw0Zc",
+        "category": "Cooking",
+        "duration_seconds": 278.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "PfE4Q6TGZhA",
+        "category": "Education",
+        "duration_seconds": 280.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "Q0AOecUPqaE",
+        "category": "Vlog",
+        "duration_seconds": 320.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "RPB9yMqpMt8",
+        "category": "Vlog",
+        "duration_seconds": 298.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "RyFmkGbwNpA",
+        "category": "Cooking",
+        "duration_seconds": 226.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "S8dDBKVn5y0",
+        "category": "Nature",
+        "duration_seconds": 383.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "U6_FBVyKJaU",
+        "category": "Vlog",
+        "duration_seconds": 503.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "U7XqZTaZaQ8",
+        "category": "Travel",
+        "duration_seconds": 319.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "U8F9ewlroRk",
+        "category": "Vlog",
+        "duration_seconds": 374.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "UNroEwFxh6I",
+        "category": "Nature",
+        "duration_seconds": 324.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "VAFlDXwXJG4",
+        "category": "Cooking",
+        "duration_seconds": 237.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "VYqoOiQsV0A",
+        "category": "Cooking",
+        "duration_seconds": 240.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "Vz6dL66YFiA",
+        "category": "Vlog",
+        "duration_seconds": 298.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "WZ5f_cw9lUY",
+        "category": "Vlog",
+        "duration_seconds": 130.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "Wlize3iUIec",
+        "category": "Education",
+        "duration_seconds": 126.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "WuF_dR7bUWA",
+        "category": "Education",
+        "duration_seconds": 363.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "Y6SJ5Bzj7DA",
+        "category": "Education",
+        "duration_seconds": 197.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "YGQEIk5_pKQ",
+        "category": "Science",
+        "duration_seconds": 109.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "YcWh7Sljrs8",
+        "category": "Nature",
+        "duration_seconds": 138.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "ZIsVmPoqj48",
+        "category": "Vlog",
+        "duration_seconds": 155.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "Zsl39MRNGCk",
+        "category": "Vlog",
+        "duration_seconds": 268.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "a5hbfv7Rrms",
+        "category": "Education",
+        "duration_seconds": 326.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "aLD2HM_YIAg",
+        "category": "Education",
+        "duration_seconds": 331.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "b9UzdS5mq5c",
+        "category": "Education",
+        "duration_seconds": 320.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "bEGvrz1WqVg",
+        "category": "Vlog",
+        "duration_seconds": 289.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "cBi2Mb-lnK8",
+        "category": "Cooking",
+        "duration_seconds": 231.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "cTUzFvYe178",
+        "category": "Vlog",
+        "duration_seconds": 446.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "coGOr5-6hj8",
+        "category": "Nature",
+        "duration_seconds": 268.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "f66nfhwfI6E",
+        "category": "Cooking",
+        "duration_seconds": 173.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "gdwHgHPEDNs",
+        "category": "Vlog",
+        "duration_seconds": 302.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "gtokIlGylHQ",
+        "category": "Travel",
+        "duration_seconds": 256.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "hJZeLZp-bGQ",
+        "category": "Vlog",
+        "duration_seconds": 272.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "hVvEISFw9w0",
+        "category": "Travel",
+        "duration_seconds": 295.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "heEfneFm-MU",
+        "category": "Vlog",
+        "duration_seconds": 314.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "huqnEZ7PEW4",
+        "category": "Cooking",
+        "duration_seconds": 182.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "j6uyfBjYjEM",
+        "category": "Science",
+        "duration_seconds": 296.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "kEkSwIN6Yns",
+        "category": "Nature",
+        "duration_seconds": 67.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "lNdUIQSekJw",
+        "category": "Travel",
+        "duration_seconds": 287.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "lURKXw4Yo_c",
+        "category": "Vlog",
+        "duration_seconds": 216.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "lXqrvHPSO-Q",
+        "category": "Vlog",
+        "duration_seconds": 336.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "lY1NNy2wrXs",
+        "category": "Vlog",
+        "duration_seconds": 293.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "luTOT02r4gw",
+        "category": "Vlog",
+        "duration_seconds": 323.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "m1pNjyJ_Ids",
+        "category": "Vlog",
+        "duration_seconds": 382.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "mBPURBO1kD8",
+        "category": "Education",
+        "duration_seconds": 346.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "n-d_-o9hMqY",
+        "category": "Education",
+        "duration_seconds": 116.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "nCboau0AenQ",
+        "category": "Vlog",
+        "duration_seconds": 351.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "nsrJpqJOTqA",
+        "category": "Cooking",
+        "duration_seconds": 262.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "obc-aQfo9f4",
+        "category": "Vlog",
+        "duration_seconds": 465.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "pTMuE6rGTqU",
+        "category": "Vlog",
+        "duration_seconds": 344.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "pm9hoXVaNqk",
+        "category": "Vlog",
+        "duration_seconds": 118.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "qWhom5ZNH0s",
+        "category": "Vlog",
+        "duration_seconds": 262.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "q_EAcj-WgcA",
+        "category": "Education",
+        "duration_seconds": 457.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "rFVpSwgCkCo",
+        "category": "Nature",
+        "duration_seconds": 218.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "rV93gM0aEpk",
+        "category": "Science",
+        "duration_seconds": 291.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "rcSFO_FivRI",
+        "category": "Vlog",
+        "duration_seconds": 377.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "rlg5n9UWBG0",
+        "category": "Vlog",
+        "duration_seconds": 333.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "rpwklKEv38w",
+        "category": "Vlog",
+        "duration_seconds": 249.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "sc9LVxAZv0k",
+        "category": "Education",
+        "duration_seconds": 289.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "tGqVMbAQhBs",
+        "category": "Science",
+        "duration_seconds": 305.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "uhlEYbGm7fQ",
+        "category": "Vlog",
+        "duration_seconds": 307.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "utha5bsRFes",
+        "category": "Vlog",
+        "duration_seconds": 308.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "v1zeIrO50mY",
+        "category": "Education",
+        "duration_seconds": 248.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "vH0z6SSxDiA",
+        "category": "Vlog",
+        "duration_seconds": 298.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "vWjZt-S3B54",
+        "category": "Travel",
+        "duration_seconds": 179.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "w5ZXH1VkILY",
+        "category": "Nature",
+        "duration_seconds": 195.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "wMTP5O_KZdM",
+        "category": "Cooking",
+        "duration_seconds": 283.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "wXx8S1las8E",
+        "category": "Education",
+        "duration_seconds": 353.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "wfA8Q7vmGag",
+        "category": "Vlog",
+        "duration_seconds": 315.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "wjLNqlMtbzc",
+        "category": "Nature",
+        "duration_seconds": 65.0,
+        "has_speech": true
+      },
+      {
+        "video_id": "xdgeTX4ipjw",
+        "category": "Vlog",
+        "duration_seconds": 124.0,
+        "has_speech": false
+      },
+      {
+        "video_id": "zdpxBdtBL4w",
+        "category": "Cooking",
+        "duration_seconds": 267.0,
+        "has_speech": false
+      }
+    ]
+  },
+  "test": {
+    "split": "test",
+    "selection": "all official test videos",
+    "num_videos": 101,
+    "total_minutes": 507.1,
+    "categories": {
+      "Cooking": 10,
+      "Education": 16,
+      "Nature": 15,
+      "Science": 6,
+      "Travel": 8,
+      "Vlog": 46
+    },
+    "video_ids": [
+      "--T4zFh82Ao",
+      "-LlnzjDmHCg",
+      "-wXxvvf4hDU",
+      "0jK0ytvjv-E",
+      "1Z8bk55cshY",
+      "1_l5vti4BhY",
+      "1fB0BKm9dTE",
+      "1oNwOB91HI0",
+      "1udJsv1VcII",
+      "2L0uML715dE",
+      "2is08NsKzkw",
+      "2kJ0X6eiSv4",
+      "2t2qzdWZvIQ",
+      "310Ff2QC0yw",
+      "33D3_rFQ420",
+      "3OvEas7QlvA",
+      "4PwDFddpo4c",
+      "4jrgZZ8Kw6A",
+      "5Y45L5lYVuo",
+      "5bKHGnycqYw",
+      "6-2ra25RVRs",
+      "68p4YCz7Ga4",
+      "6JhxhPVCdAI",
+      "6_ZIQVj1Zek",
+      "6y2pihZG6wg",
+      "7C5bhTWdZec",
+      "7Frz3J25ZRw",
+      "7QORMPFSzpc",
+      "9J_SCQhTmcM",
+      "9Ob93-ufMaM",
+      "9QbL9c_XrtE",
+      "9_NY-FRlZ6I",
+      "9m-vWlTfy4A",
+      "A0itqdwsuNg",
+      "AMfeW7bEYd0",
+      "BA2yyhbHcCc",
+      "BNJy_w94Uxc",
+      "BQPAgFH96mQ",
+      "Bxr_XU7u4U0",
+      "CC-6RPCGguw",
+      "CHSnz0bCaUk",
+      "CHyA3pp4G_Y",
+      "CJv4d-XUFDQ",
+      "CbWpp6VpTVI",
+      "DJ09PcG2Y1w",
+      "DPJPIrxQJgQ",
+      "DgVmcQ41PSI",
+      "Du86TuF4U6c",
+      "E5WFalK_vmI",
+      "EHFsT3-EW3g",
+      "ERbp_DP02aM",
+      "ESvHQnfMEYk",
+      "EgcirvdEgkI",
+      "EpMbbvpNYnU",
+      "EpQAa9YMphs",
+      "ErloRaq7YWE",
+      "Eugat-Fk2Eg",
+      "EwlN0kspZFQ",
+      "F0WJ107nEwg",
+      "FCy9cFmU6FE",
+      "FX8zGcMDUyI",
+      "Fbw8-LdGAcs",
+      "GGB9zLfMwCs",
+      "GopgKZcpvI8",
+      "HCy7A7qjXYA",
+      "HER9QvXa1CA",
+      "HLct-17036M",
+      "Hnn8ytpOBGM",
+      "HybhWc2_Em4",
+      "IIr14w6hUuE",
+      "ILSOCxsy4bc",
+      "IgmB9c29UKU",
+      "Ijin6J_7AAw",
+      "InmYggBrBZM",
+      "L8GU74Xyw8w",
+      "Ngzu1fmc3_8",
+      "OIsQPPj73aE",
+      "PU7YfoW6PKo",
+      "RO05wYkiO70",
+      "YYE_J8l9ViE",
+      "YfDQds9cBvM",
+      "bLG0fLwpo2o",
+      "bdOFFePprJY",
+      "cQez0x2CKn0",
+      "dvrAF2XWizo",
+      "eOhG0L6_XVI",
+      "ggiiZTwpGCA",
+      "gtva9VviuLA",
+      "hXJlktzIC3A",
+      "i1qQOGCyRbY",
+      "iPUPmzG0-Fo",
+      "iXLK6OoyM0E",
+      "lUSgxUIDKu8",
+      "laeeAgX0RCI",
+      "oZc5RQBOrf0",
+      "p0O-UzFStdw",
+      "sKz1zV5NOAY",
+      "uIvataSQj5Q",
+      "wJ-Tp8bQC4M",
+      "wcKO9hv9aqk",
+      "xtA741ReayA"
+    ]
+  }
+}
