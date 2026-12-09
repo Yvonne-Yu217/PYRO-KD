@@ -1,0 +1,122 @@
+# AV timing x VLM sweep, Stage B test run: REFRAMED official test-v2 (61 clips, 10 movies).
+# Frozen pick sets from Stage A (A6). Run once; never tune on these results.
+#   PYRO_CACHE=$SR_ROOT/cache/sweep/rf-testv2-bridge python scripts/run_experiment.py --config configs/experiments/sweep_test_rf_v2.toml --stage selector-only
+
+[experiment]
+name = "sweep_test_rf_v2_v1"
+seed = 0
+task = "ad"
+allow_test = true
+
+[dataset]
+name = "reframed"
+root = "${REFRAMED_ROOT}"
+split = "test"
+subset = "test_sample"
+splits_config = "configs/reframed_sweep_splits.json"
+
+[paths]
+cache_root = "${PYRO_CACHE}"
+output_root = "${PYRO_OUTPUTS}/experiments"
+
+[k_rule]
+
+[selection]
+tolerance_seconds = 2.0
+duration_slack_seconds = 1.0
+num_frames = 4
+span_seconds = 2.0
+
+[matrix]
+selectors = ["U", "O", "A_cue_T00", "A_cue_T11", "AV_v2_T00", "AV_v2_T11", "AV_pf_T11"]
+priors = ["P0"]
+models = ["qwen25_7b", "qwen3_8b", "qwen3_30b", "internvl35_8b"]
+
+[models.qwen25_7b]
+backend = "hf_vlm"
+model = "${QWEN25_VL_7B}"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[models.qwen3_8b]
+backend = "hf_vlm"
+model = "${QWEN3_VL_8B:-/scratch/rj3089/pyro-sr/hf_cache/hub/models--Qwen--Qwen3-VL-8B-Instruct/snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b}"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[models.qwen3_30b]
+backend = "hf_vlm"
+model = "${QWEN3_VL_30B:-/scratch/rj3089/pyro-sr/hf_cache/hub/models--Qwen--Qwen3-VL-30B-A3B-Instruct/snapshots/9c4b90e1e4ba969fd3b5378b57d966d725f1b86c}"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[models.internvl35_8b]
+backend = "hf_vlm"
+model = "${INTERNVL35_8B:-/scratch/rj3089/pyro-sr/hf_cache/hub/models--OpenGVLab--InternVL3_5-8B-HF/snapshots/741a7d03020411e666c6109218ab71e08151ef86}"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[generation]
+max_new_tokens = 192
+temperature = 0.0
+word_limit_policy = "flag"
+timeline = true
+timeline_window_seconds = 30.0
+exemplars_path = "${PYRO_P1:-/scratch/yy5919/pyro-kd-derived/prompts/reframed-train-p1.json}"
+
+[evaluation]
+baseline = "U"
+resamples = 10000
+tts_words_per_second = 2.5
+tts_speed = 1.2
+text_metrics = ["bertscore", "sentence_cosine", "clip_text"]
+
+[ablations]
+enabled = []
+
+# Frozen pick sets (A6, sweep-frozen-v1; docs/results/av-timing-vlm/MATRIX.md). Do not edit after the test run.
+[selectors.A_cue_T00]
+base = "A_cue"
+[selectors.A_cue_T00.options.weights]
+gf = 0.5
+nse = 0.5
+sc = 0.5
+
+[selectors.A_cue_T11]
+base = "A_cue"
+[selectors.A_cue_T11.options.weights]
+gf = 0.5
+nse = 0.5
+sc = 0.5
+[selectors.A_cue_T11.options.retime]
+mode = "delay"
+seconds = 1
+
+[selectors.AV_v2_T00]
+base = "AV_v2"
+
+[selectors.AV_v2_T11]
+base = "AV_v2"
+[selectors.AV_v2_T11.options.retime]
+mode = "delay"
+seconds = 1
+
+[selectors.AV_pf_T11]
+base = "A_cue"
+[selectors.AV_pf_T11.options]
+pause_visual_weight = 0.25
+[selectors.AV_pf_T11.options.weights]
+gf = 0.5
+nse = 0.5
+sc = 0.5
+[selectors.AV_pf_T11.options.retime]
+mode = "delay"
+seconds = 1

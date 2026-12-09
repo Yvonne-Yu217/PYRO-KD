@@ -52,14 +52,15 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 ## Step 1: Timing and the new AV (tuning clips only)
 
 - ✅ Timing code written and tested (moves a pick inside its pause; selection unchanged)
-- 🔄 A_cue, AV_v2 and pause-first AV with 23 timing settings (A1, A2, A4)
+- ✅ A_cue, AV_v2 and pause-first AV with 23 timing settings (A1, A2, A4)
   - ✅ MTG-AD (93 videos): **a 1-second delay helps every selector by about +0.02**; AV_v2 still beats A_cue by 0.034; the pause-first visual bonus hurts
   - ✅ REFRAMED train tuning (183 clips, 92 movies): small gains (A_cue +0.012 with a wider snap window, AV_v2 +0.009 with a 1 s delay, not significant); AV_v2 still beats A_cue by 0.02
-  - ⏳ REFRAMED validation tuning: waiting for caching
+  - ✅ REFRAMED validation tuning (83 clips, 10 movies): 1 s delay best again; here AV_v2 ≈ A_cue
+  - ✅ **Pooled verdict: a 1-second delay (T11) is best for every selector, +0.01 to +0.03 F1 on both datasets**
   - ✅ AV_v2 weight search (A3): the current weights are already best; no change
 - ⬜ AV_v2 with 23 timing settings (A2), plus a weight search (A3)
-- ⬜ New "pause-first" AV: audio picks the pause, vision picks the moment inside it (A4, A5)
-- ⬜ Freeze the winners, at most 2 per selector (A6)
+- ✅ New "pause-first" AV (A4): never beats AV_v2, at best ties A_cue; extra bonus (A5) dropped
+- ✅ Frozen (tag `sweep-frozen-v1`): U, O, A_cue and AV_v2 at current and 1 s delay, pause-first AV at 1 s delay
 
 ## Step 2: Models on the fresh test set
 

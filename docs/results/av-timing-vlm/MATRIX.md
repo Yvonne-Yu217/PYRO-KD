@@ -75,7 +75,7 @@ plus λ × the pause's peak visual importance, time chosen by the timing rule). 
 | A3 | AV_v2 weights | T00, T07, T11, T21, T31 | vn ∈ {0.25, 0.5, 1} × memory_blend ∈ {0, 0.25, 0.5}; weights and timing chosen jointly (`--merge-weights`) | running | 69240 mtg, 69241 rf-train, 69242 rf-val | |
 | A4 | AV_pf | T00–T42 (23) | λ ∈ {0, 0.25, 0.5, 1} | planned | | |
 | A5 | AV_pf + I(1−R) bonus | A4 best | bonus ∈ {0, 0.1, 0.25} | planned | | |
-| A6 | Freeze: pick ≤ 2 finalists per selector, tag `sweep-frozen-v1` | | | planned | | |
+| A6 | Freeze: pick ≤ 2 finalists per selector, tag `sweep-frozen-v1` | | | done | | U, O, A_cue T00/T11, AV_v2 T00/T11, AV_pf0.25 T11 |
 
 ## Stage B: VLM generation on frozen test-v2 picks (GPU, P0, temperature 0, max_new_tokens 192)
 
@@ -176,3 +176,32 @@ Missing: bI5U5Jdpegbr (source 403), IwjGXASRbVHT, jjRceKpv6f6w (incomplete featu
 Preset weights (vn 0.5, memory_blend 0.25) are best on MTG (T11 0.489) and within 0.002 of the best on
 REFRAMED train (vn 0.5 / blend 0 at T11: 0.476 vs 0.474). No weight change is supported; A3 keeps the preset.
 - Smoke 69010 (qwen3_8b) failed: offline repo-ID lookup (pinned downloads leave no refs/main). Configs now load pinned snapshot paths; 69011/69012 cancelled; resubmitted as 69271 qwen3_8b, 69272 internvl35_8b, 69273 qwen3_30b. Done since: mtg-test s0, rf-val-tune s1, cues rf-testv2, vmme-long shards 2-3.
+
+### Stage A result: REFRAMED validation tuning (69190; 83/84 clips, 10 movies; `reports/sweep/stageA-rf-val.md`)
+
+| selector | T00 | chosen | chosen F1 | Δ vs T00 [95% CI] | CV tuned | CV T00 |
+|---|---|---|---|---|---|---|
+| A_cue | 0.447 | T11 | 0.458 | +0.011 [−0.002, +0.024] | 0.446 | 0.447 |
+| AV_v2 | 0.444 | T11 | 0.459 | +0.015 [−0.000, +0.033] | 0.459 | 0.444 |
+| AV_pf0.25 | 0.445 | T07 | 0.451 | +0.006 [+0.003, +0.008] | 0.445 | 0.445 |
+
+On these 10 movies AV_v2 does not beat A_cue (0.444 vs 0.447 at T00).
+
+### Pooled decision (REFRAMED val+train merged, 266 clips / 102 movies, weighted equally with MTG-AD 93; `reports/sweep/stageA-pooled.md`)
+
+| selector | T00 | chosen | pooled F1 | Δ REFRAMED | Δ MTG-AD | runner-up |
+|---|---|---|---|---|---|---|
+| A_cue | 0.437 | T11 | 0.456 | +0.014 | +0.023 | T07 0.447 |
+| AV_v2 | 0.463 | T11 | 0.479 | +0.011 | +0.020 | T07 0.468 |
+| AV_pf0.25 | 0.436 | T11 | 0.455 | +0.014 | +0.024 | T07 0.442 |
+| AV_pf1 | 0.420 | T11 | 0.442 | +0.014 | +0.029 | T07 0.427 |
+
+A3 pooled: preset weights at T11 (0.479) beat every grid point (next vn 0.5/blend 0 and vn 1/blend 0, 0.476). Kept.
+A5 dropped: AV_pf never beats AV_v2 and at best ties A_cue, so a further bonus on it is not worth a test slot.
+
+### A6 freeze: `sweep-frozen-v1`
+
+Pick sets: **U, O, A_cue_T00, A_cue_T11, AV_v2_T00, AV_v2_T11, AV_pf_T11 (λ 0.25)**. Configs
+`configs/experiments/sweep_test_{rf_v2,rf_b,mtg}.toml`; each spec was checked equal to the swept variant.
+Predeclared contrasts on the test sets (movie-clustered bootstrap): AV_v2_T11 − A_cue_T11 (main),
+A_cue_T11 − A_cue_T00, AV_v2_T11 − AV_v2_T00, AV_pf_T11 − A_cue_T11.
