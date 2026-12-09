@@ -21,7 +21,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 | # | Step | What it answers | Status |
 |---|---|---|---|
-| 0 | Setup: bigger tuning set + fresh test set | Gives us enough clips to trust a 0.03 difference | 🔄 |
+| 0 | Setup: bigger tuning set + fresh test sets (REFRAMED, MTG-AD, Video-MME) | Enough clips and movies to trust a 0.03 difference | 🔄 |
 | 1 | Try timing settings and a new AV (CPU) | Does moving *when* inside a pause we narrate help? Can AV beat A_cue? | ⬜ |
 | 2 | Run several VLMs on the winners (GPU) | Does a bigger or different model write better descriptions? | ⬜ |
 | 3 | Video-MME question answering | Do better picks or models help long-video QA? (for interest only) | ⬜ |
@@ -37,13 +37,19 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 - ✅ Bring in main's HPC setup fixes (S0.1); all 659 unit tests pass
 - ✅ Pick the tuning clips: **84** REFRAMED validation clips (2 lack AD or subtitles), 202 min (S0.2)
 - ✅ Pick the fresh test clips (test-v2): the **61** unused REFRAMED test clips, 155 min (S0.3). Both in `configs/reframed_sweep_splits.json`
-- ⬜ Download the new VLMs (Qwen3-VL-8B, Qwen3-VL-30B-A3B, InternVL3.5-8B) on Burst
-- ⬜ Compute audio/visual features for the tuning clips on Burst (S0.4)
-- ⬜ Compute features for the test-v2 clips on Burst (S0.5)
+- ✅ Expand the data, all decided before any tuning (Dec 9):
+  - REFRAMED tuning: 84 validation + 186 train clips (93 movies)
+  - REFRAMED tests: official test-v2 (61 clips) + **Test B** (186 clips from 93 other train movies)
+  - MTG-AD: 100 tuning videos + all 101 test videos
+  - Video-MME: 12 long videos + **42 medium videos** (126 questions)
+- 🔄 Download the new VLMs (Qwen3-VL-8B, Qwen3-VL-30B-A3B, InternVL3.5-8B) on Burst
+- 🔄 Compute audio/visual features for all tuning clips on Burst (S0.4), 6 jobs
+- 🔄 Compute features for all test clips on Burst (S0.5), 6 jobs
 - ⬜ Check that the 10 dev clips still give the old numbers (S0.6)
 
 ## Step 1: Timing and the new AV (tuning clips only)
 
+- ✅ Timing code written and tested (moves a pick inside its pause; selection unchanged)
 - ⬜ A_cue with 23 timing settings (A1)
 - ⬜ AV_v2 with 23 timing settings (A2), plus a weight search (A3)
 - ⬜ New "pause-first" AV: audio picks the pause, vision picks the moment inside it (A4, A5)
@@ -52,7 +58,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 ## Step 2: Models on the fresh test set
 
 - ⬜ Score the frozen picks once, with no model (B0): **this is the main result**
-- ⬜ Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips)
+- 🔄 Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips)
 - ⬜ Qwen2.5-VL-7B, our current model (B1)
 - ⬜ Qwen3-VL-8B (B2)
 - ⬜ Qwen3-VL-30B-A3B, needs 2 GPUs (B3)
@@ -87,7 +93,8 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 ## Notes and blockers
 
-- REFRAMED validation and test each cover only **10 movies**. The tuning clips share movies with the dev clips, and test-v2 shares movies with the frozen 30 (different clips). Results generalize across clips, not across new movies.
+- REFRAMED validation and test cover only 10 movies each, so we added train movies: 93 for tuning, 93 others for Test B. Test B is ours, not the official test; report it separately.
+- Shared /scratch is 96% full (3.4 TB free); our new data is ~100 GB of models plus caches.
 
 - Burst login is yours: run `./burst --profile cv auth-web` in `~/NYU-burst-OOD-connect-for-agents` when a step needs the cluster.
 - GPU jobs waiting in the queue have been cancelled on the hour; resubmit if one hasn't started by then.

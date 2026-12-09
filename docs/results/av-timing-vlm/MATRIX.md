@@ -19,7 +19,7 @@ Status values: `planned`, `hold`, `running`, `done`, `failed`, `dropped`.
   result is read; run once, after the freeze below.
 - **Frozen 30 test**: not rerun for selection decisions; may be reported for continuity only.
 - Timing is chosen by selector-only macro F1 (±2 s) with movie-grouped 5-fold cross-validation on
-  `tune`. Tie rule: within 0.005 F1 of the best, keep the simpler setting (T00 first).
+  the tuning sets (REFRAMED val + train tune; MTG-AD tune reported separately). Tie rule: within 0.005 F1 of the best, keep the simpler setting (T00 first).
 - A_cue, AV_v2 and `src/utils/audio_selector.py` are not edited; every variant is a new preset or a
   new `placement` mode whose default reproduces current behaviour.
 - Primary metric: selector-only F1. Generated F1, text metrics, QA accuracy: descriptive.
@@ -31,11 +31,24 @@ Status values: `planned`, `hold`, `running`, `done`, `failed`, `dropped`.
 | S0.1 | Merge main's HPC setup fixes (cb950ec) into this branch | done | d778900 | `setup_env.sh` parse fix and own-env install |
 | S0.2 | Tuning set in `configs/reframed_sweep_splits.json` (`clips`, subset dev) | done | `scripts/make_sweep_splits.py` | 84 clips (94 eligible − 10 dev), 10 movies, all shared with dev |
 | S0.3 | test-v2 in `configs/reframed_sweep_splits.json` (`test.video_ids`, subset test_sample) | done | `scripts/make_sweep_splits.py` | 61 clips; select_test over all 91 reproduces the frozen 30 first; same 10 movies as frozen 30 |
-| S0.4 | Cache tune set (VAD 6.2.3, Whisper, cues, CLIP, AST) | planned | | `hpc/slurm/sr_prepare_sweep.sbatch` SWEEP_SUBSET=dev |
-| S0.5 | Cache test-v2 (same pipeline) | planned | | SWEEP_SUBSET=test; no outcomes read |
-| S0.7 | Download Qwen3-VL-8B, InternVL3.5-8B-HF, Qwen3-VL-30B-A3B | planned | | `hpc/slurm/sr_download_vlms.sbatch` |
-| S0.8 | Dev smoke: 4 models × U/A_cue/AV_v2, 10 dev clips | planned | | `configs/experiments/sweep_dev_vlm_smoke.toml` |
+| S0.4 | Cache REFRAMED tuning: validation 84 (`rf-val-tune`) + train 186 (`rf-train-tune`, 2 shards) | running | 68959; 68963, 68964 → cues 68960, 68965 | `sr_prepare_sweep.sbatch` + `sr_sweep_cues.sbatch` |
+| S0.5 | Cache test sets: REFRAMED test-v2 61 (`rf-testv2`), Test B 186 (`rf-train-testB`, 2 shards) | running | 68961; 68966, 68967 → cues 68962, 68968 | no outcomes read |
+| S0.5b | Cache MTG-AD tuning 100 (`mtg-tune`) and test 101 (`mtg-test`), 2 shards each | running | 68969, 68970; 68972, 68973 → cues 68971, 68974 | copied from the transfer copy only; missing videos listed |
 | S0.6 | Dev sanity: T00 reproduces the dev selector-only F1 recorded in the soundtrack-residual RUN_LOG for A_cue and AV_v2 on the same caches | planned | | |
+
+## Data (memberships fixed 2026-12-09, before any tuning result)
+
+| Set | Role | File / subset | Size |
+|---|---|---|---|
+| REFRAMED val tune | tuning | `reframed_sweep_splits.json` dev | 84 clips, 10 movies |
+| REFRAMED train tune | tuning | `reframed_sweep_train_splits.json` dev | 186 clips, 93 movies (incl. 3 P1 movies) |
+| REFRAMED test-v2 | test A (official test) | `reframed_sweep_splits.json` test_sample | 61 clips, 10 movies |
+| REFRAMED Test B | test B (held-out train movies) | `reframed_sweep_train_splits.json` test_sample | 186 clips, 93 movies |
+| REFRAMED frozen 30 | continuity only | `reframed_splits.json` | 30 clips |
+| MTG-AD tune | tuning | `mtg_ad_sweep_splits.json` dev | 100 videos |
+| MTG-AD test | test | `mtg_ad_sweep_splits.json` test_sample | 101 videos |
+| Video-MME long | QA, descriptive | `video_mme_long_*` | 12 videos, 36 questions |
+| Video-MME medium | QA, descriptive | `video_mme_medium_*` | 42 videos, 126 questions |
 
 ## Stage A: timing and selector variants (CPU, selector-only F1 on `tune`)
 
