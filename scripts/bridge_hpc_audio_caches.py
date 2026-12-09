@@ -133,6 +133,18 @@ def validate_speech_membership(speech, ids, subset, split_hash):
     return by_id
 
 
+def source_copy(source, target):
+    """Where the output root keeps its own copy of a source, and the bytes to put there.
+
+    Records name this copy, not the original, so another account can verify the bridge
+    even when the original sits in a private folder.
+    """
+    data = Path(source).read_bytes()
+    if target.exists() and target.read_bytes() != data:
+        raise ValueError('changed bridge; choose new output-root')
+    return target.resolve(), data
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--cache-root', required=True, type=Path)
@@ -145,12 +157,24 @@ def main():
     speech = json.loads(args.speech_cues.read_text())
     ids = frozen_video_ids(split, args.subset)
     by_id = validate_speech_membership(speech, ids, args.subset, sha(args.splits))
-    records = []
+    copies = [source_copy(args.speech_cues, args.output_root / 'source-speech-cues.json'),
+              source_copy(args.splits, args.output_root / 'source-splits.json')]
+    # Build and compare every record before writing, so a refused run leaves the root alone.
+    built = []
     for ident in ids:
         cache = args.cache_root / ident
         record = bridge(cache, by_id[ident], merged_config(None), speech)
-        record['bridge_sources'][str(args.speech_cues.resolve())] = sha(args.speech_cues)
-        record['bridge_sources'][str(args.splits.resolve())] = sha(args.splits)
+        for copy, data in copies:
+            record['bridge_sources'][str(copy)] = hashlib.sha256(data).hexdigest()
+        output = args.output_root / ident / 'audio_cues.json'
+        if output.exists() and json.loads(output.read_text()) != record:
+            raise ValueError('changed bridge; choose new output-root')
+        built.append((ident, cache, record))
+    args.output_root.mkdir(parents=True, exist_ok=True)
+    for copy, data in copies:
+        copy.write_bytes(data)
+    records = []
+    for ident, cache, record in built:
         target = args.output_root / ident
         target.mkdir(parents=True, exist_ok=True)
         for source in cache.iterdir():
@@ -159,11 +183,7 @@ def main():
             link = target / source.name
             if not link.exists():
                 link.symlink_to(source.resolve(), target_is_directory=source.is_dir())
-        output = target / 'audio_cues.json'
-        if output.exists():
-            if json.loads(output.read_text()) != record:
-                raise ValueError('changed bridge; choose new output-root')
-        else:
+        if not (target / 'audio_cues.json').exists():
             write_cues(target, record)
         records.append({'video_id': ident, 'events': len(record['events']), 'speech_cues': len(record['speech_cues'])})
     (args.output_root / 'bridge-report.json').write_text(json.dumps({'complete': True, 'scope': 'frozen membership; untuned onset extraction; no label inspection', 'subset': args.subset, 'split_sha256': sha(args.splits), 'videos': records}, indent=2)+'\n')

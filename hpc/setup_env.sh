@@ -36,18 +36,25 @@ source /ext3/miniforge3/etc/profile.d/conda.sh
 export PATH=/ext3/miniforge3/bin:\$PATH
 EOF
 source /ext3/env.sh
-conda install -y -q ffmpeg pip           # ffmpeg: frame/audio cache, yt-dlp merging, torchcodec
-pip install -q --upgrade torch torchvision
-# Project dependencies (mirrors pyproject.toml). Not `pip install -e .`: the repo
-# src/ packages are named datasets/utils/..., which would shadow Hugging Face `datasets`.
+# A shell with conda already active hands down CONDA_PREFIX, and conda then puts that
+# environment back on PATH after installing. So name the target and the interpreter,
+# and never let pip fall back to ~/.local.
+export PYTHONNOUSERSITE=1
+PY_BIN=/ext3/miniforge3/bin/python
+# ffmpeg: frame/audio cache, yt-dlp merging, torchcodec
+conda install -y -q -p /ext3/miniforge3 ffmpeg pip
+$PY_BIN -m pip install -q --upgrade torch torchvision
+# Project dependencies (mirrors pyproject.toml). Not `pip install -e .`: packages under
+# src/ are named datasets/utils/..., which would shadow Hugging Face `datasets`.
 # opencv-python-headless: the container has no libGL for the GUI build.
-pip install -q --upgrade tqdm torchmetrics opencv-python-headless librosa silero-vad \
+$PY_BIN -m pip install -q --upgrade tqdm torchmetrics opencv-python-headless librosa silero-vad \
   scenedetect open-clip-torch bert-score sentence-transformers cryptography
-pip install -q --upgrade transformers accelerate pillow "huggingface_hub[cli]" hf_transfer torchcodec bitsandbytes yt-dlp
+$PY_BIN -m pip install -q --upgrade transformers accelerate pillow "huggingface_hub[cli]" hf_transfer torchcodec bitsandbytes yt-dlp
 # Audio-cue streams (VAD-gated Whisper; AST/CLAP come with transformers) and audio I/O.
-pip install -q --upgrade faster-whisper soundfile scipy
-python - <<PY
-import torch, transformers
+$PY_BIN -m pip install -q --upgrade faster-whisper soundfile scipy
+$PY_BIN - <<PY
+import sys, torch, transformers
+assert sys.prefix == "/ext3/miniforge3", sys.prefix
 print("torch", torch.__version__, "| transformers", transformers.__version__)
 print("Muse Glimmer support:", hasattr(transformers, "AutoModelForMultimodalLM"))
 PY

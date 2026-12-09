@@ -1,0 +1,104 @@
+{
+  "P0": {
+    "gap_fit_0.0": {
+      "n": 95,
+      "failed": 12,
+      "over_budget": 11,
+      "truncated": 0,
+      "other_errors": 1,
+      "tight": 17,
+      "tight_failed": 10
+    },
+    "gap_fit_0.5": {
+      "n": 95,
+      "failed": 8,
+      "over_budget": 7,
+      "truncated": 0,
+      "other_errors": 1,
+      "tight": 10,
+      "tight_failed": 7
+    },
+    "shared_moments": 82,
+    "shared_identical_text": 82,
+    "dropped": {
+      "n": 13,
+      "failed": 4,
+      "over_budget": 4,
+      "truncated": 0,
+      "other_errors": 0,
+      "tight": 7,
+      "tight_failed": 3
+    },
+    "added": {
+      "n": 13,
+      "failed": 0,
+      "over_budget": 0,
+      "truncated": 0,
+      "other_errors": 0,
+      "tight": 0,
+      "tight_failed": 0
+    },
+    "clips_fewer_same_more_failures": [
+      3,
+      7,
+      0
+    ],
+    "pilot_control": {
+      "same_moments": true,
+      "identical_text": 48,
+      "pilot_failed": 12,
+      "moments_whose_failure_changed": 2
+    }
+  },
+  "P1": {
+    "gap_fit_0.0": {
+      "n": 95,
+      "failed": 14,
+      "over_budget": 12,
+      "truncated": 0,
+      "other_errors": 2,
+      "tight": 17,
+      "tight_failed": 12
+    },
+    "gap_fit_0.5": {
+      "n": 95,
+      "failed": 8,
+      "over_budget": 6,
+      "truncated": 0,
+      "other_errors": 2,
+      "tight": 10,
+      "tight_failed": 6
+    },
+    "shared_moments": 82,
+    "shared_identical_text": 82,
+    "dropped": {
+      "n": 13,
+      "failed": 6,
+      "over_budget": 6,
+      "truncated": 0,
+      "other_errors": 0,
+      "tight": 7,
+      "tight_failed": 6
+    },
+    "added": {
+      "n": 13,
+      "failed": 0,
+      "over_budget": 0,
+      "truncated": 0,
+      "other_errors": 0,
+      "tight": 0,
+      "tight_failed": 0
+    },
+    "clips_fewer_same_more_failures": [
+      4,
+      6,
+      0
+    ],
+    "pilot_control": {
+      "same_moments": true,
+      "identical_text": 48,
+      "pilot_failed": 13,
+      "moments_whose_failure_changed": 3
+    }
+  }
+}

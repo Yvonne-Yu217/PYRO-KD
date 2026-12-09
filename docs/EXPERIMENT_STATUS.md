@@ -1102,3 +1102,113 @@ older artifacts. See the integration entry in docs/AGENT_LOG.md for validation.
 - Pending CPU-only dev tuning: `python scripts/tune_weights.py --config configs/experiments/reframed_dev_av_v2.toml --base AV_v2`
 - Status: registered, not yet executed on HPC/dev cache.
 - Note: `AV_v2` changes were informed by Revision 1.5 test-set diagnostics, so any subsequent evaluation on the frozen 30 REFRAMED test clips must be labeled test-informed (not held-out).
+
+## 2026-12-07 AV gap-fit check (dev only): blocked on data access
+
+CPU-only Jupyter job 63601 (account pg2963, partition interactive) was used for
+read-only checks and cancelled afterwards; no batch job was submitted and no GPU
+was used. `/scratch/yy5919/pyro-kd-derived` is not readable by pg2963, and
+pg2963's scratch holds no REFRAMED development caches. The check has not run.
+
+Next action: someone who can read the development caches runs, from a separate
+checkout of branch `prajanya/av-gap-fit-check` (record its SHA):
+
+    python scripts/check_av_gap_fit.py --config configs/experiments/reframed_dev_nonzero_tuning.toml --set 'experiment.name="av_gap_fit_check_v1"'
+
+Output: `<output_root>/av_gap_fit_check_v1/eval/av_gap_fit_check.json`. Sanity
+condition: `AV_gf0.0` macro F1 reproduces 0.4834 from
+`docs/verification/development-cv-evidence.json`.
+
+### 2026-12-07 later: first run on real data is INVALID
+
+Access to Yvonne's development dataset and caches was verified from pg2963
+(10 clips, 110 links, no unreadable file). CPU Jupyter job 63669 ran source
+`0718eb3` with pg2963's `wdia-env` and was cancelled afterwards. Output:
+`/scratch/pg2963/pyro-av-gap-fit-check/experiments/av_gap_fit_check_v1/eval/av_gap_fit_check.json`.
+
+Do not use it. All 10 clips reported `stale_audio_cues`, so every selector ran
+without audio cues; frozen AV scored 0.3999, not the recorded 0.4834. WAV and
+VAD stamps match, and 6 of 7 recorded cue sources verify. The seventh,
+`/home/yy5919/PYRO-KD/outputs/verification/reframed-dev-speech-cues.json`
+(sha256 recorded in each `audio_cues.json`), is not readable by pg2963.
+
+Next action: get a readable copy of that file, verify its hash, build a
+pg2963-owned bridge that points at the copy (Yvonne's files unchanged), and
+rerun as `av_gap_fit_check_v2` with the script that rejects `ok_degraded`.
+
+
+### 2026-12-07: AV gap-fit check v2 COMPLETE (supersedes the next action above)
+
+CPU job 63713, source `0718eb3`, exit 0, all statuses `ok`, then cancelled; no
+GPU. Frozen AV 0.4834 and A_cue 0.5137 reproduce the recorded development F1.
+Gap fit 0.5 gives F1 0.4806 and 10 tight moments against 17. Results and
+commands: `docs/results/av-gap-fit-dev/`. Open question: whether fewer tight
+moments reduces caption failures (not run; needs GPU generation on dev).
+
+### 2026-12-07: AV gap-fit caption test (`reframed_dev_av_gapfit_captions_v1`)
+
+Plan: `docs/AV_GAP_FIT_CAPTION_PLAN.md`, approved by Prajanya. Account pg2963,
+source `0718eb3` plus the uploaded config (sha256 `79f1a49e…`). Outputs under
+`/scratch/pg2963/pyro-av-gap-fit-check/`. Jobs, registered as submitted:
+
+- 63737: model download (CPU, `n2c48m24`), submit directory `pyro-av-gap-fit-check/jobs`.
+- 63746: GPU smoke test, 4 moments per run (`c12m85-a100-1`, 1 GPU).
+- 63746 cancelled at Prajanya's request: two cloud nodes (b-19-76, b-19-146) never
+  finished booting; no code ran.
+- 63831: one job, 4-moment smoke gate then the full 380 captions
+  (`c12m85-a100-1`, 45 min, requeue-safe, excludes the two nodes above).
+- 63831 cancelled: never started (many A100 nodes cycling through the 10-minute
+  boot limit). A `g2-standard-12` submission was rejected for this account; no job.
+- 63976: same smoke-gated job on `c24m170-a100-2` (2 GPUs, 30-minute limit, at most
+  1 GPU-hour). Both arms run in this one job, so the comparison is unaffected.
+
+
+### 2026-12-08: AV gap-fit caption test COMPLETE
+
+Job 63976 COMPLETED 0:0 (14 min on 2 A100s, 27 requeues from boot failures); 380
+of 380 captions. Failures fall 12 to 8 (P0) and 14 to 8 (P1) with gap fit 0.5.
+Results: `docs/results/av-gap-fit-dev/captions/`. No jobs from this work remain.
+
+### 2026-12-08: AV headroom tuning (`av_headroom_tuning_v1`, development only)
+
+CPU job 67052 (`n2c48m24`, account pg2963), source `8702164`. AV grid: nse
+{-0.5, 0.5}, sc {0.5, 1.0}, gap fit {0, 0.25, 0.5, 1.0}; objective is macro F1
+minus 0.05 times the share of moments with room for under 6 words (values from
+`reframed_dev_av_v2.toml`). No GPU, no test clips, no frozen config change.
+
+**67052 COMPLETE (exit 0).** Best: gap fit 0.25, F1 0.492; cross-validated held-out
+0.481 against 0.483 frozen. No reason to change weights. Results:
+`docs/results/av-headroom-tuning-dev/`.
+
+### 2026-12-08: smoke test of the fixes (source `23d7b09`, account pg2963)
+
+Outputs under `/scratch/pg2963/pyro-smoke-23d7b09/`; development clips only.
+Jobs: 67057 CPU bridge rebuild and selection; 67059 GPU, 4 moments per run
+(`c12m85-a100-1`, after 67057); 67060 CPU run of `hpc/setup_env.sh` into
+node-local `/tmp`.
+
+**Results.** 67057 passed: rebuilt bridge matches the frozen one in events and
+cues, no `/home` sources, F1 0.4834 / 0.4806 / 0.5137 reproduced, 95 moments per
+setting identical to the 7 December run. 67059 passed: 16 captions on one A100,
+none empty or cut off. 67060 skipped (12 GB free in `/tmp`). 67065 FAILED:
+`conda install` targeted the inherited `/share/apps/pyenv/py3.9`.
+
+**67542** (CPU): setup script again with the uncommitted fix (`-p
+/ext3/miniforge3`; file sha256 `4565c9aa…`) into a temporary scratch folder.
+Result not yet read.
+
+**67542 exit 0, but NOT a pass.** The script installed with the shared Python 3.9
+into `/home/pg2963/.local` (conda restored the inherited environment on PATH after
+installing), not into the overlay. Fix (explicit interpreter, no user site) is
+local, uncommitted and not yet run.
+
+**67948** (CPU): setup re-test with the new fix (file sha256 `eea3ea96…`). Passes
+only if the new environment imports from `/ext3` and nothing is written to a user
+site (`PYTHONUSERBASE` redirected as a safety net). Result not yet read.
+
+**67948: setup passes; job marked FAILED by the test wrapper.** The script
+finished: Python 3.14.10, torch 2.15.0+cu132, transformers 5.27.0, imports from
+`/ext3`. The wrapper then exited because it ran `find` on the redirected user-site
+folder, which did not exist (no stray install). Checked separately: no files
+changed under `~/.local/lib` or `bin` since the job started; temporary folder
+removed.

@@ -1709,3 +1709,110 @@ src/utils/visual_features.py, and a PySceneDetect reference (written from memory
 check before submission). Iterations fixed overlapping labels, a black background in
 the PNG preview and hyphenated words; the final page was rendered and read. Not
 changed: the committed main.pdf and verification.json remain from 23 November.
+
+## 2026-12-01 — repository cleanup, first pass
+
+Agent: Claude Code, at Prajanya's request, who chose the "safe group only" option
+after reviewing the candidate list. Removed PROJECT_STATUS.md (stale 23 Nov snapshot,
+replaced by docs/EXPERIMENT_STATUS.md), docs/readiness_report.md, docs/week1_spec.md,
+docs/verification/final-tests.txt (unlinked raw output), scripts/debug_processor.py,
+scripts/check_native_ad_processor.py, scripts/summarize_hpc_dev_pilot.py (no callers or
+tests) and the legacy launcher hpc/submit.sh with hpc/run_ad.sbatch (Qwen3-VL and Muse,
+not the pinned model). Fixed the links and examples in README.md, hpc/README.md,
+hpc/config.sh, hpc/prepare_data.sh, scripts/make_smoke_moments.py, src/datasets/adapters.py,
+docs/CAPTION_QA_PROTOCOL.md and DEVELOPMENT_LOG.md. Kept on purpose: DEVELOPMENT_LOG.md,
+docs/slides, docs/FROZEN_PREPARATION_COMMANDS.md, the freeze and derive scripts that may
+have produced frozen inputs, and historical mentions in this log and EXPERIMENT_STATUS.md.
+Verification: 948 passed, 6,018 subtests. Everything removed stays in git history.
+
+Correction (4 Dec): the first version of this entry claimed no live reference to a removed
+file remained. That was wrong: Kiran's review of PR 33 found README.md still pointing at
+hpc/submit.sh, because the agent's search filtered out whole lines containing
+submit_stage.sh. Also from that review: updated the launcher-era presets and log file
+names in hpc/README.md, marked its old findings as historical, and gave
+scripts/make_smoke_moments.py a complete command.
+
+## 2026-12-04 — report claims corrected after a results check
+
+Agent: Claude Code, at Prajanya's request. Compared docs/report with the committed
+result files: refresh_tables.py reproduced all five tables, the checked test numbers
+matched, and the P0/P1 length figures reproduced from the local, uncommitted dev
+outputs. Corrected claims in main.tex: the A_cue-versus-V lead mixes cues with gap
+snapping; U, V and O lost 105, 83 and 23 moments per prompt to a zero word budget;
+the comparison families were declared after selector results; removed the claim that
+placement feasibility matters as much as importance; redefined self-overlap as the
+exporter computes it; softened "did not change timing"; added the AV trigger/suppress
+numbers. Rebuilt main.pdf with tectonic (12 pages, no undefined references or overfull
+boxes; page 6 read). No new inference. Not verified: the long-video count range
+1,484 to 1,494 (no committed source found), references and dataset facts.
+
+## 2026-12-07: Burst access tool and AV gap-fit check
+
+**Human:** Prajanya asked to set up
+`caigun/NYU-burst-OOD-connect-for-agents`, chose the AV gap-fit check, and
+performed the Burst sign-in and session import.
+
+**Agent (Claude Code):** read the third-party CLI, skill and tests; installed
+commit `8b99f1b` outside this repository; wrote `scripts/check_av_gap_fit.py`
+and one integration test; launched and cancelled CPU job 63601.
+
+**Evidence and limits:** the tool's offline tests passed 21 of 22; the failure
+was its relocated-checkout test, where the symlinked interpreter could not
+import `websocket`. `tests/test_experiment_integration.py` passed 16 of 16 on
+synthetic data. The check has not run on real data because pg2963 cannot read
+the development caches.
+
+**Mistake and correction (same day):** the check accepted `ok_degraded`
+selections, so a first real run without audio cues exited 0 and printed
+plausible numbers. The sanity comparison with 0.4834 exposed it. The script now
+fails on any status but `ok`, with a test. A broad `find` over the shared folder
+also ran past its timeout and was stopped.
+
+
+**Completion:** Yvonne copied the missing cue source and made the dataset and
+caches readable. The agent wrote `scripts/redirect_cue_source.py` with two
+tests, verified the copy's sha256 against all 10 cue records, and reran at
+`0718eb3` (CPU job 63713). Frozen AV and A_cue reproduced their recorded
+development F1. No captions were generated, so the effect on caption failures
+remains unverified.
+
+**Planning (same day):** from the existing development captions the agent found
+that moments with room for under 6 words failed far more often, and wrote
+`docs/AV_GAP_FIT_CAPTION_PLAN.md`. No job or model download was started.
+
+**Caption test (7-8 December):** Prajanya approved the plan and asked for the
+stuck job to be cancelled, debugged and rerun. The agent found many A100 nodes
+failing to boot, saw an L4 submission rejected for the account, and moved to two
+A100s. Job 63976 completed 380 captions. Failures fell 12 to 8 (P0) and 14 to 8
+(P1), within the predicted ranges, on 10 development clips. Only 48 of 95 captions
+match the pilot word for word under each prompt, so settings are compared within
+the run. Captions were not rated.
+
+**Bug fixes (8 December):** Prajanya asked to fix the two open bugs and push to
+main. `hpc/setup_env.sh` did not parse: an apostrophe in a comment ended the
+quoted container command. `scripts/bridge_hpc_audio_caches.py` recorded private
+source paths; it now records copies kept in the output root and refuses a changed
+rerun before writing anything. Added `tests/test_shell_syntax.py` and one bridge
+test. Existing frozen bridges were not modified. The setup script was syntax
+checked only, not run on the cluster.
+
+**Headroom tuning (8 December):** after pushing the fixes as `8702164`, the agent
+chose a CPU-only development tuning (Prajanya did not name an experiment) and ran
+job 67052. The frozen point reproduced its recorded F1. Tuning did not improve on
+the frozen weights under cross-validation. `tune()` still accepts `ok_degraded`
+selections, so that reproduction is the evidence the audio cues loaded.
+
+**Smoke test (8 December):** Prajanya asked for another smoke test after the
+fixes. Bridge, selection and GPU caption checks passed. Running the setup script
+for real showed that the earlier syntax check was not enough: it also targeted the
+submitting shell's conda environment. The agent fixed that, added a test and
+resubmitted (job 67542). The fix is not committed.
+
+**Mistake (8 December):** the agent's setup re-test wrote packages into
+Prajanya's `~/.local/lib/python3.9`; only the overlay and cache paths had been
+redirected to the temporary folder. Exit code 0 hid it. The agent found it from
+the pip warnings, removed nothing, and prepared a fix pending approval to re-run.
+
+**Setup re-test (9 December UTC):** job 67948 showed the fixed script installing
+into the overlay only. The agent's own check line failed on a missing folder, so
+Slurm reports FAILED; the home-folder condition was verified by hand afterwards.

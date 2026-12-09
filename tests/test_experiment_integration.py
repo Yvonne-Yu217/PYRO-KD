@@ -303,6 +303,36 @@ audio_native_model = "m2"
             silent_vis.write_text(silent_vis_bak)
             clear_context_cache()
 
+    def test_06b_av_gap_fit_check_is_dev_only_and_counts_tight_picks(self):
+        from scripts.check_av_gap_fit import check, main
+        from src.experiments.data import clear_context_cache, load_records
+
+        cfg = cfgmod.load_config(self.config)
+        records = [r for r in load_records(cfg) if r.video_id != "noaudio"]
+        result = check(cfg, records)
+        self.assertEqual(set(result["summary"]), {"AV_gf0.0", "AV_gf0.5", "A_cue"})
+        for row in result["per_video"]:
+            self.assertEqual(len(row["word_limits"]), len(row["times"]))
+            self.assertEqual(row["tight"], sum(w < 6 for w in row["word_limits"]))
+        self.assertEqual(result["summary"]["AV_gf0.0"]["videos"], 2)
+        subset = 'dataset.subset=["talky", "silent"]'
+        self.assertEqual(main(["--config", str(self.config), "--set", subset, "--set", 'experiment.name="gapfit"']), 0)
+        self.assertTrue((self.out / "gapfit" / "eval" / "av_gap_fit_check.json").is_file())
+        with self.assertRaises(ConfigError):
+            check(cfg, load_records(cfg))  # a video without VAD fails the run instead of being skipped
+        cues = self.cache_root / "talky" / "audio_cues.json"
+        saved = cues.read_text()
+        cues.unlink()
+        clear_context_cache()
+        try:
+            with self.assertRaisesRegex(ConfigError, "ok_degraded"):
+                check(cfg, records)  # selecting without audio cues must not pass as a result
+        finally:
+            cues.write_text(saved)
+            clear_context_cache()
+        with self.assertRaises(ConfigError):
+            check(cfgmod.apply_overrides(cfg, ['dataset.split="test"']), records)
+
     def test_07_cpu_cue_caching_script_resumes(self):
         import cache_audio_cues
 

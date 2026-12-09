@@ -177,6 +177,11 @@ outputs/verification. No long held-out ASR output or QA answers inspected.
 ## Bridged speech cues (what the published A_cue and AV results used)
 
 `scripts/bridge_hpc_audio_caches.py` builds `audio_cues.json` from the HPC caches.
+The output root keeps its own copies of the speech-cue report and splits file, and
+records name those copies, so other accounts can verify a new bridge. Bridges built
+before 8 December name the original paths; `scripts/redirect_cue_source.py` mirrors
+such a bridge when an original is unreadable.
+
 Its speech cues come from `src/utils/speech_cues.cue_tracks`, which differs from
 the native `src/audio/speech_cues.py`:
 

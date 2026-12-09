@@ -1,0 +1,261 @@
+{
+  "base": "AV",
+  "grid": {
+    "weights.nse": [
+      -0.5,
+      0.5
+    ],
+    "weights.sc": [
+      0.5,
+      1.0
+    ],
+    "weights.gf": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "n_videos": 10,
+  "n_videos_scored": 10,
+  "objective": "macro F1 at +/-2.0 s - 0.05 * frac(words < 6)",
+  "headroom_min_words": 6,
+  "headroom_penalty": 0.05,
+  "best": {
+    "weights.gf": 0.25,
+    "weights.nse": 0.5,
+    "weights.sc": 1.0
+  },
+  "best_f1": 0.49170622686751725,
+  "best_objective": 0.4801753410866314,
+  "cv": [
+    {
+      "fold": 0,
+      "held_out": [
+        "XW8ibMVLyUUG",
+        "nhzM_vBuMrVq"
+      ],
+      "best_point": {
+        "weights.gf": 0.25,
+        "weights.nse": 0.5,
+        "weights.sc": 1.0
+      },
+      "train_f1": 0.47863571613571615,
+      "held_out_f1": 0.5439882697947214,
+      "train_objective": 0.4661451858326858,
+      "held_out_objective": 0.5362959621024137
+    },
+    {
+      "fold": 1,
+      "held_out": [
+        "KqNcAcZWNijZ",
+        "q78W0DyIxH79"
+      ],
+      "best_point": {
+        "weights.gf": 1.0,
+        "weights.nse": 0.5,
+        "weights.sc": 0.5
+      },
+      "train_f1": 0.5136226825742954,
+      "held_out_f1": 0.3484848484848485,
+      "train_objective": 0.5058502466768596,
+      "held_out_objective": 0.3384848484848485
+    },
+    {
+      "fold": 2,
+      "held_out": [
+        "CxWby8RuUwU6",
+        "HfOMXYYPG5nx"
+      ],
+      "best_point": {
+        "weights.gf": 0.25,
+        "weights.nse": 0.5,
+        "weights.sc": 1.0
+      },
+      "train_f1": 0.4775957465473595,
+      "held_out_f1": 0.5481481481481482,
+      "train_objective": 0.46630713932125223,
+      "held_out_objective": 0.5356481481481481
+    },
+    {
+      "fold": 3,
+      "held_out": [
+        "eFTqT0_Z632j",
+        "v2gCnXXTSp6W"
+      ],
+      "best_point": {
+        "weights.gf": 0.25,
+        "weights.nse": 0.5,
+        "weights.sc": 1.0
+      },
+      "train_f1": 0.49487753882915175,
+      "held_out_f1": 0.47902097902097907,
+      "train_objective": 0.48463059826971117,
+      "held_out_objective": 0.46235431235431235
+    },
+    {
+      "fold": 4,
+      "held_out": [
+        "QP7CsuF86J2V",
+        "l5lLQICPOcnb"
+      ],
+      "best_point": {
+        "weights.gf": 0.25,
+        "weights.nse": 0.5,
+        "weights.sc": 1.0
+      },
+      "train_f1": 0.49379945025106314,
+      "held_out_f1": 0.48333333333333334,
+      "train_objective": 0.48052220666131956,
+      "held_out_objective": 0.4787878787878788
+    }
+  ],
+  "cv_held_out_mean_f1": 0.48059511575640607,
+  "all_points": [
+    {
+      "point": {
+        "weights.gf": 0.0,
+        "weights.nse": -0.5,
+        "weights.sc": 0.5
+      },
+      "f1": 0.4372490830555346,
+      "objective": 0.42316895485040645
+    },
+    {
+      "point": {
+        "weights.gf": 0.0,
+        "weights.nse": -0.5,
+        "weights.sc": 1.0
+      },
+      "f1": 0.4289157497222013,
+      "objective": 0.4138053184867701
+    },
+    {
+      "point": {
+        "weights.gf": 0.0,
+        "weights.nse": 0.5,
+        "weights.sc": 0.5
+      },
+      "f1": 0.47057828073957103,
+      "objective": 0.45820823411952444
+    },
+    {
+      "point": {
+        "weights.gf": 0.0,
+        "weights.nse": 0.5,
+        "weights.sc": 1.0
+      },
+      "f1": 0.48337289353418383,
+      "objective": 0.47100284691413724
+    },
+    {
+      "point": {
+        "weights.gf": 0.25,
+        "weights.nse": -0.5,
+        "weights.sc": 0.5
+      },
+      "f1": 0.42613797194442354,
+      "objective": 0.4140257924572441
+    },
+    {
+      "point": {
+        "weights.gf": 0.25,
+        "weights.nse": -0.5,
+        "weights.sc": 1.0
+      },
+      "f1": 0.450582416388868,
+      "objective": 0.4374606215170731
+    },
+    {
+      "point": {
+        "weights.gf": 0.25,
+        "weights.nse": 0.5,
+        "weights.sc": 0.5
+      },
+      "f1": 0.48059511575640607,
+      "objective": 0.4716079362692266
+    },
+    {
+      "point": {
+        "weights.gf": 0.25,
+        "weights.nse": 0.5,
+        "weights.sc": 1.0
+      },
+      "f1": 0.49170622686751725,
+      "objective": 0.4801753410866314
+    },
+    {
+      "point": {
+        "weights.gf": 0.5,
+        "weights.nse": -0.5,
+        "weights.sc": 0.5
+      },
+      "f1": 0.43522888103533264,
+      "objective": 0.42662631693276853
+    },
+    {
+      "point": {
+        "weights.gf": 0.5,
+        "weights.nse": -0.5,
+        "weights.sc": 1.0
+      },
+      "f1": 0.450582416388868,
+      "objective": 0.4378452369016885
+    },
+    {
+      "point": {
+        "weights.gf": 0.5,
+        "weights.nse": 0.5,
+        "weights.sc": 0.5
+      },
+      "f1": 0.48059511575640607,
+      "objective": 0.4716079362692266
+    },
+    {
+      "point": {
+        "weights.gf": 0.5,
+        "weights.nse": 0.5,
+        "weights.sc": 1.0
+      },
+      "f1": 0.48059511575640607,
+      "objective": 0.4716079362692266
+    },
+    {
+      "point": {
+        "weights.gf": 1.0,
+        "weights.nse": -0.5,
+        "weights.sc": 0.5
+      },
+      "f1": 0.4418955477019993,
+      "objective": 0.4332929835994352
+    },
+    {
+      "point": {
+        "weights.gf": 1.0,
+        "weights.nse": -0.5,
+        "weights.sc": 1.0
+      },
+      "f1": 0.448562214368666,
+      "objective": 0.43995965026610184
+    },
+    {
+      "point": {
+        "weights.gf": 1.0,
+        "weights.nse": 0.5,
+        "weights.sc": 0.5
+      },
+      "f1": 0.48059511575640607,
+      "objective": 0.4723771670384574
+    },
+    {
+      "point": {
+        "weights.gf": 1.0,
+        "weights.nse": 0.5,
+        "weights.sc": 1.0
+      },
+      "f1": 0.48059511575640607,
+      "objective": 0.471992551653842
+    }
+  ],
+  "note": "dev only; apply the result through [selectors.AV] in the config, then evaluate test once"
+}
