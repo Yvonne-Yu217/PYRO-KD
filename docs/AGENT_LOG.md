@@ -1801,3 +1801,18 @@ chose a CPU-only development tuning (Prajanya did not name an experiment) and ra
 job 67052. The frozen point reproduced its recorded F1. Tuning did not improve on
 the frozen weights under cross-validation. `tune()` still accepts `ok_degraded`
 selections, so that reproduction is the evidence the audio cues loaded.
+
+**Smoke test (8 December):** Prajanya asked for another smoke test after the
+fixes. Bridge, selection and GPU caption checks passed. Running the setup script
+for real showed that the earlier syntax check was not enough: it also targeted the
+submitting shell's conda environment. The agent fixed that, added a test and
+resubmitted (job 67542). The fix is not committed.
+
+**Mistake (8 December):** the agent's setup re-test wrote packages into
+Prajanya's `~/.local/lib/python3.9`; only the overlay and cache paths had been
+redirected to the temporary folder. Exit code 0 hid it. The agent found it from
+the pip warnings, removed nothing, and prepared a fix pending approval to re-run.
+
+**Setup re-test (9 December UTC):** job 67948 showed the fixed script installing
+into the overlay only. The agent's own check line failed on a missing folder, so
+Slurm reports FAILED; the home-folder condition was verified by hand afterwards.

@@ -1179,3 +1179,36 @@ minus 0.05 times the share of moments with room for under 6 words (values from
 **67052 COMPLETE (exit 0).** Best: gap fit 0.25, F1 0.492; cross-validated held-out
 0.481 against 0.483 frozen. No reason to change weights. Results:
 `docs/results/av-headroom-tuning-dev/`.
+
+### 2026-12-08: smoke test of the fixes (source `23d7b09`, account pg2963)
+
+Outputs under `/scratch/pg2963/pyro-smoke-23d7b09/`; development clips only.
+Jobs: 67057 CPU bridge rebuild and selection; 67059 GPU, 4 moments per run
+(`c12m85-a100-1`, after 67057); 67060 CPU run of `hpc/setup_env.sh` into
+node-local `/tmp`.
+
+**Results.** 67057 passed: rebuilt bridge matches the frozen one in events and
+cues, no `/home` sources, F1 0.4834 / 0.4806 / 0.5137 reproduced, 95 moments per
+setting identical to the 7 December run. 67059 passed: 16 captions on one A100,
+none empty or cut off. 67060 skipped (12 GB free in `/tmp`). 67065 FAILED:
+`conda install` targeted the inherited `/share/apps/pyenv/py3.9`.
+
+**67542** (CPU): setup script again with the uncommitted fix (`-p
+/ext3/miniforge3`; file sha256 `4565c9aa…`) into a temporary scratch folder.
+Result not yet read.
+
+**67542 exit 0, but NOT a pass.** The script installed with the shared Python 3.9
+into `/home/pg2963/.local` (conda restored the inherited environment on PATH after
+installing), not into the overlay. Fix (explicit interpreter, no user site) is
+local, uncommitted and not yet run.
+
+**67948** (CPU): setup re-test with the new fix (file sha256 `eea3ea96…`). Passes
+only if the new environment imports from `/ext3` and nothing is written to a user
+site (`PYTHONUSERBASE` redirected as a safety net). Result not yet read.
+
+**67948: setup passes; job marked FAILED by the test wrapper.** The script
+finished: Python 3.14.10, torch 2.15.0+cu132, transformers 5.27.0, imports from
+`/ext3`. The wrapper then exited because it ran `find` on the redirected user-site
+folder, which did not exist (no stray install). Checked separately: no files
+changed under `~/.local/lib` or `bin` since the job started; temporary folder
+removed.

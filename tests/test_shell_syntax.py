@@ -16,3 +16,11 @@ def test_scripts_are_found():
 def test_script_parses(script):
     result = subprocess.run(['bash', '-n', str(script)], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+def test_setup_installs_into_the_overlay_environment():
+    text = (ROOT / 'hpc' / 'setup_env.sh').read_text()
+    installs = [line for line in text.splitlines() if line.startswith('conda install')]
+    assert installs and all('-p /ext3/miniforge3' in line for line in installs)
+    assert 'PYTHONNOUSERSITE=1' in text
+    assert not [line for line in text.splitlines() if line.startswith(('pip ', 'python '))]
