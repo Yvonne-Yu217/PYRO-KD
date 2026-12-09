@@ -310,3 +310,4 @@ T11. Report both numbers; a model that respects the limit (or truncation, as in 
 ### Smoke: Qwen3-VL-8B (69326) dev generated F1: U 0.252, A_cue 0.484, AV_v2 0.525 (passes). B2/C2 submitted.
 
 - After the login: Stage C build 69576 failed (no pyarrow in the shared env); driver now uses a private overlay (96765ef). Resubmitted: build 69899 → C1 run 69900 → score 69901. B2 Qwen3-VL-8B: 69902 rf-v2, 69903 rf-b, 69904 mtg; C2 run 69905 → score 69906.
+- Stage C inputs built (69899): long 6 conditions × 36 questions / 12 videos, medium 6 × 126 / 42 videos → `outputs/sweep-qa/{long,medium}/inputs`. C1 (69900) and C2 (69905) running.
