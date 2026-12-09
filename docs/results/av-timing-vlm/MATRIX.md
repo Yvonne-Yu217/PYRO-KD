@@ -328,3 +328,8 @@ On MTG-AD the B0 picture carries through generation: AV_v2 beats A_cue at both t
 +0.034 at T11), and the 1 s delay still helps both despite roughly doubling over-budget captions
 (A_cue 35 → 73, AV_v2 39 → 78). Unlike test-v2, the placement gain here outweighs the budget loss.
 Status "incomplete" only reflects the 2 videos with no prepared moments (7C5bhTWdZec, Hnn8ytpOBGM), same as B0.
+
+- 18:50 EST: 30B smoke 69328 requeued 57 times since 14:21. Each try gets a c24m170-a100-2 node for about 8 min
+  (CONFIGURING), never writes logs/sr-stage-69328.out, then is requeued. Node provisioning, not our code.
+  Put on hold (`scontrol requeuehold`) to stop spending node time; release with `scontrol release 69328`.
+  The 1-GPU queue is slow because our fair share is 0.020 (all 7 GPU jobs pending on Priority).
