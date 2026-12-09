@@ -44,7 +44,7 @@ attn_impl = "sdpa"
 
 [models.qwen3_8b]
 backend = "hf_vlm"
-model = "Qwen/Qwen3-VL-8B-Instruct"
+model = "${QWEN3_VL_8B:-/scratch/rj3089/pyro-sr/hf_cache/hub/models--Qwen--Qwen3-VL-8B-Instruct/snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b}"
 batch_size = 1
 max_side = 768
 request_batch = 1
@@ -52,7 +52,7 @@ attn_impl = "sdpa"
 
 [models.qwen3_30b]
 backend = "hf_vlm"
-model = "Qwen/Qwen3-VL-30B-A3B-Instruct"
+model = "${QWEN3_VL_30B:-/scratch/rj3089/pyro-sr/hf_cache/hub/models--Qwen--Qwen3-VL-30B-A3B-Instruct/snapshots/9c4b90e1e4ba969fd3b5378b57d966d725f1b86c}"
 batch_size = 1
 max_side = 768
 request_batch = 1
@@ -60,7 +60,7 @@ attn_impl = "sdpa"
 
 [models.internvl35_8b]
 backend = "hf_vlm"
-model = "OpenGVLab/InternVL3_5-8B-HF"
+model = "${INTERNVL35_8B:-/scratch/rj3089/pyro-sr/hf_cache/hub/models--OpenGVLab--InternVL3_5-8B-HF/snapshots/741a7d03020411e666c6109218ab71e08151ef86}"
 batch_size = 1
 max_side = 768
 request_batch = 1
