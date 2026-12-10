@@ -74,7 +74,8 @@ score() {
       [ -e "$OUT/$s/scores-$label/$(basename "${f%.jsonl}").json" ] && continue   # already scored
       python scripts/evaluate_video_mme_qa.py --input "$f" --annotations "$ANN" --split "$s-heldout" \
         --membership "configs/video_mme_${s}_questions.json" --subset "configs/video_mme_${s}_subset.json" \
-        --output "$OUT/$s/scores-$label/$(basename "${f%.jsonl}").json"
+        --output "$OUT/$s/scores-$label/$(basename "${f%.jsonl}").json" \
+        || echo "[score] $s/$(basename "$f") incomplete (errors count as wrong); continuing"
     done
   done
 }
