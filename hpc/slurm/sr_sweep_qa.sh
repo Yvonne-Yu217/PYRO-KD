@@ -51,13 +51,18 @@ build() {
 
 run() {
   label=$1; model=$2
+  # Long questions carry up to ~1000 frames: reduce allocator fragmentation, and keep going past a file
+  # with errors (the runner resumes and retries errored questions on the next run). Exit 1 if any remain.
+  export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+  failed=0
   for s in $(subsets); do
     mkdir -p "$OUT/$s/preds-$label"
     for f in "$OUT/$s"/inputs/*.jsonl; do
       python scripts/run_qa_vlm.py --input "$f" --output "$OUT/$s/preds-$label/$(basename "$f")" \
-        --model "$model" --max-side 224 --max-new-tokens 16
+        --model "$model" --max-side 224 --max-new-tokens 16 || { failed=1; echo "[qa] errors in $s/$(basename "$f")"; }
     done
   done
+  return $failed
 }
 
 score() {
