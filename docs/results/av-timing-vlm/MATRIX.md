@@ -357,3 +357,11 @@ outage, so some A100 nodes do boot. Submitted B4: 70812 rf-v2, 70813 rf-b, 70814
 
 - 00:25 EST Dec 10: A100 nodes are booting again, a few at a time. Running for real: B2 mtg 69904 (58 min,
   generating), B2 rf-v2 69902, B4 rf-v2 70812. The rest still hit NODE_FAIL at about 10 min and are requeued automatically.
+
+- 00:55 EST: **C2 (69905) ran out of GPU memory.** Qwen3-VL-8B hit CUDA OOM on 4 long-video questions (616-1..3, 864-1;
+  880 and 804 frames at max_side 224, ~34 GB allocated on the 40 GB A100). Long inputs carry 500–1012 frames per
+  question (U/V_local most), so OOMs would hit those conditions most, and the scorer counts errors as wrong, so
+  they would bias the comparison. Fix without protocol change (5b5ae1c): QA moved to the 2-GPU A100 partition
+  (`device_map=auto` splits the model), `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, driver continues past files
+  with errors. The runner resumes, so C2 keeps its 33 finished answers. Resubmitted: C1 qwen25 71154→71155,
+  C2 qwen3_8b 71156→71157, C4 internvl35_8b 71158→71159 (score afterany; check status_counts for errors).
