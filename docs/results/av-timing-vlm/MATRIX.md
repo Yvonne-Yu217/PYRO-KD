@@ -365,3 +365,10 @@ outage, so some A100 nodes do boot. Submitted B4: 70812 rf-v2, 70813 rf-b, 70814
   (`device_map=auto` splits the model), `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, driver continues past files
   with errors. The runner resumes, so C2 keeps its 33 finished answers. Resubmitted: C1 qwen25 71154→71155,
   C2 qwen3_8b 71156→71157, C4 internvl35_8b 71158→71159 (score afterany; check status_counts for errors).
+
+- 01:45 EST: **30B queued** (Rishabh). Weights verified on Burst (13 shards, 62.1 GB; `du` under-reports on /scratch).
+  `scontrol release`/`update` are refused on Burst, so the smoke was resubmitted: 71215 (replaces held 69328), and B3/C3
+  chained afterok:71215 on c24m170-a100-2 (2× A100, 80G): B3 71217 rf-v2, 71218 rf-b, 71219 mtg (20 h);
+  C3 run 71220 → score 71221. Risk: 62 GB of weights leave ~18 GB for 500–1012 frames on long QA, so C3 long may OOM;
+  the driver now continues, so medium still completes and errors are reported. (71210–71214 cancelled: stale dependency.)
+- Earlier QA fix confirmed: C2 (71156, 2 GPUs) retried 616-1..3 and 864-1, all succeeded.
