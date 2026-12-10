@@ -82,7 +82,9 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 - ✅ Long videos recached with the same pipeline as everything else
 - ✅ Qwen3-VL-8B (C2), 162 questions, no errors: **uniform 0.685 is best; AV_v2 0.654 and A_cue 0.660 tie; V_local 0.623 worst** (gaps are 1–5 questions, not significant). For QA, spreading frames evenly beats picking speech gaps
-- 🔄 Qwen2.5-VL-7B (C1) · 🔄 Qwen3-VL-30B (C3, may run out of memory on long videos) · ❌ InternVL3.5-8B (C4): runs out of GPU memory on long inputs (each frame costs it ~4× the tokens); dropped · ⬜ Omni (C5)
+- ✅ Qwen2.5-VL-7B (C1), 162 questions, no errors: uniform 0.611, A_cue 0.586, AV_v2 0.556 (within noise). Same story as C2: for QA, even spreading beats picking speech gaps
+- ⚠️ Qwen3-VL-30B (C3): ran, but **not comparable**: long videos run out of memory and it answers "B. Seven." instead of "B", which the strict scorer counts as wrong
+-  🔄 Qwen3-VL-30B (C3, may run out of memory on long videos) · ❌ InternVL3.5-8B (C4): runs out of GPU memory on long inputs (each frame costs it ~4× the tokens); dropped · ⬜ Omni (C5)
 
 ## Step 4: EgoSchema captions ⏸️
 
@@ -106,6 +108,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 | Frozen test, A_cue timing F1 | 0.485 | same |
 | Frozen test, AV_sr_flat timing F1 | 0.465 | same |
 | Video-MME QA, Qwen3-8B, 162 q: U / A_cue_T11 / AV_v2_T11 | 0.685 / 0.660 / 0.654 | C2 (Dec 10) |
+| Video-MME QA, Qwen2.5-7B, 162 q: U / A_cue_T11 / AV_v2_T11 | 0.611 / 0.586 / 0.556 | C1 (Dec 10) |
 
 ## Notes and blockers
 

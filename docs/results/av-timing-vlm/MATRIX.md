@@ -102,9 +102,9 @@ Conditions: U, V_local, A_cue@best, AV_v2@best, AV_pf@best.
 
 | ID | Model | Status | Job | Notes |
 |---|---|---|---|---|
-| C1 | Qwen2.5-VL-7B | running | build 69576; run 71154 → score 71155 (2 GPUs) | long (36 q) + medium (126 q); conditions U, V_local, A_cue T00/T11, AV_v2 T00/T11 |
+| C1 | Qwen2.5-VL-7B | **done** | build 69576; run 71154 → score 71155 (2 GPUs) | long (36 q) + medium (126 q); conditions U, V_local, A_cue T00/T11, AV_v2 T00/T11 |
 | C2 | Qwen3-VL-8B | **done** | run 71156 (2 GPUs) → score 71364 | 0 errors on all 162 q; see result below |
-| C3 | Qwen3-VL-30B-A3B bf16 | queued | run 71220 → score 71221 | 2 GPUs; long videos may OOM |
+| C3 | Qwen3-VL-30B-A3B bf16 | **done, compromised** | run 71220 → score 71426 | long: OOM at ≥644 frames; medium: 21–30 answers not a bare letter |
 | C4 | InternVL3.5-8B | **dropped (OOM)** | run 71158 (cancelled by Burst at 30 min) → score 71159 | infeasible at this frame count; see note |
 | C5 | Qwen2.5-Omni-7B | planned | | optional |
 
@@ -446,6 +446,40 @@ now **helps** end to end (A_cue +0.022, AV_v2 +0.021) instead of cancelling out.
 Reading: AV_v2 edges A_cue (+0.004 at T11, +0.003 at T00), a tie in practice, as with every other model on test-v2.
 The 1 s delay helps both (+0.013/+0.015). InternVL writes longer than the budget far more often than Qwen3-8B
 (A_cue_T11 87 over budget vs 21), so its F1 is lower overall; errors here are almost all over-budget, not failures.
+
+### C1 result: Qwen2.5-VL-7B Video-MME QA (run 71154, score 71155; 0 errors, 0 invalid on all 162 q)
+
+Slurm marks the run FAILED (exit 2, after 6 NODE_FAIL requeues), but all 12 prediction files are complete and
+score with no errors, so the numbers stand.
+
+| condition | long (36 q) | medium (126 q) | pooled (162 q) |
+|---|---|---|---|
+| U | 16 (0.444) | 83 (0.659) | 99 (0.611) |
+| V_local | 16 (0.444) | 78 (0.619) | 94 (0.580) |
+| A_cue_T00 | 20 (0.556) | 76 (0.603) | 96 (0.593) |
+| A_cue_T11 | 19 (0.528) | 76 (0.603) | 95 (0.586) |
+| AV_v2_T00 | 18 (0.500) | 73 (0.579) | 91 (0.562) |
+| AV_v2_T11 | 18 (0.500) | 72 (0.571) | 90 (0.556) |
+
+Reading: same picture as C2. Uniform is best pooled; A_cue is 4–5 questions above AV_v2; all within noise
+(SE ~3.8 pt). On long videos alone the gap-based selectors beat uniform (A_cue 0.556 vs U 0.444), on medium uniform wins.
+
+### C3 result: Qwen3-VL-30B-A3B Video-MME QA (run 71220, score 71426): **not comparable**
+
+| condition | long correct / errors / invalid | medium correct / errors / invalid | pooled correct |
+|---|---|---|---|
+| U | 5 / 24 / 1 | 69 / 2 / 29 | 74 (0.457) |
+| V_local | 6 / 24 / 1 | 68 / 2 / 30 | 74 (0.457) |
+| A_cue_T00 | 15 / 9 / 3 | 66 / 0 / 21 | 81 (0.500) |
+| A_cue_T11 | 15 / 9 / 3 | 63 / 0 / 24 | 78 (0.481) |
+| AV_v2_T00 | 16 / 9 / 3 | 69 / 1 / 26 | 85 (0.525) |
+| AV_v2_T11 | 16 / 9 / 3 | 66 / 1 / 25 | 82 (0.506) |
+
+Two problems make these unusable as a comparison: (1) long questions with ≥644 frames run out of memory (the 62 GB of
+weights leave ~18 GB), which hits U/V_local hardest (24 errors vs 9); (2) the 30B answers with the letter plus option
+text ("B. Seven.") and the strict parser counts 21–30 of those per medium file as wrong. Not rescored with a lenient
+parser: C1/C2 used the strict one (0 invalid) and only the evaluator reads answer labels. Possible later fix: a
+leading-letter parse applied to all models, reported as a separate table.
 
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
