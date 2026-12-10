@@ -340,3 +340,10 @@ Status "incomplete" only reflects the 2 videos with no prepared moments (7C5bhTW
   CONFIGURING and only 21 nodes are up (19 of them started before the outage). This corrects the earlier
   "Priority/fair share" explanation: the jobs do get nodes, but the nodes never boot. Jobs left queued so they start
   as soon as provisioning recovers; the 30B (69328) stays on hold per Rishabh.
+
+### Smoke: InternVL3.5-8B (69327) dev generated F1: U 0.217, A_cue 0.450, AV_v2 0.477 (passes)
+
+Captions read well (e.g. "Explosions and fires erupt near a cave as vehicles are destroyed."). The "MISSING
+pooler.dense" warning in its log comes from roberta-large inside BERTScore, not from InternVL. It ran during the node
+outage, so some A100 nodes do boot. Submitted B4: 70812 rf-v2, 70813 rf-b, 70814 mtg; C4 run 70815 → score 70816.
+- 22:07 EST: watcher exited at 21:18 on a local network drop; restarted. Still pending: B1 rf-b, B2 x3, C1, C2. 30B held.
