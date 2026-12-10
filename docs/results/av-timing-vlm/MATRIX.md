@@ -105,7 +105,7 @@ Conditions: U, V_local, A_cue@best, AV_v2@best, AV_pf@best.
 | C1 | Qwen2.5-VL-7B | running | build 69576; run 71154 → score 71155 (2 GPUs) | long (36 q) + medium (126 q); conditions U, V_local, A_cue T00/T11, AV_v2 T00/T11 |
 | C2 | Qwen3-VL-8B | **done** | run 71156 (2 GPUs) → score 71364 | 0 errors on all 162 q; see result below |
 | C3 | Qwen3-VL-30B-A3B bf16 | queued | run 71220 → score 71221 | 2 GPUs; long videos may OOM |
-| C4 | InternVL3.5-8B | running | run 71158 → score 71159 | 2 GPUs |
+| C4 | InternVL3.5-8B | **dropped (OOM)** | run 71158 (cancelled by Burst at 30 min) → score 71159 | infeasible at this frame count; see note |
 | C5 | Qwen2.5-Omni-7B | planned | | optional |
 
 ## Stage D: EgoSchema caption QA (HOLD)
@@ -431,3 +431,11 @@ Reading: AV_v2 and A_cue tie again on test-v2 (−0.004 at T11, −0.003 at T00)
 Unlike Qwen2.5, Qwen3-8B keeps to the word budget far better (A_cue_T11 over budget 21 vs 43), so the 1 s delay
 now **helps** end to end (A_cue +0.022, AV_v2 +0.021) instead of cancelling out. U and O status `incomplete`
 (2–5 clips have no moments for those pick sets), as in B1.
+
+- 04:05 EST Dec 10: **C4 (InternVL3.5-8B Video-MME QA) dropped.** Long AV_v2_T00: 29/36 questions CUDA OOM even on
+  2× A100 (vision tower and activations sit on GPU 0; allocations of 5–15 GiB). Only questions with ≤ 76 frames
+  succeeded. InternVL tiles each frame to 448 px (~256 tokens) where Qwen at max_side 224 uses ~64, so the
+  same inputs are ~4× longer. Frame counts: long median 644 (max 880), medium median 116 (max 292), so most of
+  medium would OOM too. Running it would need a per-model frame cap, which breaks comparability with C1–C3, so it is
+  not resubmitted. The job itself was also cancelled by Burst (`CANCELLED by 0`) at 30 min. Burst does the same to our
+  Jupyter sessions, so it looks like a node loss, not our code.

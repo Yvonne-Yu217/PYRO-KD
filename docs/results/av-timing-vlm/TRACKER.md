@@ -82,7 +82,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 - ✅ Long videos recached with the same pipeline as everything else
 - ✅ Qwen3-VL-8B (C2), 162 questions, no errors: **uniform 0.685 is best; AV_v2 0.654 and A_cue 0.660 tie; V_local 0.623 worst** (gaps are 1–5 questions, not significant). For QA, spreading frames evenly beats picking speech gaps
-- 🔄 Qwen2.5-VL-7B (C1) · 🔄 Qwen3-VL-30B (C3, may run out of memory on long videos) · 🔄 InternVL3.5-8B (C4) · ⬜ Omni (C5)
+- 🔄 Qwen2.5-VL-7B (C1) · 🔄 Qwen3-VL-30B (C3, may run out of memory on long videos) · ❌ InternVL3.5-8B (C4): runs out of GPU memory on long inputs (each frame costs it ~4× the tokens); dropped · ⬜ Omni (C5)
 
 ## Step 4: EgoSchema captions ⏸️
 
