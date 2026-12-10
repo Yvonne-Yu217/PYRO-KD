@@ -68,6 +68,7 @@ def main():
     p.add_argument('--membership', type=Path, default=Path('configs/video_mme_long_questions.json'))
     p.add_argument('--subset', type=Path, default=Path('configs/video_mme_long_subset.json'))
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--split', default='long-heldout', help='expected prediction split, e.g. medium-heldout')
     args = p.parse_args()
     if args.output.exists():
         raise FileExistsError('preserve previous scores')
@@ -84,7 +85,7 @@ def main():
             or membership['official_split'] != 'test' or subset['official_split'] != 'test'):
         raise ValueError('frozen membership provenance mismatch')
     for row in predictions:
-        if (row.get('dataset') != 'video-mme' or row.get('split') != 'long-heldout'
+        if (row.get('dataset') != 'video-mme' or row.get('split') != args.split
                 or not row.get('run_fingerprint')
                 or row.get('source_sha256', {}).get('question_membership') != membership_hash
                 or row.get('source_sha256', {}).get('subset') != subset_hash):

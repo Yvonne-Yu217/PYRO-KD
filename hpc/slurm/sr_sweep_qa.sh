@@ -70,7 +70,9 @@ score() {
   for s in $(subsets); do
     mkdir -p "$OUT/$s/scores-$label"
     for f in "$OUT/$s/preds-$label"/*.jsonl; do
-      python scripts/evaluate_video_mme_qa.py --input "$f" --annotations "$ANN" \
+      case "$f" in *.attempts.jsonl) continue ;; esac   # runner side files, not predictions
+      [ -e "$OUT/$s/scores-$label/$(basename "${f%.jsonl}").json" ] && continue   # already scored
+      python scripts/evaluate_video_mme_qa.py --input "$f" --annotations "$ANN" --split "$s-heldout" \
         --membership "configs/video_mme_${s}_questions.json" --subset "configs/video_mme_${s}_subset.json" \
         --output "$OUT/$s/scores-$label/$(basename "${f%.jsonl}").json"
     done
