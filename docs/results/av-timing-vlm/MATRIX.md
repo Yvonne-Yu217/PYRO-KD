@@ -372,3 +372,12 @@ outage, so some A100 nodes do boot. Submitted B4: 70812 rf-v2, 70813 rf-b, 70814
   C3 run 71220 → score 71221. Risk: 62 GB of weights leave ~18 GB for 500–1012 frames on long QA, so C3 long may OOM;
   the driver now continues, so medium still completes and errors are reported. (71210–71214 cancelled: stale dependency.)
 - Earlier QA fix confirmed: C2 (71156, 2 GPUs) retried 616-1..3 and 864-1, all succeeded.
+
+### Open question (Rishabh, Dec 10): caption *quality* is not evaluated
+
+Generated F1 scores placement and word budget only. The text-similarity metrics we compute barely move across
+pick sets, even for the oracle (B1 Qwen2.5, MTG-AD, per-video mean): BERTScore 0.872–0.873, sentence cosine
+0.436–0.446, CLIP-text 0.518–0.533 (U → O). So they cannot tell good captions from bad, and Qwen2.5 captions read
+far worse than the human AD. Ideas, not scheduled: (1) blind human rating of 30–50 captions per model vs human AD;
+(2) LLM-as-judge checked against (1); (3) richer generator input (previous captions, names, dialogue transcript,
+resolution); (4) compare wording across B1–B4 model sizes.
