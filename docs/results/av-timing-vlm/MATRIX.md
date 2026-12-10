@@ -414,3 +414,20 @@ the dependency and are starting up.
   after a NODE_FAIL. Real budget is fine (~247 GPU-h left). Resubmitted as **71382** with a 16 h limit and no
   dependency (smoke already passed); it waits until running jobs end and free their reservation.
   Lesson: keep time limits near real run times (B1 mtg took 4.6 h) so reservations do not block the queue.
+
+### B2 result: Qwen3-VL-8B on REFRAMED test-v2 (69902, 3 h 38 m; 61 clips)
+
+| pick set | generated F1 | errors | over word budget | unknown (token/backend) |
+|---|---|---|---|---|
+| U | 0.281 | 63 | 42 | 21 |
+| A_cue_T00 | 0.454 | 37 | 9 | 28 |
+| A_cue_T11 | **0.476** | 46 | 21 | 25 |
+| AV_v2_T00 | 0.451 | 35 | 8 | 27 |
+| AV_v2_T11 | 0.472 | 50 | 25 | 25 |
+| AV_pf_T11 | 0.456 | 47 | 20 | 27 |
+| O | 0.705 | 46 | 31 | 15 |
+
+Reading: AV_v2 and A_cue tie again on test-v2 (−0.004 at T11, −0.003 at T00), matching B0 (+0.000) and B1.
+Unlike Qwen2.5, Qwen3-8B keeps to the word budget far better (A_cue_T11 over budget 21 vs 43), so the 1 s delay
+now **helps** end to end (A_cue +0.022, AV_v2 +0.021) instead of cancelling out. U and O status `incomplete`
+(2–5 clips have no moments for those pick sets), as in B1.
