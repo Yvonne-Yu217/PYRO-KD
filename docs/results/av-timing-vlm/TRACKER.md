@@ -75,7 +75,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
   - ⚠️ **Trade-off found:** with real captions, the 1 s delay is slightly *worse* (A_cue 0.429 vs 0.439) because it leaves less time before the next dialogue, so the model overruns the word limit more often (24 → 43 over-budget). Picks are better placed, but captions must be shorter
 - 🔄 Qwen3-VL-8B (B2): test-v2 done: **AV 0.472 vs audio-only 0.476, a tie** (as in B0); this model stays within the word limit much better, so the 1 s delay helps here (+0.02). MTG-AD running, Test B queued
 - 🔄 Qwen3-VL-30B-A3B, needs 2 GPUs (B3): smoke test passed; test-v2 and Test B starting; MTG-AD resubmitted (hit our GPU-minute reservation limit)
-- 🔄 InternVL3.5-8B, a non-Qwen model (B4): submitted on all three test sets
+- 🔄 InternVL3.5-8B, a non-Qwen model (B4): test-v2 done: **AV 0.438 vs audio-only 0.433, a tie**; it overruns the word limit often (87 vs Qwen3's 21), so all scores are lower. Test B and MTG-AD running
 - ⬜ Qwen2.5-Omni-7B, hears the audio directly; optional (B5)
 
 ## Step 3: Video-MME QA (12 long videos / 36 questions + 42 medium videos / 126 questions)

@@ -431,6 +431,22 @@ now **helps** end to end (A_cue +0.022, AV_v2 +0.021) instead of cancelling out.
   not resubmitted. The job itself was also cancelled by Burst (`CANCELLED by 0`) at 30 min. Burst does the same to our
   Jupyter sessions, so it looks like a node loss, not our code.
 
+### B4 result: InternVL3.5-8B on REFRAMED test-v2 (70812, 4 h 12 m; 61 clips)
+
+| pick set | generated F1 | errors | over word budget |
+|---|---|---|---|
+| U | 0.275 | 99 | 99 |
+| A_cue_T00 | 0.420 | 61 | 59 |
+| A_cue_T11 | 0.433 | 88 | 87 |
+| AV_v2_T00 | 0.423 | 68 | 63 |
+| AV_v2_T11 | **0.438** | 87 | 83 |
+| AV_pf_T11 | 0.425 | 77 | 73 |
+| O | 0.634 | 72 | 72 |
+
+Reading: AV_v2 edges A_cue (+0.004 at T11, +0.003 at T00), a tie in practice, as with every other model on test-v2.
+The 1 s delay helps both (+0.013/+0.015). InternVL writes longer than the budget far more often than Qwen3-8B
+(A_cue_T11 87 over budget vs 21), so its F1 is lower overall; errors here are almost all over-budget, not failures.
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
