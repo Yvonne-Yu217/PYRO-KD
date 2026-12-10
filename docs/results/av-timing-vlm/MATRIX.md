@@ -518,6 +518,23 @@ selection-only gap (+0.016, CI [0.000, 0.033]). The 1 s delay helps both a littl
 over-budget captions nearly double (76 → 141). AV_pf is again below A_cue. Status `incomplete` because over-budget
 and unknown captions count as errors (word_limit_policy flag), same as the other runs.
 
+### B4 result: InternVL3.5-8B on MTG-AD test (70814, 9 h 27 m)
+
+| pick set | generated F1 | errors | over word budget | unknown (token/backend) |
+|---|---|---|---|---|
+| U | 0.212 | 123 | 110 | 13 |
+| A_cue_T00 | 0.410 | 98 | 87 | 11 |
+| A_cue_T11 | 0.429 | 124 | 113 | 11 |
+| AV_v2_T00 | 0.456 | 103 | 94 | 9 |
+| AV_v2_T11 | **0.461** | 133 | 125 | 8 |
+| AV_pf_T11 | 0.409 | 112 | 104 | 8 |
+| O | 0.750 | 86 | 80 | 6 |
+
+Reading: **AV_v2 beats A_cue on MTG-AD with a third model, the first non-Qwen one**: +0.046 at T00, +0.032 at T11
+(Qwen2.5 +0.050/+0.034, Qwen3-8B +0.048/+0.033, B0 selection-only +0.034). The MTG-AD gain is now consistent across
+three caption models. InternVL overruns the word budget more than the Qwen models, which lowers every row equally.
+AV_pf is again below A_cue.
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
