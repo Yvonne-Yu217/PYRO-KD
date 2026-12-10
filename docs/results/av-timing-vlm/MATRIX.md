@@ -347,3 +347,10 @@ Captions read well (e.g. "Explosions and fires erupt near a cave as vehicles are
 pooler.dense" warning in its log comes from roberta-large inside BERTScore, not from InternVL. It ran during the node
 outage, so some A100 nodes do boot. Submitted B4: 70812 rf-v2, 70813 rf-b, 70814 mtg; C4 run 70815 → score 70816.
 - 22:07 EST: watcher exited at 21:18 on a local network drop; restarted. Still pending: B1 rf-b, B2 x3, C1, C2. 30B held.
+
+- 22:45 EST: **Other GPU types checked: not an option for this course account.** Our runs peak at ~17.9 GB GPU memory
+  (gpu-69387/69326/69327.csv), so a 24 GB L4 would fit. But a `sbatch --test-only` dry run with
+  `--account=csci_ga_2271-2026fa` is accepted only on `c12m85-a100-1` and `c24m170-a100-2`. Everything else
+  (`g2-standard-*` L4, `g4-standard-48` RTX 6000, V100, T4, `a100-4-std`) is refused by NYU's submit check
+  ("please validate account ... or partition"), although Slurm itself lists AllowAccounts=ALL. Using L4s would need
+  NYU HPC to enable those partitions for the course.
