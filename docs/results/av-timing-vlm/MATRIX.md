@@ -373,15 +373,6 @@ outage, so some A100 nodes do boot. Submitted B4: 70812 rf-v2, 70813 rf-b, 70814
   the driver now continues, so medium still completes and errors are reported. (71210–71214 cancelled: stale dependency.)
 - Earlier QA fix confirmed: C2 (71156, 2 GPUs) retried 616-1..3 and 864-1, all succeeded.
 
-### Open question (Rishabh, Dec 10): caption *quality* is not evaluated
-
-Generated F1 scores placement and word budget only. The text-similarity metrics we compute barely move across
-pick sets, even for the oracle (B1 Qwen2.5, MTG-AD, per-video mean): BERTScore 0.872–0.873, sentence cosine
-0.436–0.446, CLIP-text 0.518–0.533 (U → O). So they cannot tell good captions from bad, and Qwen2.5 captions read
-far worse than the human AD. Ideas, not scheduled: (1) blind human rating of 30–50 captions per model vs human AD;
-(2) LLM-as-judge checked against (1); (3) richer generator input (previous captions, names, dialogue transcript,
-resolution); (4) compare wording across B1–B4 model sizes.
-
 - 03:05 EST Dec 10: **C2 score job 71157 failed** on two driver bugs (not model problems): the score loop globbed
   the runner's `*.attempts.jsonl` side files, and the scorer hard-coded split `long-heldout`. Fixed in ef9c451
   (`--split <subset>-heldout`, skip side files and already-scored files); rescored as 71364. Pending score jobs
@@ -439,3 +430,27 @@ now **helps** end to end (A_cue +0.022, AV_v2 +0.021) instead of cancelling out.
   medium would OOM too. Running it would need a per-model frame cap, which breaks comparability with C1–C3, so it is
   not resubmitted. The job itself was also cancelled by Burst (`CANCELLED by 0`) at 30 min. Burst does the same to our
   Jupyter sessions, so it looks like a node loss, not our code.
+
+## After the presentation (Dec 10): follow-ups, not scheduled
+
+### 1. Caption quality is not evaluated
+
+Generated F1 scores placement and word budget only. The text-similarity metrics we compute barely move across
+pick sets, even for the oracle (B1 Qwen2.5, MTG-AD, per-video mean): BERTScore 0.872–0.873, sentence cosine
+0.436–0.446, CLIP-text 0.518–0.533 (U → O). So they cannot tell good captions from bad, and Qwen2.5 captions read
+far worse than the human AD. Ideas, not scheduled: (1) blind human rating of 30–50 captions per model vs human AD;
+(2) LLM-as-judge checked against (1); (3) richer generator input (previous captions, names, dialogue transcript,
+resolution); (4) compare wording across B1–B4 model sizes.
+
+### 2. Where AV and audio-only pick differently (CPU only, on existing frozen picks)
+
+AV_v2 ties A_cue on REFRAMED test-v2 in B0, B1 and B2, wins on MTG-AD (+0.034) and is borderline on Test B (+0.016),
+while the oracle sits far above both (0.705 vs ~0.475 generated F1, B2 test-v2). Find out why:
+- Per clip: where do AV_v2 and A_cue pick different moments, and which of the two lands nearer a human AD start?
+  Does AV win on some clip types (low dialogue, action) and lose on others?
+- Oracle misses: for oracle moments that neither selector reaches, are they inside the speech gaps both selectors
+  consider (a timing or ranking problem the visual score could fix) or outside them (a candidate-generation
+  problem, where reweighting gaps cannot help)?
+- Compare test-v2 with MTG-AD to see what differs where AV does help.
+Inputs: B0 selections and per-clip F1 in `outputs/experiments/sweep_test_*_v2/` (selections, eval).
+Do not change the A-selector design without team sign-off; this is analysis only.

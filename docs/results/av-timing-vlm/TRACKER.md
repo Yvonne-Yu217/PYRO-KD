@@ -114,3 +114,8 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 
 - Burst login is yours: run `./burst --profile cv auth-web` in `~/NYU-burst-OOD-connect-for-agents` when a step needs the cluster.
 - GPU jobs waiting in the queue have been cancelled on the hour; resubmit if one hasn't started by then.
+
+## After the presentation (follow-ups, not scheduled)
+
+- ⬜ **Caption quality:** our metrics score where captions go, not how good they are (the text-similarity scores barely move even for the oracle). Options: blind human rating vs human AD, an LLM judge checked against it, richer model input. Details in MATRIX
+- ⬜ **Where AV and audio-only pick differently:** per clip, which picks differ and which land nearer the human AD; and for the oracle moments both miss, whether they sit inside the gaps we consider (fixable by better scoring) or outside them (needs better candidate gaps). Analysis only, no GPU. Details in MATRIX
