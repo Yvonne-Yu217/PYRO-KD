@@ -354,3 +354,6 @@ outage, so some A100 nodes do boot. Submitted B4: 70812 rf-v2, 70813 rf-b, 70814
   (`g2-standard-*` L4, `g4-standard-48` RTX 6000, V100, T4, `a100-4-std`) is refused by NYU's submit check
   ("please validate account ... or partition"), although Slurm itself lists AllowAccounts=ALL. Using L4s would need
   NYU HPC to enable those partitions for the course.
+
+- 00:25 EST Dec 10: A100 nodes are booting again, a few at a time. Running for real: B2 mtg 69904 (58 min,
+  generating), B2 rf-v2 69902, B4 rf-v2 70812. The rest still hit NODE_FAIL at about 10 min and are requeued automatically.
