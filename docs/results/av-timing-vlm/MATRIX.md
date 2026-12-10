@@ -567,6 +567,10 @@ Reading: test-v2 is a tie again (T00 0.433 vs 0.434; T11 AV +0.006), the same as
 Qwen3-8B, the 30B writes longer captions (89 over budget for A_cue_T11 vs Qwen3-8B's 21), so the 1 s delay *hurts* it
 (-0.019 for A_cue, -0.011 for AV). Bigger model, not better here: A_cue_T00 0.434 vs Qwen3-8B 0.454.
 
+- 17:45 EST Dec 10: B3 mtg 71382 runs ~3 h per pick set on MTG-AD (5 of 7 started after 13.5 h), so it will hit its
+  16 h limit before AV_v2_T11 and AV_pf_T11. Queued continuation **72261** (`afterany:71382`, 9 h, 2 GPUs; generation
+  resumes from the saved JSONL, then evaluates all 7). GPU-minutes used: 8,821 of 18,000.
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
