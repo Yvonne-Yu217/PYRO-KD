@@ -84,7 +84,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 - ✅ Qwen3-VL-8B (C2), 162 questions, no errors: **uniform 0.685 is best; AV_v2 0.654 and A_cue 0.660 tie; V_local 0.623 worst** (gaps are 1–5 questions, not significant). For QA, spreading frames evenly beats picking speech gaps
 - ✅ Qwen2.5-VL-7B (C1), 162 questions, no errors: uniform 0.611, A_cue 0.586, AV_v2 0.556 (within noise). Same story as C2: for QA, even spreading beats picking speech gaps
 - ⚠️ Qwen3-VL-30B (C3): ran, but **not comparable**: long videos run out of memory and it answers "B. Seven." instead of "B", which the strict scorer counts as wrong
--  🔄 Qwen3-VL-30B (C3, may run out of memory on long videos) · ❌ InternVL3.5-8B (C4): runs out of GPU memory on long inputs (each frame costs it ~4× the tokens); dropped · ⬜ Omni (C5)
+- ❌ InternVL3.5-8B (C4): runs out of GPU memory on long inputs (each frame costs it ~4× the tokens); dropped · ⬜ Omni (C5)
 
 ## Step 4: EgoSchema captions ⏸️
 
