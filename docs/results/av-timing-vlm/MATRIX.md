@@ -535,6 +535,22 @@ Reading: **AV_v2 beats A_cue on MTG-AD with a third model, the first non-Qwen on
 three caption models. InternVL overruns the word budget more than the Qwen models, which lowers every row equally.
 AV_pf is again below A_cue.
 
+### B4 result: InternVL3.5-8B on REFRAMED Test B (70813, 11 h 34 m)
+
+| pick set | generated F1 | errors | over word budget | unknown (token/backend) |
+|---|---|---|---|---|
+| U | 0.248 | 228 | 223 | 5 |
+| A_cue_T00 | 0.387 | 199 | 191 | 8 |
+| A_cue_T11 | 0.401 | 240 | 233 | 7 |
+| AV_v2_T00 | 0.408 | 218 | 204 | 14 |
+| AV_v2_T11 | **0.416** | 259 | 248 | 11 |
+| AV_pf_T11 | 0.378 | 213 | 204 | 9 |
+| O | 0.675 | 181 | 168 | 13 |
+
+Reading: AV_v2 ahead of A_cue on Test B with a second model: +0.021 at T00, +0.015 at T11 (Qwen2.5 +0.016/+0.013;
+B0 selection-only +0.016). The 1 s delay helps both (+0.01). InternVL's many over-budget captions lower every row.
+AV_pf is again below A_cue.
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
