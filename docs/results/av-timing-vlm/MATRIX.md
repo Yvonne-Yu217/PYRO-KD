@@ -501,6 +501,23 @@ for the same 2 videos with no prepared moments, as in B1.
   as **71455** (14 h, 1 GPU). Running: B1 rf-b 69386, B4 rf-b 70813, B4 mtg 70814, B3 mtg 71382, B3 rf-v2 71217 and
   B3 rf-b 71218 (both restarted after node failures).
 
+### B1 result: Qwen2.5-VL-7B on REFRAMED Test B (69386, 5 h 20 m on its final attempt)
+
+| pick set | generated F1 | errors | over word budget | unknown (token/backend) |
+|---|---|---|---|---|
+| U | 0.249 | 219 | 159 | 60 |
+| A_cue_T00 | 0.407 | 136 | 76 | 60 |
+| A_cue_T11 | 0.417 | 205 | 141 | 64 |
+| AV_v2_T00 | 0.423 | 135 | 75 | 60 |
+| AV_v2_T11 | **0.430** | 206 | 142 | 64 |
+| AV_pf_T11 | 0.391 | 177 | 119 | 58 |
+| O | 0.708 | 139 | 84 | 55 |
+
+Reading: AV_v2 is ahead of A_cue on Test B end to end: +0.016 at T00, +0.013 at T11, the same size as the B0
+selection-only gap (+0.016, CI [0.000, 0.033]). The 1 s delay helps both a little (+0.01) even though Qwen2.5's
+over-budget captions nearly double (76 → 141). AV_pf is again below A_cue. Status `incomplete` because over-budget
+and unknown captions count as errors (word_limit_policy flag), same as the other runs.
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
