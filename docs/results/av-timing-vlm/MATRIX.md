@@ -497,6 +497,10 @@ Reading: **AV_v2 beats A_cue on MTG-AD with a second model**: +0.048 at T00, +0.
 +0.034; B0 selection-only: +0.034). The 1 s delay helps both again. AV_pf is again below A_cue. Status `incomplete`
 for the same 2 videos with no prepared moments, as in B1.
 
+- 07:10 EST Dec 10: B2 rf-b 69903 cancelled by Burst (`CANCELLED by 0`) before it ever generated anything; resubmitted
+  as **71455** (14 h, 1 GPU). Running: B1 rf-b 69386, B4 rf-b 70813, B4 mtg 70814, B3 mtg 71382, B3 rf-v2 71217 and
+  B3 rf-b 71218 (both restarted after node failures).
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
