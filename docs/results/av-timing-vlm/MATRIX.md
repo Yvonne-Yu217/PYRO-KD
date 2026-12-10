@@ -102,10 +102,10 @@ Conditions: U, V_local, A_cue@best, AV_v2@best, AV_pf@best.
 
 | ID | Model | Status | Job | Notes |
 |---|---|---|---|---|
-| C1 | Qwen2.5-VL-7B | running | build 69576 → run 69577 → score 69578 | long (36 q) + medium (126 q); conditions U, V_local, A_cue T00/T11, AV_v2 T00/T11 |
-| C2 | Qwen3-VL-8B | planned | | |
-| C3 | Qwen3-VL-30B-A3B bf16 | planned | | long videos: check image count fits memory |
-| C4 | InternVL3.5-8B | planned | | if B4 runs |
+| C1 | Qwen2.5-VL-7B | running | build 69576; run 71154 → score 71155 (2 GPUs) | long (36 q) + medium (126 q); conditions U, V_local, A_cue T00/T11, AV_v2 T00/T11 |
+| C2 | Qwen3-VL-8B | **done** | run 71156 (2 GPUs) → score 71364 | 0 errors on all 162 q; see result below |
+| C3 | Qwen3-VL-30B-A3B bf16 | queued | run 71220 → score 71221 | 2 GPUs; long videos may OOM |
+| C4 | InternVL3.5-8B | running | run 71158 → score 71159 | 2 GPUs |
 | C5 | Qwen2.5-Omni-7B | planned | | optional |
 
 ## Stage D: EgoSchema caption QA (HOLD)
@@ -381,3 +381,29 @@ pick sets, even for the oracle (B1 Qwen2.5, MTG-AD, per-video mean): BERTScore 0
 far worse than the human AD. Ideas, not scheduled: (1) blind human rating of 30–50 captions per model vs human AD;
 (2) LLM-as-judge checked against (1); (3) richer generator input (previous captions, names, dialogue transcript,
 resolution); (4) compare wording across B1–B4 model sizes.
+
+- 03:05 EST Dec 10: **C2 score job 71157 failed** on two driver bugs (not model problems): the score loop globbed
+  the runner's `*.attempts.jsonl` side files, and the scorer hard-coded split `long-heldout`. Fixed in ef9c451
+  (`--split <subset>-heldout`, skip side files and already-scored files); rescored as 71364. Pending score jobs
+  71155/71159/71221 read the fixed script when they start.
+
+### C2 result: Qwen3-VL-8B Video-MME QA (run 71156, score 71364; 0 errors, 0 invalid, all questions answered)
+
+| condition | long (36 q) | medium (126 q) | pooled (162 q) |
+|---|---|---|---|
+| U | 23 (0.639) | 88 (0.698) | 111 (0.685) |
+| V_local | 19 (0.528) | 82 (0.651) | 101 (0.623) |
+| A_cue_T00 | 22 (0.611) | 84 (0.667) | 106 (0.654) |
+| A_cue_T11 | 23 (0.639) | 84 (0.667) | 107 (0.660) |
+| AV_v2_T00 | 24 (0.667) | 82 (0.651) | 106 (0.654) |
+| AV_v2_T11 | 23 (0.639) | 83 (0.659) | 106 (0.654) |
+
+Reading: AV_v2 and A_cue are within one question of each other pooled; uniform sampling is best (+5 questions over
+A_cue_T11), V_local worst. With 162 questions one question is 0.6 pt and the binomial SE is ~3.7 pt, so none of
+these gaps is significant. For QA, gap-based selection does not beat uniform coverage with this model; QA rewards
+coverage of the whole video, while our selectors target speech-free gaps for describing.
+
+### Smoke: Qwen3-VL-30B-A3B (71215, 2× A100, 40 min) dev generated F1: U 0.208, A_cue 0.468, AV_v2 0.468 (passes)
+
+Weights loaded in 6 min on 2 GPUs. AV_v2 ties A_cue on the 10 dev clips. B3 (71217–71219) and C3 (71220) released by
+the dependency and are starting up.
