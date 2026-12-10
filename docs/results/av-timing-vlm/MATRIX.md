@@ -333,3 +333,10 @@ Status "incomplete" only reflects the 2 videos with no prepared moments (7C5bhTW
   (CONFIGURING), never writes logs/sr-stage-69328.out, then is requeued. Node provisioning, not our code.
   Put on hold (`scontrol requeuehold`) to stop spending node time; release with `scontrol release 69328`.
   The 1-GPU queue is slow because our fair share is 0.020 (all 7 GPU jobs pending on Priority).
+
+- 20:20 EST: **Burst A100 node start-up is failing for everyone, not just us.** Since about 17:40 EST every new
+  A100 cloud node sits in POWERING_UP/NOT_RESPONDING for about 10 min and then ends in NODE_FAIL, and the job is requeued.
+  Our 7 GPU jobs (B1 rf-b, B2 x3, C1, C2, InternVL smoke) have each restarted about 23 times; partition-wide, 151 jobs are
+  CONFIGURING and only 21 nodes are up (19 of them started before the outage). This corrects the earlier
+  "Priority/fair share" explanation: the jobs do get nodes, but the nodes never boot. Jobs left queued so they start
+  as soon as provisioning recovers; the 30B (69328) stays on hold per Rishabh.

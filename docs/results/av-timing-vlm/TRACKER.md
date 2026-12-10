@@ -73,7 +73,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 - 🔄 Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips): ✅ Qwen2.5, ✅ Qwen3-8B, 🔄 InternVL (queued), ⚠️ Qwen3-30B (on hold: its 2-GPU node never finishes starting up)
 - 🔄 Qwen2.5-VL-7B, our current model (B1): test-v2 done, MTG-AD done (AV beats audio-only: 0.460 vs 0.426), Test B queued
   - ⚠️ **Trade-off found:** with real captions, the 1 s delay is slightly *worse* (A_cue 0.429 vs 0.439) because it leaves less time before the next dialogue, so the model overruns the word limit more often (24 → 43 over-budget). Picks are better placed, but captions must be shorter
-- 🔄 Qwen3-VL-8B (B2): submitted on all three test sets
+- 🔄 Qwen3-VL-8B (B2): submitted on all three test sets (stalled: Burst GPU nodes failing to start since ~5:40pm, for everyone)
 - ⬜ Qwen3-VL-30B-A3B, needs 2 GPUs (B3)
 - ⬜ InternVL3.5-8B, a non-Qwen model (B4)
 - ⬜ Qwen2.5-Omni-7B, hears the audio directly; optional (B5)
