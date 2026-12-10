@@ -407,3 +407,10 @@ coverage of the whole video, while our selectors target speech-free gaps for des
 
 Weights loaded in 6 min on 2 GPUs. AV_v2 ties A_cue on the 10 dev clips. B3 (71217–71219) and C3 (71220) released by
 the dependency and are starting up.
+
+- 03:40 EST Dec 10: **B3 mtg 71219 cancelled by Slurm** (`CANCELLED by 0`, reason `AssocGrpGRESMinutes`). Our user
+  association has a GPU budget of 18,000 GPU-min (300 GPU-h); used 3,195. Slurm also reserves each running job's full
+  time limit × GPUs (~14,500 GPU-min with everything running), so a 20 h × 2-GPU job could not fit and was dropped
+  after a NODE_FAIL. Real budget is fine (~247 GPU-h left). Resubmitted as **71382** with a 16 h limit and no
+  dependency (smoke already passed); it waits until running jobs end and free their reservation.
+  Lesson: keep time limits near real run times (B1 mtg took 4.6 h) so reservations do not block the queue.
