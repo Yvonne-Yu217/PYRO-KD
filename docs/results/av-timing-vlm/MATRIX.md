@@ -481,6 +481,22 @@ text ("B. Seven.") and the strict parser counts 21–30 of those per medium file
 parser: C1/C2 used the strict one (0 invalid) and only the evaluator reads answer labels. Possible later fix: a
 leading-letter parse applied to all models, reported as a separate table.
 
+### B2 result: Qwen3-VL-8B on MTG-AD test (69904, 7 h 26 m; 99 of 101 videos have moments)
+
+| pick set | generated F1 | errors | over word budget | unknown (token/backend) |
+|---|---|---|---|---|
+| U | 0.212 | 109 | 63 | 46 |
+| A_cue_T00 | 0.409 | 57 | 18 | 39 |
+| A_cue_T11 | 0.435 | 88 | 51 | 37 |
+| AV_v2_T00 | 0.456 | 66 | 19 | 47 |
+| AV_v2_T11 | **0.467** | 96 | 52 | 44 |
+| AV_pf_T11 | 0.414 | 70 | 37 | 33 |
+| O | 0.764 | 73 | 27 | 46 |
+
+Reading: **AV_v2 beats A_cue on MTG-AD with a second model**: +0.048 at T00, +0.033 at T11 (B1 Qwen2.5: +0.050,
++0.034; B0 selection-only: +0.034). The 1 s delay helps both again. AV_pf is again below A_cue. Status `incomplete`
+for the same 2 videos with no prepared moments, as in B1.
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
