@@ -551,6 +551,22 @@ Reading: AV_v2 ahead of A_cue on Test B with a second model: +0.021 at T00, +0.0
 B0 selection-only +0.016). The 1 s delay helps both (+0.01). InternVL's many over-budget captions lower every row.
 AV_pf is again below A_cue.
 
+### B3 result: Qwen3-VL-30B-A3B on REFRAMED test-v2 (71217, 8 h 19 m, 2 GPUs)
+
+| pick set | generated F1 | errors | over word budget | unknown (token/backend) |
+|---|---|---|---|---|
+| U | 0.266 | 114 | 98 | 16 |
+| A_cue_T00 | 0.434 | 85 | 63 | 22 |
+| A_cue_T11 | 0.415 | 111 | 89 | 22 |
+| AV_v2_T00 | 0.433 | 99 | 74 | 25 |
+| AV_v2_T11 | 0.422 | 123 | 98 | 25 |
+| AV_pf_T11 | 0.402 | 108 | 86 | 22 |
+| O | 0.631 | 90 | 80 | 10 |
+
+Reading: test-v2 is a tie again (T00 0.433 vs 0.434; T11 AV +0.006), the same as every other model on this set. Unlike
+Qwen3-8B, the 30B writes longer captions (89 over budget for A_cue_T11 vs Qwen3-8B's 21), so the 1 s delay *hurts* it
+(-0.019 for A_cue, -0.011 for AV). Bigger model, not better here: A_cue_T00 0.434 vs Qwen3-8B 0.454.
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
