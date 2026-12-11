@@ -73,7 +73,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 - 🔄 Dev smoke test of all 4 models on U / A_cue / AV_v2 (10 dev clips): ✅ Qwen2.5, ✅ Qwen3-8B, ✅ InternVL, ✅ Qwen3-30B (U 0.208, A_cue 0.468, AV_v2 0.468)
 - 🔄 Qwen2.5-VL-7B, our current model (B1): test-v2 done, MTG-AD done (AV beats audio-only: 0.460 vs 0.426), Test B done (AV 0.430 vs 0.417)
   - ⚠️ **Trade-off found:** with real captions, the 1 s delay is slightly *worse* (A_cue 0.429 vs 0.439) because it leaves less time before the next dialogue, so the model overruns the word limit more often (24 → 43 over-budget). Picks are better placed, but captions must be shorter
-- 🔄 Qwen3-VL-8B (B2): test-v2 done: **AV 0.472 vs audio-only 0.476, a tie** (as in B0); this model stays within the word limit much better, so the 1 s delay helps here (+0.02). MTG-AD done: **AV 0.467 vs audio-only 0.435, AV wins again** (+0.033, same size as with Qwen2.5). Test B running
+- ✅ Qwen3-VL-8B (B2): test-v2 done: **AV 0.472 vs audio-only 0.476, a tie** (as in B0); this model stays within the word limit much better, so the 1 s delay helps here (+0.02). MTG-AD done: **AV 0.467 vs audio-only 0.435, AV wins again** (+0.033, same size as with Qwen2.5). Test B done: AV 0.431 vs 0.419
 - 🔄 Qwen3-VL-30B-A3B, needs 2 GPUs (B3): smoke test passed; test-v2 done: **tie** (AV 0.422 vs 0.415 at T11, 0.433 vs 0.434 at T00; long captions, so the 1 s delay hurts it); MTG-AD running; Test B queued
 - 🔄 InternVL3.5-8B, a non-Qwen model (B4): test-v2 done: **AV 0.438 vs audio-only 0.433, a tie**; it overruns the word limit often (87 vs Qwen3's 21), so all scores are lower. MTG-AD done: **AV 0.461 vs audio-only 0.429**; Test B done: AV 0.416 vs 0.401
 - ⬜ Qwen2.5-Omni-7B, hears the audio directly; optional (B5)
@@ -110,7 +110,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 | Video-MME QA, Qwen3-8B, 162 q: U / A_cue_T11 / AV_v2_T11 | 0.685 / 0.660 / 0.654 | C2 (Dec 10) |
 | MTG-AD generated F1, AV_v2_T11 vs A_cue_T11: Qwen2.5 / Qwen3-8B / InternVL | 0.460 vs 0.426 / 0.467 vs 0.435 / 0.461 vs 0.429 | B1, B2, B4 (Dec 10) |
 | Video-MME QA, Qwen2.5-7B, 162 q: U / A_cue_T11 / AV_v2_T11 | 0.611 / 0.586 / 0.556 | C1 (Dec 10) |
-| Test B generated F1, AV_v2_T11 vs A_cue_T11: Qwen2.5 / InternVL | 0.430 vs 0.417 / 0.416 vs 0.401 | B1, B4 (Dec 10) |
+| Test B generated F1, AV_v2_T11 vs A_cue_T11: Qwen2.5 / Qwen3-8B / InternVL | 0.430 vs 0.417 / 0.431 vs 0.419 / 0.416 vs 0.401 | B1, B2, B4 (Dec 10–11) |
 
 ## Notes and blockers
 

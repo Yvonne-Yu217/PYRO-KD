@@ -571,6 +571,24 @@ Qwen3-8B, the 30B writes longer captions (89 over budget for A_cue_T11 vs Qwen3-
   16 h limit before AV_v2_T11 and AV_pf_T11. Queued continuation **72261** (`afterany:71382`, 9 h, 2 GPUs; generation
   resumes from the saved JSONL, then evaluates all 7). GPU-minutes used: 8,821 of 18,000.
 
+### B2 result: Qwen3-VL-8B on REFRAMED Test B (71455, 9 h 45 m)
+
+| pick set | generated F1 | errors | over word budget | unknown (token/backend) |
+|---|---|---|---|---|
+| U | 0.261 | 170 | 102 | 68 |
+| A_cue_T00 | 0.410 | 106 | 33 | 73 |
+| A_cue_T11 | 0.419 | 148 | 73 | 75 |
+| AV_v2_T00 | 0.425 | 97 | 27 | 70 |
+| AV_v2_T11 | **0.431** | 143 | 70 | 73 |
+| AV_pf_T11 | 0.391 | 132 | 61 | 71 |
+| O | 0.719 | 114 | 50 | 64 |
+
+Reading: AV_v2 ahead of A_cue on Test B with a third model: +0.015 at T00, +0.013 at T11 (Qwen2.5 +0.016/+0.013,
+InternVL +0.021/+0.015, B0 selection-only +0.016). B2 (Qwen3-8B) is now complete on all three test sets.
+
+- 03:20 EST Dec 11: B3 mtg 71382 hit its 16 h limit (TIMEOUT) with 6 of 7 pick-set files written; continuation
+  **72261** started on schedule and resumes from them. B3 rf-b 71218 still pending (2-GPU nodes failing to boot).
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
