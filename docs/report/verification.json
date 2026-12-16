@@ -10,8 +10,8 @@
   "visual_inspection": [
     "page 1 after the 16 December writing-rule revision"
   ],
-  "main_tex_sha256": "2845e4ec94abadf56d6ab5adfdbdc6807efe20b0fec4e6f96d9edb89b96e1fc0",
-  "pdf_sha256": "a343014118509450fcef38c5ff921ef890d781e74d5bcef749db52fd528bdf1a",
+  "main_tex_sha256": "91b952faf620f382c8de5567f8dc29982b79f351b336f69e6d8b99d1afa5c6bc",
+  "pdf_sha256": "28c4434e2f6dcbc2de38da73c6670ab5ff00250c3b27372416f756063bf20b30",
   "no_new_software_installation": false,
   "source_sha256": {
     "docs/results/reframed-formal-core/core-results.json": "b840ee38c996f34653f971d1b4c39a8eedc39460c356124eede1266569b3b1c6",
@@ -19,7 +19,7 @@
     "docs/results/reframed-ablation5-temporal/contrasts.json": "80239f8bcffe1360af413ee5e0d62fb9881a7c9dbf3c05573b3470079209d8a4",
     "docs/results/reframed-formal-gap-utilization/measured-gap-utilization.json": "191c187a3028fb689eea9897e9b9f9663ce77c1b3592614a3346e647649ffda6",
     "docs/results/reframed-audio-cue-diagnostics/audio-cue-diagnostics.json": "35956dc1120515870af06b774ab27ac9d6da3ba55e0c83b18c4031c4abf215bc",
-    "docs/report/main.tex": "2845e4ec94abadf56d6ab5adfdbdc6807efe20b0fec4e6f96d9edb89b96e1fc0",
+    "docs/report/main.tex": "91b952faf620f382c8de5567f8dc29982b79f351b336f69e6d8b99d1afa5c6bc",
     "docs/report/formal_core_table.tex": "57cc482daef60b9e62eaecc4f1af7efc01c66c76fbb37739ea53b865df0e0a26",
     "docs/report/dev_table.tex": "4888409bb45d91993baae17342171e7480657054c42fad5c8d0aa7fdfb9731ca",
     "docs/report/selector_table.tex": "af1c8178bd68cf727f4b255e9f03af289a958e7cbdcf31a801419d62d6472e3c",
@@ -38,5 +38,5 @@
     "docs/results/av-gap-fit-dev/captions/summary.json": "06218f876c24089592be81c76ee9dd7f4fc0ebde12e4246e982dcefca24e75db",
     "docs/results/av-headroom-tuning-dev/tuning_AV.json": "f119b0dc1b0a477759c5d6ad03b58e383c0e231d0b387c725d08b472eb0f2b6f"
   },
-  "note": "Rebuilt 2026-12-16 with tectonic after the 16 writing rules and an AI-pattern (humanizer) pass. References start near the bottom of page 9, so the body is just under 9 pages. Only page 1 was inspected visually. Not built with the container pdflatex."
+  "note": "Rebuilt 2026-12-16 with tectonic after switching citations to page-bottom footnotes (numbered reference list kept). The body ends on page 9 and references start at the top of page 10. Only pages 1, 2 and 9 were inspected visually. Not built with the container pdflatex."
 }

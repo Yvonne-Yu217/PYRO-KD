@@ -1846,3 +1846,23 @@ seven edits: varied repeated "does not show" sentences into specific statements,
 replaced "served as" phrasing, and made the closing sentence name the three open
 items. It added no opinions or first-person asides, which would not fit a research
 paper. No number changed. Not committed.
+
+**Authors, abstract and citations (16 December):** Prajanya supplied the five
+members' names and NYU email addresses and said "PYRO-KD" is only the team name.
+The agent put the names and emails in the title block (team name as a label),
+replaced "PYRO-KD" where it named the system with "our pipeline", cited the
+proposal and repository as "Team PYRO-KD", shortened the abstract from about 270
+to 178 words, added a keywords line, made citation numbers visible as coloured
+links and added citations to the first AD definition. The course page gives no
+template or keyword requirement. Individual contributions are still not stated.
+Not committed.
+
+**Footnote citations (16 December):** Prajanya asked for footnotes. The agent
+turned each first citation into a page-bottom footnote with a short form of the
+reference (author, title, venue, year) and later citations into superscript
+back-references to the same footnote; the numbered reference list stays. The
+footnotes pushed the body past 9 pages, so the agent set the footnote font to
+7.5 pt, tightened footnote spacing and cut three redundant sentences from the
+conclusion section ("Our results do not yet show...", a sentence on reusing
+cached features after compatibility checks, and a clause in the reproducibility
+paragraph). The body ends on page 9 again. Not committed.
