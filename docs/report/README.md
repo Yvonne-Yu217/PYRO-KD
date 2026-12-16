@@ -52,3 +52,8 @@ result files (see the agent log). `main.pdf` was rebuilt with tectonic.
 included by `main.tex`. It needs the `tikz` libraries `positioning`, `arrows.meta`,
 `fit` and `backgrounds`. Edit it if the pipeline changes. `AV_v2` is not drawn
 because it has no evaluated results yet.
+
+**16 December revision:** added a development-only subsection on AV's gap-fit
+weight (selection check, 380-description test and a penalized re-tuning that found
+no improvement), the 7 to 9 December fixes to the agent log, and an updated test
+count. No test result or table input changed. Rebuilt with tectonic.

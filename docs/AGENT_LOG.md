@@ -1816,3 +1816,17 @@ the pip warnings, removed nothing, and prepared a fix pending approval to re-run
 **Setup re-test (9 December UTC):** job 67948 showed the fixed script installing
 into the overlay only. The agent's own check line failed on a missing folder, so
 Slurm reports FAILED; the home-folder condition was verified by hand afterwards.
+
+**Peer rating handoff (9 December):** Prajanya asked to prepare the 60-pair
+package. The agent found it already built (30 November) in a folder pg2963 cannot
+read, did not rebuild it (that would have given a rater the study key), ran the
+rating tool's tests, and wrote `docs/PEER_RATING_HANDOFF.md`. No ratings were
+read or created, and nothing was sent.
+
+**Report update (16 December):** at Prajanya's request, added a development-only
+subsection on AV's gap-fit weight, the 7 to 9 December fixes in the agent log, and
+the test count to `docs/report/main.tex`; rebuilt `main.pdf` with tectonic (13
+pages, no overfull boxes or undefined references; only page 6 inspected
+visually). Numbers were copied from `docs/results/av-gap-fit-dev/` and
+`av-headroom-tuning-dev/`. No test result or table changed. The slide deck
+(`docs/slides`) was not updated.
