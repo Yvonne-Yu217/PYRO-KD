@@ -10,8 +10,8 @@
   "visual_inspection": [
     "page 1 after the 16 December writing-rule revision"
   ],
-  "main_tex_sha256": "d587644e9327e89ab76cc0a0d1a250e91e74e54b46b537c170fa0f71eaae8250",
-  "pdf_sha256": "4844518dca4ba583ebdb81983a6478f3707dc777840626d4db470f8f2b8ee281",
+  "main_tex_sha256": "028f2eab31af5c234aa47bb5bcffcf0c6bce2f27ebcc6eff9bf8733bb7cb5afe",
+  "pdf_sha256": "2282a47b2877ec5974013a16019a2b52940fc249f86db1f8029d5d372599ac07",
   "no_new_software_installation": false,
   "source_sha256": {
     "docs/results/reframed-formal-core/core-results.json": "b840ee38c996f34653f971d1b4c39a8eedc39460c356124eede1266569b3b1c6",
@@ -19,7 +19,7 @@
     "docs/results/reframed-ablation5-temporal/contrasts.json": "80239f8bcffe1360af413ee5e0d62fb9881a7c9dbf3c05573b3470079209d8a4",
     "docs/results/reframed-formal-gap-utilization/measured-gap-utilization.json": "191c187a3028fb689eea9897e9b9f9663ce77c1b3592614a3346e647649ffda6",
     "docs/results/reframed-audio-cue-diagnostics/audio-cue-diagnostics.json": "35956dc1120515870af06b774ab27ac9d6da3ba55e0c83b18c4031c4abf215bc",
-    "docs/report/main.tex": "d587644e9327e89ab76cc0a0d1a250e91e74e54b46b537c170fa0f71eaae8250",
+    "docs/report/main.tex": "028f2eab31af5c234aa47bb5bcffcf0c6bce2f27ebcc6eff9bf8733bb7cb5afe",
     "docs/report/formal_core_table.tex": "57cc482daef60b9e62eaecc4f1af7efc01c66c76fbb37739ea53b865df0e0a26",
     "docs/report/dev_table.tex": "4888409bb45d91993baae17342171e7480657054c42fad5c8d0aa7fdfb9731ca",
     "docs/report/selector_table.tex": "af1c8178bd68cf727f4b255e9f03af289a958e7cbdcf31a801419d62d6472e3c",

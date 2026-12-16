@@ -300,17 +300,17 @@ The team set the research goals and the constraints, and agents did most of the 
 The agents used shell and Python, Git and GitHub, the Slurm scheduler, read-only Singularity containers, PyTorch and Transformers, cached pretrained models, pytest, and CPU tools for plots and speech synthesis. Several agents worked in parallel on inputs, audits, statistics and the report. Each agent owned separate output files, the agents shared one lock for the GPU, and no agent changed code under a running job.
 
 \subsection{Team contributions}\label{sec:contrib}
-This list comes from the repository's commit and pull-request history (to 16 December) and covers code only; each member should add other work, such as the proposal, the slides and the peer ratings.
+This list comes from the repository's commit and pull-request history and covers code only; each member should add other work, such as the proposal, the slides and the peer ratings.
 
-\textbf{Yvonne Yu} (170 commits) transferred and verified the datasets on the cluster, built the development event cache and the audio-timeline prompt modes, added the P1 exemplar prompts, ran and checked the frozen caption and long-video experiments, produced the paired analyses and result exports, and maintained the reports and slides.
+\textbf{Yvonne Yu} transferred and verified the datasets on the cluster, built the development event cache and the audio-timeline prompt modes, added the P1 exemplar prompts, ran and checked the frozen caption and long-video experiments, produced the paired analyses and result exports, and maintained the reports and slides.
 
-\textbf{Prajanya Gupta} (50 commits) wrote the first data pipeline, the audio branch (speech-free gap features, selector A and the gap-based word cap), the oracle selector with its timing evaluation, and the review fixes and failure-reporting changes that followed; later work covers the Burst cluster access, the gap-fit checks of Section~\ref{sec:gapfit} and the repository cleanup.
+\textbf{Prajanya Gupta} wrote the first data pipeline, the audio branch (speech-free gap features, selector A and the gap-based word cap), the oracle selector with its timing evaluation, and the review fixes and failure-reporting changes that followed; later work covers the Burst cluster access, the gap-fit checks of Section~\ref{sec:gapfit} and the repository cleanup.
 
-\textbf{Rishabh Jain} (14 commits) wrote the main experiment pipeline in pull request 22: three-stream audio cues, the two-stage AV selector, the evaluation suite, generation backends, dataset adapters, the experiment runner and safe audio-feature caching, then the caption-based and question-only question answering.
+\textbf{Rishabh Jain} wrote the main experiment pipeline in the main pull request: three-stream audio cues, the two-stage AV selector, the evaluation suite, generation backends, dataset adapters, the experiment runner and safe audio-feature caching, then the caption-based and question-only question answering.
 
-\textbf{Kiran Reddy} (14 commits) wrote the temporal selector metrics and the text-similarity and rubric evaluations, the end-to-end evaluation integration, the pipeline selection and gap handling, the cache fixes and the video-only selector V with shot cuts and CLIP novelty.
+\textbf{Kiran Reddy} wrote the temporal selector metrics and the text-similarity and rubric evaluations, the end-to-end evaluation integration, the pipeline selection and gap handling, the cache fixes and the video-only selector V with shot cuts and CLIP novelty.
 
-\textbf{Daksh Shah} (15 commits) started the repository, wrote the first frame-selection script and the MTG-AD download and preprocessing, and developed the AV selector refactor (fill exclusion, headroom penalty and temporal diversity) that remains an open pull request.
+\textbf{Daksh Shah} started the repository, wrote the first frame-selection script and the MTG-AD download and preprocessing, and developed the AV selector refactor (fill exclusion, headroom penalty and temporal diversity).
 
 \subsection{Where agents and integrations failed}
 Agents made and fixed the following errors. The fixes apply to later runs unless the text says otherwise.
