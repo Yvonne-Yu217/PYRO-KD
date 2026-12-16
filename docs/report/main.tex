@@ -292,12 +292,25 @@ On this fixed test set, selectors that use audio cues and speech-free gaps place
 \clearpage
 \appendix
 \section{Agent log}\label{sec:agentlog}
-This appendix, required for the course's Agent Track\footnote{NYU CSCI-GA 2271, project requirements (Agent Track).\label{fn:course}}, summarizes what AI agents did and where they failed; the full chronological record is \texttt{docs/AGENT\_LOG.md} in the repository\footnote{Team PYRO-KD, code repository.\label{fn:repo}}. The source code and artifacts named in that log are authoritative. This draft does not attribute unverified work to individual team members.
+This appendix, required for the course's Agent Track\footnote{NYU CSCI-GA 2271, project requirements (Agent Track).\label{fn:course}}, summarizes what AI agents did and where they failed; the full chronological record is \texttt{docs/AGENT\_LOG.md} in the repository\footnote{Team PYRO-KD, code repository.\label{fn:repo}}. The source code and artifacts named in that log are authoritative. Individual contributions are listed in Section~\ref{sec:contrib}.
 
 \subsection{Division of work and tools}
 The team set the research goals and the constraints, and agents did most of the implementation and execution. The user specified the research objective, the conditions for resuming work, a paid-API budget of zero, and the deferral of human labels. The team must confirm human authorship and individual contributions, including any manual diagnosis before this run, before submission. Agents audited the repository and the cluster scheduler, integrated fixes in isolated copies of the repository, checked datasets, adapted cached features, wrote and ran tests, scheduled inference, assembled metric reports and drafted this report.
 
 The agents used shell and Python, Git and GitHub, the Slurm scheduler, read-only Singularity containers, PyTorch and Transformers, cached pretrained models, pytest, and CPU tools for plots and speech synthesis. Several agents worked in parallel on inputs, audits, statistics and the report. Each agent owned separate output files, the agents shared one lock for the GPU, and no agent changed code under a running job.
+
+\subsection{Team contributions}\label{sec:contrib}
+This list comes from the repository's commit and pull-request history (to 16 December) and covers code only; each member should add other work, such as the proposal, the slides and the peer ratings.
+
+\textbf{Yvonne Yu} (170 commits) transferred and verified the datasets on the cluster, built the development event cache and the audio-timeline prompt modes, added the P1 exemplar prompts, ran and checked the frozen caption and long-video experiments, produced the paired analyses and result exports, and maintained the reports and slides.
+
+\textbf{Prajanya Gupta} (50 commits) wrote the first data pipeline, the audio branch (speech-free gap features, selector A and the gap-based word cap), the oracle selector with its timing evaluation, and the review fixes and failure-reporting changes that followed; later work covers the Burst cluster access, the gap-fit checks of Section~\ref{sec:gapfit} and the repository cleanup.
+
+\textbf{Rishabh Jain} (14 commits) wrote the main experiment pipeline in pull request 22: three-stream audio cues, the two-stage AV selector, the evaluation suite, generation backends, dataset adapters, the experiment runner and safe audio-feature caching, then the caption-based and question-only question answering.
+
+\textbf{Kiran Reddy} (14 commits) wrote the temporal selector metrics and the text-similarity and rubric evaluations, the end-to-end evaluation integration, the pipeline selection and gap handling, the cache fixes and the video-only selector V with shot cuts and CLIP novelty.
+
+\textbf{Daksh Shah} (15 commits) started the repository, wrote the first frame-selection script and the MTG-AD download and preprocessing, and developed the AV selector refactor (fill exclusion, headroom penalty and temporal diversity) that remains an open pull request.
 
 \subsection{Where agents and integrations failed}
 Agents made and fixed the following errors. The fixes apply to later runs unless the text says otherwise.
