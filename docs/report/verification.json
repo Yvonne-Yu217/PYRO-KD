@@ -2,16 +2,17 @@
   "status": "authorized local experiment tables complete; team attribution and deferred human/API requirements remain explicit",
   "engine": "tectonic 0.17.0 (XeTeX), 2 passes",
   "compile_passes": 2,
-  "total_pages": 13,
-  "appendix_start_page": 12,
-  "pre_appendix_pages": 11,
+  "total_pages": 12,
+  "appendix_start_page": 11,
+  "pre_appendix_pages": 10,
   "overfull_boxes": 0,
   "undefined_references": 0,
   "visual_inspection": [
-    "page 6 new development subsection on AV's gap-fit weight"
+    "page 6 new development subsection",
+    "page 9 end of body"
   ],
-  "main_tex_sha256": "bbba24a01562436e701b4c0a525a1ced12a8bd6023ed24bd0679cb635492f9cd",
-  "pdf_sha256": "786bfcd1ef772a5ecc3dcc515ea12c368ee37e10c59b8c7546c340fd8f13ff9e",
+  "main_tex_sha256": "eaa955f66f224db014c1cbeeed98267729616fb107a510522de470a53d6b1a6c",
+  "pdf_sha256": "841cbe28f83155cdf65baf5ea20a2ca1970696e34f3733fbc6ae1e1224663add",
   "no_new_software_installation": false,
   "source_sha256": {
     "docs/results/reframed-formal-core/core-results.json": "b840ee38c996f34653f971d1b4c39a8eedc39460c356124eede1266569b3b1c6",
@@ -19,7 +20,7 @@
     "docs/results/reframed-ablation5-temporal/contrasts.json": "80239f8bcffe1360af413ee5e0d62fb9881a7c9dbf3c05573b3470079209d8a4",
     "docs/results/reframed-formal-gap-utilization/measured-gap-utilization.json": "191c187a3028fb689eea9897e9b9f9663ce77c1b3592614a3346e647649ffda6",
     "docs/results/reframed-audio-cue-diagnostics/audio-cue-diagnostics.json": "35956dc1120515870af06b774ab27ac9d6da3ba55e0c83b18c4031c4abf215bc",
-    "docs/report/main.tex": "bbba24a01562436e701b4c0a525a1ced12a8bd6023ed24bd0679cb635492f9cd",
+    "docs/report/main.tex": "eaa955f66f224db014c1cbeeed98267729616fb107a510522de470a53d6b1a6c",
     "docs/report/formal_core_table.tex": "57cc482daef60b9e62eaecc4f1af7efc01c66c76fbb37739ea53b865df0e0a26",
     "docs/report/dev_table.tex": "4888409bb45d91993baae17342171e7480657054c42fad5c8d0aa7fdfb9731ca",
     "docs/report/selector_table.tex": "af1c8178bd68cf727f4b255e9f03af289a958e7cbdcf31a801419d62d6472e3c",
@@ -38,5 +39,5 @@
     "docs/results/av-gap-fit-dev/captions/summary.json": "06218f876c24089592be81c76ee9dd7f4fc0ebde12e4246e982dcefca24e75db",
     "docs/results/av-headroom-tuning-dev/tuning_AV.json": "f119b0dc1b0a477759c5d6ad03b58e383c0e231d0b387c725d08b472eb0f2b6f"
   },
-  "note": "Rebuilt 2026-12-16 with tectonic after adding the development-only gap-fit subsection and the 7 to 9 December agent-log entries. Not built with the container pdflatex. Only page 6 was inspected visually."
+  "note": "Rebuilt 2026-12-16 with tectonic. Body text (before the references) fills exactly 9 pages: the course limit is 9 pages excluding references. Only pages 6 and 9 were inspected visually. Not built with the container pdflatex."
 }

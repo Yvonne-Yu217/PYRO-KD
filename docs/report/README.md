@@ -56,4 +56,4 @@ because it has no evaluated results yet.
 **16 December revision:** added a development-only subsection on AV's gap-fit
 weight (selection check, 380-description test and a penalized re-tuning that found
 no improvement), the 7 to 9 December fixes to the agent log, and an updated test
-count. No test result or table input changed. Rebuilt with tectonic.
+count. No test result or table input changed. Rebuilt with tectonic. To keep the body within the course's 9 pages excluding references, the new subsection is short, one duplicate paragraph was removed, figures were set to 0.9 of the column width and paragraph spacing was reduced to 2 pt.

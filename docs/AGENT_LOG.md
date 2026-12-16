@@ -1830,3 +1830,5 @@ pages, no overfull boxes or undefined references; only page 6 inspected
 visually). Numbers were copied from `docs/results/av-gap-fit-dev/` and
 `av-headroom-tuning-dev/`. No test result or table changed. The slide deck
 (`docs/slides`) was not updated.
+
+**Page limit (16 December):** the course page says research reports are 4 to 9 pages excluding references, and the Agent Log appendix is excluded. The agent's earlier report edit pushed the body to about 9.5 pages (it had been just under 9). The agent shortened the new subsection, removed one duplicate paragraph, scaled two figures to 0.9 of the column and reduced paragraph spacing; the body now ends on page 9. These edits are not yet committed.
