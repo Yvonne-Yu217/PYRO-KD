@@ -1832,3 +1832,17 @@ visually). Numbers were copied from `docs/results/av-gap-fit-dev/` and
 (`docs/slides`) was not updated.
 
 **Page limit (16 December):** the course page says research reports are 4 to 9 pages excluding references, and the Agent Log appendix is excluded. The agent's earlier report edit pushed the body to about 9.5 pages (it had been just under 9). The agent shortened the new subsection, removed one duplicate paragraph, scaled two figures to 0.9 of the column and reduced paragraph spacing; the body now ends on page 9. These edits are not yet committed.
+
+**Writing-rules pass (16 December):** Prajanya supplied 16 writing rules and asked
+for a check of the report draft. The agent unified "pause" into "gap", replaced
+vague wording with counts, resolved ambiguous pronouns, turned the selector bullet
+list into prose, defined placement F1, P0, P1 and TTS at first use, expanded "QA"
+in the title, and split a long appendix paragraph. No number changed. Not committed.
+
+**AI-writing-pattern pass (16 December):** Prajanya pasted the "humanizer" guide
+with no instruction; the agent read it as a request to apply it to the report. A
+scan found little of the listed vocabulary or inflated phrasing, so the agent made
+seven edits: varied repeated "does not show" sentences into specific statements,
+replaced "served as" phrasing, and made the closing sentence name the three open
+items. It added no opinions or first-person asides, which would not fit a research
+paper. No number changed. Not committed.
