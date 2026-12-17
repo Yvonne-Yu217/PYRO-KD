@@ -1,19 +1,16 @@
 """Per-class descriptive event/AD association on frozen REFRAMED development only."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import numpy as np
+from src.utils.hashing import sha256_file as sha
 from src.datasets import reframed
 from src.evaluation.event_alignment import alignment
 from src.utils.event_features import EXCLUDED_LABELS
 from src.utils.audio_features import resolve_audio_path
 from src.utils.media import load_manifest,cache_is_current
-
-
-def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main():

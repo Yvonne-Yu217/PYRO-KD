@@ -17,22 +17,18 @@ Word budget (--word-budget):
 Questions, options and answers are never written to the output.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from src.utils.hashing import sha256_file as sha
 from src.generation.prompts import DEFAULT_WORD_LIMIT, WORD_BUDGET_RULE, word_limit_for_gap  # noqa: E402
 from src.generation.qa import evidence_of, reject_labels  # noqa: E402
 
 VIDEO_FIELDS = ("video_id", "dataset", "split", "selector", "selection_condition", "selected_times", "frames",
                 "frame_times", "k_requested", "k_shortfall", "duration", "frames_per_moment", "window_seconds")
-
-
-def sha(path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def read_frame_inputs(path) -> list[dict]:

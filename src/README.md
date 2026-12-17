@@ -158,3 +158,4 @@ Provides **media preprocessing, feature extraction/caching, cache validation, an
 | [`speech_features.py`](utils/speech_features.py) | Runs Whisper transcription restricted to VAD-positive speech windows with absolute word timestamps (`speech_windows`, `transcribe_gated`). |
 | [`visual_features.py`](utils/visual_features.py) | Computes, validates, and caches shot boundaries (PySceneDetect) and OpenCLIP frame embeddings/novelty curves (`novelty_curve`, `detect_shots`, `compute_visual_features`, `load_validated_features`). |
 | [`visual_selector.py`](utils/visual_selector.py) | Legacy/team visual selector (`VisualSelector`) using OpenCLIP frame embeddings to compute frame-to-frame visual novelty. |
+| [`hashing.py`](utils/hashing.py) | `sha256_file`: chunked SHA-256 of a file, shared by the scripts that record artifact provenance. |

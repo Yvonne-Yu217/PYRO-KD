@@ -4,9 +4,10 @@ Retains K=5/min and four frames per moment. Resolution is an inference setting;
 no temporal subsampling is hidden in this builder. Timeline compression is fixed
 before held-out QA: at most20 speech and20 event entries, evenly across time.
 """
-import argparse,hashlib,json,re,sys
+import argparse,json,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.generation.qa import build_qa_prompt,reject_labels
 from src.utils.media import load_manifest,cache_is_complete,cache_is_current,frame_window
 from src.utils.selection import k_for_duration,uniform_timestamps
@@ -14,7 +15,6 @@ from src.utils.visual_features import load_validated_features,load_embeddings,Vi
 
 QUESTION_COLUMNS=['question_id','video_id','question','options']
 
-def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def normalize_options(options):
     if not isinstance(options,list) or len(options)!=4:

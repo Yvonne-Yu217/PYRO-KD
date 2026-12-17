@@ -12,13 +12,10 @@ from pathlib import Path
 import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.evaluation.speech_overlap import accelerate_rendered_audio, evaluate_intervals
 from src.utils.audio_features import load_current_features, resolve_audio_path
 from src.utils.media import load_manifest, cache_is_current
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def main():

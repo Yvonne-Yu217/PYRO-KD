@@ -1832,3 +1832,15 @@ package and their README entries, and wrote `ARCHITECTURE.md`. It left one unuse
 scratch venv: 960 passed, 3 skipped, 9 errors before and after, the same nine
 `test_experiment_integration` errors caused by the Silero VAD loader failing with
 the newest torch. Not committed.
+
+**Shared SHA-256 helper (17 December):** Prajanya approved the medium-risk
+consolidation. The 17 near-identical `sha(path)` functions in `scripts/` now
+import one `sha256_file` from the new `src/utils/hashing.py` (chunked reads; the
+digest is identical to the old whole-file reads). The 4 copies in
+`hpc/revision15/` stay untouched because they are recorded drivers of the frozen
+runs. The module-level name `sha` is kept so the test that patches
+`build_long_qa_inputs.sha` still works. Verification: two new tests; full suite
+962 passed, 3 skipped, 9 errors (the same Silero/torch environment errors as
+before); every edited script runs `--help` from another directory. A first
+`ruff --fix` pass also removed `import torch` from `src/generation/backends.py`,
+which the agent restored. Not committed.

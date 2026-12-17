@@ -15,16 +15,13 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
+from src.utils.hashing import sha256_file as sha
 from src.audio.cues_io import malformed_cues, write_cues, merged_config
 from src.audio.salience import class_onsets
 from src.utils.audio_features import load_current_features, resolve_audio_path
 from src.utils.media import load_manifest, cache_is_current
 from src.utils.speech_cues import DEICTIC_PHRASES, speech_chunks
 from src.datasets.frozen_membership import frozen_video_ids
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def bridge_config(config, speech_report=None):

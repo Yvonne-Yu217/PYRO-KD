@@ -7,6 +7,7 @@ Whisper emissions, not missing ASR and not absence of real sound events.
 import argparse,copy,hashlib,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.audio.asr import whisper_tag_events
 from src.audio.cues_io import load_cues_for_selection,malformed_cues,write_cues
 from src.utils.audio_features import load_current_features,resolve_audio_path
@@ -14,7 +15,6 @@ from src.utils.media import load_manifest
 
 POLICY='gated-whisper-tags-v1; replace AST events; remove CLAP; retain acoustic and speech controls'
 
-def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def derive(record, source_path, source_sha256):
     if (record.get('asr') or {}).get('source')!='whisper-vad-gated' or not str(record.get('streams',{}).get('asr','')).startswith('ok'):

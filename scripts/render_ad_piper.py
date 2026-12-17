@@ -8,10 +8,8 @@ import subprocess
 import sys
 import wave
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.generation.outputs import split_rows,is_failure
-
-
-def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def main():
