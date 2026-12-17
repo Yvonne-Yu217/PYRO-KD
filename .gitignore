@@ -31,3 +31,6 @@ logs/
 
 # Per-user HPC settings (see hpc/env.example.sh)
 hpc/env.sh
+
+# Local agent settings
+.claude/
