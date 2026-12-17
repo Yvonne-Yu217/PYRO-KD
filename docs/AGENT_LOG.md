@@ -1822,3 +1822,13 @@ package. The agent found it already built (30 November) in a folder pg2963 canno
 read, did not rebuild it (that would have given a rater the study key), ran the
 rating tool's tests, and wrote `docs/PEER_RATING_HANDOFF.md`. No ratings were
 read or created, and nothing was sent.
+
+**Low-risk repository cleanup (17 December):** Prajanya asked for an audit and
+cleanup without behavior changes. The agent removed 27 unused imports with ruff
+(src, scripts, tests), deleted the empty `src/main.py` and `src/networks/`
+package and their README entries, and wrote `ARCHITECTURE.md`. It left one unused
+`import torch` in `src/generation/backends.py` and everything under
+`hpc/revision15/` (recorded frozen-run drivers) unchanged on purpose. Tests in a
+scratch venv: 960 passed, 3 skipped, 9 errors before and after, the same nine
+`test_experiment_integration` errors caused by the Silero VAD loader failing with
+the newest torch. Not committed.

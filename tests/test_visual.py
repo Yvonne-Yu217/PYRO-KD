@@ -743,7 +743,6 @@ class CacheScriptTests(unittest.TestCase):
 
     # Kiran, #19 P2 (round 4): failure cleanup must not delete a generation another writer just committed.
     def test_failure_cleanup_is_serialized_with_a_concurrent_writers_publication(self):
-        import os
         import threading
 
         cache = self.make_cache("good")

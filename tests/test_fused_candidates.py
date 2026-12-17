@@ -1,4 +1,3 @@
-import numpy as np
 import pytest
 from src.utils.fused_candidates import event_score,make_candidates,nearest_indices
 

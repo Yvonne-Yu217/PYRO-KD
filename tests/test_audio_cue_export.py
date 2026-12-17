@@ -1,5 +1,5 @@
 import pytest
-from scripts.export_audio_cue_diagnostics import summarize,association_rows,CORE
+from scripts.export_audio_cue_diagnostics import summarize,association_rows
 
 
 def video():

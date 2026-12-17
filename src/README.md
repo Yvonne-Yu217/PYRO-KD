@@ -9,7 +9,6 @@
 5. **MLLM generation** (`generation/`) — Prompt builders (P0/P1 AD and label-free QA), provenance and exemplar checks, resumable JSONL output/recovery, and model backends (`hf_vlm`, `qwen_omni`, `openai`, `gemini`, `echo`).
 6. **Evaluation & statistics** (`evaluation/`) — Temporal P/R/F1 matching, semantic metrics (BERTScore, sentence cosine, OpenCLIP text cosine), rendered TTS speech-overlap diagnostics, LLM-judge rubrics, QA scoring, and paired bootstrap/significance tests.
 7. **Experiment orchestration** (`experiments/`) — TOML config loading, `5 × 2 × 2` core matrix and ablation definitions, dev-only weight tuning, stage runners, and CSV/Markdown/SVG reporting.
-8. **Placeholder packages** (`networks/`, top-level `main.py`) — Empty package/entrypoint stubs.
 
 ---
 
@@ -18,7 +17,6 @@
 | File | Role |
 | --- | --- |
 | [`__init__.py`](__init__.py) | Package marker for `src` (empty). |
-| [`main.py`](main.py) | Empty top-level entrypoint stub. |
 
 ---
 
@@ -120,14 +118,6 @@ Handles AD and QA prompt construction, P1 professional exemplars, provenance and
 | [`prompts.py`](generation/prompts.py) | Constructs P0/P1 AD prompts, QA prompts, clock formatting, and gap word-limit calculations (`word_limit_for_gap`, `build_prompt`, `count_words`, `enforce_word_limit`). |
 | [`provenance.py`](generation/provenance.py) | Captures runtime source, input JSONL, and frame digests and verifies resume fingerprints (`capture_provenance`, `check_resume_fingerprint`). |
 | [`qa.py`](generation/qa.py) | Builds label-free multiple-choice QA prompts (`reject_labels`, `build_qa_prompt`) and strictly parses letter answers (`parse_answer`). |
-
----
-
-## `src/networks/`
-
-| File | Role |
-| --- | --- |
-| [`__init__.py`](networks/__init__.py) | Empty placeholder package for neural network modules. |
 
 ---
 

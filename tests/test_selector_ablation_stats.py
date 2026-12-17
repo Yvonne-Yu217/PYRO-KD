@@ -1,4 +1,4 @@
-import copy,json
+import json
 from pathlib import Path
 import pytest
 from scripts.analyze_selector_ablations import checked_rows,family_analysis

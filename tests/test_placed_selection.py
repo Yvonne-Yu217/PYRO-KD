@@ -1,4 +1,3 @@
-import numpy as np
 import pytest
 from src.utils.placed_selection import Candidate, select_placed
 

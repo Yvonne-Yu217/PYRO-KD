@@ -1,12 +1,8 @@
-import math
-from pathlib import Path
-from typing import List, Dict, Any, Tuple, Optional
+from typing import List, Optional
 
 import torch
-import torchvision.transforms as T
 from PIL import Image
 import open_clip
-import scenedetect 
 
 # script to extract timestamps 
 

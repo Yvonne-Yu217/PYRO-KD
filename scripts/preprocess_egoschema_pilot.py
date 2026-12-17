@@ -1,6 +1,5 @@
 """Cache frames for the frozen silent EgoSchema pilot without loading QA text."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import sys
