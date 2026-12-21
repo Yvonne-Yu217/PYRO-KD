@@ -74,7 +74,7 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 - 🔄 Qwen2.5-VL-7B, our current model (B1): test-v2 done, MTG-AD done (AV beats audio-only: 0.460 vs 0.426), Test B done (AV 0.430 vs 0.417)
   - ⚠️ **Trade-off found:** with real captions, the 1 s delay is slightly *worse* (A_cue 0.429 vs 0.439) because it leaves less time before the next dialogue, so the model overruns the word limit more often (24 → 43 over-budget). Picks are better placed, but captions must be shorter
 - ✅ Qwen3-VL-8B (B2): test-v2 done: **AV 0.472 vs audio-only 0.476, a tie** (as in B0); this model stays within the word limit much better, so the 1 s delay helps here (+0.02). MTG-AD done: **AV 0.467 vs audio-only 0.435, AV wins again** (+0.033, same size as with Qwen2.5). Test B done: AV 0.431 vs 0.419
-- 🔄 Qwen3-VL-30B-A3B, needs 2 GPUs (B3): smoke test passed; test-v2 done: **tie** (AV 0.422 vs 0.415 at T11, 0.433 vs 0.434 at T00; long captions, so the 1 s delay hurts it); MTG-AD running; Test B queued
+- ✅ Qwen3-VL-30B-A3B, needs 2 GPUs (B3): smoke test passed; test-v2 done: **tie** (AV 0.422 vs 0.415 at T11, 0.433 vs 0.434 at T00; long captions, so the 1 s delay hurts it); MTG-AD done: **AV 0.435 vs audio-only 0.411, AV wins again**; Test B done: AV 0.412 vs 0.398, not significant (job timed out during pause-first AV, which is not scored)
 - 🔄 InternVL3.5-8B, a non-Qwen model (B4): test-v2 done: **AV 0.438 vs audio-only 0.433, a tie**; it overruns the word limit often (87 vs Qwen3's 21), so all scores are lower. MTG-AD done: **AV 0.461 vs audio-only 0.429**; Test B done: AV 0.416 vs 0.401
 - ⬜ Qwen2.5-Omni-7B, hears the audio directly; optional (B5)
 
@@ -123,4 +123,4 @@ Plain-English view of everything on the list. The detailed run-by-run record is
 ## After the presentation (follow-ups, not scheduled)
 
 - ⬜ **Caption quality:** our metrics score where captions go, not how good they are (the text-similarity scores barely move even for the oracle). Options: blind human rating vs human AD, an LLM judge checked against it, richer model input. Details in MATRIX
-- ⬜ **Where AV and audio-only pick differently:** per clip, which picks differ and which land nearer the human AD; and for the oracle moments both miss, whether they sit inside the gaps we consider (fixable by better scoring) or outside them (needs better candidate gaps). Analysis only, no GPU. Details in MATRIX
+- ✅ **Where AV and audio-only pick differently** (done Dec 20, [results](analysis/README.md)): the gain really comes from vision; both pick the same pauses but speak at different times inside long ones, and that is also the main thing both get wrong. Original idea: per clip, which picks differ and which land nearer the human AD; and for the oracle moments both miss, whether they sit inside the gaps we consider (fixable by better scoring) or outside them (needs better candidate gaps). Analysis only, no GPU. Details in MATRIX

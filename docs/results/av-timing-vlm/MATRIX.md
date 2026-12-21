@@ -589,6 +589,42 @@ InternVL +0.021/+0.015, B0 selection-only +0.016). B2 (Qwen3-8B) is now complete
 - 03:20 EST Dec 11: B3 mtg 71382 hit its 16 h limit (TIMEOUT) with 6 of 7 pick-set files written; continuation
   **72261** started on schedule and resumes from them. B3 rf-b 71218 still pending (2-GPU nodes failing to boot).
 
+### B3 result: Qwen3-VL-30B-A3B on MTG-AD test (71382 TIMEOUT at 16 h, then 72261 COMPLETED, 5 h 06 m, 2 GPUs)
+
+| pick set | generated F1 | errors | over word budget | unknown (token/backend) |
+|---|---|---|---|---|
+| U | 0.189 | 263 | 118 | 145 |
+| A_cue_T00 | 0.385 | 277 | 125 | 152 |
+| A_cue_T11 | 0.411 | 306 | 152 | 154 |
+| AV_v2_T00 | 0.426 | 280 | 125 | 155 |
+| AV_v2_T11 | **0.435** | 308 | 155 | 153 |
+| AV_pf_T11 | 0.387 | 288 | 131 | 157 |
+| O | 0.690 | 236 | 90 | 146 |
+
+Reading: AV_v2 is ahead of A_cue on MTG-AD with a fourth model: +0.041 at T00 (95% CI [+0.021, +0.062], Wilcoxon
+p = 0.0001) and +0.024 at T11 ([+0.005, +0.044], p = 0.011). Bootstrap by video over all 101 videos; p-values are
+unadjusted and these generated-F1 contrasts were computed after the fact (Dec 20), not predeclared.
+
+### B3 result: Qwen3-VL-30B-A3B on REFRAMED Test B (71218, TIMEOUT at 20 h; 6 of 7 pick sets complete)
+
+| pick set | generated F1 | errors | over word budget | unknown (token/backend) |
+|---|---|---|---|---|
+| U | 0.245 | 321 | 232 | 89 |
+| A_cue_T00 | 0.392 | 299 | 183 | 116 |
+| A_cue_T11 | 0.398 | 365 | 255 | 110 |
+| AV_v2_T00 | 0.406 | 286 | 184 | 102 |
+| AV_v2_T11 | **0.412** | 354 | 250 | 104 |
+| AV_pf_T11 | not scored (133 moments generated before the timeout) | | | |
+| O | 0.652 | 285 | 184 | 101 |
+
+Reading: same direction as the other three models, not significant: AV_v2 - A_cue +0.015 at T00 ([-0.002, +0.032],
+p = 0.096) and +0.014 at T11 ([-0.000, +0.029], p = 0.120); movie-clustered, 186 clips, 93 movies, same caveats as above.
+
+Scoring note (Dec 20): the job timed out before its evaluation step, so the six complete files were scored with the
+project's `evaluate_generation` in a separate folder (`$SR_ROOT/score30b-20261220/`, log `out.log`), without text
+metrics. The same script reproduced all seven official MTG-AD F1 values exactly. Nothing was written to the experiment
+directories, so `eval/` there has no 30B Test B files. No AV_pf_T11 rerun is planned.
+
 ## After the presentation (Dec 10): follow-ups, not scheduled
 
 ### 1. Caption quality is not evaluated
@@ -601,6 +637,11 @@ far worse than the human AD. Ideas, not scheduled: (1) blind human rating of 30â
 resolution); (4) compare wording across B1â€“B4 model sizes.
 
 ### 2. Where AV and audio-only pick differently (CPU only, on existing frozen picks)
+
+**Done Dec 20 (post-hoc, exploratory): [analysis/README.md](analysis/README.md).** AV_v2's gain comes from its visual
+terms, not the headroom penalty (tuning sets: +0.028 MTG-AD, +0.016 REFRAMED). Both selectors pick the same pauses;
+they differ in when inside a long pause to speak, which is also where 61-75% of jointly missed AD starts lie.
+Original plan:
 
 AV_v2 ties A_cue on REFRAMED test-v2 in B0, B1 and B2, wins on MTG-AD (+0.034) and is borderline on Test B (+0.016),
 while the oracle sits far above both (0.705 vs ~0.475 generated F1, B2 test-v2). Find out why:
