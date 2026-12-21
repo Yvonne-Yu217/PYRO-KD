@@ -227,7 +227,7 @@ AV minus AV without vision & $+0.028$ & $+0.016$\\
 AV without vision minus A & $+0.005$ & $-0.003$\\
 \bottomrule
 \end{tabular}
-\caption{Exploratory change in placement F1 at the one-second delay on 93 MTG-AD videos and 266 REFRAMED tuning clips. The 95\% bootstrap intervals for the second row were [0.008, 0.048] and [0.004, 0.028], respectively.}\label{tab:vision}
+\caption{Exploratory change in placement F1 at the one-second delay on 93 MTG-AD videos and 266 REFRAMED tuning clips. The 95\% bootstrap intervals for the second row were [0.008, 0.048] and [0.004, 0.028], respectively. Differences were computed before rounding, so rows may not sum exactly.}\label{tab:vision}
 \end{table}
 
 \newpage
@@ -239,26 +239,26 @@ Across both prompts, the selectors returned 3,820 of 3,880 requested moments. We
 Of 3,398 model inputs, 256 yielded descriptions over budget and 34 hit the token limit. We synthesized the remaining 3,108 descriptions. Of these, 3,024 fit their individual gaps (Table~\ref{tab:formal} and Figure~\ref{fig:formalcoverage}).
 
 \begin{table*}[t]
-\centering\small\renewcommand{\arraystretch}{1.58}
-\begin{tabular}{llrrrrrr}
-\toprule Selector & Prompt & Valid/input & Failed $\downarrow$ & F1 $\uparrow$ & BERT & TTS fit/rendered & Zero-output clips $\downarrow$ \\
+\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.58}
+\begin{tabular}{@{}llrrrcrrr@{}}
+\toprule Selector & Prompt & Valid/input & Failed $\downarrow$ & F1 $\uparrow$ & Higher F1 than & BERT & TTS fit/rendered & Zero-output clips $\downarrow$ \\
 \midrule
-U & P0 & 255/283 & 28 & 0.275 & 0.863 & 246/255 & 3 \\
-U & P1 & 251/283 & 32 & 0.276 & 0.862 & 243/251 & 3 \\
-V & P0 & 266/305 & 39 & 0.351 & 0.866 & 258/266 & 4 \\
-V & P1 & 264/305 & 41 & 0.315 & 0.862 & 249/264 & 5 \\
-\Acue{} & P0 & 372/384 & 12 & \textbf{0.521} & 0.867 & 370/372 & 0 \\
-\Acue{} & P1 & 372/384 & 12 & \textbf{0.516} & 0.864 & 365/372 & 0 \\
-AV & P0 & 347/384 & 37 & 0.441 & 0.867 & 336/347 & 1 \\
-AV & P1 & 341/384 & 43 & 0.441 & 0.865 & 331/341 & 1 \\
-O & P0 & 322/343 & 21 & 0.669 & 0.867 & 315/322 & 3 \\
-O & P1 & 318/343 & 25 & 0.696 & 0.864 & 311/318 & 2 \\
+U & P0 & 255/283 & 28 & 0.275 & \textcolor{black!45}{---} & 0.863 & 246/255 & 3 \\
+U & P1 & 251/283 & 32 & 0.276 & \textcolor{black!45}{---} & 0.862 & 243/251 & 3 \\
+V & P0 & 266/305 & 39 & 0.351 & \textcolor{black!45}{---} & 0.866 & 258/266 & 4 \\
+V & P1 & 264/305 & 41 & 0.315 & \textcolor{black!45}{---} & 0.862 & 249/264 & 5 \\
+\Acue{} & P0 & 372/384 & 12 & \textbf{0.521} & \textcolor{tealAD}{\textbf{V}} & 0.867 & 370/372 & 0 \\
+\Acue{} & P1 & 372/384 & 12 & \textbf{0.516} & \textcolor{tealAD}{\textbf{U, V}} & 0.864 & 365/372 & 0 \\
+AV & P0 & 347/384 & 37 & 0.441 & \textcolor{black!45}{---} & 0.867 & 336/347 & 1 \\
+AV & P1 & 341/384 & 43 & 0.441 & \textcolor{tealAD}{\textbf{V}} & 0.865 & 331/341 & 1 \\
+O & P0 & 322/343 & 21 & 0.669 & \textcolor{black!45}{---} & 0.867 & 315/322 & 3 \\
+O & P1 & 318/343 & 25 & 0.696 & \textcolor{black!45}{---} & 0.864 & 311/318 & 2 \\
 \bottomrule
 \end{tabular}
-\caption{Original prompt study on 30 clips with the earlier AV settings. Bold marks the best non-oracle placement F1 per prompt. Failed inputs reduce coverage. F1 uses valid timestamps and all references. BERTScore uses matched captions. TTS fit counts descriptions that fit individually. Zero-output clips have no valid caption.}\label{tab:formal}
+\caption{Original prompt study on 30 clips with the earlier AV settings. Bold marks the best non-oracle placement F1 per prompt. The \emph{Higher F1 than} column lists selectors that scored significantly lower under the same prompt after Holm correction. A dash means no significant advantage among tested pairs. We excluded O from between-selector tests. F1 uses valid timestamps and all references. BERTScore uses matched captions. TTS fit counts descriptions that fit individually. Zero-output clips have no valid caption.}\label{tab:formal}
 \end{table*}
 
-Four of 17 contrasts survived Holm correction. A outperformed V under both prompts and U under P1. The earlier AV selector also outperformed V under P1 (all four adjusted $p=0.0332$). For A versus U under P0, $p=0.0508$. None of the five prompt comparisons was significant (all $p=1.0$).
+Four of 17 placement F1 comparisons remained significant after Holm correction (Table~\ref{tab:formal}, adjusted $p=0.0332$ each). Under P0, A outperformed V. Under P1, A outperformed both U and V, and AV outperformed V. A's lead over U under P0 fell just short of significance (adjusted $p=0.0508$). None of the five selectors showed a significant difference between P0 and P1 (all adjusted $p=1.0$).
 \newpage
 \begin{figure}[!h]
 \centering
@@ -595,7 +595,7 @@ The team designed the experiments and approved local model runs. Agents handled 
 \subsection{Team contributions}\label{sec:contrib}
 This summary draws on the team's account of the work, the repository history, and the experiment logs.
 
-\textbf{Rishabh Jain} substantially expanded the codebase, building the experiment runner, evaluation suite, generation backends, dataset adapters, and audio-feature cache. He developed the three-stream audio cues, two-stage AV selector, and soundtrack-residual selectors. He also added caption-based and question-only QA and ran the selector comparison in Section~\ref{sec:second}. After fixing early bugs, including one that skipped visual features, he reran the affected experiments. He proposed testing whether the findings held across models, designed and ran the four-model comparison, and calculated and verified all its results.
+\textbf{Rishabh Jain} expanded the project by building the experiment runner, evaluation suite, and audio and audiovisual selectors. He added caption-based and question-only QA, fixed early bugs, and reran the affected experiments. He proposed testing whether the findings held across models, designed and ran the four-model study, and calculated and verified the results.
 
 \textbf{Yvonne Yu} transferred and verified the datasets on the cluster. She checked for overlap between data splits. She built the development event cache and audio-timeline prompt modes and added the P1 examples. She ran and checked the frozen captioning and long-video experiments, produced the paired analyses and result exports, and maintained the reports and slides.
 
