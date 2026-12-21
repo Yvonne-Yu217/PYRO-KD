@@ -1816,3 +1816,25 @@ the pip warnings, removed nothing, and prepared a fix pending approval to re-run
 **Setup re-test (9 December UTC):** job 67948 showed the fixed script installing
 into the overlay only. The agent's own check line failed on a missing folder, so
 Slurm reports FAILED; the home-folder condition was verified by hand afterwards.
+
+## 2026-12-21 — Initial local project review (Codex)
+
+Human request: review what is in the project and summarize it. Agent used local
+shell inspection (`git status/log/rev-parse`, `rg`, and document/source reads) to
+review the architecture, Revision 1.5 delivery, and newer AV timing/VLM records.
+Reviewed source HEAD: 9b276943d80696b1b7df37ca3de740a90c972054 on
+`rishabh/av-timing-vlm-sweep`; working tree was initially clean. No experiments,
+cluster jobs, tests, paid calls, or source changes were performed. Reported
+experiment outcomes are repository records, not independently rerun results.
+Found stale progress fields in MATRIX/TRACKER and older top-level status docs;
+newer tracker details and Dec 20 analysis provide the more recent context.
+No execution mistakes or corrections during this read-only review; this entry
+is the only file change.
+
+## 2026-12-21 — README refresh (Codex)
+
+Rishabh requested a concise README on his branch. Codex checked the branch
+with Git, summarized the recorded selector results from the sweep tracker,
+and moved the detailed commands to docs/PIPELINE_GUIDE.md using Python.
+All 13 local Markdown links resolved. The external yt-dlp link was excluded
+from local checks. No experiments ran or results changed.
