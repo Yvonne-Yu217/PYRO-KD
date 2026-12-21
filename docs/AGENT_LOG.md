@@ -1848,3 +1848,13 @@ local figure paths. The supplied PDF had 11 pages. Rebuilt the preview from
 the supplied TeX (13 pages) with two pdfLaTeX passes after installing missing
 footmisc in the ignored build directory. No unresolved references. Python
 verified the four ZIP members byte for byte. No experiment changes.
+
+## 2026-12-21 — On-demand Overleaf Git sync
+
+Rishabh chose folder sync and authenticated Git through macOS Keychain after
+the first unauthenticated check failed. Codex configured the checkout and
+added scripts/sync_report.py and docs/REPORT_SYNC.md. Git fetch and init
+confirmed the four report sources at cbf2a2e match Overleaf bedb460 on its
+main branch. A temporary Git fixture tested push, binary pull, dirty edits,
+unrelated file exclusion and conflicts in both directions. No live changes
+were needed on Overleaf. The private endpoint stays in local configuration.
