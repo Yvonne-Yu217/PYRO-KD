@@ -2008,3 +2008,9 @@ Rishabh approved publication and resolution of the nine reviewed threads. Before
 Prajanya flagged the scoring explanation, the Figure 4 baseline and the Figure 6 citation. Codex checked the scoring paths and the saved AV versus audio analysis, clarified coverage failures, moved both baselines to zero and separated the long-pause numbers from Figure 6. Burst was unreachable. Rishabh requested local work only and dropped the separate fixed-budget comparison, which used an earlier study. Verified the local pdfLaTeX build and inspected rendered pages. The conclusion ends on page 9 of 13. No publication or comment resolutions.
 
 Rishabh approved publication and resolution of the three threads. Codex merged the newer Figure 7 caption from Overleaf 107702b, clarifying that bar lengths use the common denominator and labels show counts. Checked the rebuilt page 11 and confirmed unchanged pagination.
+
+Rishabh asked for shorter contribution wording and a check of the prompt-study paragraph. Codex recomputed Holm adjustments from paired-contrasts.csv, matched all 17 saved values, confirmed four below 0.05, and checked pages 6 and 12 of the local pdfLaTeX build.
+
+Rishabh requested explicit comparisons and a Table 4 reference. Codex marked the four significant pairs by prompt, distinguished the oracle from tested selectors and checked the rebuilt pages 6 and 7. Main text ends on page 9. Local preview only.
+
+Rishabh approved publication. Codex retained the Table 3 rounding note from Overleaf dfb9293, rebuilt the PDF and checked page 6 and the nine-page main text.
