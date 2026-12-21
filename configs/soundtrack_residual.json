@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "description": "Fixed concept bank for the soundtrack-residual selectors (V_sr, A_sr, AV_sr). Written before any development run. 'high' prompts follow AD guideline priorities (who/what/where, on-screen text, reactions); 'low' prompts are content that dialogue already carries or that has little to describe. 'sounds' lists the AudioSet display names whose detection means the soundtrack already conveys that visual concept.",
+  "clip_model": "ViT-B-32",
+  "clip_pretrained": "laion2b_s34b_b79k",
+  "prompt_template": "a movie frame showing {}",
+  "logit_scale": 100.0,
+  "concepts": [
+    {"id": "fight", "group": "high", "prompt": "people fighting or hitting each other", "sounds": ["Slap, smack", "Whack, thwack", "Punch", "Thump, thud"]},
+    {"id": "gun", "group": "high", "prompt": "a person aiming or firing a gun", "sounds": ["Gunshot, gunfire", "Machine gun", "Cap gun", "Artillery fire"]},
+    {"id": "explosion", "group": "high", "prompt": "an explosion or fire", "sounds": ["Explosion", "Burst, pop", "Boom", "Fire", "Crackle"]},
+    {"id": "car", "group": "high", "prompt": "a car driving or a car chase", "sounds": ["Car", "Vehicle", "Engine", "Accelerating, revving, vroom", "Skidding", "Tire squeal", "Car passing by"]},
+    {"id": "aircraft", "group": "high", "prompt": "a plane or helicopter in flight", "sounds": ["Aircraft", "Helicopter", "Fixed-wing aircraft, airplane", "Jet engine"]},
+    {"id": "phone", "group": "high", "prompt": "a person answering or using a phone", "sounds": ["Telephone", "Telephone bell ringing", "Ringtone", "Telephone dialing, DTMF"]},
+    {"id": "door", "group": "high", "prompt": "a person opening or closing a door", "sounds": ["Door", "Slam", "Knock", "Doorbell", "Sliding door", "Squeak"]},
+    {"id": "crowd", "group": "high", "prompt": "a cheering or applauding crowd", "sounds": ["Applause", "Clapping", "Cheering", "Crowd", "Hubbub, speech noise, speech babble"]},
+    {"id": "dog", "group": "high", "prompt": "a dog or other animal", "sounds": ["Dog", "Bark", "Animal", "Cat", "Horse", "Clip-clop", "Bird", "Roaring cats (lions, tigers)"]},
+    {"id": "laugh", "group": "high", "prompt": "a person laughing", "sounds": ["Laughter", "Giggle", "Chuckle, chortle", "Belly laugh"]},
+    {"id": "cry", "group": "high", "prompt": "a person crying", "sounds": ["Crying, sobbing", "Baby cry, infant cry", "Whimper"]},
+    {"id": "scream", "group": "high", "prompt": "a frightened person screaming", "sounds": ["Screaming", "Shout", "Yell"]},
+    {"id": "glass", "group": "high", "prompt": "glass breaking or objects crashing", "sounds": ["Glass", "Shatter", "Breaking", "Crash"]},
+    {"id": "music_play", "group": "high", "prompt": "a person singing or playing a musical instrument", "sounds": ["Singing", "Guitar", "Piano", "Drum", "Violin, fiddle", "Musical instrument", "Choir"]},
+    {"id": "water", "group": "high", "prompt": "rain, the sea or running water", "sounds": ["Rain", "Water", "Ocean", "Waves, surf", "Stream", "Splash, splatter", "Thunderstorm"]},
+    {"id": "running", "group": "high", "prompt": "a person running or walking quickly", "sounds": ["Run", "Walk, footsteps"]},
+    {"id": "kiss", "group": "high", "prompt": "two people kissing or embracing", "sounds": []},
+    {"id": "enter", "group": "high", "prompt": "a person entering or leaving a room", "sounds": []},
+    {"id": "handle_object", "group": "high", "prompt": "a person picking up or holding an object", "sounds": []},
+    {"id": "gesture", "group": "high", "prompt": "a person pointing, nodding or making a gesture", "sounds": []},
+    {"id": "reaction", "group": "high", "prompt": "a close-up of a shocked or emotional face", "sounds": []},
+    {"id": "establishing", "group": "high", "prompt": "a wide establishing shot of a building or city", "sounds": []},
+    {"id": "landscape", "group": "high", "prompt": "a wide landscape or outdoor scene", "sounds": []},
+    {"id": "text", "group": "high", "prompt": "a sign, letter, screen or title with written text", "sounds": []},
+    {"id": "fall", "group": "high", "prompt": "a person falling or collapsing", "sounds": []},
+    {"id": "talk_closeup", "group": "low", "prompt": "a close-up of a person talking", "sounds": []},
+    {"id": "conversation", "group": "low", "prompt": "two people sitting and having a conversation", "sounds": []},
+    {"id": "dark", "group": "low", "prompt": "a dark, black or nearly empty frame", "sounds": []},
+    {"id": "blurry", "group": "low", "prompt": "a blurry out-of-focus frame", "sounds": []},
+    {"id": "credits", "group": "low", "prompt": "film credits or a studio logo", "sounds": []}
+  ],
+  "audio": {
+    "window_seconds": 1.5,
+    "posterior_saturation": 0.2,
+    "identifiable_exclude": []
+  },
+  "scores": {
+    "deictic_weight": 0.25,
+    "need_weight": 0.75,
+    "speech_window_seconds": 2.0
+  },
+  "selection": {
+    "grid_seconds": 1.0,
+    "max_lag_seconds": 3.0,
+    "max_lead_seconds": 0.5,
+    "min_words": 3,
+    "headroom_min_words": 6,
+    "headroom_penalty": 0.05,
+    "op_weight": 1.0,
+    "mmr_lambda": 0.3,
+    "mmr_temporal_lambda": 0.25
+  },
+  "hierarchy": {
+    "bin_seconds": 30.0,
+    "mass_top": 3
+  }
+}

@@ -12,7 +12,13 @@ def unique_ids(values, label):
 
 
 def frozen_video_ids(config, subset='dev'):
-    """REFRAMED dev/test or Video-MME long; caller explicitly chooses schema."""
+    """REFRAMED or MTG-AD dev/test, or Video-MME long; caller explicitly chooses schema."""
+    if subset in {'dev', 'test'} and config.get('dataset') == 'google/mind-the-gap-inline-ad':
+        dev = unique_ids([r['video_id'] for r in config['dev']['videos']], 'dev')
+        test = unique_ids(config['test']['video_ids'], 'test')
+        if set(dev) & set(test):
+            raise ValueError('dev/test memberships overlap')
+        return dev if subset == 'dev' else test
     if subset in {'dev', 'test'}:
         if config.get('dataset') != 'igorsterner/reframed':
             raise ValueError('dev/test requires the frozen REFRAMED split config')

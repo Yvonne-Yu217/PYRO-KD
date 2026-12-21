@@ -1,0 +1,266 @@
+{
+  "dataset": "lmms-eval/Video-MME",
+  "revision": "ead1408f75b618502df9a1d8e0950166bf0a2a0b",
+  "official_split": "test",
+  "use": "small held-out medium-duration QA evaluation subset; not a tuning set",
+  "selection": "duration medium; per-domain ascending SHA256(seed:video_id); no question/answer columns read",
+  "seed": 0,
+  "per_domain": 7,
+  "eligible_videos": 300,
+  "annotations_sha256": "7fffab8ed38ecc2f9f0eca4c44d8a11636f0ee96116ede83580c8b9ae0faf986",
+  "videos": [
+    {
+      "video_id": "493",
+      "videoID": "F4v0BZtrSbY",
+      "duration": "medium",
+      "domain": "Artistic Performance"
+    },
+    {
+      "video_id": "510",
+      "videoID": "UGMDV82m3Ro",
+      "duration": "medium",
+      "domain": "Artistic Performance"
+    },
+    {
+      "video_id": "515",
+      "videoID": "a7jZszvFpTY",
+      "duration": "medium",
+      "domain": "Artistic Performance"
+    },
+    {
+      "video_id": "488",
+      "videoID": "PB06auioy0Y",
+      "duration": "medium",
+      "domain": "Artistic Performance"
+    },
+    {
+      "video_id": "496",
+      "videoID": "1uqupftxFOM",
+      "duration": "medium",
+      "domain": "Artistic Performance"
+    },
+    {
+      "video_id": "484",
+      "videoID": "PSyedQl9IiQ",
+      "duration": "medium",
+      "domain": "Artistic Performance"
+    },
+    {
+      "video_id": "511",
+      "videoID": "zbvamKv81o0",
+      "duration": "medium",
+      "domain": "Artistic Performance"
+    },
+    {
+      "video_id": "392",
+      "videoID": "edAu5_O4C54",
+      "duration": "medium",
+      "domain": "Film & Television"
+    },
+    {
+      "video_id": "404",
+      "videoID": "4aPxxE345OM",
+      "duration": "medium",
+      "domain": "Film & Television"
+    },
+    {
+      "video_id": "411",
+      "videoID": "K759eXmaMTY",
+      "duration": "medium",
+      "domain": "Film & Television"
+    },
+    {
+      "video_id": "427",
+      "videoID": "dTUaWnvIOp4",
+      "duration": "medium",
+      "domain": "Film & Television"
+    },
+    {
+      "video_id": "419",
+      "videoID": "3EQLFHRHpag",
+      "duration": "medium",
+      "domain": "Film & Television"
+    },
+    {
+      "video_id": "425",
+      "videoID": "HK13nVxBYxI",
+      "duration": "medium",
+      "domain": "Film & Television"
+    },
+    {
+      "video_id": "420",
+      "videoID": "FEzcqbzTwvA",
+      "duration": "medium",
+      "domain": "Film & Television"
+    },
+    {
+      "video_id": "366",
+      "videoID": "zOgYnntFl-k",
+      "duration": "medium",
+      "domain": "Knowledge"
+    },
+    {
+      "video_id": "306",
+      "videoID": "s_TGkDcjBqI",
+      "duration": "medium",
+      "domain": "Knowledge"
+    },
+    {
+      "video_id": "323",
+      "videoID": "URUJD5NEXC8",
+      "duration": "medium",
+      "domain": "Knowledge"
+    },
+    {
+      "video_id": "333",
+      "videoID": "9XCKnN6o19k",
+      "duration": "medium",
+      "domain": "Knowledge"
+    },
+    {
+      "video_id": "318",
+      "videoID": "QdlP8ai8trw",
+      "duration": "medium",
+      "domain": "Knowledge"
+    },
+    {
+      "video_id": "320",
+      "videoID": "z2APU5ob9Og",
+      "duration": "medium",
+      "domain": "Knowledge"
+    },
+    {
+      "video_id": "302",
+      "videoID": "K64wRD8eaus",
+      "duration": "medium",
+      "domain": "Knowledge"
+    },
+    {
+      "video_id": "554",
+      "videoID": "QPzmsQ86_HM",
+      "duration": "medium",
+      "domain": "Life Record"
+    },
+    {
+      "video_id": "550",
+      "videoID": "Z7LJrU4443Q",
+      "duration": "medium",
+      "domain": "Life Record"
+    },
+    {
+      "video_id": "587",
+      "videoID": "zPyWOtToo6E",
+      "duration": "medium",
+      "domain": "Life Record"
+    },
+    {
+      "video_id": "560",
+      "videoID": "NeLj-gLWgug",
+      "duration": "medium",
+      "domain": "Life Record"
+    },
+    {
+      "video_id": "586",
+      "videoID": "2ka5AleJ48I",
+      "duration": "medium",
+      "domain": "Life Record"
+    },
+    {
+      "video_id": "576",
+      "videoID": "LFGE_8SoYVA",
+      "duration": "medium",
+      "domain": "Life Record"
+    },
+    {
+      "video_id": "542",
+      "videoID": "3x8pvm0g5AU",
+      "duration": "medium",
+      "domain": "Life Record"
+    },
+    {
+      "video_id": "591",
+      "videoID": "FMdEkj5HEqg",
+      "duration": "medium",
+      "domain": "Multilingual"
+    },
+    {
+      "video_id": "592",
+      "videoID": "InHaW59CmDw",
+      "duration": "medium",
+      "domain": "Multilingual"
+    },
+    {
+      "video_id": "595",
+      "videoID": "cVIfe0Gxa64",
+      "duration": "medium",
+      "domain": "Multilingual"
+    },
+    {
+      "video_id": "600",
+      "videoID": "91fi6egFsyA",
+      "duration": "medium",
+      "domain": "Multilingual"
+    },
+    {
+      "video_id": "599",
+      "videoID": "0JjgoicpYkU",
+      "duration": "medium",
+      "domain": "Multilingual"
+    },
+    {
+      "video_id": "596",
+      "videoID": "I48vtTxdaeQ",
+      "duration": "medium",
+      "domain": "Multilingual"
+    },
+    {
+      "video_id": "598",
+      "videoID": "fFYNmVb3NCQ",
+      "duration": "medium",
+      "domain": "Multilingual"
+    },
+    {
+      "video_id": "477",
+      "videoID": "c66RN87YjNE",
+      "duration": "medium",
+      "domain": "Sports Competition"
+    },
+    {
+      "video_id": "463",
+      "videoID": "u_f0697yLBI",
+      "duration": "medium",
+      "domain": "Sports Competition"
+    },
+    {
+      "video_id": "473",
+      "videoID": "G-mmtUxSt5k",
+      "duration": "medium",
+      "domain": "Sports Competition"
+    },
+    {
+      "video_id": "437",
+      "videoID": "H54zMD-9Q-8",
+      "duration": "medium",
+      "domain": "Sports Competition"
+    },
+    {
+      "video_id": "446",
+      "videoID": "ACvLYz9nHvg",
+      "duration": "medium",
+      "domain": "Sports Competition"
+    },
+    {
+      "video_id": "436",
+      "videoID": "erjwCQ-UZyw",
+      "duration": "medium",
+      "domain": "Sports Competition"
+    },
+    {
+      "video_id": "439",
+      "videoID": "kGR4r4Av1ig",
+      "duration": "medium",
+      "domain": "Sports Competition"
+    }
+  ],
+  "availability_policy": "retain selected IDs and report missing/unusable audio; no performance-based replacement"
+}

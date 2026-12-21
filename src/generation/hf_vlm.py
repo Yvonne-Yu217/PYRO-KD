@@ -10,6 +10,8 @@ from typing import Any, Sequence
 # Short names -> Hugging Face repo ids. Any full repo id also works.
 MODELS = {
     "qwen3-vl-8b": "Qwen/Qwen3-VL-8B-Instruct",
+    "qwen3-vl-30b-a3b": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+    "internvl3.5-8b": "OpenGVLab/InternVL3_5-8B-HF",
     "qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct",
     "qwen2.5-vl-3b": "Qwen/Qwen2.5-VL-3B-Instruct",
     "muse-glimmer-30b": "meta-models/Muse-Glimmer-30B",

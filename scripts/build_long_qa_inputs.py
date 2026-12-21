@@ -59,7 +59,7 @@ def global_timeline(cache,manifest):
                 'source_hashes':{name:sha(cache/name) for name in ['speech_features.json','event_features.json','event_features.npz']}}
     return entries,provenance
 
-def audio_selection(cache, cue_cache, manifest, selector_name, budget, selection_config, k):
+def audio_selection(cache, cue_cache, manifest, selector_name, budget, selection_config, k, config_key=None):
     """Use validated cue bundles; audio-only A never loads visual features."""
     from src.audio.cues_io import load_cues_for_selection
     from src.utils.audio_features import load_current_features, resolve_audio_path
@@ -75,7 +75,7 @@ def audio_selection(cache, cue_cache, manifest, selector_name, budget, selection
     required = ['asr', 'tagger', 'clap', 'acoustic']
     if any(not str(cues.get('streams', {}).get(x, '')).startswith('ok') for x in required):
         raise ValueError('incomplete required audio streams')
-    custom = selection_config.get('selectors', {}).get(selector_name)
+    custom = selection_config.get('selectors', {}).get(config_key or selector_name)
     if not isinstance(custom, dict):
         raise ValueError('explicit development-frozen selector configuration required')
     spec = resolve_spec({'name': selector_name, **custom})
@@ -116,6 +116,8 @@ def main():
     p.add_argument('--budget-allocation', choices=['flat','hierarchical'], default='flat')
     p.add_argument('--selection-config',type=Path,help='development-frozen TOML; required for A_cue/AV')
     p.add_argument('--cue-cache-dir',type=Path,help='validated bridge cache root; defaults to cache-dir')
+    p.add_argument('--config-selector',help='key under [selectors] in --selection-config (default: --selector), e.g. AV_v2 or AV_pf')
+    p.add_argument('--split-label',default='long-heldout',help="record 'split' label, e.g. medium-heldout")
     p.add_argument('--output',type=Path,required=True)
     args=p.parse_args()
     if args.output.exists():raise FileExistsError('preserve prior frozen inputs')
@@ -147,7 +149,7 @@ def main():
         if args.selector=='U':times=uniform_timestamps(duration,k)
         elif args.selector in ('A_cue','AV'):
             times, selection_provenance = audio_selection(cache, (args.cue_cache_dir or args.cache_dir)/ident,
-                manifest, args.selector, args.budget_allocation, selection_config, k)
+                manifest, args.selector, args.budget_allocation, selection_config, k, args.config_selector)
         else:
             features,reason=load_validated_features(cache)
             if features is None:raise ValueError(reason)
@@ -173,8 +175,8 @@ def main():
         if set(row)!=set(QUESTION_COLUMNS) or expected[row['question_id']]!=row['video_id']:
             raise ValueError('unexpected question columns/mapping')
         record={**contexts[row['video_id']],'id':row['question_id'],'video_id':row['video_id'],
-                'dataset':'video-mme','split':'long-heldout','selector':args.selector if args.selector=='A_cue' else args.selector.split('_')[0],
-                'selection_condition':args.selector + ('_'+args.budget_allocation if args.selector in ('A_cue','AV') else ''),'audio_context':args.audio_context,
+                'dataset':'video-mme','split':args.split_label,'selector':args.selector if args.selector=='A_cue' else args.selector.split('_')[0],
+                'selection_condition':(args.config_selector or args.selector) + ('_'+args.budget_allocation if args.selector in ('A_cue','AV') else ''),'audio_context':args.audio_context,
                 'question':row['question'],'options':normalize_options(row['options']),
                 'source_sha256':sources,'protocol_status':'fixed membership; no outcome-based tuning'}
         reject_labels(record);build_qa_prompt(record);outputs.append(record)

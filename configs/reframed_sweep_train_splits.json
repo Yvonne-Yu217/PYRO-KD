@@ -1,0 +1,1532 @@
+{
+  "dataset": "igorsterner/reframed",
+  "split": "train",
+  "seed": 0,
+  "use": "AV timing x VLM sweep. clips = train tuning half (subset dev); test = Test B, held-out train movies (subset test_sample), run once after the sweep freeze. Not the official REFRAMED test.",
+  "selection": "eligible = US-or-UK AD and subtitles available; movies seeded-shuffled and halved, P1 example movies forced to tuning; 2 seeded clips per movie",
+  "k_rule": {
+    "formula": "K = max(1, round(rate_per_minute * video_duration / 60))",
+    "rate_per_minute": 5.0,
+    "source": "median merged US AD descriptions/min on validation (merge gap 0.5 s)"
+  },
+  "p1_movies_in_tuning": [
+    "tt30955489",
+    "tt1578275",
+    "tt2250912"
+  ],
+  "eligible_clips": 1774,
+  "eligible_movies": 186,
+  "metadata_sha256": {
+    "train": "60debe0c159d281295a4cb709754ff5839d60a9661a0ff5aea1b618b04efce60",
+    "validation": "30e8e2fce70d36d9caed78d31ecbc38c85042c04d70d00064d3a8ef056b80a46",
+    "test": "1e641456d72b953da4fbea8c539d0879fdbc3125d8afba3256be929c086aeb86"
+  },
+  "script": "scripts/make_sweep_train_splits.py",
+  "tune": {
+    "num_clips": 186,
+    "num_movies": 93,
+    "total_minutes": 426.0,
+    "per_movie_counts": {
+      "tt0068699": 2,
+      "tt0073195": 2,
+      "tt0084434": 2,
+      "tt0088847": 2,
+      "tt0089155": 2,
+      "tt0092099": 2,
+      "tt0094226": 2,
+      "tt0094898": 2,
+      "tt0095159": 2,
+      "tt0098382": 2,
+      "tt0099253": 2,
+      "tt0101540": 2,
+      "tt0102975": 2,
+      "tt0108052": 2,
+      "tt0109813": 2,
+      "tt0114576": 2,
+      "tt0116136": 2,
+      "tt0117571": 2,
+      "tt0120616": 2,
+      "tt0125439": 2,
+      "tt0131325": 2,
+      "tt0138524": 2,
+      "tt0196229": 2,
+      "tt0249462": 2,
+      "tt0258463": 2,
+      "tt0289765": 2,
+      "tt0298814": 2,
+      "tt0317740": 2,
+      "tt0317919": 2,
+      "tt0338337": 2,
+      "tt0338526": 2,
+      "tt0343135": 2,
+      "tt0368709": 2,
+      "tt0373926": 2,
+      "tt0378194": 2,
+      "tt0384793": 2,
+      "tt0416236": 2,
+      "tt0421239": 2,
+      "tt0472062": 2,
+      "tt0824747": 2,
+      "tt0829150": 2,
+      "tt0944835": 2,
+      "tt1060277": 2,
+      "tt10665338": 2,
+      "tt10665342": 2,
+      "tt10872600": 2,
+      "tt10954652": 2,
+      "tt1099212": 2,
+      "tt1179933": 2,
+      "tt1194173": 2,
+      "tt12593682": 2,
+      "tt1259521": 2,
+      "tt12789558": 2,
+      "tt1314228": 2,
+      "tt13375076": 2,
+      "tt1409024": 2,
+      "tt14109724": 2,
+      "tt14439896": 2,
+      "tt1478338": 2,
+      "tt1502397": 2,
+      "tt1578275": 2,
+      "tt1605630": 2,
+      "tt1634106": 2,
+      "tt1649419": 2,
+      "tt1650554": 2,
+      "tt1758810": 2,
+      "tt1872181": 2,
+      "tt2049403": 2,
+      "tt2170299": 2,
+      "tt2191701": 2,
+      "tt2250912": 2,
+      "tt2283336": 2,
+      "tt2294449": 2,
+      "tt2318092": 2,
+      "tt2490326": 2,
+      "tt3076658": 2,
+      "tt30955489": 2,
+      "tt3224458": 2,
+      "tt3766354": 2,
+      "tt4513678": 2,
+      "tt4881806": 2,
+      "tt4919268": 2,
+      "tt4925292": 2,
+      "tt5433138": 2,
+      "tt5697572": 2,
+      "tt6499752": 2,
+      "tt6673612": 2,
+      "tt6977338": 2,
+      "tt7888964": 2,
+      "tt8041270": 2,
+      "tt8790086": 2,
+      "tt9214772": 2,
+      "tt9686708": 2
+    }
+  },
+  "test": {
+    "split": "train",
+    "video_ids": [
+      "9UstJZGFKdK6",
+      "ghq_9Wmw9T9a",
+      "va2LogRJyDfj",
+      "PwhMyFc4JGXX",
+      "tlm_TsXA1pc4",
+      "4_CIAuB1oyWW",
+      "p9U2P6IjNYdY",
+      "SrV8xZmcBbIs",
+      "shMOvDBNTKLc",
+      "vYj6EyLA16t5",
+      "3fJrwGdicVzC",
+      "EAW5M8c5xIEb",
+      "rXyr3xg1UAqi",
+      "K7THmGfjH_s_",
+      "nwHAENowtge5",
+      "sYUVKRh_udAm",
+      "KsmlkaaLJcal",
+      "zXCZnhH0WDH0",
+      "pmGIzcY3m00k",
+      "j9b_YdP44yGC",
+      "koJhc88C9Icb",
+      "ORNi7M2y7qvy",
+      "yIDmIlVwgv9E",
+      "j9nZ0no81yFL",
+      "muJcCpsEVTaX",
+      "vEzPUFn3_kqe",
+      "UY7GEmt1nF8X",
+      "EQyy7YYYIYAB",
+      "zVQuMGB_Fun7",
+      "l_OMuA1_o3eT",
+      "h_wJsleShmzQ",
+      "TPwujHhR_alm",
+      "RCZ4ajOJWnkK",
+      "omktFfjg6HzC",
+      "kVmcb8yG1Gp_",
+      "4drytBl_N424",
+      "lWVfZWRlpe_O",
+      "Pkqf729Olx18",
+      "2DUPoUjEDrlJ",
+      "O6tyvfJykLEe",
+      "nBjL_neN4wEE",
+      "qVQ5ZI19t5Za",
+      "uqYIxdUYCCmW",
+      "15yay9Lk0SX6",
+      "FVrsUQCJna5m",
+      "bZMXNyydj4WX",
+      "vTDzPyDISvYs",
+      "YBS48OHIkQtQ",
+      "rla1aHbWPJZE",
+      "DKyvVIGRNWqD",
+      "Xpcgg7vmfPRG",
+      "74hHAXdqY5Zx",
+      "JKd_Q1HwZt9H",
+      "ACkTGfihp93g",
+      "YtnPIEL6_HUe",
+      "n1teddFPu_zc",
+      "yXSP1sSpHiQa",
+      "1CCShP_vYSdb",
+      "Hpa0xjvSm1pZ",
+      "DItV_XKvVbLB",
+      "mE4tZ1cLQs2Z",
+      "Sj7aRSp9WK60",
+      "ffGUhGc8TA2w",
+      "4qdhOAk768RA",
+      "R11HeufF31r3",
+      "3N_6zGx6E1Zi",
+      "BcgysZKpEWHF",
+      "vKuTX6_flOFk",
+      "IaENeSemxmSp",
+      "kvtvYtDYiy72",
+      "IFlWU4_C_7Ft",
+      "YXWtlj_vRlor",
+      "rdhu8cNaqoth",
+      "8wWaLBnztl1W",
+      "4BvIEbUul_xj",
+      "v8YJ_PXyzrt6",
+      "C4a6WGWjeFYZ",
+      "aqzN9AZ3ymQ0",
+      "elfbVHlQx_AG",
+      "m7KPKIzEBFvs",
+      "6StO1YD5WVvs",
+      "XUKf68TnCrm0",
+      "FLe1OGpPr5Oi",
+      "Bno6xpyZ_a38",
+      "TpGZmKHMmfhu",
+      "kKEJdVDweK_w",
+      "pQ1ObIuFn2WC",
+      "tqXiU_00Tkae",
+      "vaBD1MkBxaN0",
+      "hXK8u0Cc0VjM",
+      "iTCS5chHCO_T",
+      "MR1xa0jZzufm",
+      "6ZE1KR1pp9JE",
+      "MMCG_kGMNfo1",
+      "tMu55A9zlluF",
+      "ynDRHH_nWxgy",
+      "ZpkfGa_YZB23",
+      "zl77CGsomSe5",
+      "ItsYjDEyviFr",
+      "3JnzxRx1_MIl",
+      "hoWXov3kmAGJ",
+      "3_dOmqRLejAz",
+      "6jVQ5IvL91tm",
+      "t8wlcty_8V1j",
+      "UHTo7_fGq8TU",
+      "3ooUSkqOJX6A",
+      "lZmAw74q5LUv",
+      "q0JHuCLjJokY",
+      "0LyMiT1B5RzB",
+      "kjQZ8tRXtMsw",
+      "6QpHboNfZLbW",
+      "A_5_2544RHkf",
+      "apPCkY_9JxbR",
+      "18yLS1h2VUWN",
+      "D_Oq2JjmM1IV",
+      "9g68OxZSVWfJ",
+      "td1DqFPqsN_Z",
+      "hxfnsOlqBpRM",
+      "jhoaq3NzlMdY",
+      "Iby0iRLuNWeS",
+      "x1GQtlAzEYmx",
+      "LibkcjXY4Y6s",
+      "R5JLaTWoAobh",
+      "mIyxuTcLzG64",
+      "brwYWTFSyd5T",
+      "2zF6VTFWcNvD",
+      "9WySpWyfgOui",
+      "aYMEADIj8C5r",
+      "kALZG_yWBRfo",
+      "0BLpOIU2MPez",
+      "yXHvnwXif367",
+      "MkDhGuBq2_JO",
+      "j_2mwGLkFAWH",
+      "uijkebjvo9OR",
+      "OZURcV_UpowH",
+      "qlOJc1NrIrIy",
+      "_SeZYFLee0Xq",
+      "3V4GiaYGLMFr",
+      "iyMMVzbva9Fj",
+      "7wqLeHezNLfe",
+      "TV5TkU59Uzm9",
+      "Z_NhhbC_ukgW",
+      "ypF3TdjkBLJb",
+      "2PhoO2HAwmRd",
+      "GJpC_BGh_c1G",
+      "Hdl7U3f2CNY6",
+      "3lN8I_mrdslt",
+      "Y2uysNcffMUV",
+      "2De9yOd227RO",
+      "TLaLLvaJMqxa",
+      "bn52xZGBmrgI",
+      "pP_u_hue0cyn",
+      "c12mt5KqmS8o",
+      "XZ0v_092LXq_",
+      "ZLWe9TXnJH_6",
+      "Yn2XaJNdjcjU",
+      "SSclJOzq3mJ1",
+      "XYJh5hLVFzVS",
+      "naRVkaZqzyLV",
+      "obYUVlJQGq_3",
+      "JYiBUCGEaCA8",
+      "sE3_m8ycL4dk",
+      "MpmdLT74zBQh",
+      "7R81iQCjIrA0",
+      "juFEzlHe4Pgj",
+      "OaIqcUdNQQA_",
+      "6466TIH5Rw15",
+      "eaNzFju74Bdg",
+      "O1ont_JySVZn",
+      "G8TvvKRWvMXs",
+      "kPmW_brX9LYZ",
+      "r1xebeeIbz7e",
+      "6P1bJQ67XYeK",
+      "wbz0xTjFpNKF",
+      "gGCA4vtWYSj_",
+      "qjk3DRIzdMVe",
+      "maygfDo_VOaR",
+      "qZCdMvIUpSaT",
+      "P97kQMoWYr7g",
+      "iIxlpAMOtlwC",
+      "NhFMpet4v8Hw",
+      "biM4e0bYcep8",
+      "_Vr864SxsiBP",
+      "vaQCabPRGzg9",
+      "CXXjA4sYzYiE",
+      "ywFEM1_sVAe6"
+    ],
+    "num_clips": 186,
+    "num_movies": 93,
+    "total_minutes": 442.7,
+    "per_movie_counts": {
+      "tt0068646": 2,
+      "tt0076666": 2,
+      "tt0079116": 2,
+      "tt0089755": 2,
+      "tt0092644": 2,
+      "tt0093300": 2,
+      "tt0095631": 2,
+      "tt0098067": 2,
+      "tt0099088": 2,
+      "tt0099810": 2,
+      "tt0104231": 2,
+      "tt0106519": 2,
+      "tt0106918": 2,
+      "tt0107207": 2,
+      "tt0107290": 2,
+      "tt0111280": 2,
+      "tt0116483": 2,
+      "tt0117731": 2,
+      "tt0119217": 2,
+      "tt0119978": 2,
+      "tt0120601": 2,
+      "tt0120844": 2,
+      "tt0129290": 2,
+      "tt0264464": 2,
+      "tt0266697": 2,
+      "tt0299658": 2,
+      "tt0327162": 2,
+      "tt0332379": 2,
+      "tt0350258": 2,
+      "tt0357413": 2,
+      "tt0368008": 2,
+      "tt0369610": 2,
+      "tt0377109": 2,
+      "tt0397101": 2,
+      "tt0407304": 2,
+      "tt0418279": 2,
+      "tt0418763": 2,
+      "tt0425112": 2,
+      "tt0425123": 2,
+      "tt0427229": 2,
+      "tt0440963": 2,
+      "tt0448011": 2,
+      "tt0450405": 2,
+      "tt0463985": 2,
+      "tt0762107": 2,
+      "tt0790724": 2,
+      "tt0795421": 2,
+      "tt0822847": 2,
+      "tt10327252": 2,
+      "tt1051906": 2,
+      "tt11057302": 2,
+      "tt12003946": 2,
+      "tt1229238": 2,
+      "tt1245492": 2,
+      "tt12584954": 2,
+      "tt1259571": 2,
+      "tt12889404": 2,
+      "tt13235822": 2,
+      "tt1386588": 2,
+      "tt1398426": 2,
+      "tt1399103": 2,
+      "tt1440129": 2,
+      "tt14444726": 2,
+      "tt14668630": 2,
+      "tt1473832": 2,
+      "tt1483013": 2,
+      "tt14846026": 2,
+      "tt1489889": 2,
+      "tt1502407": 2,
+      "tt15153532": 2,
+      "tt1571234": 2,
+      "tt1608290": 2,
+      "tt1634122": 2,
+      "tt16366836": 2,
+      "tt1815862": 2,
+      "tt1856101": 2,
+      "tt1981677": 2,
+      "tt2023587": 2,
+      "tt2184339": 2,
+      "tt2194499": 2,
+      "tt2322441": 2,
+      "tt2975578": 2,
+      "tt3381008": 2,
+      "tt4216984": 2,
+      "tt4589218": 2,
+      "tt5108870": 2,
+      "tt5308322": 2,
+      "tt6320628": 2,
+      "tt6920084": 2,
+      "tt7405458": 2,
+      "tt7668870": 2,
+      "tt7984734": 2,
+      "tt8079248": 2
+    }
+  },
+  "clips": [
+    {
+      "video_id": "2OQeBstqz8kO",
+      "movie": "until_dawn_2025",
+      "imdb_id": "tt30955489",
+      "video_duration": 589.46
+    },
+    {
+      "video_id": "MO5zXy6QLBWy",
+      "movie": "until_dawn_2025",
+      "imdb_id": "tt30955489",
+      "video_duration": 124.39
+    },
+    {
+      "video_id": "QDj3pehX1OC4",
+      "movie": "the_dilemma",
+      "imdb_id": "tt1578275",
+      "video_duration": 166.74
+    },
+    {
+      "video_id": "0EKsYXsEP1n8",
+      "movie": "the_dilemma",
+      "imdb_id": "tt1578275",
+      "video_duration": 199.32
+    },
+    {
+      "video_id": "edJI4XgTk8rA",
+      "movie": "spider_man_homecoming",
+      "imdb_id": "tt2250912",
+      "video_duration": 128.41
+    },
+    {
+      "video_id": "EhnlW0f0SH9b",
+      "movie": "spider_man_homecoming",
+      "imdb_id": "tt2250912",
+      "video_duration": 183.35
+    },
+    {
+      "video_id": "CLJrElyIaYVQ",
+      "movie": "the_mummy",
+      "imdb_id": "tt0120616",
+      "video_duration": 103.59
+    },
+    {
+      "video_id": "f9MGJv9M0Vme",
+      "movie": "the_mummy",
+      "imdb_id": "tt0120616",
+      "video_duration": 97.85
+    },
+    {
+      "video_id": "VTyP0F0jfU3_",
+      "movie": "equalizer_2",
+      "imdb_id": "tt3766354",
+      "video_duration": 181.95
+    },
+    {
+      "video_id": "sPn0WQfHQo6l",
+      "movie": "equalizer_2",
+      "imdb_id": "tt3766354",
+      "video_duration": 152.49
+    },
+    {
+      "video_id": "L4oejHo_e6RM",
+      "movie": "bridesmaids_2011",
+      "imdb_id": "tt1478338",
+      "video_duration": 188.45
+    },
+    {
+      "video_id": "bLnyHj1nq80o",
+      "movie": "bridesmaids_2011",
+      "imdb_id": "tt1478338",
+      "video_duration": 172.06
+    },
+    {
+      "video_id": "QCZZyagZAmL2",
+      "movie": "core",
+      "imdb_id": "tt0298814",
+      "video_duration": 122.51
+    },
+    {
+      "video_id": "UReefKdDjd67",
+      "movie": "core",
+      "imdb_id": "tt0298814",
+      "video_duration": 95.27
+    },
+    {
+      "video_id": "DWabGKand65H",
+      "movie": "dragonheart",
+      "imdb_id": "tt0116136",
+      "video_duration": 88.75
+    },
+    {
+      "video_id": "SFqM50DfBoy5",
+      "movie": "dragonheart",
+      "imdb_id": "tt0116136",
+      "video_duration": 176.22
+    },
+    {
+      "video_id": "ADIX_QTXiUwM",
+      "movie": "the_cabin_in_the_woods",
+      "imdb_id": "tt1259521",
+      "video_duration": 132.94
+    },
+    {
+      "video_id": "T9LOaxSnOpoC",
+      "movie": "the_cabin_in_the_woods",
+      "imdb_id": "tt1259521",
+      "video_duration": 103.61
+    },
+    {
+      "video_id": "p3cjsd_uxGVF",
+      "movie": "cloverfield",
+      "imdb_id": "tt1060277",
+      "video_duration": 133.03
+    },
+    {
+      "video_id": "VzrU29ZRBWYP",
+      "movie": "cloverfield",
+      "imdb_id": "tt1060277",
+      "video_duration": 126.55
+    },
+    {
+      "video_id": "TtBwVpU37Umc",
+      "movie": "jurassic_world_dominion",
+      "imdb_id": "tt8041270",
+      "video_duration": 175.06
+    },
+    {
+      "video_id": "FroxlXQtpZrd",
+      "movie": "jurassic_world_dominion",
+      "imdb_id": "tt8041270",
+      "video_duration": 151.77
+    },
+    {
+      "video_id": "lnZxWdpvX_6p",
+      "movie": "old",
+      "imdb_id": "tt10954652",
+      "video_duration": 139.65
+    },
+    {
+      "video_id": "GnPYNl_Z_r8r",
+      "movie": "old",
+      "imdb_id": "tt10954652",
+      "video_duration": 159.66
+    },
+    {
+      "video_id": "8iRiljeRxUgr",
+      "movie": "spider_man_no_way_home",
+      "imdb_id": "tt10872600",
+      "video_duration": 66.78
+    },
+    {
+      "video_id": "miAwl8PONgKs",
+      "movie": "spider_man_no_way_home",
+      "imdb_id": "tt10872600",
+      "video_duration": 52.29
+    },
+    {
+      "video_id": "jdLaV6wdeS5A",
+      "movie": "1213718-did_you_hear_about_the_morgans",
+      "imdb_id": "tt1314228",
+      "video_duration": 67.71
+    },
+    {
+      "video_id": "zWvbiduuro9i",
+      "movie": "1213718-did_you_hear_about_the_morgans",
+      "imdb_id": "tt1314228",
+      "video_duration": 86.4
+    },
+    {
+      "video_id": "sSkv28yvqc5F",
+      "movie": "accepted",
+      "imdb_id": "tt0384793",
+      "video_duration": 176.36
+    },
+    {
+      "video_id": "AbVqpKk_BBRn",
+      "movie": "accepted",
+      "imdb_id": "tt0384793",
+      "video_duration": 145.45
+    },
+    {
+      "video_id": "J6LSsoQaFWm6",
+      "movie": "van_helsing",
+      "imdb_id": "tt0338526",
+      "video_duration": 112.18
+    },
+    {
+      "video_id": "UIT7ToZND3_r",
+      "movie": "van_helsing",
+      "imdb_id": "tt0338526",
+      "video_duration": 131.89
+    },
+    {
+      "video_id": "gbB1S_myejtT",
+      "movie": "men_in_black_iii",
+      "imdb_id": "tt1409024",
+      "video_duration": 105.88
+    },
+    {
+      "video_id": "ldBh1mhcgbrm",
+      "movie": "men_in_black_iii",
+      "imdb_id": "tt1409024",
+      "video_duration": 187.11
+    },
+    {
+      "video_id": "dB7Mf4pFvJ47",
+      "movie": "upgrade_2018",
+      "imdb_id": "tt6499752",
+      "video_duration": 208.89
+    },
+    {
+      "video_id": "O2BqSkk1FZ9o",
+      "movie": "upgrade_2018",
+      "imdb_id": "tt6499752",
+      "video_duration": 173.27
+    },
+    {
+      "video_id": "w8UxlBxp1hir",
+      "movie": "charlie_wilsons_war",
+      "imdb_id": "tt0472062",
+      "video_duration": 141.46
+    },
+    {
+      "video_id": "_TE33Yhvusoj",
+      "movie": "charlie_wilsons_war",
+      "imdb_id": "tt0472062",
+      "video_duration": 138.6
+    },
+    {
+      "video_id": "du0z9sphB4Lr",
+      "movie": "halloween_kills",
+      "imdb_id": "tt10665338",
+      "video_duration": 148.03
+    },
+    {
+      "video_id": "RaqDAcq9PMke",
+      "movie": "halloween_kills",
+      "imdb_id": "tt10665338",
+      "video_duration": 164.49
+    },
+    {
+      "video_id": "FVrBRXaJJUxN",
+      "movie": "belfast",
+      "imdb_id": "tt12789558",
+      "video_duration": 217.06
+    },
+    {
+      "video_id": "NGhn11plQBxz",
+      "movie": "belfast",
+      "imdb_id": "tt12789558",
+      "video_duration": 97.66
+    },
+    {
+      "video_id": "b32VynC5XuPB",
+      "movie": "coming_to_america",
+      "imdb_id": "tt0094898",
+      "video_duration": 48.48
+    },
+    {
+      "video_id": "UAQX0lkj3IvG",
+      "movie": "coming_to_america",
+      "imdb_id": "tt0094898",
+      "video_duration": 88.35
+    },
+    {
+      "video_id": "qNXFh8jdSQue",
+      "movie": "star_trek_v_the_final_frontier",
+      "imdb_id": "tt0098382",
+      "video_duration": 121.51
+    },
+    {
+      "video_id": "tM9BmCb3cIUG",
+      "movie": "star_trek_v_the_final_frontier",
+      "imdb_id": "tt0098382",
+      "video_duration": 132.77
+    },
+    {
+      "video_id": "wI3wmU0Ct2g7",
+      "movie": "the_flintstones",
+      "imdb_id": "tt0109813",
+      "video_duration": 126.5
+    },
+    {
+      "video_id": "PGBni7DBrOk2",
+      "movie": "the_flintstones",
+      "imdb_id": "tt0109813",
+      "video_duration": 133.91
+    },
+    {
+      "video_id": "6ZLSdHHdIU81",
+      "movie": "ghostbusters_afterlife",
+      "imdb_id": "tt4513678",
+      "video_duration": 142.43
+    },
+    {
+      "video_id": "Ruv4syeVbh_R",
+      "movie": "ghostbusters_afterlife",
+      "imdb_id": "tt4513678",
+      "video_duration": 199.74
+    },
+    {
+      "video_id": "n9_h0j5Kt5Ee",
+      "movie": "spiderwick_chronicles",
+      "imdb_id": "tt0416236",
+      "video_duration": 72.54
+    },
+    {
+      "video_id": "Bz1ILMma1FB9",
+      "movie": "spiderwick_chronicles",
+      "imdb_id": "tt0416236",
+      "video_duration": 112.34
+    },
+    {
+      "video_id": "tuuFwGY9aL9Q",
+      "movie": "schindlers_list",
+      "imdb_id": "tt0108052",
+      "video_duration": 161.64
+    },
+    {
+      "video_id": "W8q6GGyaxFES",
+      "movie": "schindlers_list",
+      "imdb_id": "tt0108052",
+      "video_duration": 180.23
+    },
+    {
+      "video_id": "1L52tv2On9U8",
+      "movie": "men_in_black_international",
+      "imdb_id": "tt2283336",
+      "video_duration": 148.63
+    },
+    {
+      "video_id": "DV5NbmfEZGNy",
+      "movie": "men_in_black_international",
+      "imdb_id": "tt2283336",
+      "video_duration": 145.36
+    },
+    {
+      "video_id": "mVn3XLT_eNo4",
+      "movie": "mission_impossible_3",
+      "imdb_id": "tt0317919",
+      "video_duration": 102.35
+    },
+    {
+      "video_id": "8aUlgSM1QKv3",
+      "movie": "mission_impossible_3",
+      "imdb_id": "tt0317919",
+      "video_duration": 133.05
+    },
+    {
+      "video_id": "6byZByDFnAzV",
+      "movie": "star_trek_vi_the_undiscovered_country",
+      "imdb_id": "tt0102975",
+      "video_duration": 129.2
+    },
+    {
+      "video_id": "1vkTGTF4_Pfr",
+      "movie": "star_trek_vi_the_undiscovered_country",
+      "imdb_id": "tt0102975",
+      "video_duration": 128.36
+    },
+    {
+      "video_id": "UgCHVW3YLkQY",
+      "movie": "good_boys_2019",
+      "imdb_id": "tt6977338",
+      "video_duration": 120.16
+    },
+    {
+      "video_id": "RRyiLQ3yp2kg",
+      "movie": "good_boys_2019",
+      "imdb_id": "tt6977338",
+      "video_duration": 164.91
+    },
+    {
+      "video_id": "kte7aih9_Emd",
+      "movie": "twilight",
+      "imdb_id": "tt1099212",
+      "video_duration": 91.6
+    },
+    {
+      "video_id": "_suhldk_XKD4",
+      "movie": "twilight",
+      "imdb_id": "tt1099212",
+      "video_duration": 159.08
+    },
+    {
+      "video_id": "YFyRxVoTIumA",
+      "movie": "the_amazing_spider_man_2",
+      "imdb_id": "tt1872181",
+      "video_duration": 160.22
+    },
+    {
+      "video_id": "WU_DVhKesfd3",
+      "movie": "the_amazing_spider_man_2",
+      "imdb_id": "tt1872181",
+      "video_duration": 157.78
+    },
+    {
+      "video_id": "IBdgJMNInVqK",
+      "movie": "1213717-salt",
+      "imdb_id": "tt0944835",
+      "video_duration": 146.19
+    },
+    {
+      "video_id": "z31_EOcCbxCq",
+      "movie": "1213717-salt",
+      "imdb_id": "tt0944835",
+      "video_duration": 97.71
+    },
+    {
+      "video_id": "VBjtIcUyFvJn",
+      "movie": "bad_boys_ride_or_die",
+      "imdb_id": "tt4919268",
+      "video_duration": 93.88
+    },
+    {
+      "video_id": "tjspinL7riOl",
+      "movie": "bad_boys_ride_or_die",
+      "imdb_id": "tt4919268",
+      "video_duration": 106.16
+    },
+    {
+      "video_id": "dVl_jURA7Hpx",
+      "movie": "monkey_man",
+      "imdb_id": "tt9214772",
+      "video_duration": 139.16
+    },
+    {
+      "video_id": "X2aFe1Gjb3jx",
+      "movie": "monkey_man",
+      "imdb_id": "tt9214772",
+      "video_duration": 86.05
+    },
+    {
+      "video_id": "LZRBD_OGNeiL",
+      "movie": "halloween_ends",
+      "imdb_id": "tt10665342",
+      "video_duration": 119.24
+    },
+    {
+      "video_id": "ezVptKmFQmNM",
+      "movie": "halloween_ends",
+      "imdb_id": "tt10665342",
+      "video_duration": 149.44
+    },
+    {
+      "video_id": "ghNCQHmN4Fjz",
+      "movie": "officer_and_a_gentleman",
+      "imdb_id": "tt0084434",
+      "video_duration": 50.9
+    },
+    {
+      "video_id": "wW9SCrWK_nz_",
+      "movie": "officer_and_a_gentleman",
+      "imdb_id": "tt0084434",
+      "video_duration": 132.94
+    },
+    {
+      "video_id": "9QFZOXZ_Ca_u",
+      "movie": "creed_2015",
+      "imdb_id": "tt3076658",
+      "video_duration": 160.03
+    },
+    {
+      "video_id": "BuZMSla7WlbR",
+      "movie": "creed_2015",
+      "imdb_id": "tt3076658",
+      "video_duration": 163.31
+    },
+    {
+      "video_id": "LgA6sd3U_S93",
+      "movie": "billy_elliot",
+      "imdb_id": "tt0249462",
+      "video_duration": 112.04
+    },
+    {
+      "video_id": "JHCn0buGOjqX",
+      "movie": "billy_elliot",
+      "imdb_id": "tt0249462",
+      "video_duration": 96.39
+    },
+    {
+      "video_id": "gUePbnB_3B7U",
+      "movie": "bourne_identity",
+      "imdb_id": "tt0258463",
+      "video_duration": 129.68
+    },
+    {
+      "video_id": "jokPl4tV4eno",
+      "movie": "bourne_identity",
+      "imdb_id": "tt0258463",
+      "video_duration": 58.24
+    },
+    {
+      "video_id": "XG7c3_d7RUCr",
+      "movie": "dolittle",
+      "imdb_id": "tt6673612",
+      "video_duration": 145.85
+    },
+    {
+      "video_id": "aO4Hqx0pPGc5",
+      "movie": "dolittle",
+      "imdb_id": "tt6673612",
+      "video_duration": 121.33
+    },
+    {
+      "video_id": "GqBWBrWxfv59",
+      "movie": "untouchables",
+      "imdb_id": "tt0094226",
+      "video_duration": 79.3
+    },
+    {
+      "video_id": "5JDoKNqg0Xrc",
+      "movie": "untouchables",
+      "imdb_id": "tt0094226",
+      "video_duration": 89.14
+    },
+    {
+      "video_id": "QWyPzOyVoZpk",
+      "movie": "fletch",
+      "imdb_id": "tt0089155",
+      "video_duration": 128.01
+    },
+    {
+      "video_id": "IwjGXASRbVHT",
+      "movie": "fletch",
+      "imdb_id": "tt0089155",
+      "video_duration": 159.17
+    },
+    {
+      "video_id": "EsHpRbgXIRDX",
+      "movie": "high_plains_drifter",
+      "imdb_id": "tt0068699",
+      "video_duration": 197.37
+    },
+    {
+      "video_id": "U4zCWtgL6ra3",
+      "movie": "high_plains_drifter",
+      "imdb_id": "tt0068699",
+      "video_duration": 185.37
+    },
+    {
+      "video_id": "xl0WYoowH9Jr",
+      "movie": "dracula_untold",
+      "imdb_id": "tt0829150",
+      "video_duration": 106.16
+    },
+    {
+      "video_id": "MME05kcfGeJE",
+      "movie": "dracula_untold",
+      "imdb_id": "tt0829150",
+      "video_duration": 175.52
+    },
+    {
+      "video_id": "Cpfeop_l7ANK",
+      "movie": "bowfinger",
+      "imdb_id": "tt0131325",
+      "video_duration": 100.5
+    },
+    {
+      "video_id": "hv7pE4gUu_ft",
+      "movie": "bowfinger",
+      "imdb_id": "tt0131325",
+      "video_duration": 111.83
+    },
+    {
+      "video_id": "2ftKnNJcINGn",
+      "movie": "22_jump_street",
+      "imdb_id": "tt2294449",
+      "video_duration": 190.57
+    },
+    {
+      "video_id": "3nOssgJ2sWQm",
+      "movie": "22_jump_street",
+      "imdb_id": "tt2294449",
+      "video_duration": 58.05
+    },
+    {
+      "video_id": "bI5U5Jdpegbr",
+      "movie": "lady_bird",
+      "imdb_id": "tt4925292",
+      "video_duration": 178.38
+    },
+    {
+      "video_id": "jjRceKpv6f6w",
+      "movie": "lady_bird",
+      "imdb_id": "tt4925292",
+      "video_duration": 126.29
+    },
+    {
+      "video_id": "nDlw_Bplb9Lo",
+      "movie": "bullet_train_2022",
+      "imdb_id": "tt12593682",
+      "video_duration": 182.6
+    },
+    {
+      "video_id": "AbykgQtUYdSz",
+      "movie": "bullet_train_2022",
+      "imdb_id": "tt12593682",
+      "video_duration": 109.85
+    },
+    {
+      "video_id": "IxeYLDvXmFjE",
+      "movie": "cooties",
+      "imdb_id": "tt2490326",
+      "video_duration": 180.65
+    },
+    {
+      "video_id": "VWEL1xOozmLr",
+      "movie": "cooties",
+      "imdb_id": "tt2490326",
+      "video_duration": 127.2
+    },
+    {
+      "video_id": "bAw7LkDugy3d",
+      "movie": "interpreter",
+      "imdb_id": "tt0373926",
+      "video_duration": 107.86
+    },
+    {
+      "video_id": "jZAFfzZ9IwlP",
+      "movie": "interpreter",
+      "imdb_id": "tt0373926",
+      "video_duration": 212.46
+    },
+    {
+      "video_id": "pXkJyr9DqT6x",
+      "movie": "bloodshot_2020",
+      "imdb_id": "tt1634106",
+      "video_duration": 142.99
+    },
+    {
+      "video_id": "RKcWkFqQItF0",
+      "movie": "bloodshot_2020",
+      "imdb_id": "tt1634106",
+      "video_duration": 221.31
+    },
+    {
+      "video_id": "Dfp8Es0hGQ7_",
+      "movie": "intolerable_cruelty",
+      "imdb_id": "tt0138524",
+      "video_duration": 174.94
+    },
+    {
+      "video_id": "b7Rn1AVSkwUj",
+      "movie": "intolerable_cruelty",
+      "imdb_id": "tt0138524",
+      "video_duration": 77.04
+    },
+    {
+      "video_id": "cpQZNXFOHQKH",
+      "movie": "top_gun",
+      "imdb_id": "tt0092099",
+      "video_duration": 133.05
+    },
+    {
+      "video_id": "hs7A3_5SDYd1",
+      "movie": "top_gun",
+      "imdb_id": "tt0092099",
+      "video_duration": 120.47
+    },
+    {
+      "video_id": "3xbwYKF9L4PH",
+      "movie": "along_came_polly",
+      "imdb_id": "tt0343135",
+      "video_duration": 106.63
+    },
+    {
+      "video_id": "usoAMQNqWVT_",
+      "movie": "along_came_polly",
+      "imdb_id": "tt0343135",
+      "video_duration": 101.87
+    },
+    {
+      "video_id": "XqtP00TIaO2J",
+      "movie": "breakfast_club",
+      "imdb_id": "tt0088847",
+      "video_duration": 180.4
+    },
+    {
+      "video_id": "26fLHcYA6ayt",
+      "movie": "breakfast_club",
+      "imdb_id": "tt0088847",
+      "video_duration": 177.1
+    },
+    {
+      "video_id": "yvRQt2PMqIHh",
+      "movie": "beetlejuice_beetlejuice",
+      "imdb_id": "tt2049403",
+      "video_duration": 53.17
+    },
+    {
+      "video_id": "ruD7tiJTyooT",
+      "movie": "beetlejuice_beetlejuice",
+      "imdb_id": "tt2049403",
+      "video_duration": 156.71
+    },
+    {
+      "video_id": "KPpespB7GHbo",
+      "movie": "endless_love_2014",
+      "imdb_id": "tt2318092",
+      "video_duration": 148.24
+    },
+    {
+      "video_id": "YNBCwRzHYPOq",
+      "movie": "endless_love_2014",
+      "imdb_id": "tt2318092",
+      "video_duration": 141.32
+    },
+    {
+      "video_id": "HwzPKmthO9Vu",
+      "movie": "jurassic_world_fallen_kingdom",
+      "imdb_id": "tt4881806",
+      "video_duration": 192.7
+    },
+    {
+      "video_id": "J0koJmTEEo_0",
+      "movie": "jurassic_world_fallen_kingdom",
+      "imdb_id": "tt4881806",
+      "video_duration": 204.57
+    },
+    {
+      "video_id": "XSvUA_bvEY5o",
+      "movie": "1037581-cape_fear",
+      "imdb_id": "tt0101540",
+      "video_duration": 183.23
+    },
+    {
+      "video_id": "h5fEBCRiVE0x",
+      "movie": "1037581-cape_fear",
+      "imdb_id": "tt0101540",
+      "video_duration": 155.76
+    },
+    {
+      "video_id": "T5WucD_4t9jZ",
+      "movie": "cats_2019",
+      "imdb_id": "tt5697572",
+      "video_duration": 132.84
+    },
+    {
+      "video_id": "oRlP0EkC3GSA",
+      "movie": "cats_2019",
+      "imdb_id": "tt5697572",
+      "video_duration": 266.75
+    },
+    {
+      "video_id": "d4qYa6ZlNbw_",
+      "movie": "bad_words",
+      "imdb_id": "tt2170299",
+      "video_duration": 113.2
+    },
+    {
+      "video_id": "75B9_NQamCH6",
+      "movie": "bad_words",
+      "imdb_id": "tt2170299",
+      "video_duration": 140.06
+    },
+    {
+      "video_id": "SlU0XvxnrhZH",
+      "movie": "10_cloverfield_lane",
+      "imdb_id": "tt1179933",
+      "video_duration": 89.26
+    },
+    {
+      "video_id": "DyKg0On2yXuG",
+      "movie": "10_cloverfield_lane",
+      "imdb_id": "tt1179933",
+      "video_duration": 131.26
+    },
+    {
+      "video_id": "x8bKE8cj3A2F",
+      "movie": "american_reunion_2012",
+      "imdb_id": "tt1605630",
+      "video_duration": 140.69
+    },
+    {
+      "video_id": "_DZncYebsRlS",
+      "movie": "american_reunion_2012",
+      "imdb_id": "tt1605630",
+      "video_duration": 166.72
+    },
+    {
+      "video_id": "ubD5R6AriKnK",
+      "movie": "father_stu",
+      "imdb_id": "tt14439896",
+      "video_duration": 177.19
+    },
+    {
+      "video_id": "CLKQOnTuO37o",
+      "movie": "father_stu",
+      "imdb_id": "tt14439896",
+      "video_duration": 110.5
+    },
+    {
+      "video_id": "n19tjt3q_vjp",
+      "movie": "1074316-scream",
+      "imdb_id": "tt0117571",
+      "video_duration": 118.0
+    },
+    {
+      "video_id": "dM_bKDTQBZ6H",
+      "movie": "1074316-scream",
+      "imdb_id": "tt0117571",
+      "video_duration": 126.04
+    },
+    {
+      "video_id": "rHEoiQU6Gkbp",
+      "movie": "jaws",
+      "imdb_id": "tt0073195",
+      "video_duration": 180.03
+    },
+    {
+      "video_id": "HXdL1xOFASeB",
+      "movie": "jaws",
+      "imdb_id": "tt0073195",
+      "video_duration": 174.01
+    },
+    {
+      "video_id": "1Rtei7cYJMd4",
+      "movie": "1068470-sudden_death",
+      "imdb_id": "tt0114576",
+      "video_duration": 119.63
+    },
+    {
+      "video_id": "TbMF2KaZrxu4",
+      "movie": "1068470-sudden_death",
+      "imdb_id": "tt0114576",
+      "video_duration": 177.52
+    },
+    {
+      "video_id": "uIQDRo9tzlXV",
+      "movie": "the_bourne_legacy",
+      "imdb_id": "tt1194173",
+      "video_duration": 124.04
+    },
+    {
+      "video_id": "F55TLs9b5IRu",
+      "movie": "the_bourne_legacy",
+      "imdb_id": "tt1194173",
+      "video_duration": 158.64
+    },
+    {
+      "video_id": "ctYPskn6UMsg",
+      "movie": "a_beautiful_day_in_the_neighborhood",
+      "imdb_id": "tt3224458",
+      "video_duration": 221.68
+    },
+    {
+      "video_id": "dy2e396A_0jA",
+      "movie": "a_beautiful_day_in_the_neighborhood",
+      "imdb_id": "tt3224458",
+      "video_duration": 185.37
+    },
+    {
+      "video_id": "B0Y7_wA365w2",
+      "movie": "the_snowman_2017",
+      "imdb_id": "tt1758810",
+      "video_duration": 172.48
+    },
+    {
+      "video_id": "Un9AV8_Bw55H",
+      "movie": "the_snowman_2017",
+      "imdb_id": "tt1758810",
+      "video_duration": 159.36
+    },
+    {
+      "video_id": "LoAabuS23wiy",
+      "movie": "a_fish_called_wanda",
+      "imdb_id": "tt0095159",
+      "video_duration": 88.05
+    },
+    {
+      "video_id": "kY_vM8s3Cer0",
+      "movie": "a_fish_called_wanda",
+      "imdb_id": "tt0095159",
+      "video_duration": 145.13
+    },
+    {
+      "video_id": "NpCrYon91t2X",
+      "movie": "notting_hill",
+      "imdb_id": "tt0125439",
+      "video_duration": 124.92
+    },
+    {
+      "video_id": "uo1wQGV3sIu6",
+      "movie": "notting_hill",
+      "imdb_id": "tt0125439",
+      "video_duration": 133.03
+    },
+    {
+      "video_id": "ud_rPt5nUYbO",
+      "movie": "1191742_changeling",
+      "imdb_id": "tt0824747",
+      "video_duration": 110.13
+    },
+    {
+      "video_id": "tjgGUophpFFo",
+      "movie": "1191742_changeling",
+      "imdb_id": "tt0824747",
+      "video_duration": 120.63
+    },
+    {
+      "video_id": "SybC7B7O9sRp",
+      "movie": "zoolander",
+      "imdb_id": "tt0196229",
+      "video_duration": 94.69
+    },
+    {
+      "video_id": "Trcpx6vtjRK_",
+      "movie": "zoolander",
+      "imdb_id": "tt0196229",
+      "video_duration": 41.77
+    },
+    {
+      "video_id": "B_jTBrTsO21d",
+      "movie": "elizabethtown",
+      "imdb_id": "tt0368709",
+      "video_duration": 115.22
+    },
+    {
+      "video_id": "VXwNRcul7QeU",
+      "movie": "elizabethtown",
+      "imdb_id": "tt0368709",
+      "video_duration": 95.74
+    },
+    {
+      "video_id": "D2a_EPchzs6u",
+      "movie": "paycheck",
+      "imdb_id": "tt0338337",
+      "video_duration": 142.9
+    },
+    {
+      "video_id": "EoNQ8HJXj0Ab",
+      "movie": "paycheck",
+      "imdb_id": "tt0338337",
+      "video_duration": 100.33
+    },
+    {
+      "video_id": "FAApF7fHmGFw",
+      "movie": "kick_ass_2_2013",
+      "imdb_id": "tt1650554",
+      "video_duration": 151.0
+    },
+    {
+      "video_id": "cbFw3AhK4Nhm",
+      "movie": "kick_ass_2_2013",
+      "imdb_id": "tt1650554",
+      "video_duration": 158.13
+    },
+    {
+      "video_id": "qNCKME7ezaG7",
+      "movie": "1149496-1149496-red_eye",
+      "imdb_id": "tt0421239",
+      "video_duration": 63.04
+    },
+    {
+      "video_id": "GlWOewjVb_N7",
+      "movie": "1149496-1149496-red_eye",
+      "imdb_id": "tt0421239",
+      "video_duration": 132.52
+    },
+    {
+      "video_id": "WYZoAN6wTjuU",
+      "movie": "italian_job",
+      "imdb_id": "tt0317740",
+      "video_duration": 36.8
+    },
+    {
+      "video_id": "xaD3CX82YQ2f",
+      "movie": "italian_job",
+      "imdb_id": "tt0317740",
+      "video_duration": 90.23
+    },
+    {
+      "video_id": "_3JdLegH1Hmi",
+      "movie": "the_popes_exorcist",
+      "imdb_id": "tt13375076",
+      "video_duration": 72.12
+    },
+    {
+      "video_id": "osVOu3NYE_cU",
+      "movie": "the_popes_exorcist",
+      "imdb_id": "tt13375076",
+      "video_duration": 144.68
+    },
+    {
+      "video_id": "_shOkOLIS1ee",
+      "movie": "bad_boys_for_life",
+      "imdb_id": "tt1502397",
+      "video_duration": 143.62
+    },
+    {
+      "video_id": "f_05Ue1g8x0O",
+      "movie": "bad_boys_for_life",
+      "imdb_id": "tt1502397",
+      "video_duration": 137.76
+    },
+    {
+      "video_id": "kKbGNntt9QJd",
+      "movie": "nobody_2021",
+      "imdb_id": "tt7888964",
+      "video_duration": 68.11
+    },
+    {
+      "video_id": "T7NeAi7zpwZG",
+      "movie": "nobody_2021",
+      "imdb_id": "tt7888964",
+      "video_duration": 214.14
+    },
+    {
+      "video_id": "9drSoDF5DHRR",
+      "movie": "grown_ups_2",
+      "imdb_id": "tt2191701",
+      "video_duration": 169.62
+    },
+    {
+      "video_id": "rmEEFzCbxQ6l",
+      "movie": "grown_ups_2",
+      "imdb_id": "tt2191701",
+      "video_duration": 109.46
+    },
+    {
+      "video_id": "G7KiCEMLiKD_",
+      "movie": "f9",
+      "imdb_id": "tt5433138",
+      "video_duration": 51.8
+    },
+    {
+      "video_id": "cElg0xGc8XSc",
+      "movie": "f9",
+      "imdb_id": "tt5433138",
+      "video_duration": 153.9
+    },
+    {
+      "video_id": "qy3yyrRFMV_0",
+      "movie": "kill_bill_volume_2",
+      "imdb_id": "tt0378194",
+      "video_duration": 133.59
+    },
+    {
+      "video_id": "X65LjizsLH4W",
+      "movie": "kill_bill_volume_2",
+      "imdb_id": "tt0378194",
+      "video_duration": 133.47
+    },
+    {
+      "video_id": "1CL3fNVTmZJZ",
+      "movie": "red_dragon",
+      "imdb_id": "tt0289765",
+      "video_duration": 78.07
+    },
+    {
+      "video_id": "qnt32YWKcnG6",
+      "movie": "red_dragon",
+      "imdb_id": "tt0289765",
+      "video_duration": 218.27
+    },
+    {
+      "video_id": "JEIE054rKegT",
+      "movie": "ticket_to_paradise_2022",
+      "imdb_id": "tt14109724",
+      "video_duration": 141.69
+    },
+    {
+      "video_id": "uSzfI37ijgGb",
+      "movie": "ticket_to_paradise_2022",
+      "imdb_id": "tt14109724",
+      "video_duration": 181.21
+    },
+    {
+      "video_id": "heZ37hkTiHqY",
+      "movie": "kraven_the_hunter",
+      "imdb_id": "tt8790086",
+      "video_duration": 69.61
+    },
+    {
+      "video_id": "lw7iN0_bVSAY",
+      "movie": "kraven_the_hunter",
+      "imdb_id": "tt8790086",
+      "video_duration": 101.63
+    },
+    {
+      "video_id": "l0VK_RWHy93x",
+      "movie": "the_king_of_staten_island",
+      "imdb_id": "tt9686708",
+      "video_duration": 151.23
+    },
+    {
+      "video_id": "HMxnN3Z9ly9S",
+      "movie": "the_king_of_staten_island",
+      "imdb_id": "tt9686708",
+      "video_duration": 133.42
+    },
+    {
+      "video_id": "vx9703DMQlBv",
+      "movie": "childs_play_2",
+      "imdb_id": "tt0099253",
+      "video_duration": 144.92
+    },
+    {
+      "video_id": "bXVRqYFPprVM",
+      "movie": "childs_play_2",
+      "imdb_id": "tt0099253",
+      "video_duration": 92.18
+    },
+    {
+      "video_id": "3fEMG5MyP5Ya",
+      "movie": "the_impossible_2012",
+      "imdb_id": "tt1649419",
+      "video_duration": 158.18
+    },
+    {
+      "video_id": "EM5h2AFh4JDF",
+      "movie": "the_impossible_2012",
+      "imdb_id": "tt1649419",
+      "video_duration": 165.05
+    }
+  ]
+}

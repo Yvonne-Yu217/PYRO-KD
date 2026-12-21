@@ -1,0 +1,102 @@
+{
+ "repo": "lmms-eval/Video-MME",
+ "revision": "ead1408f75b618502df9a1d8e0950166bf0a2a0b",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2307
+  },
+  {
+   "path": "README.md",
+   "size": 677
+  },
+  {
+   "path": "subtitle.zip",
+   "size": 7504462
+  },
+  {
+   "path": "videomme/test-00000-of-00001.parquet",
+   "size": 405167
+  },
+  {
+   "path": "videos_chunked_01.zip",
+   "size": 5179377199
+  },
+  {
+   "path": "videos_chunked_02.zip",
+   "size": 5326504615
+  },
+  {
+   "path": "videos_chunked_03.zip",
+   "size": 4864542112
+  },
+  {
+   "path": "videos_chunked_04.zip",
+   "size": 5163884703
+  },
+  {
+   "path": "videos_chunked_05.zip",
+   "size": 5095830066
+  },
+  {
+   "path": "videos_chunked_06.zip",
+   "size": 5274280690
+  },
+  {
+   "path": "videos_chunked_07.zip",
+   "size": 5217070182
+  },
+  {
+   "path": "videos_chunked_08.zip",
+   "size": 5275876595
+  },
+  {
+   "path": "videos_chunked_09.zip",
+   "size": 5093027546
+  },
+  {
+   "path": "videos_chunked_10.zip",
+   "size": 5251346789
+  },
+  {
+   "path": "videos_chunked_11.zip",
+   "size": 5123466459
+  },
+  {
+   "path": "videos_chunked_12.zip",
+   "size": 5316829715
+  },
+  {
+   "path": "videos_chunked_13.zip",
+   "size": 5295651815
+  },
+  {
+   "path": "videos_chunked_14.zip",
+   "size": 5291514653
+  },
+  {
+   "path": "videos_chunked_15.zip",
+   "size": 5283263670
+  },
+  {
+   "path": "videos_chunked_16.zip",
+   "size": 5105597041
+  },
+  {
+   "path": "videos_chunked_17.zip",
+   "size": 5277591301
+  },
+  {
+   "path": "videos_chunked_18.zip",
+   "size": 5343301110
+  },
+  {
+   "path": "videos_chunked_19.zip",
+   "size": 4973938854
+  },
+  {
+   "path": "videos_chunked_20.zip",
+   "size": 2241427390
+  }
+ ]
+}

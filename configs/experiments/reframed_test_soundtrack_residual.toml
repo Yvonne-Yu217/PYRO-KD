@@ -1,0 +1,119 @@
+# FROZEN 2026-12-04: single test run of the soundtrack-residual plan (proposal tab "Soundtrack-Residual
+# Selection Plan (Rishabh)"). Identical to reframed_dev_soundtrack_residual.toml except experiment name,
+# allow_test, split/subset (frozen 30-clip test) and the cache default; no constant changed after dev.
+# Run with PYRO_CACHE=$SR_ROOT/cache/reframed-test-bridge.
+
+[experiment]
+name = "reframed_test_soundtrack_residual_v1"
+seed = 0
+task = "ad"
+allow_test = true
+
+[dataset]
+name = "reframed"
+root = "${REFRAMED_ROOT:-/scratch/yy5919/pyro-kd-derived/datasets/reframed}"
+split = "test"
+subset = "test_sample"
+splits_config = "configs/reframed_splits.json"
+
+[paths]
+cache_root = "${PYRO_CACHE:-/scratch/yy5919/pyro-kd-derived/cache/reframed-test-bridge}"
+output_root = "${PYRO_OUTPUTS}/experiments"
+
+[k_rule]
+
+[selection]
+tolerance_seconds = 2.0
+duration_slack_seconds = 1.0
+num_frames = 4
+span_seconds = 2.0
+
+[matrix]
+selectors = ["U", "V", "A", "AV_v2", "O", "V_sr_flat", "V_sr_hier", "A_sr_flat", "A_sr_hier", "AV_sr_flat", "AV_sr_hier"]
+a_selector = "A_cue"
+priors = ["P0"]
+models = ["qwen"]
+
+[models.qwen]
+backend = "hf_vlm"
+model = "${QWEN25_VL_7B:-/home/yy5919/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5}"
+batch_size = 1
+max_side = 768
+request_batch = 1
+attn_impl = "sdpa"
+
+[generation]
+max_new_tokens = 192
+temperature = 0.0
+word_limit_policy = "flag"
+timeline = true
+timeline_window_seconds = 30.0
+exemplars_path = "${PYRO_P1:-/scratch/yy5919/pyro-kd-derived/prompts/reframed-train-p1.json}"
+
+[evaluation]
+baseline = "U"
+resamples = 10000
+tts_words_per_second = 2.5
+tts_speed = 1.2
+text_metrics = ["bertscore", "sentence_cosine", "clip_text"]
+
+[ablations]
+enabled = []
+
+[selectors.A_cue]
+base = "A_cue"
+[selectors.A_cue.options.weights]
+gf = 0.5
+nse = 0.5
+sc = 0.5
+
+[selectors.AV_v2]
+base = "AV_v2"
+
+[selectors.V_sr_flat]
+kind = "soundtrack_residual"
+budget = "flat"
+[selectors.V_sr_flat.options]
+variant = "V_sr"
+concept_bank = "${SR_CONCEPT_BANK}"
+config_identity = "ae73029d7c3170a3"
+
+[selectors.V_sr_hier]
+kind = "soundtrack_residual"
+budget = "hierarchical"
+[selectors.V_sr_hier.options]
+variant = "V_sr"
+concept_bank = "${SR_CONCEPT_BANK}"
+config_identity = "ae73029d7c3170a3"
+
+[selectors.A_sr_flat]
+kind = "soundtrack_residual"
+budget = "flat"
+[selectors.A_sr_flat.options]
+variant = "A_sr"
+concept_bank = "${SR_CONCEPT_BANK}"
+config_identity = "ae73029d7c3170a3"
+
+[selectors.A_sr_hier]
+kind = "soundtrack_residual"
+budget = "hierarchical"
+[selectors.A_sr_hier.options]
+variant = "A_sr"
+concept_bank = "${SR_CONCEPT_BANK}"
+config_identity = "ae73029d7c3170a3"
+
+[selectors.AV_sr_flat]
+kind = "soundtrack_residual"
+budget = "flat"
+[selectors.AV_sr_flat.options]
+variant = "AV_sr"
+concept_bank = "${SR_CONCEPT_BANK}"
+config_identity = "ae73029d7c3170a3"
+
+[selectors.AV_sr_hier]
+kind = "soundtrack_residual"
+budget = "hierarchical"
+[selectors.AV_sr_hier.options]
+variant = "AV_sr"
+concept_bank = "${SR_CONCEPT_BANK}"
+config_identity = "ae73029d7c3170a3"

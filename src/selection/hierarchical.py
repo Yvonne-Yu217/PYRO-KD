@@ -21,7 +21,7 @@ from typing import Any
 
 from src.selection.cues import CueBundle
 from src.selection.two_stage import (
-    Candidate, SelectionResult, SelectionState, generate_candidates, greedy_select, merge_config,
+    Candidate, SelectionResult, SelectionState, apply_retime, generate_candidates, greedy_select, merge_config,
 )
 
 DEFAULT_HIERARCHY: dict[str, Any] = {
@@ -121,12 +121,13 @@ def allocate(
 
 def select_hierarchical(
     bundle: CueBundle, k: int, config: dict | None = None, hierarchy: dict | None = None,
+    visual: CueBundle | None = None,
 ) -> SelectionResult:
     cfg = merge_config(config)
     h = {**DEFAULT_HIERARCHY, **(hierarchy or {})}
     if "priority" in (hierarchy or {}):
         h["priority"] = {**DEFAULT_HIERARCHY["priority"], **hierarchy["priority"]}
-    candidates, diagnostics = generate_candidates(bundle, cfg)
+    candidates, diagnostics = generate_candidates(bundle, cfg, visual)
     if diagnostics.get("status") == "no_vad":
         return SelectionResult([], [], "missing_vad", diagnostics)
     segments = segment(bundle.duration, boundaries(bundle, h), h)
@@ -159,4 +160,5 @@ def select_hierarchical(
         segments=[{"start": s, "end": e, "k": b, "event_mass": round(m, 4), "capacity": cap}
                   for (s, e), b, m, cap in zip(segments, budget, masses, caps)],
     )
-    return SelectionResult([c.time for c in chosen], [c.to_dict() for c in chosen], "ok", diagnostics)
+    times, records = apply_retime(chosen, bundle, cfg, visual, diagnostics)
+    return SelectionResult(times, records, "ok", diagnostics)
