@@ -31,13 +31,13 @@
 \node[fit=(events)(place)(rank)(start),rounded corners=2mm,inner sep=2mm,
  fill=royalAD!6,draw=royalAD!65,dashed] {};
 \end{scope}
-\node[score] (pre) at (172,15) {\textbf{Selection F1}\\Match starts before\\generation ($\pm 2$\,s)};
+\node[score] (pre) at (172,15) {\textbf{Placement F1}\\Match starts before\\generation ($\pm 2$\,s)};
 \node[card] (qa) at (121,33) {\textbf{Frame-based QA}\\Frames and question,\\optional timeline};
 \node[score] (acc) at (172,33) {\textbf{QA accuracy}\\Compare answers\\with labels};
 \node[card] (input) at (121,51) {\textbf{Caption prompt}\\4 frames over 2\,s,\\P0 or P1, context};
 \node[timing] (budget) at (121,69) {\textbf{Word limit}\\$\lfloor 3\Delta t\rfloor$ words\\Skip if zero};
 \node[card,fill=royalAD!15] (gen) at (121,87) {\textbf{Frozen captioner}\\Keep full captions\\within budget};
-\node[score] (post) at (172,51) {\textbf{Generated F1}\\Match valid caption\\starts ($\pm 2$\,s)};
+\node[score] (post) at (172,51) {\textbf{Placement F1}\\Match valid caption\\starts ($\pm 2$\,s)};
 \node[score] (sim) at (172,69) {\textbf{Text similarity}\\Compare matched\\text with references};
 \node[score] (tts) at (172,87) {\textbf{Spoken fit}\\Piper at $1.2\times$ speed,\\overlap checks};
 \draw[flow,cueBlue] (visual.east)--(42,49)--(42,15)--(events.west);

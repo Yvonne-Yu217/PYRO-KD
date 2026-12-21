@@ -23,10 +23,19 @@
 \definecolor{rust}{HTML}{A0411A}
 \newcommand{\gain}[1]{\textcolor{tealAD}{$\uparrow$\,#1}}
 \newcommand{\loss}[1]{\textcolor{rust}{$\downarrow$\,#1}}
+\newcommand{\coveragechart}[3]{%
+\begin{tikzpicture}[x=0.01\columnwidth,y=#1,font=\sffamily\small]
+\foreach \stage/\countval/\shown/\row/\shade in {
+#2}{
+\node[anchor=west,inner sep=0pt] at (0,0.92*\row) {\stage};
+\fill[black!8] (32,0.92*\row-0.21) rectangle (85,0.92*\row+0.21);
+\fill[\shade] (32,0.92*\row-0.21) rectangle ({32+53*(\countval/#3)},0.92*\row+0.21);
+\node[anchor=east,inner sep=0pt] at (99,0.92*\row) {\shown};}
+\end{tikzpicture}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Between lines of dialogue, an audio describer may have only seconds to tell listeners what happened on screen. We asked whether the soundtrack could help a model choose when to speak. On 30 REFRAMED clips, audio cues and a search for pauses gave a placement F1 of 0.485, compared with 0.367 for visual change alone and 0.311 for uniform sampling. We then compared audio and audiovisual selection one second into a pause. On held-out films (REFRAMED Split~2), audiovisual selection raised F1 from 0.454 to 0.470. All four captioners favored audiovisual selection on those films, though the timing gain fell short of statistical significance. The gain was larger on MTG-AD ($+0.034$) and absent on new clips from the original films (Split~1). Waiting left less time to speak, and some captions ran too long. For video questions, uniform sampling led both complete Video-MME runs.
+Between lines of dialogue, an audio describer may have only seconds to tell listeners what happened on screen. We asked whether the soundtrack could help a model choose when to speak. On 30 REFRAMED clips, audio cues and a search for pauses gave a placement F1 of 0.485, compared with 0.367 for visual change alone and 0.311 for uniform sampling. We then compared audio and audiovisual selection one second into a pause. On held-out films (REFRAMED Split~2), audiovisual selection raised F1 from 0.454 to 0.470. All four captioners favored audiovisual selection on those films, though the timing gain fell short of statistical significance. The gain was larger on MTG-AD ($+0.034$) and absent on new clips from the original films (Split~1). Waiting left less time to speak, and some captions ran too long. Uniform sampling led for both models that completed the extended Video-MME test.
 \par\smallskip\noindent\textbf{Keywords:} audio description, keyframe selection, voice activity detection, video question answering, vision-language models.
 \end{abstract}
 
@@ -56,7 +65,7 @@ Figure~\ref{fig:arch} follows a moment from the first cue to the finished descri
 \end{figure*}
 
 \subsection{Audio and visual cues}\label{sec:audio}
-We used Silero voice activity detection (VAD)~\cite{silero} to locate pauses in dialogue and transcribed the speech intervals with faster-whisper~\cite{fasterwhisper}, an implementation of Whisper~\cite{whisper}. The transcripts provided two cues. We measured topic shifts by the cosine distance between consecutive speech chunks, without smoothing, thresholding, or peak detection. We also checked a short list of deictic phrases, such as \emph{look at this}, that direct attention to the screen.
+We used Silero voice activity detection (VAD)~\cite{silero} to locate pauses in dialogue and transcribed the speech intervals with faster-whisper~\cite{fasterwhisper}, an implementation of Whisper~\cite{whisper}. The transcripts provided two cues. We measured topic shifts using half the cosine distance between consecutive speech embeddings, without smoothing, thresholding, or peak detection. We also checked a short list of deictic phrases, such as \emph{look at this}, that direct attention to the screen.
 
 The Audio Spectrogram Transformer (AST)~\cite{ast} scored sounds in the AudioSet ontology~\cite{audioset}. We excluded speech and silence and tracked changes in loudness, onset strength, and CLAP embeddings~\cite{clap}. These embeddings represent sound and text in a shared space. We did not identify individual speakers, so a change of speaker alone carried no weight.
 
@@ -86,21 +95,21 @@ We returned to the same ten films and used the remaining 61 official test clips 
 
 We also tested the timing rules on MTG-AD~\cite{mtgad}, an independent collection of videos with timed descriptions. We set aside 100 videos for tuning and 101 for testing.
 
-All 5,031 EgoSchema clips~\cite{egoschema} lacked audio. Of 500 publicly labeled questions, we reserved ten for pilot tests and used 490 to compare uniform sampling with local and memory novelty. In an exploratory follow-up, Qwen2.5-VL-7B answered from captions of up to 15 words per moment or from the question and options alone.
+All 5,031 EgoSchema clips~\cite{egoschema} lacked audio. Of 500 publicly labeled questions, we reserved ten for pilot tests and used 490 to compare uniform sampling with local and memory novelty. In an exploratory follow-up, Qwen2.5-VL-7B answered from captions of up to 15 words per moment or from the question and options alone. For QA only, we truncated 4 of 14,700 captions.
 
 Our original Video-MME study~\cite{videomme} covered 36 questions on 12 long videos (7.7 hours) after checks for access, licensing, and audio. We tested U, V, A and AV with and without a timeline, plus hierarchical A and AV with a timeline. Each timeline included up to 20 speech and 20 sound entries selected independently of the question.
 
 \subsection{Models and development choices}
 For the prompt study, we fixed the model versions and chose settings on development clips. Qwen2.5-VL-7B~\cite{qwen25vl} wrote all core descriptions and answers. One ablation used Qwen2.5-Omni-7B~\cite{qwen25omni}, a model that hears audio directly. The follow-up added Qwen3-VL-8B, Qwen3-VL-30B-A3B~\cite{qwen3vl} and InternVL3.5-8B~\cite{internvl}. The original two models ran in bfloat16 precision on NVIDIA A100 GPUs. Frames had a longest side of 768 pixels for descriptions and EgoSchema, and 224 pixels for long videos, a size we chose after memory tests with 612 and 1,012 frames per question.
 
-We tuned A by five-fold cross-validation on ten development movies, holding out two per fold. We tested eight combinations of weights for non-speech sounds ($-0.5$ or $0.5$), speech cues ($0.5$ or $1$), and time left to speak ($0$ or $0.5$). A negative weight discounts audible events. Mean held-out F1 was 0.495. The best setting on all ten movies weighted each cue at 0.5. AV also weighted visual novelty at 0.5. We fixed the overlap penalty and per-class sound weights ($\pm 0.5$). Section~\ref{sec:selectors} describes how test errors informed the AV design.
+We tuned A by five-fold cross-validation on ten development movies, holding out two per fold. We tested eight combinations of weights for non-speech sounds ($-0.5$ or $0.5$), speech cues ($0.5$ or $1$), and time left to speak ($0$ or $0.5$). A negative weight discounts audible events. Mean held-out F1 was 0.495. The best setting on all ten movies weighted each cue at 0.5. AV also weighted visual novelty at 0.5. The overlap penalty had weight 1.0. Sound classes normally carried weights of 0.5 or 1.0. Only the per-class ablations used $\pm 0.5$. Section~\ref{sec:selectors} describes how test errors informed the AV design.
 
 We raised the generation limit from 128 to 192 tokens after a development diagnostic (Appendix~\ref{sec:devfail}).
 
 The original prompt study crossed five selectors with two prompts (Silero VAD 6.2.3). The later 11-selector study used P0, VAD 6.3, re-encoded video, and revised AV settings. We compare results within each study.
 
 \subsection{Metrics and statistics}\label{sec:metrics}
-We counted a match when a timestamp fell within two seconds of a professional start. Each timestamp could match once. For precision, we divided matches by the number of selected moments before generation and by the number of valid captions afterward. Recall always used all professional starts. We averaged F1 across clips, scoring a clip with references but no predictions as zero. We tracked unused slots separately.
+We counted a match when a timestamp fell within two seconds of a professional start. Each timestamp could match once. For precision, we divided matches by the number of selected moments before generation and by the number of valid captions afterward. Recall always used all professional starts. We averaged placement F1 across clips, scoring a clip with references but no predictions as zero. We tracked unused slots separately.
 
 We score text similarity only for valid descriptions that match a professional AD start in time. BERTScore~\cite{bertscore} compares the words of the two texts using contextual embeddings. Sentence-embedding cosine~\cite{sbert} compares their overall meaning. We also compare the texts in the OpenCLIP embedding space. None of these scores measures overall quality.
 
@@ -192,7 +201,7 @@ How often did AV improve on audio alone across the 174 clips in Split~2? At the 
 \begin{figure*}[t]
 \centering
 \resizebox{0.98\textwidth}{!}{\input{timing-effects.tex}}
-\caption{Change in selection F1 before generation. Points to the right of zero favor the first method in the row. Bars show pointwise 95\% bootstrap intervals by movie for REFRAMED and by video for MTG-AD. Filled points mark Holm-adjusted $p<0.05$ across four paired tests per dataset. Estimates use unrounded scores.}\label{fig:paired}
+\caption{Change in placement F1 before generation. Points to the right of zero favor the first method in the row. Bars show pointwise 95\% bootstrap intervals by movie for REFRAMED and by video for MTG-AD. Filled points mark Holm-adjusted $p<0.05$ across four paired tests per dataset. Estimates use unrounded scores.}\label{fig:paired}
 \end{figure*}
 
 \textbf{Timing before generation.} On Split~2, AV raised F1 from 0.454 to 0.470 (95\% interval for the gain [0.000, 0.033], Holm-adjusted $p=0.116$). The gain was larger on MTG-AD ($+0.034$, [0.014, 0.054], $p=0.009$). On Split~1 the selectors tied ([$-0.024$, 0.025], $p=0.857$). Waiting helped both selectors on average in each set (Figure~\ref{fig:paired}). After correction, the delay effect was significant for AV on Split~1 ($+0.019$, $p=0.045$) and A on MTG-AD ($+0.025$, $p=0.003$). Pause-first trailed A throughout.
@@ -221,14 +230,14 @@ AV without vision minus A & $+0.005$ & $-0.003$\\
 
 \newpage
 \subsection{Caption coverage and failures}
-The original prompt study shows where we lost the most descriptions. Often the model never got a chance to write.
+In the original prompt study, we lost more moments to short pauses than to failed captions. We dropped 422 moments before generation and rejected 290 captions afterward.
 
-Across both prompts, the selectors returned 3,820 of 3,880 requested moments. At 422 of those moments, dialogue resumed before a single word could fit. Under each prompt, U lost 105 moments, V lost 83 and the oracle lost 23. A and AV already required a usable gap.
+Across both prompts, the selectors returned 3,820 of 3,880 requested moments. We dropped a moment if dialogue resumed before a single word could fit. Under each prompt, U lost 105 moments, V lost 83 and the oracle lost 23. A and AV already required a usable gap. Both sent all 384 selected moments to the model under each prompt.
 
 Of 3,398 model inputs, 256 yielded descriptions over budget and 34 hit the token limit. We synthesized the remaining 3,108 descriptions. Of these, 3,024 fit their individual gaps (Table~\ref{tab:formal} and Figure~\ref{fig:formalcoverage}).
 
 \begin{table*}[t]
-\centering\small\renewcommand{\arraystretch}{1.32}
+\centering\small\renewcommand{\arraystretch}{1.58}
 \begin{tabular}{llrrrrrr}
 \toprule Selector & Prompt & Valid/input & Failed $\downarrow$ & F1 $\uparrow$ & BERT & TTS fit/rendered & Zero-output clips $\downarrow$ \\
 \midrule
@@ -251,25 +260,18 @@ Four of 17 contrasts survived Holm correction. A outperformed V under both promp
 \newpage
 \begin{figure}[!h]
 \centering
-\begin{tikzpicture}[x=0.01\columnwidth,y=1cm,font=\sffamily\normalsize]
-\foreach \stage/\countval/\shown/\row/\shade in {
-Requested/3880/{3,880}/4/black!55,
-Selected/3820/{3,820}/3/ink,
+\coveragechart{1.15cm}{Requested/3880/{3,880}/4/black!55,
+Start times/3820/{3,820}/3/ink,
 Model inputs/3398/{3,398}/2/ink,
 Valid captions/3108/{3,108}/1/tealAD,
-Fit in pause/3024/{3,024}/0/tealAD}{
-\node[anchor=west,inner sep=0pt] at (0,0.92*\row) {\stage};
-\fill[black!8] (32,0.92*\row-0.21) rectangle (85,0.92*\row+0.21);
-\fill[\shade] (32,0.92*\row-0.21) rectangle ({32+53*(\countval/3880)},0.92*\row+0.21);
-\node[anchor=east,inner sep=0pt] at (99,0.92*\row) {\shown};}
-\end{tikzpicture}
+Fit in pause/3024/{3,024}/0/tealAD}{3880}
 \caption{Coverage across ten prompt-study conditions. Each bar shows how many of the 3,880 requested moments reached that stage.}\label{fig:formalcoverage}
 \end{figure}
 
 \subsection{Audio context in the prompt}
 We gave Qwen2.5-VL-7B the same 384 \Acue{}/P0 moments twice. With a timeline of nearby speech and sounds, it wrote 372 valid descriptions, up from 349 without the timeline. Of these, 370 and 345 fit their gaps, respectively. Placement F1 rose from 0.469 to 0.521 (paired difference 0.0519, 95\% interval [0.0107, 0.1189], Holm-adjusted $p=0.0410$).
 
-The timeline could only change what the model wrote. The start times were identical.
+The timeline never moved a start time. It changed which starts counted toward placement F1. With the timeline, the model produced 23 more valid captions. Only starts with valid captions could match a professional start.
 
 Qwen2.5-Omni-7B heard the waveform directly. It produced 326 valid descriptions, 324 of which fit (F1 0.465). Neither contrast was significant (adjusted $p=0.7344$ against no context and $p=0.0625$ against the timeline). BERTScore was 0.860 without context, 0.867 with the timeline and 0.871 with Omni. The Omni comparison changes both the model and the input.
 \newpage
@@ -283,10 +285,10 @@ The pause after an event gives a describer time to speak. By then, the evidence 
 
 Neither the audio timeline nor the choice of selector changed long-video accuracy significantly (Table~\ref{tab:longqa}). Every condition in the table produced 36 valid answers. The conditions without a timeline used exactly the same frames as the matching conditions with one.
 
-Adding a timeline took \Acue{} from 21 to 20 correct answers, a paired difference of $-0.0278$ (95\% interval [$-0.1389$, 0.0833]). All 13 comparisons we declared had Holm-adjusted $p=1.0$. The intervals are about 0.2 wide, so this subset cannot rule out a benefit.
+Without a timeline, flat A led with 21 correct answers, three more than uniform sampling. Adding a timeline took \Acue{} from 21 to 20 correct answers, a paired difference of $-0.0278$ (95\% interval [$-0.1389$, 0.0833]). All 13 comparisons we declared had Holm-adjusted $p=1.0$. The intervals are about 0.2 wide, so this subset cannot rule out a benefit.
 \newpage
 \begin{table}[!h]
-\centering\footnotesize\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{3pt}
+\centering\footnotesize\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrl@{}}
 \toprule Condition & Correct/36 & Accuracy $\uparrow$ & 95\% CI \\
 \midrule
@@ -311,10 +313,12 @@ Flat A returned 1,497 of 2,314 requested moments, giving the model 5,988 frames 
 
 Video 604 illustrates the constraint. VAD classified 97.4\% of it as speech, so only 14 of 153 requested moments fit. Across the seven videos with shortfalls, greedy selection cost just 15 additional moments.
 
-With fewer frames, we cannot isolate cue choice from the amount of visual evidence available.
+This makes the three-answer lead hard to interpret. A and U differed both in which frames they showed the model and in how many it saw. A comparison with equal frame counts would help separate the two effects.
 \newpage
 \subsection{Extended Video-MME evaluation}
 We then added 126 questions from 42 medium-length videos to the original 36 long-video questions. Two models completed the 162-question evaluation (Table~\ref{tab:qaext}). We treat the pooled scores as descriptive.
+
+A and AV stay as close to the event as possible. A+ and AV+ use the same cues but aim one second into the pause.
 
 Qwen3-VL-30B-A3B ran out of memory on long inputs and often returned more than a letter. InternVL3.5-8B also exhausted GPU memory. We exclude both from the QA comparison.
 
@@ -330,7 +334,7 @@ Qwen2.5-VL-7B & \textbf{99} & 94 & 96 & 95 & 91 & 90\\
 Qwen3-VL-8B & \textbf{111} & 101 & 106 & 107 & 106 & 106\\
 \bottomrule
 \end{tabular}
-\caption{Video-MME scores out of 162. Bold marks each model's best score. V uses local novelty. A and AV use the feasible time closest to the event. A+ and AV+ keep the same cues but target one second into the speech-free gap.}\label{tab:qaext}
+\caption{Video-MME scores out of 162. Bold marks each model's best score. V uses local novelty. A and AV target the event. A+ and AV+ target one second into the pause.}\label{tab:qaext}
 \end{table}
 Under uniform sampling, Qwen2.5-VL-7B answered 83 medium and 16 long questions correctly. Qwen3-VL-8B answered 88 and 23, respectively.
 
@@ -476,7 +480,7 @@ The audiovisual selector came closer to professional timing on the held-out film
 
 Timing also changed what the model could say. Waiting one second sometimes brought us closer to a professional start while leaving too little time for the caption. Even when two descriptions fit on their own, a listener might hear both at once.
 
-Uniform sampling led both complete Video-MME runs. The crash in our opening example suggests one reason. The frame that shows who was driving may be gone by the time the dialogue stops. A system could save that frame when the crash happens and use it to describe the driver during the next pause.
+Choosing frames by audio cues gave the highest score on the original 36 long-video questions. Once we added 126 questions about medium-length videos, uniform sampling led for both models. The crash in our opening example suggests one reason. The frame that shows who was driving may be gone by the time the dialogue stops. A system could save that frame when the crash happens and use it to describe the driver during the next pause.
 
 \clearpage
 \begin{thebibliography}{99}\small
@@ -520,8 +524,13 @@ Uniform sampling led both complete Video-MME runs. The crash in our opening exam
 The selectors returned 1,008 of the 1,110 requested moments on the development clips (Figure~\ref{fig:devcoverage}). Of those, 804 left enough time for a description. The model reached its token limit on 15 inputs, leaving 789 complete descriptions. Of these, 84 exceeded the word budget (10.65\%). We excluded truncated descriptions from this rate because their final length is unknown. We synthesized the 705 valid descriptions and found that 688 fit their gaps.
 
 \begin{figure}[htbp]
-\centering\includegraphics[width=0.9\columnwidth]{figures/reframed-dev-coverage.pdf}
-\caption{Development coverage over the ten Qwen2.5-VL-7B conditions. Each stage has its own denominator. A description that fits its own gap can still overlap other descriptions.}\label{fig:devcoverage}
+\centering\coveragechart{0.88cm}{
+Requested/1110/{1,110}/4/black!55,
+Start times/1008/{1,008}/3/ink,
+Model inputs/804/{804}/2/ink,
+Valid captions/705/{705}/1/tealAD,
+Fit in pause/688/{688}/0/tealAD}{1110}
+\caption{Development coverage over the ten Qwen2.5-VL-7B conditions. Bar lengths show the fraction of the 1,110 requested moments that reached each stage. A description that fits its own gap can still overlap other descriptions.}\label{fig:devcoverage}
 \end{figure}
 
 Table~\ref{tab:dev} gives the result for each development condition. \Acue{} produced the most valid descriptions and the highest placement F1 apart from the oracle.
@@ -559,7 +568,7 @@ P1 changes two things at once. Its three professional examples are 9 to 12 words
 \subsection{Failure analysis}\label{sec:devfail}
 We retried 15 truncated descriptions with a 512-token limit. Five finished in 128--139 tokens. The other ten repeated phrases until the limit, with individual word pairs appearing 39--111 times in one description. This led us to choose 192 tokens for the main runs. We excluded truncated outputs from text similarity.
 
-Keeping moments two seconds apart does not stop their descriptions from overlapping. Summed over the ten development clips, self-overlap ranged from 65.9 seconds for U/P0 to 334.8 seconds for \Acue{}/P1, even where each description fit its own gap. Our selector checks each start time independently and can schedule a new description while the previous one is still playing.
+Keeping moments two seconds apart does not stop their descriptions from overlapping. Summed over the ten development clips, self-overlap ranged from 65.9 seconds for U/P0 to 341.1 seconds for AV/P1, even where each description fit its own gap. Our selector checks each start time independently and can schedule a new description while the previous one is still playing.
 
 The Whisper-based sound baseline produced no bracketed sound tags, such as \texttt{[music]}, on any of the ten development clips. Without human labels we cannot say how many sounds it missed.
 \subsection{Examples and timing diagnostics}\label{sec:gapsupp}
@@ -586,7 +595,7 @@ This summary draws on the team's account of the work, the repository history, an
 
 \textbf{Rishabh Jain} substantially expanded the codebase, building the experiment runner, evaluation suite, generation backends, dataset adapters, and audio-feature cache. He developed the three-stream audio cues, two-stage AV selector, and soundtrack-residual selectors. He also added caption-based and question-only QA and ran the selector comparison in Section~\ref{sec:second}. After fixing early bugs, including one that skipped visual features, he reran the affected experiments. He proposed testing whether the findings held across models, designed and ran the four-model comparison, and calculated and verified all its results.
 
-\textbf{Yvonne Yu} transferred and verified the datasets on the cluster. She built the development event cache and audio-timeline prompt modes and added the P1 examples. She ran and checked the frozen captioning and long-video experiments, produced the paired analyses and result exports, and maintained the reports and slides.
+\textbf{Yvonne Yu} transferred and verified the datasets on the cluster. She checked for overlap between data splits. She built the development event cache and audio-timeline prompt modes and added the P1 examples. She ran and checked the frozen captioning and long-video experiments, produced the paired analyses and result exports, and maintained the reports and slides.
 
 \textbf{Kiran Reddy} implemented the timing metrics, text similarity scores, and rubric evaluations and integrated them into the full pipeline. He also worked on selection and gap handling, fixed cache issues, and built the video-only selector V using shot cuts and CLIP novelty.
 
