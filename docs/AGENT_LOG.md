@@ -2014,3 +2014,5 @@ Rishabh asked for shorter contribution wording and a check of the prompt-study p
 Rishabh requested explicit comparisons and a Table 4 reference. Codex marked the four significant pairs by prompt, distinguished the oracle from tested selectors and checked the rebuilt pages 6 and 7. Main text ends on page 9. Local preview only.
 
 Rishabh approved publication. Codex retained the Table 3 rounding note from Overleaf dfb9293, rebuilt the PDF and checked page 6 and the nine-page main text.
+
+Rishabh approved five clarifications for local review. Codex checked the MTG-AD exclusions and Split 2 result against MATRIX.md, the earlier AV comparisons against paired-contrasts.csv and the Silero overlap against RUN_LOG.md. Clarified the test units and Video-MME frame counts. The first build overran the page limit. Tightened the coverage prose and checked pages 4, 6 and 9 after rebuilding. Main text ends on page 9 of 13. No publication.
