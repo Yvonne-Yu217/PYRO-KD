@@ -4,17 +4,14 @@ This English development excerpt checks model loading, auto-language metadata,
 and word timestamp mechanics; it does not validate non-English ASR accuracy.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.utils.media import load_manifest,cache_is_current
 from src.utils.audio_features import load_current_features,resolve_audio_path
 from src.utils.speech_features import transcribe_gated
-
-
-def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def main():

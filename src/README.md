@@ -9,7 +9,6 @@
 5. **MLLM generation** (`generation/`) — Prompt builders (P0/P1 AD and label-free QA), provenance and exemplar checks, resumable JSONL output/recovery, and model backends (`hf_vlm`, `qwen_omni`, `openai`, `gemini`, `echo`).
 6. **Evaluation & statistics** (`evaluation/`) — Temporal P/R/F1 matching, semantic metrics (BERTScore, sentence cosine, OpenCLIP text cosine), rendered TTS speech-overlap diagnostics, LLM-judge rubrics, QA scoring, and paired bootstrap/significance tests.
 7. **Experiment orchestration** (`experiments/`) — TOML config loading, `5 × 2 × 2` core matrix and ablation definitions, dev-only weight tuning, stage runners, and CSV/Markdown/SVG reporting.
-8. **Placeholder packages** (`networks/`, top-level `main.py`) — Empty package/entrypoint stubs.
 
 ---
 
@@ -18,7 +17,6 @@
 | File | Role |
 | --- | --- |
 | [`__init__.py`](__init__.py) | Package marker for `src` (empty). |
-| [`main.py`](main.py) | Empty top-level entrypoint stub. |
 
 ---
 
@@ -123,14 +121,6 @@ Handles AD and QA prompt construction, P1 professional exemplars, provenance and
 
 ---
 
-## `src/networks/`
-
-| File | Role |
-| --- | --- |
-| [`__init__.py`](networks/__init__.py) | Empty placeholder package for neural network modules. |
-
----
-
 ## `src/selection/`
 
 Implements the **moment-selection algorithms** and provides a single registry interface over all selectors and ablation variants.
@@ -168,3 +158,4 @@ Provides **media preprocessing, feature extraction/caching, cache validation, an
 | [`speech_features.py`](utils/speech_features.py) | Runs Whisper transcription restricted to VAD-positive speech windows with absolute word timestamps (`speech_windows`, `transcribe_gated`). |
 | [`visual_features.py`](utils/visual_features.py) | Computes, validates, and caches shot boundaries (PySceneDetect) and OpenCLIP frame embeddings/novelty curves (`novelty_curve`, `detect_shots`, `compute_visual_features`, `load_validated_features`). |
 | [`visual_selector.py`](utils/visual_selector.py) | Legacy/team visual selector (`VisualSelector`) using OpenCLIP frame embeddings to compute frame-to-frame visual novelty. |
+| [`hashing.py`](utils/hashing.py) | `sha256_file`: chunked SHA-256 of a file, shared by the scripts that record artifact provenance. |

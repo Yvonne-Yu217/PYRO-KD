@@ -1817,6 +1817,34 @@ the pip warnings, removed nothing, and prepared a fix pending approval to re-run
 into the overlay only. The agent's own check line failed on a missing folder, so
 Slurm reports FAILED; the home-folder condition was verified by hand afterwards.
 
+**Peer rating handoff (9 December):** Prajanya asked to prepare the 60-pair
+package. The agent found it already built (30 November) in a folder pg2963 cannot
+read, did not rebuild it (that would have given a rater the study key), ran the
+rating tool's tests, and wrote `docs/PEER_RATING_HANDOFF.md`. No ratings were
+read or created, and nothing was sent.
+
+**Low-risk repository cleanup (17 December):** Prajanya asked for an audit and
+cleanup without behavior changes. The agent removed 27 unused imports with ruff
+(src, scripts, tests), deleted the empty `src/main.py` and `src/networks/`
+package and their README entries, and wrote `ARCHITECTURE.md`. It left one unused
+`import torch` in `src/generation/backends.py` and everything under
+`hpc/revision15/` (recorded frozen-run drivers) unchanged on purpose. Tests in a
+scratch venv: 960 passed, 3 skipped, 9 errors before and after, the same nine
+`test_experiment_integration` errors caused by the Silero VAD loader failing with
+the newest torch. Not committed.
+
+**Shared SHA-256 helper (17 December):** Prajanya approved the medium-risk
+consolidation. The 17 near-identical `sha(path)` functions in `scripts/` now
+import one `sha256_file` from the new `src/utils/hashing.py` (chunked reads; the
+digest is identical to the old whole-file reads). The 4 copies in
+`hpc/revision15/` stay untouched because they are recorded drivers of the frozen
+runs. The module-level name `sha` is kept so the test that patches
+`build_long_qa_inputs.sha` still works. Verification: two new tests; full suite
+962 passed, 3 skipped, 9 errors (the same Silero/torch environment errors as
+before); every edited script runs `--help` from another directory. A first
+`ruff --fix` pass also removed `import torch` from `src/generation/backends.py`,
+which the agent restored. Not committed.
+
 ## 2026-12-21 — Initial local project review (Codex)
 
 Human request: review what is in the project and summarize it. Agent used local

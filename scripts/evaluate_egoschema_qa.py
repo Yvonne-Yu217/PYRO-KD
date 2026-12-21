@@ -5,15 +5,12 @@ No score is produced for an absent/empty prediction file. Partial coverage is
 reported explicitly and exits with status1 rather than claiming completion.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.evaluation.qa import score_qa
-
-
-def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main():

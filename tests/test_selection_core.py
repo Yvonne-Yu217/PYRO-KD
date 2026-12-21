@@ -5,7 +5,6 @@ real (never mocked): candidate generation, gap snapping, scoring, t_min, MMR,
 running-memory novelty and budget allocation.
 """
 
-import math
 import unittest
 
 import numpy as np

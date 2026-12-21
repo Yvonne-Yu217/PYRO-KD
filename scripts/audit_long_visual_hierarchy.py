@@ -2,18 +2,15 @@
 import argparse
 from bisect import bisect_right
 from dataclasses import asdict
-import hashlib
 import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.utils.hierarchical_budget import segment_video,event_densities,allocate_budget
 from src.utils.visual_features import load_validated_features,load_embeddings,VisualCueSelector
 from src.utils.media import load_manifest
 from src.utils.selection import k_for_duration
-
-
-def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main():

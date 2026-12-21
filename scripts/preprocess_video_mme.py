@@ -5,7 +5,6 @@ are reusable; raw MP4 hashes are checked before preprocessing. The report is
 checkpointed after each video and only complete when every frozen ID passes.
 """
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -13,15 +12,8 @@ import subprocess
 import sys
 import wave
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.utils.media import preprocess_video, cache_is_complete, cache_is_current
-
-
-def sha(path):
-    digest=hashlib.sha256()
-    with Path(path).open('rb') as handle:
-        for chunk in iter(lambda: handle.read(8*1024*1024), b''):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def validated_ids(config, audit, config_hash):

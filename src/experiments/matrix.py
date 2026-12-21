@@ -13,9 +13,8 @@ flagged as an oracle upper bound.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import json
-from typing import Any
 
 from src.experiments.config import ConfigError, get, stable_hash
 from src.selection.registry import resolve_spec

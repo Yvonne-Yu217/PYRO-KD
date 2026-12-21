@@ -6,14 +6,11 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
+from src.utils.hashing import sha256_file as sha
 from src.evaluation.event_detection import score_event_windows, metrics
 from src.utils.audio_features import resolve_audio_path
 from src.utils.media import load_manifest, cache_is_current
 from src.utils.event_features import EVENT_VERSION
-
-
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main():

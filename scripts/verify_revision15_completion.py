@@ -5,12 +5,12 @@ QA scoring artifacts are opened only after the whole dataset's raw coverage pass
 """
 import argparse
 from collections import Counter
-import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.generation.outputs import split_rows, is_success
 from src.experiments.config import load_config
 from src.experiments.matrix import core_generation_runs, ablation5_runs
@@ -18,9 +18,6 @@ from src.experiments.generation_stage import generations_path, moments_path
 from scripts.export_qa_paired_metrics import export_reports
 
 FORMAL_SHA = '09abb6c0512e5e97549ad4e66d3bae05a68c42c8'
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def read_rows(path):
     data = Path(path).read_bytes()

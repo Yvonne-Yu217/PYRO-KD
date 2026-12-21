@@ -5,16 +5,12 @@ predictions remain in the frozen denominator. No score is made for empty input.
 """
 import argparse
 from collections import defaultdict
-import hashlib
 import json
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.evaluation.qa import score_qa
-
-
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def score_long_qa(predictions, membership, answer_rows, videos):

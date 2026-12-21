@@ -1,5 +1,5 @@
 """Compare all three audio-context conditions using bound core references."""
-import argparse,hashlib,json,os,sys
+import argparse,json,os,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts.export_core_temporal_metrics import export_condition,strict_rows,sha

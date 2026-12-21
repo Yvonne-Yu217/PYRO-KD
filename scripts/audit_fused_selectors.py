@@ -1,22 +1,19 @@
 """Inspect untuned A/AV trigger/suppress selections on frozen development clips."""
 import argparse
 from dataclasses import asdict
-import hashlib
 import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import numpy as np
 from scripts.build_moments import load_targets
+from src.utils.hashing import sha256_file as sha
 from src.utils.audio_features import load_current_features,resolve_audio_path
 from src.utils.visual_features import load_validated_features,load_embeddings
 from src.utils.media import load_manifest,cache_is_current
 from src.utils.selection import k_for_duration
 from src.utils.fused_candidates import make_candidates
 from src.utils.placed_selection import select_placed
-
-
-def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main():

@@ -8,11 +8,11 @@ import argparse,hashlib,json,math,os,sys
 from dataclasses import asdict
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from src.utils.hashing import sha256_file as sha
 from src.evaluation.metrics import temporal_precision_recall_f1
 from src.generation.outputs import final_rows,is_success
 
 
-def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,allow_nan=False).encode()).hexdigest()
 def strict_rows(path):
     raw=Path(path).read_bytes()

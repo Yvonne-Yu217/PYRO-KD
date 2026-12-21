@@ -8,10 +8,10 @@
   "overfull_boxes": 0,
   "undefined_references": 0,
   "visual_inspection": [
-    "pages 5 to 6 revised test results text"
+    "page 1 after the 16 December writing-rule revision"
   ],
-  "main_tex_sha256": "9c602a3d1ab60077c7e36303ea0eaa9178a35f95d314dce0596eac9f82e26ac0",
-  "pdf_sha256": "9bf2b322d096244565bac27a3291588f3751b8eed9ee14bd064ccf3d7914988f",
+  "main_tex_sha256": "028f2eab31af5c234aa47bb5bcffcf0c6bce2f27ebcc6eff9bf8733bb7cb5afe",
+  "pdf_sha256": "2282a47b2877ec5974013a16019a2b52940fc249f86db1f8029d5d372599ac07",
   "no_new_software_installation": false,
   "source_sha256": {
     "docs/results/reframed-formal-core/core-results.json": "b840ee38c996f34653f971d1b4c39a8eedc39460c356124eede1266569b3b1c6",
@@ -19,7 +19,7 @@
     "docs/results/reframed-ablation5-temporal/contrasts.json": "80239f8bcffe1360af413ee5e0d62fb9881a7c9dbf3c05573b3470079209d8a4",
     "docs/results/reframed-formal-gap-utilization/measured-gap-utilization.json": "191c187a3028fb689eea9897e9b9f9663ce77c1b3592614a3346e647649ffda6",
     "docs/results/reframed-audio-cue-diagnostics/audio-cue-diagnostics.json": "35956dc1120515870af06b774ab27ac9d6da3ba55e0c83b18c4031c4abf215bc",
-    "docs/report/main.tex": "9c602a3d1ab60077c7e36303ea0eaa9178a35f95d314dce0596eac9f82e26ac0",
+    "docs/report/main.tex": "028f2eab31af5c234aa47bb5bcffcf0c6bce2f27ebcc6eff9bf8733bb7cb5afe",
     "docs/report/formal_core_table.tex": "57cc482daef60b9e62eaecc4f1af7efc01c66c76fbb37739ea53b865df0e0a26",
     "docs/report/dev_table.tex": "4888409bb45d91993baae17342171e7480657054c42fad5c8d0aa7fdfb9731ca",
     "docs/report/selector_table.tex": "af1c8178bd68cf727f4b255e9f03af289a958e7cbdcf31a801419d62d6472e3c",
@@ -33,7 +33,11 @@
     "docs/verification/final-test-results.json": "707742f44cb17f7b65a346af13f33518b969102820411b04bd8b759976fb3373",
     "docs/verification/revision15-completion.json": "1369be50792ab255c075cd669efc17b4a6dbaa4d7bdd364d19d631b6f0ffc92c",
     "docs/verification/reproduction.json": "870eae4e769bc7db94c0bca1b9345310f697b27038e7fcc26b429294fb0b8689",
-    "docs/report/ego_qa_table.tex": "a25f784e3c29fe9faebf08b95d8257d5177347819b0a18e1f5f3e4575a29c280"
+    "docs/report/ego_qa_table.tex": "a25f784e3c29fe9faebf08b95d8257d5177347819b0a18e1f5f3e4575a29c280",
+    "docs/results/av-gap-fit-dev/av_gap_fit_check.json": "2f531b4913502d90db96c57e23e47a6640965fb27ab062b2fce88ce55db8c941",
+    "docs/results/av-gap-fit-dev/captions/summary.json": "06218f876c24089592be81c76ee9dd7f4fc0ebde12e4246e982dcefca24e75db",
+    "docs/results/av-headroom-tuning-dev/tuning_AV.json": "f119b0dc1b0a477759c5d6ad03b58e383c0e231d0b387c725d08b472eb0f2b6f"
   },
-  "note": "Rebuilt 2026-12-04 after correcting overstated claims. Not built with the container pdflatex."
+  "note": "Rebuilt 2026-12-16 with tectonic after adding a drafted team-contributions subsection to the appendix. The body ends on page 9 and references start at the top of page 10. Only pages 1, 2 and 9 were inspected visually. Not built with the container pdflatex.",
+  "pages": 13
 }

@@ -10,7 +10,6 @@ import numpy as np
 from src.datasets.mtg_ad import parse_row
 from src.evaluation.stats import bootstrap_mean_ci, paired_bootstrap_diff
 from src.utils import cache_checks as cc
-from src.utils import visual_features as vf
 from src.utils.selection import oracle_timestamps
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))

@@ -1,6 +1,5 @@
 """Rebuild local tables/plots from completion-verified cached metrics, not inference."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -8,12 +7,9 @@ import sys
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(REPO))
+from src.utils.hashing import sha256_file as sha
 RESULTS = Path('/scratch/yy5919/pyro-resume-results')
 DERIVED = Path('/scratch/yy5919/pyro-kd-derived')
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def completion_gate(path):
