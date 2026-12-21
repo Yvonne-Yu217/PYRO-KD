@@ -545,14 +545,10 @@ A moment with room for at least 12 words before the next speech fell within two 
 The original prompt study also tested whether sounds should raise or lower priority. Raising it gave a 0.024 F1 advantage (95\% interval [$-0.020$, 0.066]). Using speech cues or non-speech sounds alone changed A's F1 by at most 0.011. All 16 exploratory ablation contrasts had Holm-adjusted $p=1.0$.
 
 \section{Agent log}\label{sec:agentlog}
-For the course's Agent Track~\cite{course}, we document how the team used AI agents and how we caught and corrected errors. The repository~\cite{repo} contains the chronological log and links to the code and artifacts for each run. Individual contributions are listed in Section~\ref{sec:contrib}.
+The repository~\cite{repo} contains the full Agent Track~\cite{course} log, code, and experiment records.
 
 \subsection{Division of work and tools}
-For this report, Codex drew the model comparison from the recorded experiment matrix, edited the manuscript, and checked the page count in the compiled PDF.
-
-The team set the research goals and authorized local model runs, and agents did most of the implementation and execution. Agents audited the repository and the cluster scheduler, integrated fixes in isolated copies of the repository, checked datasets, adapted cached features, wrote and ran tests, scheduled inference, and assembled metric reports.
-
-Agents used Python and shell scripts, Git and GitHub, Slurm, read-only Singularity containers, PyTorch, Transformers, and pytest. They ran cached models on the cluster and used CPU tools for plotting and speech synthesis. Several worked in parallel on inputs, audits and statistics. Each agent wrote to separate files. A shared lock controlled GPU access, and agents kept the code fixed while jobs ran.
+The team designed the experiments and approved local model runs. Agents handled most implementation and execution, including data checks, feature reuse, testing, inference, and scoring. They used Python, PyTorch, Transformers, pytest, Git, and Slurm. Each job used fixed code and separate outputs. Codex compiled the four-model results from the experiment records, edited the report, and checked the PDF.
 
 \subsection{Team contributions}\label{sec:contrib}
 This summary draws on the team's account of the work, the repository history, and the experiment logs.
@@ -567,49 +563,29 @@ This summary draws on the team's account of the work, the repository history, an
 
 \textbf{Daksh Shah} started the repository, wrote the first frame-selection script, and implemented the MTG-AD download and preprocessing steps. He developed the AV settings for fill exclusion, headroom penalties, and temporal diversity.
 
-\subsection{Where agents and integrations failed}
-Agents made and fixed the errors below. The fixes apply to later runs unless the text says otherwise.
+\subsection{Errors and corrections}
+\setlength{\parskip}{5pt}
+\textbf{Counting failed captions.} The first report showed no word-budget violations. The runner had flagged overlong captions as failures, and the scoring script then excluded failures from the calculation. When we counted every complete development caption, we found 84 violations among 789 outputs. We recorded truncated captions separately because their final length was unknown.
 
-\textbf{Overstated claims in an earlier draft.} Reviewers found that the draft conflated cue choice with gap use, omitted zero-budget moments, misstated when we fixed the analysis plan, and drew an unsupported conclusion about pauses. We corrected the text without changing the tables or rerunning inference.
+\textbf{Missing videos.} An early evaluation counted only videos with outputs. We changed the scorer to check each identifier against the expected split and report missing videos, unexpected identifiers, and clips with no valid description. This let us distinguish an interrupted run from a clip with no usable pause.
 
-\textbf{Stale output reuse.} The early experiment runner could reuse outputs after a configuration change. It now ties each output to its source files, configuration, split membership, and P1 examples, and rejects older outputs that lack a matching identity. Tests cover changed inputs and safe reuse.
+\textbf{Audio features.} The cluster stored features in a different format from the one our code expected. An adapter let us reuse the cached speech, sound, and onset features and trace them back to their sources. All A and AV results used these cached speech cues. The separate speech module in the repository uses a longer phrase list and additional filtering, so running it would change the inputs.
 
-\textbf{Missing videos in denominators.} Early evaluations could overstate performance by counting only videos with outputs. Evaluation now reports the expected set, missing and unexpected identifiers, and clips with no output. Text similarity is still limited to matched descriptions (Section~\ref{sec:metrics}).
+\textbf{Missing cues.} A gap-fit check returned plausible scores even though the selector had run without audio cues. We caught the error when we tried to reproduce the recorded AV score. The check now rejects any selection whose status differs from \texttt{ok}. The weight-tuning code still accepts degraded selections, so we checked its baseline against the recorded score separately.
 
-\textbf{API ledger and interrupted outputs.} A relative path to the API spending ledger could point to different files from different working directories, so the path is now absolute. Recovery of an interrupted output file now accepts only an incomplete final line, backs up the original file, and repairs it atomically. Damage elsewhere in the file stops the run.
+\textbf{Speech boundaries.} The cluster installed Silero VAD 6.3 for the selector comparison. The earlier prompt study had used 6.2.3. On one development clip, the two versions agreed on only 41\% of detected speech. Running 6.2.3 on the original audio reproduced the earlier boundaries on all ten development clips. We kept the selector comparison because all selectors in that study used the same features, and we report comparisons within each study.
 
-\textbf{Mismatched cache formats.} The cluster stored audio features in a different format from the one the new code expected. An adapter let us reuse the cached speech, sound, and onset features while preserving their provenance. All \Acue{} and AV results used speech cues from this cache. The repository's own speech-cue module, which adds window, threshold and peak-picking steps and matches a longer phrase list, was not run for these results. Failing tests exposed mismatches between the prompt, timeline, and question-answering interfaces, and agents fixed them before scaling up.
+\newpage
+\textbf{Long-video controls.} An audit before scoring revealed that the queue lacked runs without audio timelines for A and AV. We added 72 requests using the same frames, timestamps, questions, and answer options as the corresponding timeline runs. This expanded the comparison family from nine to thirteen tests. A separate check showed that some videos had too few pauses to fill the frame budget. We kept the shorter inputs and treated the comparison across selectors as exploratory.
 
-\textbf{Omni invocation.} The installed Qwen2.5-Omni wrapper did not support the expected way of generating text. The backend now disables speech output and calls the text component directly. A test with real audio confirmed this route before the ablation.
+\textbf{Restarting interrupted runs.} The runner could reuse stale predictions after a configuration change. It now checks the source files, settings, split membership, and prompt examples before reusing an output. If a run stops partway through the last line of a file, the recovery code backs up the file and repairs that line. Damage earlier in the file stops the run.
 
-\textbf{Budget denominator.} Descriptions over their word budget were flagged as errors and then dropped from the budget statistic, so the reported over-budget rate appeared to be zero. The corrected statistic counts every complete description, keeps truncated and failed ones as unknown, and reports missing outputs separately. Recomputing the development results recovered 84 violations among 789 complete descriptions.
+\textbf{Speech synthesis and overlap.} A job measuring overlap stopped after its first condition because it read the development cache instead of the test cache. We corrected the path and reused the synthesized audio. A later review found that videos with no valid captions contributed zero to mean overlap. We corrected the calculation for subsequent runs and kept the published results tied to their original code.
 
-\textbf{Cache validation.} The first EgoSchema feature job checked a result record that lacked the embedding path, and it reported failure after it had already written usable caches. The job now reloads the published records and checks arrays, frame paths, and hashes before reusing outputs.
+\textbf{Review of the manuscript.} An earlier draft attributed the advantage of A over V to audio cues alone. Reviewers pointed out that A also moves events into pauses. We revised the interpretation, restored the counts of moments with no room for narration, and clarified which comparisons we chose after seeing the results.
 
-\textbf{Wrong speech-synthesis cache.} A job that measured speech overlap read the development cache when it needed the test cache, and it failed after the first condition. Agents corrected the path and reused the audio already synthesized. The inference code did not change.
+\subsection{Verification}
+Before scaling up, we ran short GPU trials on real development clips. We checked that Qwen2.5-Omni could generate text from audio and that long-video inputs of 612 and 1,012 frames fit in memory. After rebuilding the audio feature adapter, we regenerated 16 development captions. All 16 matched the earlier outputs word for word.
 
-\textbf{Frame budget.} We requested the same number of moments for each selector, but some videos had too few usable gaps. We kept the shorter inputs and treated the comparison as exploratory.
-
-\textbf{Missing timeline controls.} An audit of the first long-video queue found that \Acue{} and AV lacked conditions without a timeline. Before scoring, we expanded the queue from eight to ten conditions, adding 72 requests with the same frames, times, questions, and options as their timeline counterparts. The comparison family grew from nine to thirteen comparisons. This change completed the experiment and did not depend on results.
-
-\textbf{Review after the frozen runs (27--30 November).} Resuming a run could retry deterministic failures, such as an overlong caption at temperature zero. Unrelated edits could block a restart, missing cues could silently remove a timeline, and one failed embedding could halt a batch. We also found that the overlap estimate counted videos without valid descriptions as having zero overlap. The corrected code excludes those videos from the mean.
-
-The API backend now counts refused, filtered, and empty replies as failures. No paid calls were made. We fixed the rating summary to include scores from 1 to 5 and restored a log entry lost during a merge. These fixes apply to later runs. We did not rerun the published experiments.
-
-\textbf{Unpinned speech detector (5 December).} The cluster setup script installed Silero VAD 6.3 even though the project specified 6.2.3. As a result, the selector comparison used different speech boundaries from the earlier tests. On one development clip the two versions agreed on only 41\% of detected speech. Running 6.2.3 on the earlier audio reproduced its speech intervals exactly on all ten development clips. The selector comparison was not repeated, because every selector in it used the same features.
-
-\textbf{Degraded selections accepted (7 December).} A first run of the gap-fit selection check accepted selections made without audio cues and printed plausible numbers because it did not treat their \texttt{degraded} status as an error. Comparing the frozen AV score with its recorded value exposed the problem, and the check now fails on any status other than \texttt{ok}. The weight-tuning code still accepts degraded selections, so there we relied on the same comparison.
-
-\textbf{Unreadable cue file (7 December).} The cache bridge had recorded the absolute path of a cue file in a private home folder, so another account's runs rejected the cues as stale. A copy of that file and a mirrored bridge fixed the check. The bridge script now keeps copies of its sources in its own output folder. Existing bridges are unchanged.
-
-\textbf{Setup script (8--9 December).} The cluster setup script did not run at all because an apostrophe in a comment ended its quoted container command. After we fixed that, a test run showed that conda and pip had ignored the new Python environment and used the one already active in the shell. The test wrote 15 packages into the user's Python 3.9 user folder before we noticed, and we removed nothing. The script now names its target environment and interpreter and blocks user-folder installs. A second run confirmed the fix, although the scheduler marks it failed because of an error in our own test wrapper.
-
-\textbf{Smoke test (8 December).} A later smoke test rebuilt the bridge and regenerated 16 development descriptions. All 16 matched the earlier run word for word.
-
-\subsection{Verification evidence}
-The frozen inference source passed 817 tests, with three skipped and 5,974 subtests. Focused tests also covered budget denominators, output recovery, coverage, identity checks, question-answering errors, and cache validation. We did short GPU trial runs on real development data before the full development run and the evaluation of synthesized speech at 1.2 times speed. Long-video memory tests confirmed that 612 and 1,012 frames fit, without checking answers.
-
-The later reporting branch passed 847 tests, with three skipped and 5,974 subtests. That branch added reporting checks without changing the frozen inference source. After the review fixes, 900 tests passed on the main branch (30 November, macOS CPU). On 8 December the full suite passed 968 tests with three skipped, before the setup-script fix. The shell-script checks added since then passed on their own, and we did not rerun the full suite.
-
-We verified prediction counts, unique identifiers, source hashes, frozen splits, and evaluation denominators. We counted failures separately from cases with no usable gap. GPU logs and Slurm records confirmed that the jobs ran. These checks establish which inputs and outputs we evaluated. The interpretation of the results depends on the study design and the limitations discussed in the main text.
+The frozen inference code passed 817 tests with three skipped. The reporting branch passed 847 tests with three skipped. These checks covered output recovery, cache reuse, word budgets, and missing predictions. We also reconciled prediction counts and identifiers with the frozen splits, checked source hashes, and used Slurm records and GPU logs to confirm which jobs ran.
 \end{document}

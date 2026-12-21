@@ -1984,3 +1984,7 @@ Rishabh requested definitions of A+ and AV+ in both Table 6 and Figure 4. Codex 
 Rishabh requested a direct comparison of the two timing rules. Codex checked the T00 and T11 definitions in MATRIX.md, grouped Table 6 by cue type and clarified both timing rules in Table 6 and Figure 4. Rebuilt with pdfLaTeX and inspected page 8 with pdftoppm. Local review copy.
 
 Rishabh requested a shorter middle and fuller conclusion. Codex moved secondary selector analyses into A.6, condensed results and discussion and connected the conclusion to the opening example. Rebalanced columns after an initial overflow. Verified table rows against HEAD and inspected rendered pages after pdfLaTeX builds. Main text ends on page 9. Local review copy.
+
+Rishabh requested a shorter, undated Agent log in the paper. Codex condensed Appendix B, checked that team credits were preserved verbatim and inspected pages 12 and 13 with pdftoppm after rebuilding with pdfLaTeX. The local PDF has 13 pages.
+
+Rishabh found the first abridgment too short. Codex restored concrete failure cases, fixes and verification evidence in the undated appendix, verified credits against Git HEAD and checked the rebuilt page 13 with pdftoppm.
