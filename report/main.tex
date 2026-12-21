@@ -137,16 +137,14 @@ O & 0.839 [0.784, 0.891] & 1.000 & 0.750 & 0.692 [0.591, 0.780] \\
 \caption{Placement on the original 30 REFRAMED clips with P0. Bold marks the highest non-oracle F1 in each column ($\uparrow$ higher is better). AV settings were informed by these clips. The oracle O uses professional start times. After generation, only valid captions can match a reference.}\label{tab:second}
 \end{table*}
 
-Giving less weight to events audible on the soundtrack had little effect on placement F1. Flat \AVsr{} and flat \Vsr{} both scored 0.465 (95\% interval of the difference [$-0.014$, 0.013], Holm-adjusted $p=0.813$). Hierarchical \AVsr{} scored 0.021 below the flat version ([$-0.056$, 0.012], $p=0.382$), and flat \AVsr{} scored 0.052 below AV ([$-0.103$, 0.000], $p=0.297$). \Vsr{} scored well above V (0.465 against 0.367), though \Vsr{} also moves its moments into speech-free gaps and V does not.
+Flat \AVsr{} and \Vsr{} both scored 0.465 F1. None of the three planned comparisons showed a significant difference in placement F1 (Appendix~\ref{sec:residualchecks}).
 
 The descriptions differed in how often they mentioned a sound source. Averaged over clips, 4.7\% of flat \AVsr{} descriptions named something the detector heard nearby, compared with 6.5\% for flat \Vsr{} and 7.5\% for AV. The measure is partly circular, since it uses the same detector and concept list as \AVsr{}.
 
-Why did flat \AVsr{} trail AV in placement precision? A follow-up analysis pointed to pause length. A moment with room for at least 12 words before the next speech fell within two seconds of a professional start 51 to 61\% of the time, whichever selector had chosen it. \Acue{} and AV put 84\% of their moments in such pauses and flat \AVsr{} only 71\%. Giving \AVsr{} the same mix of pauses as AV would close about 60\% of the precision gap between them. AV placed 77\% of its moments within two seconds of a moment chosen by \Acue{}.
-
-The earlier study also tested whether sounds should raise or lower priority. Raising it gave a 0.024 F1 advantage (95\% interval [$-0.020$, 0.066]). Using speech cues or non-speech sounds alone changed A's F1 by at most 0.011. All 16 exploratory ablation contrasts had Holm-adjusted $p=1.0$.
+Pause length helped explain why flat \AVsr{} trailed AV. Only 71\% of its choices left room for at least 12 words, compared with 84\% for AV. A follow-up analysis estimated that matching the two distributions would close about 60\% of the precision gap.
 
 \subsection{Does vision help across models?}\label{sec:sweep}
-We evaluated both REFRAMED splits and MTG-AD. We froze seven sets of timestamps and used each with four captioners under P0 (Table~\ref{tab:sweep}). Here A and AV denote \texttt{A\_cue} and \texttt{AV\_v2}. The primary outcome was macro-averaged placement F1 before generation. After generation, only valid descriptions could match a reference. Neither measure scores the quality of the prose.
+We paired seven fixed timing policies with four captioners under P0 (Table~\ref{tab:sweep}). Our primary measure was macro-averaged placement F1 before generation. After generation, only valid captions could match a reference.
 
 \begin{table*}[t]
 \centering\small
@@ -183,7 +181,7 @@ MTG-AD & Selection only & 0.210 & 0.424 & 0.450 & 0.473 & \textbf{0.483} & 0.429
 
 Generation scores use the full sets, including clips without usable inputs. Missing features limited the selector comparison to clips all methods could score. This left all 61 Split~1 clips, 174 Split~2 clips from 90 films, and 99 of 101 MTG-AD videos.
 
-At the one-second delay, AV scored higher than A on MTG-AD and Split~2 with all four captioners. On Split~1, the direction depended on the model (Table~\ref{tab:sweep}). Figure~\ref{fig:paired} separates the effect of changing selectors from the effect of changing timing.
+At the one-second delay, AV led A across all four models on MTG-AD and Split~2. On Split~1, two models favored each selector (Table~\ref{tab:sweep}).
 
 \begin{figure*}[t]
 \centering
@@ -191,7 +189,7 @@ At the one-second delay, AV scored higher than A on MTG-AD and Split~2 with all 
 \caption{Change in selection F1 before generation. Points to the right of zero favor the first method in the row. Bars show pointwise 95\% bootstrap intervals by movie for REFRAMED and by video for MTG-AD. Filled points mark Holm-adjusted $p<0.05$ across four paired tests per dataset. Estimates use unrounded scores.}\label{fig:paired}
 \end{figure*}
 
-\textbf{Timing before generation.} At the one-second delay, AV gained 0.034 over A on MTG-AD (95\% video bootstrap interval [0.014, 0.054], Holm-adjusted $p=0.009$). On Split~2, the difference was 0.016 [0.000, 0.033] ($p=0.116$), and on Split~1, it was 0.000 [$-0.024$, 0.025] ($p=0.857$). REFRAMED intervals cluster clips by movie. We adjusted four paired Wilcoxon comparisons within each set. The delay raised both selectors' point estimates on all three sets. Only AV on Split~1 ($+0.019$, $p=0.045$) and A on MTG-AD ($+0.025$, $p=0.003$) survived correction for the delay contrasts. Pause-first trailed A on every set.
+\textbf{Timing before generation.} At the one-second delay, AV gained 0.034 over A on MTG-AD (95\% video bootstrap interval [0.014, 0.054], Holm-adjusted $p=0.009$). On Split~2, the difference was 0.016 [0.000, 0.033] ($p=0.116$), and on Split~1, it was 0.000 [$-0.024$, 0.025] ($p=0.857$). Figure~\ref{fig:paired} shows all four contrasts per dataset. The delay raised both selectors' point estimates on all three sets. Only AV on Split~1 ($+0.019$, $p=0.045$) and A on MTG-AD ($+0.025$, $p=0.003$) survived correction for the delay contrasts. Pause-first trailed A on every set.
 
 \textbf{Timing after generation.} On Split~1, the one-second A and AV scores differed by at most 0.007 F1, but the effect of waiting varied by model. For A, the delay increased word-budget violations from 24 to 43 for Qwen2.5. Its F1 fell from 0.439 to 0.429. Qwen3-VL-8B exceeded the budget 21 times, up from nine, but still gained 0.022 F1. These model comparisons are descriptive.
 
@@ -200,7 +198,7 @@ At the one-second delay, AV scored higher than A on MTG-AD and Split~2 with all 
 \textbf{Isolating visual novelty.} AV also penalizes short gaps and spreads moments across the video. We kept both features and removed the visual signal. On the tuning sets, vision accounted for most of the improvement over A (Table~\ref{tab:vision}). The REFRAMED result varied within the tuning pool. The gain was 0.021 on training clips but only 0.004 on validation clips, with a 95\% interval of [$-0.015$, 0.024]. We ran this diagnostic after reading the test results and did not use it to change the selector.
 
 \begin{table}[!t]
-\centering\small
+\centering\renewcommand{\arraystretch}{1.25}\small
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Contrast & MTG-AD & REFRAMED\\
@@ -213,16 +211,15 @@ AV without vision minus A & $+0.005$ & $-0.003$\\
 \caption{Exploratory change in placement F1 at the one-second delay on 93 MTG-AD videos and 266 REFRAMED tuning clips. The 95\% bootstrap intervals for the second row were [0.008, 0.048] and [0.004, 0.028], respectively.}\label{tab:vision}
 \end{table}
 
-
 \subsection{Caption coverage and failures}
-Why did some gains disappear after generation? On the original 30 clips, we tracked each requested moment from selection through speech synthesis under both prompts.
+On the original 30 clips, the largest loss occurred before the model wrote a word.
 
-Across ten conditions, selectors chose 3,820 of 3,880 requested moments. At 422 of those moments, there was too little time for even one word. Under each prompt, U lost 105 of 388 moments, V lost 83 and O lost 23. A and AV lost none at this step because they already required a usable gap.
+Across both prompts, selectors returned 3,820 of 3,880 requested moments. Of these, 422 left no room for narration. Under each prompt, U lost 105 moments, V lost 83 and O lost 23. A and AV avoided this problem by requiring a usable gap.
 
 Of 3,398 model inputs, 256 yielded descriptions over budget and 34 hit the token limit. We synthesized the remaining 3,108 descriptions. Of these, 3,024 fit their individual gaps (Table~\ref{tab:formal} and Figure~\ref{fig:formalcoverage}).
 
 \begin{table*}[t]
-\centering\small\renewcommand{\arraystretch}{1.13}
+\centering\small\renewcommand{\arraystretch}{1.35}
 \begin{tabular}{llrrrrrr}
 \toprule Selector & Prompt & Valid/input & Failed $\downarrow$ & F1 $\uparrow$ & BERT & TTS fit/rendered & Zero-output clips $\downarrow$ \\
 \midrule
@@ -239,20 +236,20 @@ O & P1 & 318/343 & 25 & 0.696 & 0.864 & 311/318 & 2 \\
 \caption{Test results by prompt, 30 clips per row. Bold marks the best non-oracle F1 shown for each prompt. Valid/input counts valid descriptions among model inputs. F1 is placement F1 with failures counted. BERT is BERTScore on matched descriptions only. TTS fit/rendered counts synthesized descriptions that fit their own gap. It does not account for overlap between descriptions. Zero-output clips have no valid description. O is an upper bound.}\label{tab:formal}
 \end{table*}
 
-\begin{figure}[!t]
-\centering\includegraphics[width=0.9\columnwidth]{figures/coverage.pdf}
+Under both prompts, \Acue{} led V (Holm-adjusted $p=0.0332$ each). It also led U under P1 ($p=0.0332$) and narrowly missed significance under P0 ($p=0.0508$). Four of 17 comparisons survived correction. None of the five prompt comparisons did (all $p=1.0$).
+\newpage
+\begin{figure}[!h]
+\centering\includegraphics[width=0.92\columnwidth]{figures/coverage.pdf}
 \caption{Test coverage over the ten Qwen conditions. Each stage keeps the failures of the stage before it in its denominator.}\label{fig:formalcoverage}
 \end{figure}
 
-Selector \Acue{} led U and V under both prompts. Under P0, placement F1 was 0.521 for \Acue{}, 0.351 for V and 0.275 for U. Of the 17 comparisons we declared, four remained significant after Holm correction. \Acue{} outperformed V under both prompts and U under P1 (adjusted $p=0.0332$ for each comparison). The comparison of \Acue{} against U under P0 had adjusted $p=0.0508$. All five comparisons of P1 against P0 had adjusted $p=1.0$.
-
 \subsection{Audio context in the prompt}
-Could a model use the soundtrack to write a description that fit? We varied the audio context while keeping all 384 \Acue{}/P0 moments fixed. Qwen produced 349 valid descriptions without audio context and 372 with a text timeline. Of these, 345 and 370 fit their gaps, respectively. Placement F1 rose from 0.469 to 0.521 (paired difference 0.0519, 95\% interval [0.0107, 0.1189], Holm-adjusted $p=0.0410$).
+With all 384 \Acue{}/P0 timestamps fixed, giving Qwen a text timeline of nearby speech and sounds raised the number of valid captions from 349 to 372. Of these, 345 and 370 fit their gaps, respectively. Placement F1 rose from 0.469 to 0.521 (paired difference 0.0519, 95\% interval [0.0107, 0.1189], Holm-adjusted $p=0.0410$).
 
-Since the timestamps were fixed, the gain reflects which captions met the output constraints.
+The timing policy was identical in both runs. The improvement therefore came from the captions that met the output constraints.
 
-Qwen2.5-Omni received the waveform directly. It produced 326 valid descriptions, of which 324 fit, and scored 0.465 F1. Neither comparison with Omni was significant (adjusted $p=0.7344$ against no context and $p=0.0625$ against the timeline). BERTScore was 0.860 without context, 0.867 with the timeline, and 0.871 with Omni. The last comparison changes both the model and the input.
-
+Qwen2.5-Omni heard the waveform directly. It produced 326 valid descriptions, 324 of which fit (F1 0.465). Neither contrast was significant (adjusted $p=0.7344$ against no context and $p=0.0625$ against the timeline). BERTScore was 0.860 without context, 0.867 with the timeline and 0.871 with Omni. The Omni comparison changes both the model and the input.
+\newpage
 \subsection{Use of speech-free gaps}\label{sec:gapuse}
 Across the 30 clips, VAD and Whisper identified 3,739.112 seconds without speech. Descriptions filled 54.56\% of that time under \Acue{}/P0 and 61.46\% under \Acue{}/P1. Even with so much time unused, descriptions often played over one another. Under \Acue{}/P0 with a timeline, 370 descriptions fit individually, yet self-overlap reached 729.971 seconds. Across all ten conditions, it totaled 7,651.939 seconds.
 
@@ -263,11 +260,10 @@ A pause may be a good time to narrate a scene even when the evidence needed to a
 
 Neither the audio timeline nor the choice of selector changed long-video accuracy significantly (Table~\ref{tab:longqa}). Every condition in the table produced 36 valid answers. The conditions without a timeline used exactly the same frames as the matching conditions with one.
 
-\newpage
 Adding a timeline took \Acue{} from 21 to 20 correct answers, a paired difference of $-0.0278$ (95\% interval [$-0.1389$, 0.0833]). All 13 comparisons we declared had Holm-adjusted $p=1.0$. The intervals are about 0.2 wide, so this subset cannot rule out a benefit.
-
+\newpage
 \begin{table}[!h]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\centering\footnotesize\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrl@{}}
 \toprule Condition & Correct/36 & Accuracy $\uparrow$ & 95\% CI \\
 \midrule
@@ -339,8 +335,6 @@ Most of U's advantage came from medium videos, which accounted for 126 of the 16
 \end{tikzpicture}}
 \caption{Change in correct answers versus uniform sampling. A (audio) and AV (audio and video) stay as close to the event as the gap allows. A+ and AV+ aim for one second after the gap begins.}\label{fig:length}
 \end{figure}
-
-
 
 \newpage
 \subsection{Frames and captions on EgoSchema}
@@ -434,16 +428,15 @@ With 15 captions per video (about 110 words), accuracy reached 60.2\%, compared 
 \section{Discussion}
 The most common error was mistiming a description within a pause that A or AV had already found (Figure~\ref{fig:misses}). On MTG-AD alone, this accounted for 663 of 881 starts missed by both methods.
 
-How often did the two selectors get the timing right when they disagreed? On MTG-AD, 46.2\% of AV-only picks matched professional starts, compared with 36.2\% of A-only picks. The difference was 10.0 percentage points (95\% interval [4.5, 15.5]). On Split~1 and Split~2, both intervals included zero. On REFRAMED Split~1, even the grid points that A chose when it found no audio event matched professional starts 56.8\% of the time, compared with 35.1\% on MTG-AD. That difference may leave less room for vision to help on Split~1. We noticed it after examining the results, so it remains a hypothesis.
+On MTG-AD, 46.2\% of AV-only picks matched a professional start, compared with 36.2\% for A-only picks (difference 10.0 percentage points, 95\% interval [4.5, 15.5]). Both REFRAMED intervals included zero.
 
-The benefit of waiting depends on the captioning model. With A on Split~1, the delay raised generated F1 for Qwen3-VL-8B but lowered it for Qwen2.5. Even when each description fits its gap, two descriptions can still overlap.
+One possible explanation comes from the fallback timestamps A used when it detected no audio event. These matched professional starts 56.8\% of the time on Split~1 and 35.1\% on MTG-AD. A stronger fallback may leave less room for vision to help. We developed this hypothesis after examining the results.
 
-For question answering, the risk lies in what happens during speech. If a character hands over a key while talking, a sampler restricted to pauses may miss the handoff entirely.
 \section{Limitations}
 
-\textbf{Generalization.} The original 30 REFRAMED clips informed the AV design. Split~1 shares those ten movies. Split~2 covers different movies but comes from the training split. Clustering by movie accounts for dependence between clips, yet the range of films still limits generalization. The original long-video QA comparison likewise covers just 12 videos.
+\textbf{Generalization.} We refined AV on 30 REFRAMED clips. Split~1 shares those ten films, and Split~2 draws from the training partition. The original long-video study covered only 12 videos.
 
-\textbf{Attribution.} A, AV and the soundtrack-residual selectors differ from U and V in both the cues they use and the requirement to find speech-free gaps. Either choice could explain part of the difference in placement F1. The vision ablation in Table~\ref{tab:vision} isolates one component on tuning data only.
+\textbf{Attribution.} A, AV and the soundtrack-residual selectors also require speech-free gaps, so their lead over U and V cannot be attributed to cue choice alone. We isolated visual novelty only on tuning data (Table~\ref{tab:vision}).
 
 \textbf{Measurement.} We lack human labels for speech boundaries and sound events. A boundary error can change both the chosen timestamp and the word budget. This matters most for short pauses, where most budget failures occurred (Appendix~\ref{sec:p1}). The four-model comparison tests written length. Only the earlier prompt and audio-context studies measured spoken duration.
 
@@ -453,9 +446,11 @@ For question answering, the risk lies in what happens during speech. If a charac
 We would test whether adjusting the delay to each captioner's typical output length reduces overruns. We would also compare independent placement with joint scheduling~\cite{sterner2026} and ask blind and low-vision listeners which narration track made the action easier to follow.
 
 \section{Conclusion}
-Soundtrack cues helped locate pauses that professional describers used. On MTG-AD, vision helped refine the timing within those pauses across all four captioning models. Waiting a second often improved alignment but left less time to speak.
+For audio description, finding a pause was often easier than choosing when to speak within it. On MTG-AD, 94\% of the timestamps unique to AV fell in pauses the audio-only selector had already found. Vision helped place descriptions closer to professional starts there, and the gain persisted across four captioners. On REFRAMED Split~1, the two selectors tied before generation. On Split~2, AV had a smaller lead that did not reach significance.
 
-For video question answering, uniform sampling led both complete Video-MME runs. A pause can come too late to capture the action a question asks about.
+Waiting a second brought some descriptions closer to the reference but left less time to speak. A model that used too many words could lose that gain. Even two descriptions that fit individually could overlap when played together.
+
+For video questions, uniform sampling led both complete Video-MME runs. The car crash in our opening example illustrates the difference between the two tasks. A frame captured at impact might show who was driving. By the next pause, the camera may already have cut away. An audio description system could keep that earlier frame as evidence and wait for the pause to narrate it.
 
 \clearpage
 \begin{thebibliography}{99}\small
@@ -491,7 +486,7 @@ For video question answering, uniform sampling led both complete Video-MME runs.
 
 \clearpage
 \appendix
-\section{Development diagnostics}\label{sec:devdetails}
+\section{Supplementary analyses}\label{sec:devdetails}
 \subsection{Coverage}
 The selectors returned 1,008 of the 1,110 requested moments on the development clips (Figure~\ref{fig:devcoverage}). Of those, 804 left enough time for a description. The model reached its token limit on 15 inputs, leaving 789 complete descriptions. Of these, 84 exceeded the word budget (10.65\%). We excluded truncated descriptions from this rate because their final length is unknown. We synthesized the 705 valid descriptions and found that 688 fit their gaps.
 
@@ -542,6 +537,13 @@ Four frames from a development clip show men in a car, a plane releasing an obje
 Professional describers often wait several seconds before speaking. Using the speech boundaries from the selector comparison, we measured the delay from the end of speech to the start of narration. Half of the descriptions that followed speech began more than 6.3 seconds later, and 36\% began within two seconds. Of all professional starts, 7.5\% fall inside detected speech, where our gap-based selectors never place a moment.
 
 Sound-event onsets occurred about 1.3 times as often near professional AD starts as elsewhere. The detector found 121 music onsets in 27 clips and 28 impulsive-sound onsets, such as a door slam, in 12 clips. The ratios of onsets near AD starts to onsets elsewhere were 1.317 for music and 1.258 for impulsive sounds. Professional AD starts and timeline duration weight these ratios differently, so we cannot conclude that sounds cause descriptions. Only 8 of 548 professional AD starts fall where our model detects little audio change, and those 8 are not necessarily silent events. \Acue{} and AV matched none of them, while flat \Vsr{} reached an average recall of 0.750 and U 0.583. With so few starts, this is only a hint that audio-led selection misses quiet visual moments.
+\subsection{Additional selector comparisons}\label{sec:residualchecks}
+Giving less weight to events audible on the soundtrack had little effect on placement F1. Flat \AVsr{} and flat \Vsr{} both scored 0.465 (95\% interval of the difference [$-0.014$, 0.013], Holm-adjusted $p=0.813$). Hierarchical \AVsr{} scored 0.021 below the flat version ([$-0.056$, 0.012], $p=0.382$), and flat \AVsr{} scored 0.052 below AV ([$-0.103$, 0.000], $p=0.297$). \Vsr{} scored well above V (0.465 against 0.367), though \Vsr{} also moves its moments into speech-free gaps and V does not.
+
+A moment with room for at least 12 words before the next speech fell within two seconds of a professional start 51 to 61\% of the time, whichever selector had chosen it. \Acue{} and AV put 84\% of their moments in such pauses and flat \AVsr{} only 71\%. Giving \AVsr{} the same mix of pauses as AV would close about 60\% of the precision gap between them. AV placed 77\% of its moments within two seconds of a moment chosen by \Acue{}.
+
+The original prompt study also tested whether sounds should raise or lower priority. Raising it gave a 0.024 F1 advantage (95\% interval [$-0.020$, 0.066]). Using speech cues or non-speech sounds alone changed A's F1 by at most 0.011. All 16 exploratory ablation contrasts had Holm-adjusted $p=1.0$.
+
 \section{Agent log}\label{sec:agentlog}
 For the course's Agent Track~\cite{course}, we document how the team used AI agents and how we caught and corrected errors. The repository~\cite{repo} contains the chronological log and links to the code and artifacts for each run. Individual contributions are listed in Section~\ref{sec:contrib}.
 

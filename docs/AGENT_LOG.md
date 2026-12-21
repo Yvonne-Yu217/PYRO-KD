@@ -1954,3 +1954,5 @@ Rishabh flagged uneven spacing on pages 7 and 8. Codex balanced the page 7 colum
 Rishabh requested definitions of A+ and AV+ in both Table 6 and Figure 4. Codex clarified the target timing and modalities, rebuilt with pdfLaTeX and checked the page 8 rendering with pdftoppm. Conclusion on page 9. Local preview pending review.
 
 Rishabh requested a direct comparison of the two timing rules. Codex checked the T00 and T11 definitions in MATRIX.md, grouped Table 6 by cue type and clarified both timing rules in Table 6 and Figure 4. Rebuilt with pdfLaTeX and inspected page 8 with pdftoppm. Local review copy.
+
+Rishabh requested a shorter middle and fuller conclusion. Codex moved secondary selector analyses into A.6, condensed results and discussion and connected the conclusion to the opening example. Rebalanced columns after an initial overflow. Verified table rows against HEAD and inspected rendered pages after pdfLaTeX builds. Main text ends on page 9. Local review copy.
