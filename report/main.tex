@@ -563,8 +563,11 @@ This summary draws on the team's account of the work, the repository history, an
 
 \textbf{Daksh Shah} started the repository, wrote the first frame-selection script, and implemented the MTG-AD download and preprocessing steps. He developed the AV settings for fill exclusion, headroom penalties, and temporal diversity.
 
+\clearpage
 \subsection{Errors and corrections}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{7pt}
+\textbf{Review of the manuscript.} An earlier draft attributed the advantage of A over V to audio cues alone. Reviewers pointed out that A also moves events into pauses. We revised the interpretation, restored the counts of moments with no room for narration, and clarified which comparisons we chose after seeing the results.
+
 \textbf{Counting failed captions.} The first report showed no word-budget violations. The runner had flagged overlong captions as failures, and the scoring script then excluded failures from the calculation. When we counted every complete development caption, we found 84 violations among 789 outputs. We recorded truncated captions separately because their final length was unknown.
 
 \textbf{Missing videos.} An early evaluation counted only videos with outputs. We changed the scorer to check each identifier against the expected split and report missing videos, unexpected identifiers, and clips with no valid description. This let us distinguish an interrupted run from a clip with no usable pause.
@@ -582,10 +585,12 @@ This summary draws on the team's account of the work, the repository history, an
 
 \textbf{Speech synthesis and overlap.} A job measuring overlap stopped after its first condition because it read the development cache instead of the test cache. We corrected the path and reused the synthesized audio. A later review found that videos with no valid captions contributed zero to mean overlap. We corrected the calculation for subsequent runs and kept the published results tied to their original code.
 
-\textbf{Review of the manuscript.} An earlier draft attributed the advantage of A over V to audio cues alone. Reviewers pointed out that A also moves events into pauses. We revised the interpretation, restored the counts of moments with no room for narration, and clarified which comparisons we chose after seeing the results.
-
 \subsection{Verification}
-Before scaling up, we ran short GPU trials on real development clips. We checked that Qwen2.5-Omni could generate text from audio and that long-video inputs of 612 and 1,012 frames fit in memory. After rebuilding the audio feature adapter, we regenerated 16 development captions. All 16 matched the earlier outputs word for word.
+\textbf{Development trials.} Before scaling up, we ran short GPU trials on real development clips. We checked that Qwen2.5-Omni could generate text from audio and that long-video inputs of 612 and 1,012 frames fit in memory.
 
-The frozen inference code passed 817 tests with three skipped. The reporting branch passed 847 tests with three skipped. These checks covered output recovery, cache reuse, word budgets, and missing predictions. We also reconciled prediction counts and identifiers with the frozen splits, checked source hashes, and used Slurm records and GPU logs to confirm which jobs ran.
+After rebuilding the audio feature adapter, we regenerated 16 development captions. All 16 matched the earlier outputs word for word.
+
+\textbf{Tests and run records.} The frozen inference code passed 817 tests with three skipped. The reporting branch passed 847 tests with three skipped. These checks covered output recovery, cache reuse, word budgets, and missing predictions.
+
+We also reconciled prediction counts and identifiers with the frozen splits, checked source hashes, and used Slurm records and GPU logs to confirm which jobs ran.
 \end{document}

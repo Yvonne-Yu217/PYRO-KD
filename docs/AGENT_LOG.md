@@ -1988,3 +1988,5 @@ Rishabh requested a shorter middle and fuller conclusion. Codex moved secondary 
 Rishabh requested a shorter, undated Agent log in the paper. Codex condensed Appendix B, checked that team credits were preserved verbatim and inspected pages 12 and 13 with pdftoppm after rebuilding with pdfLaTeX. The local PDF has 13 pages.
 
 Rishabh found the first abridgment too short. Codex restored concrete failure cases, fixes and verification evidence in the undated appendix, verified credits against Git HEAD and checked the rebuilt page 13 with pdftoppm.
+
+Rishabh flagged page 13 spacing. Codex moved manuscript review to the start of B.3, grouped verification checks under two labels and balanced the columns. Inspected the rendered final page after pdfLaTeX compilation. The local review copy has 13 pages.
