@@ -1838,3 +1838,13 @@ with Git, summarized the recorded selector results from the sweep tracker,
 and moved the detailed commands to docs/PIPELINE_GUIDE.md using Python.
 All 13 local Markdown links resolved. The external yt-dlp link was excluded
 from local checks. No experiments ran or results changed.
+
+## 2026-12-21 — Current report import (Codex)
+
+Rishabh supplied the Overleaf draft and requested a branch import and sync.
+Compared the bundle with docs/report at aef166f. Preserved that earlier report.
+Copied the manuscript, diagram and two referenced figures into report/ with
+local figure paths. The supplied PDF had 11 pages. Rebuilt the preview from
+the supplied TeX (13 pages) with two pdfLaTeX passes after installing missing
+footmisc in the ignored build directory. No unresolved references. Python
+verified the four ZIP members byte for byte. No experiment changes.

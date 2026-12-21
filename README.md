@@ -2,6 +2,8 @@
 
 PYRO-KD studies **when to describe a video**. Given a fixed number of descriptions, we compare uniform sampling, visual cues, audio cues, and their combination against human narration times. Frozen vision-language models then write captions that must fit between lines of dialogue. We also test whether the selected frames help answer video questions.
 
+[Current report draft (PDF)](report/main.pdf) · [LaTeX source](report/main.tex)
+
 ## What the timing sweep found
 
 Starting one second into a dialogue pause improved timing on all three test sets. The combined selector had its largest advantage over audio alone on MTG-AD.
