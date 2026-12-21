@@ -222,7 +222,7 @@ Across ten conditions, selectors chose 3,820 of 3,880 requested moments. At 422 
 Of 3,398 model inputs, 256 yielded descriptions over budget and 34 hit the token limit. We synthesized the remaining 3,108 descriptions. Of these, 3,024 fit their individual gaps (Table~\ref{tab:formal} and Figure~\ref{fig:formalcoverage}).
 
 \begin{table*}[t]
-\centering\scriptsize
+\centering\small\renewcommand{\arraystretch}{1.13}
 \begin{tabular}{llrrrrrr}
 \toprule Selector & Prompt & Valid/input & Failed $\downarrow$ & F1 $\uparrow$ & BERT & TTS fit/rendered & Zero-output clips $\downarrow$ \\
 \midrule
@@ -247,7 +247,9 @@ O & P1 & 318/343 & 25 & 0.696 & 0.864 & 311/318 & 2 \\
 Selector \Acue{} led U and V under both prompts. Under P0, placement F1 was 0.521 for \Acue{}, 0.351 for V and 0.275 for U. Of the 17 comparisons we declared, four remained significant after Holm correction. \Acue{} outperformed V under both prompts and U under P1 (adjusted $p=0.0332$ for each comparison). The comparison of \Acue{} against U under P0 had adjusted $p=0.0508$. All five comparisons of P1 against P0 had adjusted $p=1.0$.
 
 \subsection{Audio context in the prompt}
-Could a model use the soundtrack to write a description that fit? We varied the audio context while keeping all 384 \Acue{}/P0 moments fixed. Qwen produced 349 valid descriptions without audio context and 372 with a text timeline. Of these, 345 and 370 fit their gaps, respectively. Placement F1 rose from 0.469 to 0.521 (paired difference 0.0519, 95\% interval [0.0107, 0.1189], Holm-adjusted $p=0.0410$). Since the timestamps stayed fixed, the gain reflects which descriptions met the output constraints.
+Could a model use the soundtrack to write a description that fit? We varied the audio context while keeping all 384 \Acue{}/P0 moments fixed. Qwen produced 349 valid descriptions without audio context and 372 with a text timeline. Of these, 345 and 370 fit their gaps, respectively. Placement F1 rose from 0.469 to 0.521 (paired difference 0.0519, 95\% interval [0.0107, 0.1189], Holm-adjusted $p=0.0410$).
+
+Since the timestamps were fixed, the gain reflects which captions met the output constraints.
 
 Qwen2.5-Omni received the waveform directly. It produced 326 valid descriptions, of which 324 fit, and scored 0.465 F1. Neither comparison with Omni was significant (adjusted $p=0.7344$ against no context and $p=0.0625$ against the timeline). BERTScore was 0.860 without context, 0.867 with the timeline, and 0.871 with Omni. The last comparison changes both the model and the input.
 
@@ -258,11 +260,15 @@ Appendix~\ref{sec:gapsupp} examines individual failures and the timing of profes
 
 \subsection{Question answering on Video-MME}\label{sec:longqa}
 A pause may be a good time to narrate a scene even when the evidence needed to answer a question appears during dialogue. We tested this distinction first on long videos and then on a larger set spanning two duration ranges.
-Neither the audio timeline nor the choice of selector changed long-video accuracy significantly (Table~\ref{tab:longqa}). Every condition in the table produced 36 valid answers. The conditions without a timeline used exactly the same frames as the matching conditions with one. Adding a timeline took \Acue{} from 21 to 20 correct answers, a paired difference of $-0.0278$ (95\% interval [$-0.1389$, 0.0833]). All 13 comparisons we declared had Holm-adjusted $p=1.0$. The intervals are about 0.2 wide, so this subset cannot rule out a benefit.
 
-\begin{table}[htbp]
-\centering\scriptsize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrl}
+Neither the audio timeline nor the choice of selector changed long-video accuracy significantly (Table~\ref{tab:longqa}). Every condition in the table produced 36 valid answers. The conditions without a timeline used exactly the same frames as the matching conditions with one.
+
+\newpage
+Adding a timeline took \Acue{} from 21 to 20 correct answers, a paired difference of $-0.0278$ (95\% interval [$-0.1389$, 0.0833]). All 13 comparisons we declared had Holm-adjusted $p=1.0$. The intervals are about 0.2 wide, so this subset cannot rule out a benefit.
+
+\begin{table}[!h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrl@{}}
 \toprule Condition & Correct/36 & Accuracy $\uparrow$ & 95\% CI \\
 \midrule
 U / no timeline & 18 & 0.500 & [0.333,0.667] \\
@@ -285,25 +291,33 @@ For example, the budget for video 604 was 153 moments. Only 14 fit because VAD c
 
 The model therefore saw less of the video with \Acue{}, making it hard to isolate the effect of cue choice.
 \newpage
-\textbf{Extended Video-MME evaluation.} We pooled 126 questions on 42 medium Video-MME videos with the original 36 long-video questions in a separate run. Uniform sampling led both complete runs (Table~\ref{tab:qaext}). We treat these pooled scores as descriptive. Qwen3-VL-30B-A3B ran out of memory on long inputs and often returned more than a letter. InternVL3.5-8B also exhausted GPU memory. We exclude both from the QA comparison.
+\subsection{Extended Video-MME evaluation}
+We pooled 126 questions on 42 medium Video-MME videos with the original 36 long-video questions in a separate run. Table~\ref{tab:qaext} reports descriptive results for the two models that completed the evaluation.
+
+Qwen3-VL-30B-A3B ran out of memory on long inputs and often returned more than a letter. InternVL3.5-8B also exhausted GPU memory. We exclude both from the QA comparison.
 
 \begin{table}[htbp]
-\centering\small
+\centering\small\renewcommand{\arraystretch}{1.55}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
+& \multicolumn{2}{c}{Baselines} & \multicolumn{2}{c}{Audio} & \multicolumn{2}{c}{Audiovisual}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
 Model & U & V & A & A+ & AV & AV+\\
 \midrule
 Qwen2.5-7B & \textbf{99} & 94 & 96 & 95 & 91 & 90\\
 Qwen3-8B & \textbf{111} & 101 & 106 & 107 & 106 & 106\\
 \bottomrule
 \end{tabular}
-\caption{Video-MME correct answers out of 162. Bold marks the highest count per model. V uses local novelty. A plus sign marks the one-second delay.}\label{tab:qaext}
+\caption{Video-MME scores out of 162. Bold marks each model's best score. V uses local novelty. A and AV use the feasible time closest to the event. A+ and AV+ keep the same cues but target one second into the speech-free gap.}\label{tab:qaext}
 \end{table}
+Uniform sampling led with 83 medium and 16 long questions correct for Qwen2.5, and 88 and 23 for Qwen3.
+
+Most of U's advantage came from medium videos, which accounted for 126 of the 162 questions (Figure~\ref{fig:length}). With Qwen2.5, A answered four more long-video questions correctly than U but seven fewer medium-video questions. With Qwen3, A+ tied U on the long videos and lost four answers on the medium videos. The long-video sample was small.
 
 \begin{figure}[!h]
 \centering
 \resizebox{\columnwidth}{!}{%
-\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+\begin{tikzpicture}[x=1mm,y=1.23mm,font=\sffamily\small]
 \foreach \x/\name in {27/{Qwen2.5-VL-7B},71/{Qwen3-VL-8B}}{
  \node[font=\sffamily\small\bfseries] at (\x,8) {\name};
  \foreach \k in {-12,-8,-4,0,4}{
@@ -323,18 +337,18 @@ Qwen3-8B & \textbf{111} & 101 & 106 & 107 & 106 & 106\\
 \fill[tealAD] (55,-49) rectangle ++(2,2);
 \node[anchor=west] at (58,-48) {Long (36)};
 \end{tikzpicture}}
-\caption{Change in correct answers relative to uniform sampling on Video-MME. Positive counts favor the indicated selector. Uniform sampling answered 83 medium and 16 long questions correctly with Qwen2.5, and 88 medium and 23 long questions with Qwen3.}\label{fig:length}
+\caption{Change in correct answers versus uniform sampling. A (audio) and AV (audio and video) stay as close to the event as the gap allows. A+ and AV+ aim for one second after the gap begins.}\label{fig:length}
 \end{figure}
 
-Most of U's advantage came from medium videos, which accounted for 126 of the 162 questions (Figure~\ref{fig:length}). With Qwen2.5, A answered four more long-video questions correctly than U but seven fewer medium-video questions. With Qwen3, A+ tied U on the long videos and lost four answers on the medium videos. The smaller long-video split makes these differences difficult to generalize.
+
 
 \newpage
 \subsection{Frames and captions on EgoSchema}
-EgoSchema has no audio, so we could compare visual sampling strategies independently of speech gaps. Neither novelty variant showed a significant advantage over uniform sampling (Table~\ref{tab:egoqa}). The model returned a valid answer for all 490 questions under each strategy (1,470 answers). Relative to U, accuracy with local novelty changed by $-0.0163$ (95\% interval [$-0.0408$, 0.0102], Holm-adjusted $p=0.5443$). With memory novelty, the change was $-0.0204$ ([$-0.0469$, 0.0061], $p=0.5003$). Switching from local to memory novelty changed accuracy by $-0.0041$ ([$-0.0245$, 0.0163], $p=0.8337$). We did not test equivalence.
+On EgoSchema, neither novelty measure significantly improved on uniform sampling (Table~\ref{tab:egoqa}). Relative to U, accuracy with local novelty changed by $-0.0163$ (95\% interval [$-0.0408$, 0.0102], Holm-adjusted $p=0.5443$). With memory novelty, the change was $-0.0204$ ([$-0.0469$, 0.0061], $p=0.5003$). Switching from local to memory novelty changed accuracy by $-0.0041$ ([$-0.0245$, 0.0163], $p=0.8337$). We did not test equivalence.
 
 \begin{table}[!h]
-\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrl}
+\centering\footnotesize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrl@{}}
 \toprule Condition & Valid/490 & Correct & Accuracy $\uparrow$ & 95\% CI \\
 \midrule
 U, frames & 490 & 319 & \textbf{0.651} & [0.608,0.692] \\
@@ -346,14 +360,14 @@ V local, captions & 487 & 294 & 0.600 & [0.555,0.643] \\
 Question only & 490 & 146 & 0.298 & [0.257,0.339] \\
 \bottomrule
 \end{tabular}
-\caption{Bold marks the highest accuracy within each input group. Each EgoSchema condition used the same 490 held-out questions. Answers without a valid letter count as wrong. The caption rows come from a rerun on newly encoded frames, where the frame conditions scored 319 (U) and 310 (V local). The 95\% intervals hold for each condition separately.}\label{tab:egoqa}
+\caption{EgoSchema accuracy on 490 questions. Bold marks the best in each group. All 1,470 frame answers were valid. Invalid answers count as wrong. In the caption rerun with re-encoded frames, U and V local scored 319 and 310 with frames. Intervals are pointwise.}\label{tab:egoqa}
 \end{table}
-Figure~\ref{fig:egoinput} compares what the model could answer from each input. With 15 captions per video, about 110 words in all, the model answered 60.2\% of questions correctly, against 65.1\% from the frames at the same moments and 29.8\% from the question alone. The gain over the question alone was significant (0.304, 95\% interval [0.251, 0.355], Holm-adjusted $p=0.0006$). The advantage of frames over captions fell short of significance after correction (0.049, [0.004, 0.094], $p=0.081$). Captions from V's moments did no better than captions from U's (a difference of $-0.002$, [$-0.033$, 0.031], $p=0.997$).
+With 15 captions per video (about 110 words), accuracy reached 60.2\%, compared with 65.1\% for frames at the same moments and 29.8\% for questions alone (Figure~\ref{fig:egoinput}). The gain over the question alone was significant (0.304, 95\% interval [0.251, 0.355], Holm-adjusted $p=0.0006$). The frame advantage was nonsignificant after correction (0.049, [0.004, 0.094], $p=0.081$). Captions from V's moments did no better than captions from U's (a difference of $-0.002$, [$-0.033$, 0.031], $p=0.997$).
 
 \begin{figure}[!h]
 \centering
 \resizebox{\columnwidth}{!}{%
-\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+\begin{tikzpicture}[x=1mm,y=1.26mm,font=\sffamily\small]
 \node[anchor=west,font=\sffamily\bfseries\small] at (0,7) {EgoSchema accuracy (\%)};
 \foreach \v in {0,20,40,60,80}{
 \draw[black!16] (28+0.77*\v,3)--++(0,-39);

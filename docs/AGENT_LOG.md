@@ -1948,3 +1948,9 @@ Rishabh flagged the missing Future work heading. Codex consolidated the proposed
 Rishabh flagged confusing REFRAMED labels. Codex checked MATRIX.md, defined both sets at the start of Section 6.2 and in Table 2, and clarified the full versus scored Test B counts. Verified page 5 visually with pdftoppm and the page 9 conclusion after pdfLaTeX compilation.
 
 Rishabh chose Split 1 and Split 2 for the REFRAMED follow-up sets. Codex checked the matrix and updated the manuscript and plots. Shortened the setup introduction to keep both definitions on page 2. Rebuilt with pdfLaTeX, inspected rendered pages with pdftoppm and verified the table and plot sources against the prior draft after renaming. Main text ends on page 9. Local review only.
+
+Rishabh flagged uneven spacing on pages 7 and 8. Codex balanced the page 7 columns, adjusted table sizes and aligned the page 8 sections and figures. Checked rendered pages with pdftoppm after pdfLaTeX builds and compared table rows, labels and citations with Git HEAD. The main text ends on page 9. Local preview for review.
+
+Rishabh requested definitions of A+ and AV+ in both Table 6 and Figure 4. Codex clarified the target timing and modalities, rebuilt with pdfLaTeX and checked the page 8 rendering with pdftoppm. Conclusion on page 9. Local preview pending review.
+
+Rishabh requested a direct comparison of the two timing rules. Codex checked the T00 and T11 definitions in MATRIX.md, grouped Table 6 by cue type and clarified both timing rules in Table 6 and Figure 4. Rebuilt with pdfLaTeX and inspected page 8 with pdftoppm. Local review copy.
