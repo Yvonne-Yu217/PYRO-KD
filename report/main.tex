@@ -194,7 +194,7 @@ MTG-AD & Selection only & 0.210 & 0.424 & 0.450 & 0.473 & \textbf{0.483} & 0.429
 \caption{Placement F1 before generation (first row per set) and after generation. Split~1 uses new clips from the original films and Split~2 uses different films. Bold marks the higher A or AV score at one second. Arrows show changes from A to AV. Selection differences use unrounded scores, so subtraction may differ by 0.001. Model differences use displayed scores. A dash marks a timeout.}\label{tab:sweep}
 \end{table*}
 
-\textbf{Timing and splits.} We compared 23 timing settings using movie-grouped cross-validation on REFRAMED (183 training and 83 validation clips) and examined 93 MTG-AD tuning videos separately. We retained the original AV weights. The selected rule targets one second after a pause begins, subject to available speaking time and minimum spacing. The pause-first policy combines audio scores with peak visual importance. We froze the choices in \texttt{sweep-frozen-v1} before scoring the new test clips.
+\textbf{Timing and splits.} We compared 23 timing settings using movie-grouped cross-validation on REFRAMED (183 training and 83 validation clips). We evaluated 93 of 100 MTG-AD tuning videos separately. Six were missing from the transfer, and speech recognition failed on one. We retained the original AV weights. The selected rule targets one second after a pause begins, subject to available speaking time and minimum spacing. The pause-first policy combines audio scores with peak visual importance. We froze the choices in \texttt{sweep-frozen-v1} before scoring the new test clips.
 
 We scored generated captions on the full sets, including clips with no usable input. For the timing comparison we needed features for every selector. That left all 61 clips in Split~1, 174 clips from 90 films in Split~2, and 99 of 101 MTG-AD videos.
 
@@ -232,9 +232,7 @@ AV without vision minus A & $+0.005$ & $-0.003$\\
 
 \newpage
 \subsection{Caption coverage and failures}
-In the original prompt study, we lost more moments to short pauses than to failed captions. We dropped 422 moments before generation and rejected 290 captions afterward.
-
-Across both prompts, the selectors returned 3,820 of 3,880 requested moments. We dropped a moment if dialogue resumed before a single word could fit. Under each prompt, U lost 105 moments, V lost 83 and the oracle lost 23. A and AV already required a usable gap. Both sent all 384 selected moments to the model under each prompt.
+Across both prompts, the selectors returned 3,820 of 3,880 requested moments. At 422 of those moments, dialogue resumed before a single word could fit. Each prompt lost 105 moments for U, 83 for V and 23 for the oracle. A and AV required a usable gap, so all 384 picks per selector reached the model under each prompt.
 
 Of 3,398 model inputs, 256 yielded descriptions over budget and 34 hit the token limit. We synthesized the remaining 3,108 descriptions. Of these, 3,024 fit their individual gaps (Table~\ref{tab:formal} and Figure~\ref{fig:formalcoverage}).
 
@@ -258,7 +256,9 @@ O & P1 & 318/343 & 25 & 0.696 & \textcolor{black!45}{---} & 0.864 & 311/318 & 2 
 \caption{Original prompt study on 30 clips with the earlier AV settings. Bold marks the best non-oracle placement F1 per prompt. The \emph{Higher F1 than} column lists selectors that scored significantly lower under the same prompt after Holm correction. A dash means no significant advantage among tested pairs. We excluded O from between-selector tests. F1 uses valid timestamps and all references. BERTScore uses matched captions. TTS fit counts descriptions that fit individually. Zero-output clips have no valid caption.}\label{tab:formal}
 \end{table*}
 
-Four of 17 placement F1 comparisons remained significant after Holm correction (Table~\ref{tab:formal}, adjusted $p=0.0332$ each). Under P0, A outperformed V. Under P1, A outperformed both U and V, and AV outperformed V. A's lead over U under P0 fell just short of significance (adjusted $p=0.0508$). None of the five selectors showed a significant difference between P0 and P1 (all adjusted $p=1.0$).
+Four of 17 placement F1 comparisons remained significant after Holm correction (Table~\ref{tab:formal}, adjusted $p=0.0332$ each). Under P0, A outperformed V. Under P1, A outperformed U and V, and AV outperformed V. A's lead over U under P0 fell short of significance (adjusted $p=0.0508$). No selector showed a significant prompt effect (all adjusted $p=1.0$).
+
+The earlier AV selector scored 0.441 under both prompts, below A's 0.521 (P0) and 0.516 (P1). Neither gap was significant after correction. We revised AV's settings before the study in Section~\ref{sec:second}.
 \newpage
 \begin{figure}[!h]
 \centering
@@ -470,19 +470,22 @@ Why did the selectors tie on Split~1? Even when A found no audio event and fell 
 
 \textbf{Attribution.} A, AV and the soundtrack-residual selectors also require speech-free gaps, so their lead over U and V cannot be attributed to cue choice alone. We isolated visual novelty only on tuning data (Table~\ref{tab:vision}).
 
-\textbf{Measurement.} Post-generation F1 can favor systems that lose unmatched starts. We report failures separately. Speech boundaries lack human verification, and errors affect timing and word budgets, especially in short pauses (Appendix~\ref{sec:p1}). The four-model comparison tests written length. Only the earlier prompt and audio-context studies measured spoken duration.
+\textbf{Measurement.} Dropping unmatched starts can raise F1. We report failures separately. On one development clip, the speech intervals from Silero 6.2.3 and 6.3 had an intersection over union of 0.41. These unverified boundaries affect timing and word budgets. Only the prompt and audio-context studies measured spoken duration.
 
-\textbf{Listener experience.} Several narration times can be appropriate for the same event. Matching a professional start tells us little about factual accuracy, and text similarity can reward shared wording even when a caption misstates the action. We lack listener ratings and a direct comparison with a published system such as Cue2Narrate~\cite{cue2narrate} on these clips.
+For REFRAMED selector and timing comparisons, we bootstrapped by film but ran Wilcoxon tests by clip. Correlation within films could make the $p$-values too small.
+
+\newpage
+\textbf{Listener experience.} Several narration times can work for the same event. A caption can match a professional start closely and still misstate the action. We lack listener ratings and a direct comparison with Cue2Narrate~\cite{cue2narrate} on these clips.
 
 \section{Future work}
 We would first test whether a captioner that tends to write longer descriptions benefits from an earlier start. We would then ask blind and low-vision listeners to compare two versions of each scene, one with independently placed descriptions and one with the whole scene scheduled jointly~\cite{sterner2026}.
 
 \section{Conclusion}
-The audiovisual selector came closer to professional timing on the held-out films. On Split~2, the lead was 0.016 F1 before generation and 0.012 to 0.015 afterward. All four captioners kept the advantage. They shared the same timestamps, so the results tell us how well the gain survived captioning. On MTG-AD, the advantage was larger and often came from choosing a better moment within a pause both selectors had found. On Split~1, A and AV tied before generation.
+On the held-out films in Split~2, AV improved placement F1 over A by 0.016 before generation. The gain fell short of statistical significance after Holm correction ($p=0.116$). All four captioners favored AV by 0.012 to 0.015 F1. They shared the same timestamps, so these scores show how much of the lead survived captioning. On MTG-AD the gain was larger, often because AV chose a better moment within the same pause. A and AV tied on Split~1 before generation.
 
-Timing also changed what the model could say. Waiting one second sometimes brought us closer to a professional start while leaving too little time for the caption. Even when two descriptions fit on their own, a listener might hear both at once.
+Waiting one second sometimes brought us closer to a professional start but left too little time to speak. Even descriptions that fit their pauses can overlap.
 
-Choosing frames by audio cues gave the highest score on the original 36 long-video questions. Once we added 126 questions about medium-length videos, uniform sampling led for both models. The crash in our opening example suggests one reason. The frame that shows who was driving may be gone by the time the dialogue stops. A system could save that frame when the crash happens and use it to describe the driver during the next pause.
+On the original 36 long-video questions, the model answered 21 correctly with A and 18 with uniform sampling. The difference was not significant, and A used fewer frames. With 126 medium-video questions added, uniform sampling led for both models. In our opening example, the driver may disappear from view before the dialogue stops. A system could save the frame at the crash and describe it during the next pause.
 
 \clearpage
 \begin{thebibliography}{99}\small
@@ -618,7 +621,7 @@ This summary draws on the team's account of the work, the repository history, an
 
 \textbf{Missing cues.} A gap-fit check returned plausible scores even though the selector had run without audio cues. We caught the error when we tried to reproduce the recorded AV score. The check now rejects any selection whose status differs from \texttt{ok}. The weight-tuning code still accepts degraded selections, so we checked its baseline against the recorded score separately.
 
-\textbf{Speech boundaries.} The cluster installed Silero VAD 6.3 for the selector comparison. The earlier prompt study had used 6.2.3. On one development clip, the two versions agreed on only 41\% of detected speech. Running 6.2.3 on the original audio reproduced the earlier boundaries on all ten development clips. We kept the selector comparison because all selectors in that study used the same features, and we report comparisons within each study.
+\textbf{Speech boundaries.} The cluster installed Silero VAD 6.3 for the selector comparison. The earlier prompt study had used 6.2.3. On one development clip, the two versions produced speech intervals with an intersection over union of 0.41. Running 6.2.3 on the original audio reproduced the earlier boundaries on all ten development clips. We kept the selector comparison because all selectors in that study used the same features, and we report comparisons within each study.
 
 \newpage
 \textbf{Long-video controls.} An audit before scoring revealed that the queue lacked runs without audio timelines for A and AV. We added 72 requests using the same frames, timestamps, questions, and answer options as the corresponding timeline runs. This expanded the comparison family from nine to thirteen tests. A separate check showed that some videos had too few pauses to fill the frame budget. We kept the shorter inputs and treated the comparison across selectors as exploratory.
