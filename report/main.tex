@@ -85,7 +85,7 @@ All three variants place descriptions in speech-free gaps. We tested each with a
 \subsection{Description generation}
 For each chosen moment, a frozen vision-language model wrote one description from four frames spanning two seconds around the moment. We allowed three words per second of remaining silence, rounding down to $\lfloor 3\Delta t\rfloor$ words for $\Delta t$ seconds. A 2.5-second gap, for example, allows seven words. We tested two prompts. P0 asks for a description within the word budget. P1 adds a short summary of AD guidelines and three professional descriptions taken from the training split. Both include the same audio timeline, a short text list of nearby speech and sound events. We decoded at temperature zero.
 
-A description is valid when the model finishes it within the token limit and it stays within its word budget. We count violations as failures and never shorten outputs to fit.
+A description is valid when the model finishes it within the token limit and it stays within its word budget. We record violations as coverage failures and exclude their timestamps from post-generation scoring. We never shorten descriptions to fit.
 
 \section{Experimental setup}
 \subsection{Data}
@@ -128,7 +128,9 @@ On ten development clips, 204 of 1,008 selected moments left too little time for
 \raggedbottom
 \section{Test results}
 \subsection{Comparing the selectors}\label{sec:second}
-On the original 30 clips, A and AV came closest to professional timing among the non-oracle methods (Table~\ref{tab:second}). AV scored 0.517 F1 before generation and 0.542 afterward. A followed at 0.485 and 0.499. Part of A's lead over V may come from moving descriptions into pauses. We also designed AV after seeing errors on these clips, so we treated its 0.032 lead over A as exploratory (95\% interval [0.003, 0.063], unadjusted Wilcoxon $p=0.081$).
+On the original 30 clips, A and AV came closest to professional timing among the non-oracle methods (Table~\ref{tab:second}). AV scored 0.517 F1 before generation and 0.542 afterward. A followed at 0.485 and 0.499. Generation leaves the start times unchanged. Only valid captions count toward precision afterward. If most discarded starts were unmatched, F1 can rise even though the system produced fewer descriptions.
+
+Part of A's lead over V may come from moving descriptions into pauses. We also designed AV after seeing errors on these clips, so we treated its 0.032 lead over A as exploratory (95\% interval [0.003, 0.063], unadjusted Wilcoxon $p=0.081$).
 
 \begin{table*}[t]
 \centering\small
@@ -209,7 +211,7 @@ How often did AV improve on audio alone across the 174 clips in Split~2? At the 
 \newpage
 \textbf{After generation.} All four captioners favored AV on Split~2 (gains of 0.012 to 0.015 F1) and MTG-AD (0.024 to 0.034). On Split~1, two favored each selector. Waiting also changed how often captions ran long. With A on Split~1, Qwen2.5-VL-7B went over budget 43 times, up from 24, and lost 0.010 F1. Qwen3-VL-8B went over 21 times, up from nine, yet gained 0.022 F1. These comparisons are descriptive.
 
-\textbf{Where did AV help?} On MTG-AD, even when AV chose a different time from A by more than half a second, it chose the same pause 94\% of the time. Most of the gain came in pauses lasting at least ten seconds (Figure~\ref{fig:misses}).
+\textbf{Where did AV help?} On MTG-AD, even when AV chose a different time from A by more than half a second, it chose the same pause 94\% of the time. Figure~\ref{fig:misses}b compares unshared picks across all pauses. In a separate breakdown of pauses lasting at least ten seconds, 46.7\% of AV's unshared picks matched a professional start, compared with 35.5\% of A's.
 
 \newpage
 \textbf{How much did vision contribute?} AV also favors longer pauses and spreads choices across the video. We kept both preferences and removed visual novelty. On the tuning sets, most of AV's lead over A disappeared (Table~\ref{tab:vision}). The contribution varied even within REFRAMED. Vision added 0.021 F1 on training clips and 0.004 on validation clips (95\% interval [$-0.015$, 0.024]). We ran this check after seeing the test results and kept the selector fixed.
@@ -349,7 +351,7 @@ Medium videos accounted for 126 of 162 questions (Figure~\ref{fig:length}). With
  \foreach \k in {-12,-8,-4,0,4}{
  \draw[black!20] (\x+9+2.3*\k,4)--++(0,-42);
  \node at (\x+9+2.3*\k,-41) {$\k$};}
- \draw[ink] (\x,4)--++(0,-42);}
+ \draw[ink,line width=0.7pt] (\x+9,4)--++(0,-42);}
 % Correct counts minus uniform for medium (126) and long (36), MATRIX.md C1/C2.
 \foreach \n/\y/\a/\b/\c/\d in {V/0/-5/0/-6/-4,A/-8/-7/4/-4/-1,A+/-16/-7/3/-4/0,AV/-24/-10/2/-6/1,AV+/-32/-11/2/-5/0}{
  \node[anchor=east] at (5,\y) {\n};
@@ -363,7 +365,7 @@ Medium videos accounted for 126 of 162 questions (Figure~\ref{fig:length}). With
 \fill[tealAD] (55,-49) rectangle ++(2,2);
 \node[anchor=west] at (58,-48) {Long (36)};
 \end{tikzpicture}}
-\caption{Change in correct answers versus uniform sampling. A (audio) and AV (audio and video) stay as close to the event as the gap allows. A+ and AV+ aim for one second after the gap begins.}\label{fig:length}
+\caption{Change in correct answers versus uniform sampling. The dark line marks zero. A (audio) and AV (audio and video) stay as close to the event as the gap allows. A+ and AV+ aim for one second after the gap begins.}\label{fig:length}
 \end{figure}
 
 \newpage
@@ -468,7 +470,7 @@ Why did the selectors tie on Split~1? Even when A found no audio event and fell 
 
 \textbf{Attribution.} A, AV and the soundtrack-residual selectors also require speech-free gaps, so their lead over U and V cannot be attributed to cue choice alone. We isolated visual novelty only on tuning data (Table~\ref{tab:vision}).
 
-\textbf{Measurement.} We lack human labels for speech boundaries and sound events. A boundary error can change both the chosen timestamp and the word budget. This matters most for short pauses, where most budget failures occurred (Appendix~\ref{sec:p1}). The four-model comparison tests written length. Only the earlier prompt and audio-context studies measured spoken duration.
+\textbf{Measurement.} Post-generation F1 can favor systems that lose unmatched starts. We report failures separately. Speech boundaries lack human verification, and errors affect timing and word budgets, especially in short pauses (Appendix~\ref{sec:p1}). The four-model comparison tests written length. Only the earlier prompt and audio-context studies measured spoken duration.
 
 \textbf{Listener experience.} Several narration times can be appropriate for the same event. Matching a professional start tells us little about factual accuracy, and text similarity can reward shared wording even when a caption misstates the action. We lack listener ratings and a direct comparison with a published system such as Cue2Narrate~\cite{cue2narrate} on these clips.
 
@@ -530,7 +532,7 @@ Start times/1008/{1,008}/3/ink,
 Model inputs/804/{804}/2/ink,
 Valid captions/705/{705}/1/tealAD,
 Fit in pause/688/{688}/0/tealAD}{1110}
-\caption{Development coverage over the ten Qwen2.5-VL-7B conditions. Bar lengths show the fraction of the 1,110 requested moments that reached each stage. A description that fits its own gap can still overlap other descriptions.}\label{fig:devcoverage}
+\caption{Development coverage over the ten Qwen conditions. Each bar shows the share of all 1,110 requested moments that reached that stage. Labels give counts. A description that fits its own gap can still overlap other descriptions.}\label{fig:devcoverage}
 \end{figure}
 
 Table~\ref{tab:dev} gives the result for each development condition. \Acue{} produced the most valid descriptions and the highest placement F1 apart from the oracle.
