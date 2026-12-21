@@ -1,5 +1,6 @@
 """Frozen preparation must neither mix splits nor silently drop required IDs."""
 import json
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
