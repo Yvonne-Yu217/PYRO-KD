@@ -5,7 +5,7 @@
 \definecolor{orangeAD}{HTML}{E75900}
 \definecolor{mintAD}{HTML}{00DC9B}
 \definecolor{greenAD}{HTML}{00875C}
-\begin{tikzpicture}[x=1mm,y=-1mm,font=\sffamily\small,
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\sffamily\normalsize,
   card/.style={rounded corners=1mm,align=center,text width=36mm,
     minimum height=14mm,inner sep=1mm,line width=.55pt,draw=royalAD!70,fill=white},
   cue/.style={card,fill=cueBlue!24,draw=cueBlue},
@@ -19,7 +19,7 @@
   \node[heading] at (\x,0) {\name};
   \draw[royalAD!65,line width=.8pt] (\x-19,4)--(\x+19,4);
 }
-\node[cue] (speech) at (19,15) {\textbf{Speech}\\Topic shifts and deictic\\phrases from Whisper};
+\node[cue] (speech) at (19,15) {\textbf{Speech}\\Topic shifts and cues\\from Whisper};
 \node[cue] (sound) at (19,32) {\textbf{Other sounds}\\AST, CLAP, loudness\\and onsets};
 \node[cue] (visual) at (19,49) {\textbf{Vision (AV only)}\\OpenCLIP novelty\\and shot boundaries};
 \node[timing] (gaps) at (19,76) {\textbf{Dialogue pauses}\\Silero voice activity\\detection};
@@ -36,9 +36,9 @@
 \node[score] (acc) at (172,33) {\textbf{QA accuracy}\\Compare answers\\with labels};
 \node[card] (input) at (121,51) {\textbf{Caption prompt}\\4 frames over 2\,s,\\P0 or P1, context};
 \node[timing] (budget) at (121,69) {\textbf{Word limit}\\$\lfloor 3\Delta t\rfloor$ words\\Skip if zero};
-\node[card,fill=royalAD!15] (gen) at (121,87) {\textbf{Frozen captioner}\\Keep complete captions\\within budget};
+\node[card,fill=royalAD!15] (gen) at (121,87) {\textbf{Frozen captioner}\\Keep full captions\\within budget};
 \node[score] (post) at (172,51) {\textbf{Generated F1}\\Match valid caption\\starts ($\pm 2$\,s)};
-\node[score] (sim) at (172,69) {\textbf{Text similarity}\\Compare matched\\captions and references};
+\node[score] (sim) at (172,69) {\textbf{Text similarity}\\Compare matched\\text with references};
 \node[score] (tts) at (172,87) {\textbf{Spoken fit}\\Piper at $1.2\times$ speed,\\overlap checks};
 \draw[flow,cueBlue] (visual.east)--(42,49)--(42,15)--(events.west);
 \draw[line,cueBlue] (speech.east)--(42,15) (sound.east)--(42,32);
@@ -47,7 +47,7 @@
 \draw[flow] (place)--(rank);
 \draw[flow] (rank)--(start);
 \draw[flow] (start.east)--(95,81)--(95,15)--(pre.west);
-\node[fill=white,text=ink,font=\sffamily\small] at (121,15) {Selected timestamps};
+\node[fill=white,text=ink,font=\sffamily\normalsize] at (121,15) {Selected timestamps};
 \foreach \n in {qa,input}{\draw[flow] (95,0 |- \n.west)--(\n.west);
   \fill[ink] (95,0 |- \n.west) circle (.6mm);}
 \draw[flow] (qa)--(acc);

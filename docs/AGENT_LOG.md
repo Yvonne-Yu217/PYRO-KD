@@ -1990,3 +1990,9 @@ Rishabh requested a shorter, undated Agent log in the paper. Codex condensed App
 Rishabh found the first abridgment too short. Codex restored concrete failure cases, fixes and verification evidence in the undated appendix, verified credits against Git HEAD and checked the rebuilt page 13 with pdftoppm.
 
 Rishabh flagged page 13 spacing. Codex moved manuscript review to the start of B.3, grouped verification checks under two labels and balanced the columns. Inspected the rendered final page after pdfLaTeX compilation. The local review copy has 13 pages.
+
+### Final report review revisions
+
+Rishabh approved the review recommendations and requested a local PDF before publication. Codex checked F1 against the scorer and clarified which tests used clips or movie means. Restored the earlier AV rows in Tables 4, 5 and 8, documented the splits and seven policies, checked the model papers, revised the interpretation, and adjusted figures and page breaks. An initial reflow moved Table 2 to page 6. The final build restores it to page 5. The comparison script initially assumed identical row order and column spacing, then accounted for the actual table order and blank model-group labels. All 104 timing scores and the prompt, long-video and development table values matched the recorded results. Coverage totals were 3,880, 3,820, 3,398, 3,108 and 3,024. Inspected rendered pages with pdftoppm after pdfLaTeX builds. No undefined references or overfull boxes. Main text ends on page 9 of 13. Local review only.
+
+Rishabh requested more natural prose and a closer reading of Split 2. Codex revised the main text, checked the 61 wins, 41 losses and 72 ties against MATRIX.md, and distinguished the shared timing comparison from the four captioning results. Verified 104 timing scores and table values, inspected page renders and confirmed the conclusion ends on page 9 of 13. Local review copy.
