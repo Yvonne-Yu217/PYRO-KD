@@ -1858,3 +1858,93 @@ confirmed the four report sources at cbf2a2e match Overleaf bedb460 on its
 main branch. A temporary Git fixture tested push, binary pull, dirty edits,
 unrelated file exclusion and conflicts in both directions. No live changes
 were needed on Overleaf. The private endpoint stays in local configuration.
+
+## 2026-12-21 — Nine-page main paper preview
+
+Rishabh requested a two-column draft with the full model comparison before
+Overleaf sync. Codex used Python to transcribe the recorded MATRIX.md rows
+(83 generated F1 scores and one timeout), and summarized the existing QA and
+exploratory pick analyses. Moved development diagnostics and test examples
+to Appendix A. Three pdfLaTeX passes and rendered page review confirmed the
+conclusion on page 9, references on 10 and appendices on 11–14. The build
+used the local footmisc package with shell escape disabled. No unresolved
+references or overfull boxes. No inference, remote sync or publication.
+
+## 2026-12-21 — Manuscript flow and author order
+
+Rishabh requested a redundancy review and specified the author order. Codex
+reordered the byline, email addresses and code contribution entries, grouped
+QA results, placed the visual ablation beside the sweep, and reduced repeated
+findings in the discussion, limitations and conclusion. Python confirmed all
+eight tabular blocks match the prior draft. Three pdfLaTeX passes and rendered
+page inspection confirmed the conclusion on page 9, references on page 10 and
+appendices from page 11. No new inference, publication or Overleaf sync.
+
+## 2026-12-21 — Punctuation and prose review
+
+Rishabh flagged the selector paragraph and requested a full copyedit. Codex
+revised the prose and captions, corrected the diagram caption's claim about
+which selectors use pauses, and replaced duplicate source footnotes with
+numbered citations. Python checks matched all 28 bibliography keys and
+verified eight unchanged data tables. Three pdfLaTeX passes and rendered
+page review confirmed eight main pages, references on page 9 and appendices
+on pages 10–13. No experiment or remote changes.
+
+## 2026-12-21 — Figure and table review
+
+Rishabh requested a pipeline audit and clearer visual comparisons. Codex
+checked registry.py, two_stage.py, generation_stage.py, prompts.py and the
+sweep configuration. Corrected the visual-input routing, budget timing,
+selection shortfall and retiming order. Python extracted 12 paired contrasts
+from MATRIX.md and aggregated the analysis JSON for the missed-start plot.
+The MTG-AD selection contrast uses the recorded +0.034 instead of +0.033
+from subtracting rounded scores. Compared 60 numeric table rows against the
+prior draft, compiled with pdfLaTeX and inspected pages 3, 6 and 8 and the
+page overview. Main text ends on page 9. No inference or remote changes.
+
+## 2026-12-21 — Figure 1 visual revision
+
+Rishabh preferred the earlier diagram's appearance. Codex revised the TikZ
+layout to group cues, selection, task paths and metrics, retaining the corrected
+branches and budget path. Checked visual features against cues.py, compiled
+three times with pdfLaTeX and inspected the rendered figure on page 3.
+The conclusion remains on page 9. No remote changes.
+
+## 2026-12-21 — Figure 1 palette
+
+Rishabh requested stronger colors. Codex adjusted TikZ fills, borders and
+connectors, rebuilt the PDF twice with pdfLaTeX and checked page 3 visually.
+The conclusion remains on page 9. No remote changes.
+
+## 2026-12-21 — Results layout
+
+Rishabh flagged excess space on pages 6 and 8. Codex adjusted LaTeX float
+placement and column breaks and shortened the section 6.3 heading. Compared
+rendered pages 5–9 with pdftoppm after pdfLaTeX builds. The conclusion stays
+on page 9 with references on 10. No results or remote files changed.
+
+### Closing pages and visual comparisons
+
+Rishabh flagged the spacing on pages 8 and 9 and requested visual ideas. Codex revised the two-column layout in LaTeX/TikZ, plotted Video-MME changes by duration and EgoSchema accuracy by input, and paired missed starts with the AV-only versus audio-only comparison. Corrected an invalid color shade during compilation. Checked values against the timing sweep MATRIX.md, analysis/README.md and Table 7. Rebuilt with pdfLaTeX and inspected rendered pages with pdftoppm. No overfull boxes or unresolved references. Main text ends on page 9, references start on 10 and appendix on 11. Local preview only.
+
+### Team contributions clarification
+
+Rishabh requested explicit credit for expanding the original codebase. Codex reviewed Git history, revised the opening of his B.2 entry and retained the specific implementation credits. Rebuilt locally with pdfLaTeX and inspected page 12 with pdftoppm. The conclusion remains on page 9. No sync performed.
+
+Rishabh identified his role in proposing the four-model comparison. Codex clarified his responsibility for running and scoring it, verified the visual-feature fix and rerun in Git history, and rebuilt the PDF. Contributions begin on page 12.
+
+At Rishabh’s request, Codex shortened his contribution paragraph and used his name only at the start. Rebuilt with pdfLaTeX and verified the contribution section starts on page 12.
+
+Rishabh requested a flow edit. Codex split the long methods list in B.2, explained the purpose of the four-model comparison and rebuilt the local PDF with pdfLaTeX.
+
+### Full manuscript edit
+
+Rishabh clarified that the prose review covered the entire report. Codex edited the abstract through the appendices, removed repeated match rates and clarified timing versus caption validity. Fixed a ten-page main text after reflow by adjusting column breaks. Checked pdfLaTeX output, inspected pdftoppm previews, and compared tables, citations, labels and inline TikZ with the prior draft. Main text ends on page 9 of 14. Local review copy.
+
+Rishabh requested a standalone conclusion. Codex checked the README links and Appendix B repository citation, removed the reproduction paragraph and summarized both tasks. Shortened the first revision after overflow. Verified the final page 9 rendering with pdftoppm after rebuilding with pdfLaTeX (14 pages).
+
+Rishabh flagged the missing Future work heading. Codex consolidated the proposed delay and listener studies before the conclusion, rebuilt with pdfLaTeX and visually verified both sections on page 9 with pdftoppm.
+
+Rishabh flagged confusing REFRAMED labels. Codex checked MATRIX.md, defined both sets at the start of Section 6.2 and in Table 2, and clarified the full versus scored Test B counts. Verified page 5 visually with pdftoppm and the page 9 conclusion after pdfLaTeX compilation.
+
+Rishabh chose Split 1 and Split 2 for the REFRAMED follow-up sets. Codex checked the matrix and updated the manuscript and plots. Shortened the setup introduction to keep both definitions on page 2. Rebuilt with pdfLaTeX, inspected rendered pages with pdftoppm and verified the table and plot sources against the prior draft after renaming. Main text ends on page 9. Local review only.

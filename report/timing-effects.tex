@@ -1,0 +1,29 @@
+% Paired B0 contrasts from docs/results/av-timing-vlm/MATRIX.md, jobs 69321--69323.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+\node[anchor=west,font=\sffamily\bfseries\small] at (0,6) {Selection F1 difference};
+\foreach \y/\labeltext in {0/{AV vs.\ A, both at 1\,s},-8/{A, 1\,s vs.\ base},-16/{AV, 1\,s vs.\ base},-24/{Pause-first vs.\ A, both at 1\,s}}{
+\node[anchor=west] at (0,\y) {\labeltext};}
+\foreach \x/\titletext in {68/{REFRAMED Split~1},117/{REFRAMED Split~2},166/{MTG-AD}}{
+\node[font=\sffamily\bfseries\small] at (\x,6) {\titletext};
+\foreach \tick in {-0.04,0,0.04}{
+\draw[black!16] (\x+375*\tick,3) -- (\x+375*\tick,-28);
+\node[font=\sffamily\footnotesize] at (\x+375*\tick,-31) {$\tick$};}
+\draw[ink!65,dashed] (\x,3) -- (\x,-28);}
+% Arguments: panel origin, row, estimate, lower and upper bounds, color, fill.
+\newcommand{\effect}[7]{%
+\draw[#6,line width=1.1pt] (#1+375*#4,#2) -- (#1+375*#5,#2);
+\foreach \bound in {#4,#5}{\draw[#6] (#1+375*\bound,#2-1.1)--(#1+375*\bound,#2+1.1);}
+\draw[#6,fill=#7,line width=1pt] (#1+375*#3,#2) circle (1.2mm);}
+\effect{68}{0}{0.0}{-0.024}{0.025}{ink}{white}
+\effect{68}{-8}{0.023}{0.01}{0.036}{tealAD}{white}
+\effect{68}{-16}{0.019}{0.003}{0.037}{tealAD}{tealAD}
+\effect{68}{-24}{-0.014}{-0.03}{-0.0}{rust}{white}
+\effect{117}{0}{0.016}{0.0}{0.033}{tealAD}{white}
+\effect{117}{-8}{0.012}{0.0}{0.023}{tealAD}{white}
+\effect{117}{-16}{0.01}{-0.001}{0.02}{tealAD}{white}
+\effect{117}{-24}{-0.031}{-0.043}{-0.018}{rust}{rust}
+\effect{166}{0}{0.034}{0.014}{0.054}{tealAD}{tealAD}
+\effect{166}{-8}{0.025}{0.011}{0.04}{tealAD}{tealAD}
+\effect{166}{-16}{0.011}{-0.0}{0.022}{tealAD}{white}
+\effect{166}{-24}{-0.021}{-0.034}{-0.009}{rust}{rust}
+\end{tikzpicture}
